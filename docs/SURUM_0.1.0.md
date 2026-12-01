@@ -10,14 +10,14 @@ Katip'in Tauri (Rust) + SvelteKit ile yeniden yazılmış ilk sürümü. Çevrim
 - **Yazım denetimi:** öneriler ve sık yapılan yanlışlar listesi
 - **Yerel AI iyileştirme:** paragraf/seçim bazlı, 4 mod, kelime bazlı fark ve değişiklik bazında onay/red, toplu tarama
 - **`.kitap` paketleri:** metin, yorumlar, özet ve geçmiş tek dosyada
-- **Birleşik sözlük:** 25 etiketli kaynaktan 131 bin madde başı, 232 bin tanım (kaynaklar ve lisanslar: `KAYNAKLAR.md`)
+- **Birleşik sözlük:** 25 etiketli kaynaktan 131 bin madde başı, 232 bin tanım (kaynaklar ve lisanslar: [kaynaklar.md](kaynaklar.md))
 
 Görüntülü özellik anlatımı: [README](../README.md#özellikler).
 
 ## Kurulum (Windows 10/11, x64)
 
 - `Katip_0.1.0_x64-setup.exe` — kurulum sihirbazı (önerilen)
-- `Katip_0.1.0_x64_en-US.msi` — MSI paketi
+- `Katip_0.1.0_x64_tr-TR.msi` — MSI paketi
 
 Kurulum dosyaları imzalı değildir; Windows SmartScreen uyarı gösterebilir. Dil paneli ve yazım denetimi ek kurulum gerektirmez. AI düzeltme için uygulama içindeki sihirbaz `llama-server` ve bir GGUF modeli (1–4,5 GB) indirir.
 
@@ -28,7 +28,7 @@ Kurulum dosyaları imzalı değildir; Windows SmartScreen uyarı gösterebilir. 
 - Kurulum dosyaları üretildi, ancak temiz bir makinede kurulum denemesi yapılmadı.
 - Eş/zıt anlam verisinde alakasız sonuçlar bulunabilir; deyim/atasözü ayrımı bazı kayıtlarda sezgiseldir.
 - Biçimbilim: birleşik adların iyelikli çekimi ve kısa çizgili/şapkalı kelimelerin üretimi hatalı olabilir.
-- Sözlük verisinin bir bölümünün lisans incelemesi sürmektedir (`KAYNAKLAR.md`, 10. bölüm).
+- Sözlük verisinin bir bölümünün lisans incelemesi sürmektedir ([kaynaklar.md](kaynaklar.md), 10. bölüm).
 
 ## Lisans
 
