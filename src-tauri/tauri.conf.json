@@ -26,7 +26,7 @@
   },
   "bundle": {
     "active": true,
-    "targets": "all",
+    "targets": ["nsis", "deb", "rpm", "appimage", "dmg", "app"],
     "resources": {
       "../veri/sozluk.db": "sozluk.db"
     },
@@ -40,7 +40,6 @@
     "macOS": { "signingIdentity": "-" },
     "linux": { "deb": { "depends": [] } },
     "windows": {
-      "wix": { "language": "tr-TR" },
       "nsis": { "languages": ["Turkish"], "displayLanguageSelector": false }
     }
   }

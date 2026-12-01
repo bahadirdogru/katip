@@ -17,7 +17,6 @@ Görüntülü özellik anlatımı: [README](../README.md#özellikler).
 ## Kurulum (Windows 10/11, x64)
 
 - `Katip_0.1.0_x64-setup.exe` — kurulum sihirbazı (önerilen)
-- `Katip_0.1.0_x64_tr-TR.msi` — MSI paketi
 
 Kurulum dosyaları imzalı değildir; Windows SmartScreen uyarı gösterebilir. Dil paneli ve yazım denetimi ek kurulum gerektirmez. AI düzeltme için uygulama içindeki sihirbaz `llama-server` ve bir GGUF modeli (1–4,5 GB) indirir.
 
