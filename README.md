@@ -87,7 +87,7 @@ katip/
 
 ## Sözlük verisi
 
-`veri/sozluk.db`, 24 etiketli kaynaktan derlenir (131 bin madde başı, 232 bin tanım, 15,7 bin deyim, 4,3 bin atasözü). Her kayıt kaynağıyla etiketlidir. Yeniden derlemek için:
+`veri/sozluk.db`, 25 etiketli kaynaktan derlenir (131 bin madde başı, 232 bin tanım, 15,7 bin deyim, 4,3 bin atasözü). Her kayıt kaynağıyla etiketlidir. Yeniden derlemek için:
 
 ```bash
 cd tools/sozluk-derle

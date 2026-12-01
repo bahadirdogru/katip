@@ -37,6 +37,7 @@ Genel ilkeler:
 | Kemik "Kelime Anlamları" ([Kaggle](https://www.kaggle.com/oktayozturk010/dictionary-meanings-of-10535-turkish-words)) | Kelime + ilk anlam | 10.535 satır | "Unknown"; çevrimiçi bir sözlükten kazınmış | **ALINMADI** |
 | [mertemin/turkish-word-list](https://github.com/mertemin/turkish-word-list) | Vikisözlük'ten madde başı listesi | 63.839 satır | Depoda lisans yok | **ALINMADI** (Vikisözlük dökümü zaten kapsıyor) |
 | [Starlang Dictionary](https://github.com/StarlangSoftware/Dictionary) | Tür/biçimbilim bayraklı kelime listesi | 62.120 satır | GPL-3.0 | **ADAY** |
+| [erhanmeydan/yoresel-kelimeler](https://github.com/erhanmeydan/yoresel-kelimeler) ([site](https://yoresel-kelimeler.web.app)) | İllere göre yöresel kelime, deyim ve atasözü haritası (topluluk katkılı web uygulaması). Depoda yalnızca örnek kayıtlar var (`scripts/seed-entries.ts`); asıl içerik sitenin veritabanında, depoda değil | 99 örnek kayıt: 59 kelime, 40 deyim/atasözü | Kod MIT; README'ye göre örnek veriler "TDK Yöresel Ağız Sözlüğü ve kültürel kaynaklardan" derlenmiş; topluluk içeriğinin lisansı belirtilmemiş | **GÖMÜLÜ** (yalnızca örnek kayıtlar; proje sahibinin kararıyla, kaynak kodu `yoresel-kelimeler`, "yöresel" ve il etiketiyle, en düşük öncelikle). Kayıtların doğruluğu denetlenmedi |
 | ELRA sözlükleri (MULTIGLOSS, Collins MLD…), BabelNet | Ticari / başvurulu sözlükler | — | Ücretli veya ticari olmayan | **ALINMADI** |
 
 **Not (KeNet):** README veri dosyalarını açıkça CC BY-SA 4.0 olarak lisanslıyor; ancak `kenet.xml` başlığında ve depo LICENSE dosyasında GPL-3 yazıyor. Her iki lisans da AGPL-3.0 bir projede kullanılabildiği için karar değişmiyor; atıfta ikisi de belirtilir. KeNet tanımları, yazarların beyanına göre TDK Güncel Türkçe Sözlük (2011 baskı) temel alınarak derlenip elle işaretlenmiştir.
@@ -212,7 +213,7 @@ Projenin kendi elle hazırlanan listeleri için ayrı, belgelenmiş TSV biçimle
 
 ## Derlenmiş veritabanı (`veri/sozluk.db`)
 
-24 etiketli kaynaktan derlenir; yeniden derleme birebir aynı dosyayı üretir.
+25 etiketli kaynaktan derlenir; yeniden derleme birebir aynı dosyayı üretir.
 
 | Ölçü | Sayı |
 |------|------|

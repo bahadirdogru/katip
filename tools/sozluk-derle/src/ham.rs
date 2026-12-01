@@ -633,6 +633,73 @@ pub fn turkce_sozluk_sql(yol: &Path, b: &mut Birlestirici) -> Sonuc {
     Ok(format!("{} satır, {kabul} tanım kabul edildi, {yok} 'yok'/boş satır atlandı", satirlar.len()))
 }
 
+// ───────────────────────────── Yöresel kelimeler ─────────────────────────────
+
+/// Plaka kodu (1–81) → il adı.
+const ILLER: [&str; 81] = [
+    "Adana", "Adıyaman", "Afyonkarahisar", "Ağrı", "Amasya", "Ankara", "Antalya", "Artvin", "Aydın", "Balıkesir", "Bilecik", "Bingöl", "Bitlis",
+    "Bolu", "Burdur", "Bursa", "Çanakkale", "Çankırı", "Çorum", "Denizli", "Diyarbakır", "Edirne", "Elazığ", "Erzincan", "Erzurum", "Eskişehir",
+    "Gaziantep", "Giresun", "Gümüşhane", "Hakkâri", "Hatay", "Isparta", "Mersin", "İstanbul", "İzmir", "Kars", "Kastamonu", "Kayseri",
+    "Kırklareli", "Kırşehir", "Kocaeli", "Konya", "Kütahya", "Malatya", "Manisa", "Kahramanmaraş", "Mardin", "Muğla", "Muş", "Nevşehir",
+    "Niğde", "Ordu", "Rize", "Sakarya", "Samsun", "Siirt", "Sinop", "Sivas", "Tekirdağ", "Tokat", "Trabzon", "Tunceli", "Şanlıurfa", "Uşak",
+    "Van", "Yozgat", "Zonguldak", "Aksaray", "Bayburt", "Karaman", "Kırıkkale", "Batman", "Şırnak", "Bartın", "Ardahan", "Iğdır", "Yalova",
+    "Karabük", "Kilis", "Osmaniye", "Düzce",
+];
+
+/// `alan: '...'` biçimindeki tek tırnaklı bir TypeScript alanını okur (`'` kaçışıyla).
+fn ts_alani(satir: &str, alan: &str) -> Option<String> {
+    let bas = satir.find(&format!("{alan}: '"))? + alan.len() + 3;
+    let mut o = String::new();
+    let mut kacis = false;
+    for c in satir[bas..].chars() {
+        match (kacis, c) {
+            (true, _) => {
+                o.push(c);
+                kacis = false;
+            }
+            (false, '\\') => kacis = true,
+            (false, '\'') => return Some(o),
+            _ => o.push(c),
+        }
+    }
+    None
+}
+
+/// erhanmeydan/yoresel-kelimeler deposunun örnek kayıtları (`scripts/seed-entries.ts`).
+/// Kelimeler "yöresel" ve il adı etiketli tanım, deyim/atasözleri il notuyla söz olarak eklenir.
+pub fn yoresel_kelimeler(yol: &Path, b: &mut Birlestirici) -> Sonuc {
+    let k = Kaynak::YoreselKelimeler;
+    let (mut satir_sayisi, mut tanim, mut soz, mut atlanan) = (0u32, 0u32, 0u32, 0u32);
+    for satir in tum_metin(yol)?.lines() {
+        let satir = satir.trim();
+        if !satir.starts_with("{ word:") {
+            continue;
+        }
+        satir_sayisi += 1;
+        let (Some(kelime), Some(tip), Some(anlam)) = (ts_alani(satir, "word"), ts_alani(satir, "type"), ts_alani(satir, "meaning")) else {
+            atlanan += 1;
+            continue;
+        };
+        let ornek = ts_alani(satir, "exampleSentence").filter(|o| !o.trim().is_empty());
+        let il = ts_alani(satir, "plateCode").and_then(|p| p.parse::<usize>().ok()).and_then(|n| ILLER.get(n.wrapping_sub(1)).copied());
+        match tip.as_str() {
+            "kelime" => {
+                let mut etiketler = vec!["yöresel".to_string()];
+                etiketler.extend(il.map(str::to_string));
+                let ornekler: Vec<Ornek> = ornek.iter().map(|o| Ornek::yeni(o.as_str(), None)).collect();
+                tanim += u32::from(b.tanim_ekle_ayrintili(k, &kelime, None, &anlam, &ornekler, &etiketler));
+            }
+            "deyim" | "atasözü" => {
+                let tip = if tip == "deyim" { SozTipi::Deyim } else { SozTipi::Atasozu };
+                let anlam = il.map_or(anlam.clone(), |il| format!("{anlam} (yöre: {il})"));
+                soz += u32::from(b.soz_ekle(k, tip, &kelime, Some(&anlam), ornek.as_deref()));
+            }
+            _ => atlanan += 1,
+        }
+    }
+    Ok(format!("{satir_sayisi} kayıt, {tanim} yöresel tanım ve {soz} deyim/atasözü kabul edildi, {atlanan} atlandı"))
+}
+
 // ───────────────────────────── Atasözü listeleri ─────────────────────────────
 
 fn sablonsuz(s: &str) -> String {

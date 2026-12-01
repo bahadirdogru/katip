@@ -162,6 +162,7 @@ fn derle(arg: &[String]) -> Result<(), String> {
                 Kaynak::TumIsimler => ham::isim_listesi(k, None, &yol, &mut b),
                 Kaynak::IsimlerSozlugu => ham::isimler_sozlugu(&yol, &mut b),
                 Kaynak::YerIsimleri => ham::yer_isimleri(&yol, &mut b),
+                Kaynak::YoreselKelimeler => ham::yoresel_kelimeler(&yol, &mut b),
                 _ => unreachable!("indirilen kaynak ham sayıldı"),
             };
             sonuc.map_err(|e| format!("[{}] ayrıştırılamadı: {e}", k.kod()))?

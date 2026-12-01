@@ -37,6 +37,7 @@ pub enum Kaynak {
     TumIsimler = 21,
     IsimlerSozlugu = 22,
     YerIsimleri = 23,
+    YoreselKelimeler = 24,
 }
 
 /// Bir kaynağın değişmeyen tanıtım, lisans ve atıf bilgisi.
@@ -74,7 +75,7 @@ const fn ham(kod: &'static str, dosya: &'static str, url: &'static str, atif: &'
     KaynakBilgisi { kod, ad: dosya, url, lisans: LISANS_BELIRSIZ, lisans_url: "", atif, notlar }
 }
 
-const BILGILER: [KaynakBilgisi; 24] = [
+const BILGILER: [KaynakBilgisi; 25] = [
     b("katip", "Katip", "veri/yerel/*.tsv", ("AGPL-3.0", "https://www.gnu.org/licenses/agpl-3.0.html"),
       "Katip projesinin kendi sözcük, deyim, atasözü ve yazım listeleri (Katip katkıcıları).",
       "Depodaki elle yazılmış veri/yerel/*.tsv dosyaları; birleştirmede en yüksek öncelik."),
@@ -122,10 +123,14 @@ const BILGILER: [KaynakBilgisi; 24] = [
     ham("isimler-sozlugu", "Türkçe İsimler Sözlüğü.xlsx", "veri/yerel/ham/Türkçe İsimler Sözlüğü.xlsx",
       "Kişi adları sözlüğü biçiminde yerel derleme (ad, köken, cinsiyet, söyleyiş, anlam); asıl köken ve lisans belgelenmemiştir.", "Kişi adları ve anlamları."),
     ham("yer-isimleri", "yer_isimleri.txt", "veri/yerel/ham/yer_isimleri.txt", YEREL_KOKEN, "İl, ilçe, köy ve mahalle adları (büyük harfli liste; gösterim için baş harfleri büyütülür)."),
+    b("yoresel-kelimeler", "yoresel_kelimeler_seed.ts", "https://github.com/erhanmeydan/yoresel-kelimeler/blob/develop/scripts/seed-entries.ts",
+      ("MIT (depo); veri kökeni ayrıca incelenmeli", "https://github.com/erhanmeydan/yoresel-kelimeler/blob/develop/LICENSE"),
+      "erhanmeydan/yoresel-kelimeler (Yöresel Kelimeler Haritası), https://github.com/erhanmeydan/yoresel-kelimeler (MIT). Örnek kayıtlar değiştirilerek kullanılmıştır.",
+      "Deponun örnek (seed) kayıtları: il bilgili yöresel kelime, deyim ve atasözleri. Depo README'si bu kayıtların \"TDK Yöresel Ağız Sözlüğü ve kültürel kaynaklardan\" derlendiğini söyler. Kayıtlar \"yöresel\" ve il adı etiketiyle, en düşük öncelikle eklenir. Dosya: veri/yerel/ham/yoresel_kelimeler_seed.ts"),
 ];
 
 impl Kaynak {
-    pub const HEPSI: [Kaynak; 24] = [
+    pub const HEPSI: [Kaynak; 25] = [
         Kaynak::Katip,
         Kaynak::WordDataCsv,
         Kaynak::SozlukXml,
@@ -150,6 +155,7 @@ impl Kaynak {
         Kaynak::TumIsimler,
         Kaynak::IsimlerSozlugu,
         Kaynak::YerIsimleri,
+        Kaynak::YoreselKelimeler,
     ];
 
     pub fn id(self) -> u8 {
