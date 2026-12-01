@@ -1,0 +1,612 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn-svelte/tailwind.css";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+	--background: oklch(1 0 0);
+	--foreground: oklch(0.145 0 0);
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(0.145 0 0);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.145 0 0);
+	--primary: oklch(0.205 0 0);
+	--primary-foreground: oklch(0.985 0 0);
+	--secondary: oklch(0.97 0 0);
+	--secondary-foreground: oklch(0.205 0 0);
+	--muted: oklch(0.97 0 0);
+	--muted-foreground: oklch(0.556 0 0);
+	--accent: oklch(0.97 0 0);
+	--accent-foreground: oklch(0.205 0 0);
+	--destructive: oklch(0.577 0.245 27.325);
+	--border: oklch(0.922 0 0);
+	--input: oklch(0.922 0 0);
+	--ring: oklch(0.708 0 0);
+	--chart-1: oklch(0.87 0 0);
+	--chart-2: oklch(0.556 0 0);
+	--chart-3: oklch(0.439 0 0);
+	--chart-4: oklch(0.371 0 0);
+	--chart-5: oklch(0.269 0 0);
+	--radius: 0.625rem;
+	--sidebar: oklch(0.985 0 0);
+	--sidebar-foreground: oklch(0.145 0 0);
+	--sidebar-primary: oklch(0.205 0 0);
+	--sidebar-primary-foreground: oklch(0.985 0 0);
+	--sidebar-accent: oklch(0.97 0 0);
+	--sidebar-accent-foreground: oklch(0.205 0 0);
+	--sidebar-border: oklch(0.922 0 0);
+	--sidebar-ring: oklch(0.708 0 0);
+
+	/* Katip: anlamsal ek tokenlar (durum, diff, yazım, yorum) */
+	--success: oklch(0.6 0.16 150);
+	--warning: oklch(0.68 0.16 65);
+	--info: oklch(0.55 0.2 262);
+	--diff-insert: oklch(0.58 0.14 152);
+	--diff-insert-bg: oklch(0.6 0.16 150 / 10%);
+	--diff-delete: oklch(0.52 0.17 28);
+	--diff-delete-bg: oklch(0.6 0.22 27 / 10%);
+	--spell-error: oklch(0.6 0.22 25);
+	--comment-mark: oklch(0.85 0.15 90 / 35%);
+}
+
+.dark {
+	--background: oklch(0.145 0 0);
+	--foreground: oklch(0.985 0 0);
+	--card: oklch(0.205 0 0);
+	--card-foreground: oklch(0.985 0 0);
+	--popover: oklch(0.205 0 0);
+	--popover-foreground: oklch(0.985 0 0);
+	--primary: oklch(0.922 0 0);
+	--primary-foreground: oklch(0.205 0 0);
+	--secondary: oklch(0.269 0 0);
+	--secondary-foreground: oklch(0.985 0 0);
+	--muted: oklch(0.269 0 0);
+	--muted-foreground: oklch(0.708 0 0);
+	--accent: oklch(0.269 0 0);
+	--accent-foreground: oklch(0.985 0 0);
+	--destructive: oklch(0.704 0.191 22.216);
+	--border: oklch(1 0 0 / 10%);
+	--input: oklch(1 0 0 / 15%);
+	--ring: oklch(0.556 0 0);
+	--chart-1: oklch(0.87 0 0);
+	--chart-2: oklch(0.556 0 0);
+	--chart-3: oklch(0.439 0 0);
+	--chart-4: oklch(0.371 0 0);
+	--chart-5: oklch(0.269 0 0);
+	--sidebar: oklch(0.205 0 0);
+	--sidebar-foreground: oklch(0.985 0 0);
+	--sidebar-primary: oklch(0.488 0.243 264.376);
+	--sidebar-primary-foreground: oklch(0.985 0 0);
+	--sidebar-accent: oklch(0.269 0 0);
+	--sidebar-accent-foreground: oklch(0.985 0 0);
+	--sidebar-border: oklch(1 0 0 / 10%);
+	--sidebar-ring: oklch(0.556 0 0);
+
+	--success: oklch(0.75 0.17 152);
+	--warning: oklch(0.8 0.15 80);
+	--info: oklch(0.7 0.15 255);
+	--diff-insert: oklch(0.78 0.15 152);
+	--diff-insert-bg: oklch(0.7 0.16 152 / 16%);
+	--diff-delete: oklch(0.74 0.15 25);
+	--diff-delete-bg: oklch(0.65 0.2 25 / 18%);
+	--spell-error: oklch(0.7 0.19 22);
+	--comment-mark: oklch(0.8 0.14 85 / 28%);
+}
+
+@theme inline {
+	--font-sans: 'Inter Variable', sans-serif;
+	--color-sidebar-ring: var(--sidebar-ring);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar: var(--sidebar);
+	--color-chart-5: var(--chart-5);
+	--color-chart-4: var(--chart-4);
+	--color-chart-3: var(--chart-3);
+	--color-chart-2: var(--chart-2);
+	--color-chart-1: var(--chart-1);
+	--color-ring: var(--ring);
+	--color-input: var(--input);
+	--color-border: var(--border);
+	--color-destructive: var(--destructive);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-accent: var(--accent);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-muted: var(--muted);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-secondary: var(--secondary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-primary: var(--primary);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-popover: var(--popover);
+	--color-card-foreground: var(--card-foreground);
+	--color-card: var(--card);
+	--color-foreground: var(--foreground);
+	--color-background: var(--background);
+	--color-success: var(--success);
+	--color-warning: var(--warning);
+	--color-info: var(--info);
+	--color-diff-insert: var(--diff-insert);
+	--color-diff-insert-bg: var(--diff-insert-bg);
+	--color-diff-delete: var(--diff-delete);
+	--color-diff-delete-bg: var(--diff-delete-bg);
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.4);
+	--radius-2xl: calc(var(--radius) * 1.8);
+	--radius-3xl: calc(var(--radius) * 2.2);
+	--radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	body {
+		@apply bg-background text-foreground;
+		margin: 0;
+		overflow: hidden;
+		-webkit-font-smoothing: antialiased;
+	}
+	html {
+		@apply font-sans;
+	}
+}
+
+/* ------------------------------------------------------------------ */
+/* Editör (ProseMirror) — Notion sadeliğinde okuma alanı               */
+/* ------------------------------------------------------------------ */
+
+.ProseMirror {
+	outline: none;
+	min-height: 100%;
+	line-height: 1.8;
+	font-size: inherit;
+	font-family: inherit;
+	color: var(--foreground);
+	caret-color: var(--foreground);
+}
+
+.ProseMirror p {
+	margin-bottom: 0.25rem;
+	padding: 3px 2px;
+}
+
+.ProseMirror h1 {
+	font-size: 1.875rem;
+	font-weight: 700;
+	margin-top: 2rem;
+	margin-bottom: 0.25rem;
+	letter-spacing: -0.02em;
+}
+
+.ProseMirror h2 {
+	font-size: 1.5rem;
+	font-weight: 600;
+	margin-top: 1.5rem;
+	margin-bottom: 0.25rem;
+	letter-spacing: -0.01em;
+}
+
+.ProseMirror h3 {
+	font-size: 1.25rem;
+	font-weight: 600;
+	margin-top: 1.25rem;
+	margin-bottom: 0.25rem;
+}
+
+.ProseMirror > :first-child {
+	margin-top: 0;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+	color: var(--muted-foreground);
+	content: attr(data-placeholder);
+	float: left;
+	height: 0;
+	pointer-events: none;
+}
+
+/* Tailwind preflight tarafından sıfırlanan blok öğeleri */
+.ProseMirror ul:not([data-type='taskList']) {
+	list-style: disc;
+	padding-left: 1.5rem;
+}
+
+.ProseMirror ol {
+	list-style: decimal;
+	padding-left: 1.5rem;
+}
+
+.ProseMirror ul[data-type='taskList'] {
+	list-style: none;
+	padding-left: 0.25rem;
+}
+
+.ProseMirror ul[data-type='taskList'] li {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.5rem;
+}
+
+.ProseMirror ul[data-type='taskList'] li > label {
+	margin-top: 0.55em;
+	user-select: none;
+}
+
+.ProseMirror ul[data-type='taskList'] li > div {
+	flex: 1;
+	min-width: 0;
+}
+
+.ProseMirror blockquote {
+	border-left: 3px solid var(--border);
+	padding-left: 1rem;
+	color: var(--muted-foreground);
+}
+
+.ProseMirror code {
+	background: var(--muted);
+	border-radius: 4px;
+	padding: 0.1em 0.3em;
+	font-size: 0.9em;
+}
+
+.ProseMirror pre {
+	background: var(--muted);
+	border-radius: var(--radius-md);
+	padding: 0.75rem 1rem;
+	margin: 0.5rem 0;
+	overflow-x: auto;
+	line-height: 1.5;
+}
+
+.ProseMirror pre code {
+	background: none;
+	padding: 0;
+}
+
+.ProseMirror hr {
+	border: none;
+	border-top: 1px solid var(--border);
+	margin: 1.25rem 0;
+}
+
+.ProseMirror a {
+	color: var(--info);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.ProseMirror mark {
+	background: var(--comment-mark);
+	color: inherit;
+	border-radius: 2px;
+	padding: 1px 0;
+}
+
+.ProseMirror img {
+	max-width: 100%;
+	height: auto;
+	border-radius: var(--radius-sm);
+}
+
+.ProseMirror table {
+	border-collapse: collapse;
+	table-layout: fixed;
+	width: 100%;
+	margin: 0.75rem 0;
+	overflow: hidden;
+}
+
+.ProseMirror th,
+.ProseMirror td {
+	border: 1px solid var(--border);
+	padding: 4px 8px;
+	vertical-align: top;
+	position: relative;
+}
+
+.ProseMirror th {
+	background: var(--muted);
+	font-weight: 600;
+	text-align: left;
+}
+
+.ProseMirror .selectedCell::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: var(--info);
+	opacity: 0.12;
+	pointer-events: none;
+}
+
+.ProseMirror .column-resize-handle {
+	position: absolute;
+	right: -2px;
+	top: 0;
+	bottom: -2px;
+	width: 4px;
+	background: var(--info);
+	pointer-events: none;
+}
+
+.ProseMirror.resize-cursor {
+	cursor: col-resize;
+}
+
+/* Yorum işareti */
+.comment-mark {
+	background-color: var(--comment-mark);
+	border-bottom: 2px solid var(--warning);
+	border-radius: 2px;
+	cursor: pointer;
+}
+
+/* ------------------------------------------------------------------ */
+/* Değişiklik izleme: satır içi diff dekorasyonları                    */
+/* ------------------------------------------------------------------ */
+
+.diff-delete {
+	background-color: var(--diff-delete-bg);
+	color: var(--diff-delete);
+	text-decoration: line-through;
+	text-decoration-color: var(--diff-delete);
+	border-radius: 2px;
+	padding: 1px 0;
+}
+
+.diff-insert,
+.diff-insert-widget {
+	background-color: var(--diff-insert-bg);
+	color: var(--diff-insert);
+	text-decoration: underline;
+	text-decoration-color: var(--diff-insert);
+	text-underline-offset: 2px;
+	border-radius: 2px;
+	padding: 1px 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Öneri paneli                                                        */
+/* ------------------------------------------------------------------ */
+
+.review-panel-header {
+	font-size: 0.75rem;
+	font-weight: 500;
+	color: var(--muted-foreground);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+.review-card {
+	position: relative;
+	padding: 12px 14px;
+	border-radius: 6px;
+	transition: background-color 150ms ease;
+}
+
+.review-card:hover {
+	background-color: var(--muted);
+}
+
+.review-card-accent {
+	position: absolute;
+	left: 0;
+	top: 8px;
+	bottom: 8px;
+	width: 2px;
+	border-radius: 1px;
+}
+
+.review-card-accent-pending {
+	background-color: var(--info);
+}
+
+.review-card-accent-accepted {
+	background-color: var(--success);
+}
+
+.review-card-accent-rejected {
+	background-color: var(--border);
+}
+
+.review-card-accent-warning {
+	background-color: var(--destructive);
+}
+
+.review-card-accent-style {
+	background-color: var(--warning);
+}
+
+.review-diff-list {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-top: 4px;
+}
+
+.review-diff-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 10px;
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	background: var(--background);
+	transition:
+		background-color 120ms ease,
+		border-color 120ms ease;
+}
+
+.review-diff-row-accepted {
+	border-color: color-mix(in oklch, var(--success) 40%, transparent);
+	background: color-mix(in oklch, var(--success) 8%, transparent);
+}
+
+.review-diff-row-rejected {
+	background: var(--muted);
+	opacity: 0.65;
+}
+
+.review-diff-row-num {
+	flex-shrink: 0;
+	width: 18px;
+	height: 18px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 10px;
+	font-weight: 600;
+	color: var(--muted-foreground);
+	background: var(--muted);
+	border-radius: 4px;
+}
+
+.review-diff-row-body {
+	line-height: 1.45;
+	word-break: break-word;
+}
+
+.review-diff-row-actions {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	flex-shrink: 0;
+	margin-left: auto;
+}
+
+.review-btn-accept:hover {
+	color: var(--success);
+	background-color: color-mix(in oklch, var(--success) 14%, transparent);
+}
+
+.review-btn-reject:hover {
+	color: var(--destructive);
+	background-color: color-mix(in oklch, var(--destructive) 14%, transparent);
+}
+
+/* Hover-to-reveal: kart aksiyonları yalnızca üzerine gelince / odakta görünür */
+.review-card-actions {
+	opacity: 0;
+	transition: opacity 150ms ease;
+}
+
+.review-card:hover .review-card-actions,
+.review-card:focus-within .review-card-actions {
+	opacity: 1;
+}
+
+.review-highlight-pulse {
+	animation: reviewPulse 1.5s ease;
+}
+
+@keyframes reviewPulse {
+	0%,
+	100% {
+		background-color: transparent;
+	}
+	30% {
+		background-color: color-mix(in oklch, var(--info) 14%, transparent);
+	}
+}
+
+/* ------------------------------------------------------------------ */
+/* Yazım denetimi                                                      */
+/* ------------------------------------------------------------------ */
+
+.spell-error {
+	text-decoration: underline wavy var(--spell-error);
+	text-decoration-skip-ink: none;
+	text-underline-offset: 3px;
+	cursor: context-menu;
+}
+
+.spell-popup {
+	position: absolute;
+	z-index: 50;
+	min-width: 160px;
+	max-width: 240px;
+	background: var(--popover);
+	color: var(--popover-foreground);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	box-shadow:
+		0 4px 16px rgb(0 0 0 / 0.15),
+		0 1px 4px rgb(0 0 0 / 0.08);
+	padding: 4px 0;
+	font-family: var(--font-sans);
+	font-size: 0.8125rem;
+	line-height: 1.4;
+}
+
+.dark .spell-popup {
+	box-shadow:
+		0 4px 16px rgb(0 0 0 / 0.4),
+		0 1px 4px rgb(0 0 0 / 0.2);
+}
+
+.spell-popup-section {
+	padding: 2px 0;
+}
+
+.spell-popup-item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	width: 100%;
+	text-align: left;
+	padding: 5px 12px;
+	background: none;
+	border: none;
+	color: inherit;
+	cursor: pointer;
+	font-size: 0.8125rem;
+	transition: background-color 100ms ease;
+}
+
+.spell-popup-item:hover,
+.spell-popup-item:focus-visible {
+	background-color: var(--accent);
+	outline: none;
+}
+
+.spell-popup-action {
+	color: var(--muted-foreground);
+	font-size: 0.75rem;
+}
+
+.spell-popup-ai {
+	color: var(--foreground);
+	font-weight: 500;
+}
+
+.spell-popup-note {
+	margin-left: auto;
+	padding-left: 8px;
+	color: var(--muted-foreground);
+	font-family: inherit;
+	font-size: 0.6875rem;
+	font-weight: 400;
+	white-space: nowrap;
+}
+
+.spell-popup-divider {
+	height: 1px;
+	background-color: var(--border);
+	margin: 3px 0;
+}
+
+.spell-popup-empty {
+	padding: 5px 12px;
+	color: var(--muted-foreground);
+	font-size: 0.75rem;
+	font-style: italic;
+}

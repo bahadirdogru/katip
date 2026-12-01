@@ -1,0 +1,10 @@
+# Katip yerel zıt anlamlılar listesi.
+# Biçim: UTF-8, sütunlar SEKME ile ayrılır. '#' ile başlayan ve boş satırlar yok sayılır.
+# İlk veri satırı sütun adlarıdır ve değiştirilmemelidir. Sondaki boş sütunlar yazılmayabilir.
+# Kaynak adı "Katip", lisans AGPL-3.0; birleştirmede en yüksek önceliğe sahiptir.
+# Değişiklikten sonra: cd tools/sozluk-derle && cargo run --release -- derle --offline
+# zit_anlamli hücresinde ';' ile birden çok sözcük verilebilir. İlişki iki yönlü sayılır.
+# Aşağıdaki satırlar örnektir; kendi listenizle değiştirin.
+kelime	zit_anlamli
+çevrimdışı	çevrimiçi
+yazılı	sözlü

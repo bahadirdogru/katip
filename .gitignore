@@ -1,17 +1,18 @@
+# Tauri / SvelteKit
+node_modules/
+.svelte-kit/
+/build/
+src-tauri/target/
+src-tauri/gen/
+
 # Taskfile
 .task/
 
-# Build output
-bin/
 
 # Go binaries
 *.exe
 *.exe~
 
-# Wails frontend
-frontend/dist/
-frontend/node_modules/
-frontend/bindings/
 
 # Linux build artifacts
 build/linux/appimage/build/
@@ -78,3 +79,6 @@ docker-compose.override.yml
 
 # Go module download cache
 vendor/
+
+# Rust yardımcı crate derleme çıktıları
+target/

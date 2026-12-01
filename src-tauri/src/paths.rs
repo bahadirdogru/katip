@@ -1,0 +1,43 @@
+//! Veri dizini yolları. Go sürümündeki `os.UserConfigDir()/Katip` ile birebir aynıdır
+//! (Windows `%AppData%\Katip`, macOS `~/Library/Application Support/Katip`,
+//! Linux `~/.config/Katip`), böylece mevcut kurulumlar çalışmaya devam eder.
+
+use std::path::{Path, PathBuf};
+
+pub fn data_dir() -> PathBuf {
+    dirs::config_dir().unwrap_or_default().join("Katip")
+}
+
+pub fn config_path() -> PathBuf {
+    data_dir().join("config.json")
+}
+
+pub fn llama_server_dir() -> PathBuf {
+    data_dir().join("llama-server")
+}
+
+pub fn llama_server_path() -> PathBuf {
+    let name = if cfg!(windows) {
+        "llama-server.exe"
+    } else {
+        "llama-server"
+    };
+    llama_server_dir().join(name)
+}
+
+pub fn model_dir() -> PathBuf {
+    data_dir().join("models")
+}
+
+pub fn model_path(filename: &str) -> PathBuf {
+    model_dir().join(filename)
+}
+
+pub fn profiles_dir() -> PathBuf {
+    data_dir().join("profiles")
+}
+
+/// Yolu, yapılandırmada saklanan / arayüze gönderilen metne çevirir.
+pub fn to_string(p: &Path) -> String {
+    p.to_string_lossy().into_owned()
+}

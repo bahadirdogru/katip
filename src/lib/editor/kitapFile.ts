@@ -1,0 +1,120 @@
+// .kitap paketlerini açma / kaydetme (Tauri dialog eklentisi + load_kitap / save_kitap).
+import type { Editor } from '@tiptap/core';
+import { confirm, open, save } from '@tauri-apps/plugin-dialog';
+import { loadKitap, saveKitap, type KitapDocument } from '$lib/api';
+import { commentStore } from '$lib/stores/commentStore.svelte';
+import { documentStore } from '$lib/stores/documentStore.svelte';
+import { fileStore, titleOf } from '$lib/stores/fileStore.svelte';
+import { reviewStore } from '$lib/stores/reviewStore.svelte';
+import { settingsStore } from '$lib/stores/settingsStore.svelte';
+import { errorText, toastStore } from '$lib/stores/toastStore.svelte';
+import { versionHistoryStore } from '$lib/stores/versionHistoryStore.svelte';
+import { clearReviewDecorations } from './diffDecorations';
+
+const FILTERS = [{ name: 'Katip Belgesi', extensions: ['kitap'] }];
+
+function isTauri(): boolean {
+	return typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+}
+
+function requireDesktop(): boolean {
+	if (isTauri()) return true;
+	toastStore.warning('Dosya işlemleri yalnızca masaüstü uygulamasında kullanılabilir.');
+	return false;
+}
+
+function buildDocument(editor: Editor, path: string): KitapDocument {
+	const now = new Date().toISOString();
+	return {
+		metadata: {
+			title: titleOf(path),
+			author: fileStore.author,
+			created_at: fileStore.createdAt ?? now,
+			updated_at: now,
+			plot_summary: documentStore.plotSummary,
+			base_font_size: settingsStore.fontSize,
+			font_family: settingsStore.fontFamily
+		},
+		history: versionHistoryStore.toRevisions(),
+		comments: commentStore.snapshot(),
+		content: editor.getHTML()
+	};
+}
+
+function applyDocument(editor: Editor, path: string, doc: KitapDocument) {
+	const meta = doc.metadata;
+
+	reviewStore.clear();
+	clearReviewDecorations(editor);
+	editor.commands.setContent(doc.content || '<p></p>', false);
+
+	documentStore.setPlotSummary(meta?.plot_summary ?? '');
+	if (meta?.base_font_size) settingsStore.setFontSize(meta.base_font_size);
+	if (meta?.font_family) settingsStore.setFontFamily(meta.font_family);
+	commentStore.load(doc.comments ?? []);
+	versionHistoryStore.loadRevisions(doc.history ?? []);
+
+	// En sonda: yukarıdaki store güncellemeleri "kaydedilmemiş" işaretini kaldırmış olur.
+	fileStore.setFile(path, {
+		createdAt: meta?.created_at || new Date().toISOString(),
+		author: meta?.author
+	});
+}
+
+async function writeTo(editor: Editor, path: string): Promise<boolean> {
+	const doc = buildDocument(editor, path);
+	try {
+		await saveKitap(path, doc);
+	} catch (err) {
+		toastStore.error('Dosya kaydedilemedi: ' + errorText(err));
+		return false;
+	}
+	fileStore.setFile(path, { createdAt: doc.metadata.created_at, author: doc.metadata.author });
+	toastStore.success(`"${fileStore.fileName}" kaydedildi.`);
+	return true;
+}
+
+/** Aç: kaydedilmemiş değişiklik varsa onay ister. */
+export async function openKitapFile(editor: Editor): Promise<void> {
+	if (!requireDesktop()) return;
+	try {
+		if (fileStore.dirty) {
+			const proceed = await confirm(
+				'Kaydedilmemiş değişiklikler var. Yine de başka bir dosya açılsın mı?',
+				{ title: 'Katip', kind: 'warning', okLabel: 'Aç', cancelLabel: 'Vazgeç' }
+			);
+			if (!proceed) return;
+		}
+		const path = await open({ multiple: false, directory: false, filters: FILTERS });
+		if (!path) return;
+		const doc = await loadKitap(path);
+		applyDocument(editor, path, doc);
+		toastStore.success(`"${fileStore.fileName}" açıldı.`);
+	} catch (err) {
+		toastStore.error('Dosya açılamadı: ' + errorText(err));
+	}
+}
+
+/** Farklı kaydet: her zaman konum sorar. */
+export async function saveKitapFileAs(editor: Editor): Promise<boolean> {
+	if (!requireDesktop()) return false;
+	let path: string | null;
+	try {
+		path = await save({
+			filters: FILTERS,
+			defaultPath: fileStore.path ?? 'Adsız belge.kitap'
+		});
+	} catch (err) {
+		toastStore.error('Dosya kaydedilemedi: ' + errorText(err));
+		return false;
+	}
+	if (!path) return false;
+	if (!/\.kitap$/i.test(path)) path += '.kitap';
+	return writeTo(editor, path);
+}
+
+/** Kaydet: dosya yolu biliniyorsa üzerine yazar, yoksa konum sorar. */
+export async function saveKitapFile(editor: Editor): Promise<boolean> {
+	if (!requireDesktop()) return false;
+	return fileStore.path ? writeTo(editor, fileStore.path) : saveKitapFileAs(editor);
+}

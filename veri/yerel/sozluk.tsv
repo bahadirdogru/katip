@@ -1,0 +1,11 @@
+# Katip yerel sözlüğü: madde başı tanımları.
+# Biçim: UTF-8, sütunlar SEKME ile ayrılır. '#' ile başlayan ve boş satırlar yok sayılır.
+# İlk veri satırı sütun adlarıdır ve değiştirilmemelidir. Sondaki boş sütunlar yazılmayabilir.
+# Kaynak adı "Katip", lisans AGPL-3.0; birleştirmede en yüksek önceliğe sahiptir.
+# Değişiklikten sonra: cd tools/sozluk-derle && cargo run --release -- derle --offline
+# tur: ad, eylem, sıfat, zarf, zamir, edat, bağlaç, ünlem, özel ad, kısaltma, sayı, ifade, diğer
+#      (isim, fiil, ön ad, belirteç, adıl, ilgeç de kabul edilir). ornek isteğe bağlıdır.
+# Aşağıdaki satırlar örnektir; kendi listenizle değiştirin.
+kelime	tur	tanim	ornek
+taslak	ad	Bir metnin son biçimini almadan önceki ilk yazımı	Yazının taslağını akşam bitirdim.
+sözcük sayısı	ad	Bir metindeki sözcüklerin toplam adedi

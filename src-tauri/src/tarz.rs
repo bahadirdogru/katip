@@ -1,0 +1,268 @@
+//! `.tarz` stil profilleri: basit "şunu yazma, bunu yaz" kuralları.
+
+use std::path::Path;
+
+use serde::{Deserialize, Serialize};
+
+use crate::paths;
+
+pub const DEFAULT_PROFILE_NAME: &str = "varsayilan";
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Rule {
+    pub id: String,
+    pub name: String,
+    pub pattern: String,
+    pub replacement: String,
+    pub description: String,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Profile {
+    pub name: String,
+    pub description: String,
+    #[serde(deserialize_with = "crate::kitap::null_as_default")]
+    pub rules: Vec<Rule>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct StyleViolation {
+    pub rule_id: String,
+    pub rule_name: String,
+    pub original: String,
+    pub suggestion: String,
+    pub description: String,
+}
+
+pub fn list_profiles() -> Result<Vec<String>, String> {
+    list_profiles_in(&paths::profiles_dir())
+}
+
+pub fn load_profile(name: &str) -> Result<Profile, String> {
+    load_profile_from(&paths::profiles_dir(), name)
+}
+
+pub fn ensure_default_profile() -> Result<(), String> {
+    ensure_default_profile_in(&paths::profiles_dir())
+}
+
+pub fn list_profiles_in(dir: &Path) -> Result<Vec<String>, String> {
+    let entries = match std::fs::read_dir(dir) {
+        Ok(entries) => entries,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+        Err(e) => return Err(format!("profiller listelenemedi: {e}")),
+    };
+    let mut names: Vec<String> = entries
+        .flatten()
+        .filter_map(|e| {
+            e.file_name()
+                .to_str()
+                .and_then(|n| n.strip_suffix(".tarz"))
+                .map(str::to_owned)
+        })
+        .collect();
+    names.sort();
+    Ok(names)
+}
+
+/// Profil adı yalnızca düz bir dosya adı olabilir (dizin dışına çıkılamaz).
+fn validate_name(name: &str) -> Result<(), String> {
+    if name.is_empty() || name.contains(['/', '\\', ':']) || name.contains("..") {
+        return Err(format!("geçersiz profil adı: {name}"));
+    }
+    Ok(())
+}
+
+pub fn load_profile_from(dir: &Path, name: &str) -> Result<Profile, String> {
+    validate_name(name)?;
+    let path = dir.join(format!("{name}.tarz"));
+    let data = std::fs::read_to_string(&path).map_err(|e| format!("profil okunamadı: {e}"))?;
+    serde_json::from_str(&data).map_err(|e| format!("profil ayrıştırılamadı: {e}"))
+}
+
+pub fn save_profile_in(dir: &Path, name: &str, profile: &Profile) -> Result<(), String> {
+    validate_name(name)?;
+    let err = |e: std::io::Error| format!("profil kaydedilemedi: {e}");
+    std::fs::create_dir_all(dir).map_err(err)?;
+    let data =
+        serde_json::to_string_pretty(profile).map_err(|e| format!("profil kaydedilemedi: {e}"))?;
+    std::fs::write(dir.join(format!("{name}.tarz")), data).map_err(err)
+}
+
+pub fn check_text(profile: &Profile, text: &str) -> Vec<StyleViolation> {
+    let lower = text.to_lowercase();
+    profile
+        .rules
+        .iter()
+        .filter(|rule| {
+            let pattern = rule.pattern.to_lowercase();
+            !pattern.is_empty() && lower.contains(&pattern)
+        })
+        .map(|rule| StyleViolation {
+            rule_id: rule.id.clone(),
+            rule_name: rule.name.clone(),
+            original: rule.pattern.clone(),
+            suggestion: rule.replacement.clone(),
+            description: rule.description.clone(),
+        })
+        .collect()
+}
+
+pub fn default_profile() -> Profile {
+    Profile {
+        name: DEFAULT_PROFILE_NAME.into(),
+        description: "Temel Türkçe yayınevi kuralları".into(),
+        rules: vec![
+            Rule {
+                id: "r1".into(),
+                name: "vb. kısaltması".into(),
+                pattern: "ve benzeri".into(),
+                replacement: "vb.".into(),
+                description: "Akademik metinlerde 've benzeri' yerine 'vb.' kullanılmalı".into(),
+            },
+            Rule {
+                id: "r2".into(),
+                name: "yani kısaltması".into(),
+                pattern: "yani".into(),
+                replacement: "d.h.".into(),
+                description: "Resmi metinlerde 'yani' yerine 'd.h.' tercih edilebilir".into(),
+            },
+        ],
+    }
+}
+
+pub fn ensure_default_profile_in(dir: &Path) -> Result<(), String> {
+    if dir.join(format!("{DEFAULT_PROFILE_NAME}.tarz")).exists() {
+        return Ok(());
+    }
+    save_profile_in(dir, DEFAULT_PROFILE_NAME, &default_profile())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn check_text_finds_case_insensitive_matches() {
+        let profile = default_profile();
+        let v = check_text(&profile, "Elma, armut gibi meyveler; Yani hepsi.");
+        assert_eq!(v.len(), 1);
+        assert_eq!(v[0].rule_id, "r2");
+
+        let v = check_text(
+            &profile,
+            "Elma, armut Ve Benzeri meyveler; YANİ değil ama yani.",
+        );
+        assert_eq!(v.len(), 2);
+        assert_eq!(v[0].rule_id, "r1");
+        assert_eq!(v[0].rule_name, "vb. kısaltması");
+        assert_eq!(v[0].original, "ve benzeri");
+        assert_eq!(v[0].suggestion, "vb.");
+        assert_eq!(v[1].rule_id, "r2");
+    }
+
+    #[test]
+    fn check_text_no_match_and_empty_pattern() {
+        let mut profile = default_profile();
+        profile.rules.push(Rule {
+            id: "bos".into(),
+            ..Rule::default()
+        });
+        assert!(check_text(&profile, "Temiz bir cümle.").is_empty());
+        assert!(check_text(&Profile::default(), "yani").is_empty());
+    }
+
+    #[test]
+    fn violation_json_shape() {
+        let v = check_text(&default_profile(), "yani");
+        let json = serde_json::to_value(&v).unwrap();
+        let mut keys: Vec<_> = json[0].as_object().unwrap().keys().cloned().collect();
+        keys.sort();
+        assert_eq!(
+            keys,
+            [
+                "description",
+                "original",
+                "ruleId",
+                "ruleName",
+                "suggestion"
+            ]
+        );
+    }
+
+    #[test]
+    fn default_profile_is_created_once_and_listed() {
+        let tmp = tempfile::tempdir().unwrap();
+        let dir = tmp.path().join("profiles");
+        assert_eq!(list_profiles_in(&dir).unwrap(), Vec::<String>::new());
+
+        ensure_default_profile_in(&dir).unwrap();
+        assert_eq!(list_profiles_in(&dir).unwrap(), ["varsayilan"]);
+        assert_eq!(
+            load_profile_from(&dir, "varsayilan").unwrap(),
+            default_profile()
+        );
+
+        // Kullanıcının düzenlediği profil ezilmemeli.
+        let custom = Profile {
+            name: "varsayilan".into(),
+            description: "özel".into(),
+            rules: vec![],
+        };
+        save_profile_in(&dir, "varsayilan", &custom).unwrap();
+        ensure_default_profile_in(&dir).unwrap();
+        assert_eq!(load_profile_from(&dir, "varsayilan").unwrap(), custom);
+
+        save_profile_in(&dir, "akademik", &custom).unwrap();
+        std::fs::write(dir.join("not.txt"), "x").unwrap();
+        assert_eq!(list_profiles_in(&dir).unwrap(), ["akademik", "varsayilan"]);
+    }
+
+    #[test]
+    fn go_written_profile_is_readable() {
+        let tmp = tempfile::tempdir().unwrap();
+        std::fs::write(
+            tmp.path().join("eski.tarz"),
+            r#"{
+  "name": "eski",
+  "description": "Go ile yazıldı",
+  "rules": [
+    {"id": "r1", "name": "n", "pattern": "falan", "replacement": "vb.", "description": "d"}
+  ]
+}"#,
+        )
+        .unwrap();
+        let p = load_profile_from(tmp.path(), "eski").unwrap();
+        assert_eq!(p.rules.len(), 1);
+        assert_eq!(check_text(&p, "Falan filan").len(), 1);
+
+        std::fs::write(
+            tmp.path().join("bos.tarz"),
+            r#"{"name":"bos","rules":null}"#,
+        )
+        .unwrap();
+        assert!(load_profile_from(tmp.path(), "bos")
+            .unwrap()
+            .rules
+            .is_empty());
+    }
+
+    #[test]
+    fn load_errors_are_turkish_and_names_are_validated() {
+        let tmp = tempfile::tempdir().unwrap();
+        let err = load_profile_from(tmp.path(), "yok").unwrap_err();
+        assert!(err.starts_with("profil okunamadı: "), "{err}");
+
+        std::fs::write(tmp.path().join("bozuk.tarz"), "{").unwrap();
+        let err = load_profile_from(tmp.path(), "bozuk").unwrap_err();
+        assert!(err.starts_with("profil ayrıştırılamadı: "), "{err}");
+
+        for bad in ["../gizli", "a/b", "a\\b", "C:x", ""] {
+            let err = load_profile_from(tmp.path(), bad).unwrap_err();
+            assert!(err.starts_with("geçersiz profil adı"), "{err}");
+        }
+    }
+}

@@ -1,0 +1,47 @@
+[package]
+name = "katip"
+version = "0.1.0"
+description = "Profesyonel Türkçe Metin Düzenleyici"
+edition = "2021"
+rust-version = "1.82"
+
+[lib]
+name = "katip_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "io-util", "time", "sync", "fs", "net"] }
+tokio-util = "0.7"
+futures-util = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+similar = "2"
+flate2 = "1"
+tar = "0.4"
+dirs = "5"
+sysinfo = { version = "0.32", default-features = false, features = ["system"] }
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+# LLM'siz Türkçe biçimbilim (çözümleme, çekim, hece, deasciify). Sürüm sabit: çıktılar sınamalarla kilitli.
+akana-core = { version = "=0.12.0", default-features = false }
+# Çevrimdışı sözlük veritabanının (veri/sozluk.db) okuma API'si.
+katip-sozluk = { path = "../crates/katip-sozluk" }
+tauri-plugin-opener = "2"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

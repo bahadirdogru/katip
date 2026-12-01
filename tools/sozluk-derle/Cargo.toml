@@ -1,0 +1,25 @@
+[package]
+name = "sozluk-derle"
+version = "0.1.0"
+edition = "2021"
+description = "Katip sözlük veritabanını (veri/sozluk.db) açık lisanslı kaynaklardan derleyen araç"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[dependencies]
+katip-sozluk = { path = "../../crates/katip-sozluk" }
+calamine = "0.39"
+csv = "1"
+flate2 = "1"
+quick-xml = "0.36"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+ureq = "2"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+debug = false

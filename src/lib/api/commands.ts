@@ -1,0 +1,92 @@
+// Tauri komut sarmalayıcıları. Her fonksiyon src-tauri/src/commands.rs içindeki
+// tırnak içindeki adla (snake_case) tanımlı #[tauri::command] ile birebir eşleşir.
+// Argüman anahtarları camelCase'dir (Tauri, Rust tarafında snake_case'e çevirir).
+// Hata durumunda Promise, Türkçe bir hata metni (string) ile reddedilir.
+import { invoke } from '@tauri-apps/api/core';
+import type {
+	AppConfig,
+	DiffResult,
+	DiskUsage,
+	DownloadProgress,
+	HardwareProfile,
+	HfRepoFile,
+	ImprovementMode,
+	KitapDocument,
+	LlamaServerInfo,
+	LlmStatus,
+	ModelInfo,
+	SetupStatus,
+	StreamProgress,
+	StyleViolation,
+	SystemMonitor
+} from './types';
+
+// --- AI metin işlemleri ---
+export const improveParagraph = (
+	paragraphId: string,
+	text: string,
+	plotSummary: string,
+	mode: ImprovementMode
+) => invoke<DiffResult>('improve_paragraph', { paragraphId, text, plotSummary, mode });
+
+export const improveSelection = (
+	selectionId: string,
+	text: string,
+	plotSummary: string,
+	mode: ImprovementMode
+) => invoke<DiffResult>('improve_selection', { selectionId, text, plotSummary, mode });
+
+export const cancelImprovement = () => invoke<void>('cancel_improvement');
+export const getImproveStreamProgress = () => invoke<StreamProgress>('get_improve_stream_progress');
+export const generatePlotSummary = (fullText: string) =>
+	invoke<string>('generate_plot_summary', { fullText });
+export const checkConsistency = (text: string, plotSummary: string) =>
+	invoke<string>('check_consistency', { text, plotSummary });
+
+// --- .tarz profilleri ---
+export const getTarzProfiles = () => invoke<string[]>('get_tarz_profiles');
+export const checkTarzStyle = (profileName: string, text: string) =>
+	invoke<StyleViolation[]>('check_tarz_style', { profileName, text });
+
+// --- Ayarlar ---
+export const getConfig = () => invoke<AppConfig>('get_config');
+export const updateConfig = (cfg: AppConfig) => invoke<void>('update_config', { cfg });
+
+// --- llama-server yaşam döngüsü ---
+export const getLlmStatus = () => invoke<LlmStatus>('get_llm_status');
+export const getServerLog = () => invoke<string>('get_server_log');
+export const startLlmServer = () => invoke<void>('start_llm_server');
+export const stopLlmServer = () => invoke<void>('stop_llm_server');
+
+// --- Kurulum / llama-server indirme ---
+export const checkSetupStatus = () => invoke<SetupStatus>('check_setup_status');
+export const checkLlamaServer = () => invoke<LlamaServerInfo>('check_llama_server');
+export const downloadLlamaServer = () => invoke<void>('download_llama_server');
+export const downloadLlamaServerForBackend = (backend: string) =>
+	invoke<void>('download_llama_server_for_backend', { backend });
+export const reextractLlamaServer = () => invoke<void>('reextract_llama_server');
+export const getDownloadProgress = () => invoke<DownloadProgress>('get_download_progress');
+
+// --- Modeller ---
+export const getModelCatalog = () => invoke<ModelInfo[]>('get_model_catalog');
+export const getInstalledModels = () => invoke<string[]>('get_installed_models');
+export const downloadModel = (modelId: string) => invoke<void>('download_model', { modelId });
+export const getModelDownloadProgress = () =>
+	invoke<DownloadProgress>('get_model_download_progress');
+export const selectModel = (modelId: string) => invoke<void>('select_model', { modelId });
+export const deleteModel = (modelId: string) => invoke<void>('delete_model', { modelId });
+export const getDiskUsage = () => invoke<DiskUsage>('get_disk_usage');
+export const listHuggingFaceGguf = (repoId: string) =>
+	invoke<HfRepoFile[]>('list_hugging_face_gguf', { repoId });
+export const downloadHuggingFaceModel = (repoId: string, filename: string) =>
+	invoke<void>('download_hugging_face_model', { repoId, filename });
+
+// --- Donanım ---
+export const getHardwareProfile = () => invoke<HardwareProfile>('get_hardware_profile');
+export const refreshHardwareProfile = () => invoke<HardwareProfile>('refresh_hardware_profile');
+export const getSystemMonitor = () => invoke<SystemMonitor>('get_system_monitor');
+
+// --- .kitap paketi ---
+export const saveKitap = (filePath: string, doc: KitapDocument) =>
+	invoke<void>('save_kitap', { filePath, doc });
+export const loadKitap = (filePath: string) => invoke<KitapDocument>('load_kitap', { filePath });

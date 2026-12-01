@@ -1,0 +1,19 @@
+[package]
+name = "katip-sozluk"
+version = "0.1.0"
+edition = "2021"
+description = "Katip için çevrimdışı Türkçe sözlük veritabanı: şema, birleştirici/yazıcı ve okuma API'si"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[lib]
+name = "katip_sozluk"
+
+[dependencies]
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+unicode-normalization = "0.1"
+
+[dev-dependencies]
+serde_json = "1"
+tempfile = "3"

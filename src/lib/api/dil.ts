@@ -1,0 +1,90 @@
+// LLM'siz dil özellikleri — biçimbilim (kök, ek, çekim, hece, deasciify).
+// Rust tarafı: src-tauri/src/dil/ (akana-core üzerine). Sözlük komutları ayrı dosyada: sozluk.ts
+import { invoke } from '@tauri-apps/api/core';
+
+/** Sözcük türü, Türkçe etiketle: "Ad", "Fiil", "Sıfat", "Zarf", "Zamir", "Sayı", "Edat", "Bağlaç", "Ünlem", "Özel ad" ... */
+export type SozcukTuru = string;
+
+export interface EkBilgisi {
+	/** Ekin yüzey biçimi (ör. "lar", "ımız", "dan"); kök parçası için boş olabilir */
+	bicim: string;
+	/** Çözümleyici etiketi (ör. "A3pl", "P1pl", "Abl") */
+	etiket: string;
+	/** Türkçe açıklama (ör. "çoğul", "1. çoğul iyelik", "ayrılma hâli"); bilinmeyen etiket için etiketin kendisi */
+	aciklama: string;
+}
+
+export interface KelimeCozumu {
+	/** Sözlük biçimi: adlar yalın ("kitap"), fiiller mastar ("gitmek"), özel adlar büyük harfle */
+	kok: string;
+	tur: SozcukTuru;
+	/** Kökten sonraki ekler, sırayla (salt tür etiketi ve örtük 3. tekil gibi yüzeyde karşılığı olmayanlar hariç) */
+	ekler: EkBilgisi[];
+	/** Okunur gösterim: "kitap + lar + ımız + dan" */
+	gosterim: string;
+	/** 0..1 arası göreli olasılık; yalnızca sıralama içindir */
+	puan: number;
+}
+
+export interface KelimeAnalizi {
+	kelime: string;
+	/** false ise sözlükte çözümleme bulunamadı; cozumler boştur */
+	bilinen: boolean;
+	/** En olası çözüm başta; aynı (kök, tür, ekler) yinelenmez */
+	cozumler: KelimeCozumu[];
+	/** Bilinmeyen kelime için ek budayarak tahmin edilen kök (yoksa null) */
+	tahminiKok: string | null;
+	heceler: string[];
+}
+
+export interface CekimSatiri {
+	/** Satır başlığı: "Yalın", "Belirtme (-i)", "ben", "sen" ... */
+	etiket: string;
+	/** Sütun sırasıyla biçimler; üretilemeyen hücre boş string */
+	hucreler: string[];
+}
+
+export interface CekimBolumu {
+	/** "Hâl ekleri", "İyelik ekleri", "Şimdiki zaman (-yor)", "Geniş zaman" ... */
+	baslik: string;
+	/** "Tekil", "Çoğul" ya da "Olumlu", "Olumsuz" ... */
+	sutunlar: string[];
+	satirlar: CekimSatiri[];
+}
+
+export interface CekimTablosu {
+	kok: string;
+	tur: SozcukTuru;
+	bolumler: CekimBolumu[];
+}
+
+/** Tek kelimeyi çözümler (çekimli biçim verilebilir). */
+export const dilCozumle = (kelime: string) => invoke<KelimeAnalizi>('dil_cozumle', { kelime });
+
+/**
+ * Kelimenin köküne göre çekim tablosu üretir. Çekimli biçim verilirse önce kökü bulunur.
+ * `tur` verilirse ("Ad" | "Fiil") o türdeki çözüm seçilir. Ad/sıfat: hâl × tekil/çoğul ve iyelik;
+ * fiil: zamanlar/kipler × kişi × olumlu/olumsuz. Çekilemeyen kelimede hata (string) döner.
+ */
+export const dilCekimle = (kelime: string, tur?: string) =>
+	invoke<CekimTablosu>('dil_cekimle', { kelime, tur });
+
+export const dilHecele = (kelime: string) => invoke<string[]>('dil_hecele', { kelime });
+
+/** ASCII yazılmış Türkçe metni Türkçe karakterlere çevirir (öneri niteliğindedir). */
+export const dilDeasciify = (metin: string) => invoke<string>('dil_deasciify', { metin });
+
+export interface KokSayimi {
+	kok: string;
+	tur: SozcukTuru;
+	adet: number;
+	/** Metinde bu köke bağlanan farklı yüzey biçimleri */
+	bicimler: string[];
+}
+
+/**
+ * Metindeki kelimeleri en olası köklerine indirger ve kök sıklığını döner (çoktan aza).
+ * Etkisiz kelimeler dâhildir; süzme arayüzde yapılır. Tekrar eden sözcükleri bulmak içindir.
+ */
+export const dilKokSayimi = (metin: string, limit?: number) =>
+	invoke<KokSayimi[]>('dil_kok_sayimi', { metin, limit });

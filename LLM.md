@@ -1,83 +1,56 @@
 # Katip — LLM Bağlam Özeti
 
-> Bu dosya **LLM.md** — AI asistanlar ve otomatik kod araçları için token-verimli proje özeti. Geliştirici kurulum: `README.md`. Mimari derinlik: `ARCHITECTURE.md`. Stil kuralları: `DESIGN.md`.
+> Bu dosya **LLM.md** — AI asistanlar ve otomatik kod araçları için kısa proje özeti. Kurulum: `README.md`. Mimari: `ARCHITECTURE.md`. Arayüz: `DESIGN.md`. Veri kaynakları: `KAYNAKLAR.md`.
 
 ## Kimlik
 
-Katip: çevrimdışı, yerel LLM destekli Türkçe masaüstü metin düzenleyici. Go 1.25 / Wails v3 / Svelte 5 / Tailwind 4 / TipTap 2.11. Cross-platform (Win/macOS/Linux).
+Katip: çevrimdışı Türkçe masaüstü metin düzenleyici. Tauri 2 (Rust) + SvelteKit SPA (Svelte 5 runes, TypeScript, shadcn-svelte, Tailwind 4, TipTap 2). Lisans AGPL-3.0.
 
-## Epik hedefler (kısmen kodlanmış)
-
-- `.kitap`: ZIP paket — metin, meta, medya, font, diff geçmişi, RAG özet paneli (backend API mevcut)
-- Git-diff geçmişi: Kalıcı İsim-Tarih satır log (oturum içi versionHistoryStore mevcut)
-- RAG: Tutarlılık taraması + özet paneli (CheckConsistency mevcut)
-- `.tarz`: Yayınevi jargon profilleri (profiles/*.tarz, CheckTarzStyle mevcut)
-
-## Stack
-
-| Katman | Teknoloji |
-|--------|-----------|
-| Backend | Go, Wails v3 alpha.74 |
-| Frontend | Svelte 5 runes, TypeScript |
-| Editor | TipTap / ProseMirror |
-| LLM | llama-server subprocess, `/v1/chat/completions` (SSE streaming) |
-| Diff | sergi/go-diff (kelime), PM Decoration (çoklu reviewId) |
-| Spell | hunspell-wasm + tdd-ai/hunspell-tr |
-| Config | `os.UserConfigDir()/Katip/config.json` |
-| Models | `Katip/models/*.gguf` |
-| Server | `Katip/llama-server/` |
-| Tarz | `Katip/profiles/*.tarz` |
+İki katman: (1) LLM gerektirmeyen dil araçları — sözlük, eş/zıt anlam, deyim, atasözü, kök/ek, çekim, yazım; (2) isteğe bağlı yerel LLM düzeltme (`llama-server` alt süreci, OpenAI uyumlu HTTP, SSE akışı).
 
 ## Dizin (kritik)
 
 ```
-main.go
-internal/service/katip.go       # 26 public Wails method
-internal/llm/{client,manager,downloader,models,signal_*}.go
-internal/tarz/tarz.go
-internal/diff/engine.go
-frontend/src/App.svelte
-frontend/src/app.css
-frontend/src/lib/components/     # Editor, Toolbar, Review*, Toast, ...
-frontend/src/lib/editor/         # diffDecorations, aiReviewService, spellcheck*
-frontend/src/lib/stores/*.svelte.ts  # $state — .svelte.ts ZORUNLU
-frontend/bindings/               # wails3 generate bindings (gitignore)
-frontend/public/dictionaries/tr_TR.{aff,dic}
+src/lib/api/{types,commands,events,dil,sozluk}.ts   # ön yüz ↔ Rust sözleşmesi
+src/routes/+page.svelte                             # uygulama kabuğu
+src/lib/components/                                 # Editor, Toolbar, *Panel, dil/, settings/, ui/
+src/lib/editor/                                     # aiReviewService, diffDecorations, spellcheck*, kitapFile
+src/lib/stores/*.svelte.ts                          # $state store'ları
+src-tauri/src/{commands,state,config,diff,hardware,kitap,tarz,sozluk}.rs
+src-tauri/src/llm/{client,manager,downloader,models,model_manage,fit}.rs
+src-tauri/src/dil/{mod,cozumle,cekim,sayim,etiket}.rs   # akana-core üzerine biçimbilim
+crates/katip-sozluk/                                # sozluk.db şeması + okuma API'si
+tools/sozluk-derle/                                 # veri hattı (indir, ayrıştır, birleştir)
+veri/{sozluk.db,KAYNAKLAR.json,yerel/}              # derlenmiş veri ve yerel listeler
 ```
 
-## KatipService API (26)
+## Komutlar (Tauri)
 
-`Greet`, `ImproveParagraph(id,text,plotSummary,mode)`, `ImproveSelection(id,text,plotSummary,mode)`, `GeneratePlotSummary(fullText)`, `CheckConsistency(text,plotSummary)`, `CancelImprovement`, `GetImproveStreamProgress`, `GetTarzProfiles`, `CheckTarzStyle(profile,text)`, `GetLLMStatus`, `GetServerLog`, `GetConfig`, `UpdateConfig`, `StartLLMServer`, `StopLLMServer`, `CheckSetupStatus`, `CheckLlamaServer`, `DownloadLlamaServer`, `ReextractLlamaServer`, `GetDownloadProgress`, `GetModelCatalog`, `GetInstalledModels`, `DownloadModel`, `GetModelDownloadProgress`, `SaveKitap`, `LoadKitap`
+- AI: `improve_paragraph`, `improve_selection`, `cancel_improvement`, `generate_plot_summary`, `check_consistency`
+- Sunucu/kurulum: `get_llm_status`, `start_llm_server`, `stop_llm_server`, `check_setup_status`, `download_llama_server*`, `download_model`, `select_model`, `delete_model`, …
+- Dosya/kural: `save_kitap`, `load_kitap`, `get_tarz_profiles`, `check_tarz_style`
+- Biçimbilim: `dil_cozumle`, `dil_cekimle`, `dil_hecele`, `dil_deasciify`, `dil_kok_sayimi`
+- Sözlük: `sozluk_ara`, `sozluk_onerile`, `sozluk_es_anlamlilar`, `sozluk_zit_anlamlilar`, `sozluk_deyim_ara`, `sozluk_rastgele_atasozu`, `sozluk_yazim`, `sozluk_yanlis_yazim`, `sozluk_ozel_ad`, `sozluk_bulmaca_ara`, `sozluk_kaynaklar`, `sozluk_istatistik`, `sozluk_etkisiz_kelimeler`
+- Olaylar: `improve-stream`, `download-progress`
 
-## Veri modelleri
+Yeni komut eklerken: Rust'ta `#[tauri::command]` + `katip_commands![]` listesi, ön yüzde `src/lib/api/*.ts` sarmalayıcısı. `cargo test` ikisini karşılaştırır.
 
-```go
-DiffResult{ParagraphID, Summary, Original, Improved, Diffs[], ChangeType, RuleName}
-DiffItem{Type: "equal"|"insert"|"delete", Text}
-Review{paragraphPos, mode, kind, status: pending|accepted|rejected|partial}
-AppConfig{ModelPath, ServerBinary, ServerHost, ServerPort, CtxSize, Threads, SystemPrompt}
-```
+## Kurallar
 
-## AI iyileştirme akışı
-
-`aiReviewService.requestImprovement` → `ImproveParagraph|ImproveSelection(plotSummary, mode)` → system prompt (bağlam+mod) + user `<DÜZELT>` → SSE stream → `ComputeWordDiff` → `reviewStore.addReview(paragraphPos)` → `applyDiffForReview(reviewId)` → ReviewPanel (granüler ✓/✕) → `acceptReview` / `rejectReview`
-
-## LLM prompt
-
-Sistem: düzeltme motoru + mod kuralları + plotSummary bağlamı. Kullanıcı: yalnızca `<DÜZELT>...</DÜZELT>`. temp=0.15, top_p=0.9, stream=true.
+- Svelte 5 runes; `$state` içeren store'lar `.svelte.ts`. `any` yok.
+- Komutlar `Result<T, String>` döner; hata metinleri kullanıcıya gösterilen Türkçe cümlelerdir.
+- Sözlük kayıtları kaynak bit maskesiyle etiketlidir; yeni veri kaynağı eklerken lisansı `KAYNAKLAR.md` ve `crates/katip-sozluk/src/sema.rs` kaynak tablosuna işle.
+- Veri dizini Go sürümüyle aynıdır (`<config>/Katip/`): eski kurulumların ayar ve modelleri çalışmaya devam eder.
 
 ## Bilinen sınırlamalar
 
-Dosya aç/kaydet UI yok (.kitap API var). Paralel paragraf iyileştirme yok. Kalıcı versiyon geçmişi yok. Onayda biçimlendirme kaybı. Sözlük ekleme oturum bazlı.
+AI onayında zengin biçimlendirme düz metne döner. Biçimbilim motoru kökü sözlük köküne indirir (türetme eklerini ayrı gösterir), cümle bağlamına göre belirsizlik gidermez; birleşik adların iyelikli çekimi ve kısa çizgili/şapkalı kelimelerin üretimi hatalı olabilir. Eş/zıt anlam verisinde gürültü vardır. macOS/Linux yolları derlenmiş ama çalıştırılmamıştır.
 
-## Komutlar
+## Komut satırı
 
 ```bash
-wails3 dev
-wails3 generate bindings
-cd frontend && npm run build
+npm run tauri dev
+npm run check
+cd src-tauri && cargo test && cargo clippy --all-targets
+cd tools/sozluk-derle && cargo run --release -- derle --offline
 ```
-
-## Tasarım (özet)
-
-Word işlevsellik + Notion minimalizm. Toast bildirimleri, mod dropdown, review toplu aksiyonlar. Detay: `DESIGN.md`.
