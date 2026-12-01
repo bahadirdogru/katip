@@ -42,6 +42,8 @@ export interface TextblockRef {
 	/** Blok içeriğinin başlangıcı (pos + 1) */
 	from: number;
 	text: string;
+	/** Blok içeriğinin belge konumu cinsinden boyutu (satır sonu, görsel gibi düğümler dâhil) */
+	size: number;
 }
 
 export interface ParagraphRef {
@@ -100,7 +102,12 @@ export function findTextblockAtPos(editor: Editor, paragraphPos: number): Textbl
 	if (paragraphPos < 0 || paragraphPos > doc.content.size) return null;
 	const node = doc.nodeAt(paragraphPos);
 	if (node?.isTextblock) {
-		return { pos: paragraphPos, from: paragraphPos + 1, text: node.textContent };
+		return {
+			pos: paragraphPos,
+			from: paragraphPos + 1,
+			text: node.textContent,
+			size: node.content.size
+		};
 	}
 	return null;
 }
@@ -121,7 +128,7 @@ export function findTextblockByText(
 			const dist = hintPos !== undefined ? Math.abs(pos - hintPos) : 0;
 			if (dist < bestDist) {
 				bestDist = dist;
-				best = { from: pos + 1, pos, text };
+				best = { from: pos + 1, pos, text, size: node.content.size };
 			}
 		}
 	});
@@ -209,8 +216,12 @@ function addReviewFromResult(editor: Editor, result: DiffResult, target: ReviewT
 	});
 
 	// Seçim önerilerinde diff seçimin başından, paragraf önerilerinde blok başından hizalanır.
-	const from =
-		target.selectionFrom ?? findTextblockAtPos(editor, target.paragraphPos)?.from ?? null;
+	let from: number | null = target.selectionFrom ?? null;
+	if (from === null) {
+		const block = findTextblockAtPos(editor, target.paragraphPos);
+		// Paragraf önerisi kırpılmış metne göre hesaplanır: baştaki boşlukları atla.
+		if (block) from = block.from + (block.text.length - block.text.trimStart().length);
+	}
 	if (from !== null) {
 		applyDiffForReview(editor, reviewId, result.paragraphId, from, reviewStore.get(reviewId)!.diffs);
 	}
@@ -331,11 +342,16 @@ function locateReview(editor: Editor, review: Review): { from: number; to: numbe
 	if (review.selectionFrom !== undefined && review.selectionTo !== undefined) {
 		const from = mappedDiffFrom(editor, review.id) ?? review.selectionFrom;
 		const to = from + (review.selectionTo - review.selectionFrom);
-		return to <= doc.content.size ? { from, to } : null;
+		if (to > doc.content.size) return null;
+		// Öneri geldikten sonra seçili metin değiştiyse yanlış yerin üzerine yazma.
+		if (doc.textBetween(from, to, ' ') !== review.original) return null;
+		return { from, to };
 	}
 
 	const block = findTextblockByText(editor, review.original, review.paragraphPos);
-	if (block) return { from: block.from, to: block.from + block.text.length };
+	// Bloğun tüm içeriği değişir: metin uzunluğu değil düğüm boyutu kullanılır, yoksa
+	// satır sonu ya da görsel içeren paragrafta eski metnin kuyruğu yerinde kalır.
+	if (block) return { from: block.from, to: block.from + block.size };
 	return findFragmentRange(editor, review.original, review.paragraphPos);
 }
 
@@ -406,10 +422,15 @@ export function rejectReview(editor: Editor, reviewId: string) {
 
 export function acceptAllPending(editor: Editor) {
 	const pending = [...reviewStore.pendingReviews];
+	let applied = 0;
 	for (const r of pending) {
-		acceptReview(editor, r.id);
+		if (acceptReview(editor, r.id)) applied++;
 	}
-	toastStore.success(`${pending.length} öneri onaylandı.`);
+	if (applied === pending.length) {
+		toastStore.success(`${applied} öneri onaylandı.`);
+	} else {
+		toastStore.warning(`${applied} öneri onaylandı, ${pending.length - applied} öneri uygulanamadı.`);
+	}
 }
 
 export function rejectAllPending(editor: Editor) {

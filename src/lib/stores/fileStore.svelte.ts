@@ -18,7 +18,11 @@ class FileStore {
 		return this.path ? fileNameOf(this.path) : 'Adsız belge';
 	}
 
+	/** Her değişiklikte artar; kaydetme sürerken yapılan düzenlemeleri ayırt etmek için. */
+	changeCount = 0;
+
 	markDirty() {
+		this.changeCount++;
 		this.dirty = true;
 	}
 

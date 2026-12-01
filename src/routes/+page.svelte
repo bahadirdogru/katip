@@ -37,6 +37,7 @@
 	import { openKitapFile, saveKitapFile, saveKitapFileAs } from '$lib/editor/kitapFile';
 	import type { LLMState } from '$lib/stores/aiStore.svelte';
 	import { dilStore } from '$lib/stores/dilStore.svelte';
+	import { fileStore } from '$lib/stores/fileStore.svelte';
 	import { reviewStore } from '$lib/stores/reviewStore.svelte';
 	import { settingsStore } from '$lib/stores/settingsStore.svelte';
 
@@ -109,7 +110,31 @@
 		const statusTimer = setInterval(pollLLMStatus, 5000);
 		const monitorTimer = setInterval(pollSystemMonitor, 3000);
 
+		// Kaydedilmemiş değişiklik varken pencere kapatılırsa onay iste.
+		let unlistenClose: (() => void) | null = null;
+		let disposed = false;
+		(async () => {
+			try {
+				const { getCurrentWindow } = await import('@tauri-apps/api/window');
+				const { confirm } = await import('@tauri-apps/plugin-dialog');
+				const off = await getCurrentWindow().onCloseRequested(async (event) => {
+					if (!fileStore.dirty) return;
+					const leave = await confirm(
+						'Kaydedilmemiş değişiklikler var. Kaydetmeden çıkılsın mı?',
+						{ title: 'Katip', kind: 'warning', okLabel: 'Çık', cancelLabel: 'Vazgeç' }
+					);
+					if (!leave) event.preventDefault();
+				});
+				if (disposed) off();
+				else unlistenClose = off;
+			} catch {
+				/* Tauri dışında (tarayıcı) pencere olayı yok */
+			}
+		})();
+
 		return () => {
+			disposed = true;
+			unlistenClose?.();
 			clearInterval(statusTimer);
 			clearInterval(monitorTimer);
 		};

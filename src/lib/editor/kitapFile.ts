@@ -1,5 +1,6 @@
 // .kitap paketlerini açma / kaydetme (Tauri dialog eklentisi + load_kitap / save_kitap).
 import type { Editor } from '@tiptap/core';
+import { EditorState } from '@tiptap/pm/state';
 import { confirm, open, save } from '@tauri-apps/plugin-dialog';
 import { loadKitap, saveKitap, type KitapDocument } from '$lib/api';
 import { commentStore } from '$lib/stores/commentStore.svelte';
@@ -47,6 +48,10 @@ function applyDocument(editor: Editor, path: string, doc: KitapDocument) {
 	reviewStore.clear();
 	clearReviewDecorations(editor);
 	editor.commands.setContent(doc.content || '<p></p>', false);
+	// Geri alma geçmişini sıfırla: Ctrl+Z açılan dosyanın yerine önceki belgeyi getirmemeli.
+	// Eklenti durumları (geçmiş, fark vurguları, yazım denetimi) yeni belgeyle baştan kurulur.
+	const { state } = editor.view;
+	editor.view.updateState(EditorState.create({ doc: state.doc, plugins: state.plugins }));
 
 	documentStore.setPlotSummary(meta?.plot_summary ?? '');
 	if (meta?.base_font_size) settingsStore.setFontSize(meta.base_font_size);
@@ -63,6 +68,7 @@ function applyDocument(editor: Editor, path: string, doc: KitapDocument) {
 
 async function writeTo(editor: Editor, path: string): Promise<boolean> {
 	const doc = buildDocument(editor, path);
+	const changesAtSave = fileStore.changeCount;
 	try {
 		await saveKitap(path, doc);
 	} catch (err) {
@@ -70,6 +76,8 @@ async function writeTo(editor: Editor, path: string): Promise<boolean> {
 		return false;
 	}
 	fileStore.setFile(path, { createdAt: doc.metadata.created_at, author: doc.metadata.author });
+	// Kayıt sürerken yazılanlar dosyaya girmedi: belge hâlâ "kaydedilmemiş".
+	if (fileStore.changeCount !== changesAtSave) fileStore.dirty = true;
 	toastStore.success(`"${fileStore.fileName}" kaydedildi.`);
 	return true;
 }
