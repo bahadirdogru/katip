@@ -37,6 +37,8 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
+    "macOS": { "signingIdentity": "-" },
+    "linux": { "deb": { "depends": [] } },
     "windows": {
       "wix": { "language": "tr-TR" },
       "nsis": { "languages": ["Turkish"], "displayLanguageSelector": false }
