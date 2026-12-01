@@ -14,17 +14,25 @@ Katip'in Tauri (Rust) + SvelteKit ile yeniden yazılmış ilk sürümü. Çevrim
 
 Görüntülü özellik anlatımı: [README](../README.md#özellikler).
 
-## Kurulum (Windows 10/11, x64)
+## Kurulum
 
-- `Katip_0.1.0_x64-setup.exe` — kurulum sihirbazı (önerilen)
+| Platform | x64 (amd64) | arm64 |
+|----------|-------------|-------|
+| Windows 10/11 | `Katip_0.1.0_x64-setup.exe` | `Katip_0.1.0_arm64-setup.exe` |
+| Linux | `Katip_0.1.0_amd64.deb`, `Katip-0.1.0-1.x86_64.rpm`, `Katip_0.1.0_amd64.AppImage` | `Katip_0.1.0_arm64.deb`, `Katip-0.1.0-1.aarch64.rpm`, `Katip_0.1.0_aarch64.AppImage` |
+| macOS | `Katip_0.1.0_x64.dmg` (Intel) | `Katip_0.1.0_aarch64.dmg` (Apple Silicon) |
 
-Kurulum dosyaları imzalı değildir; Windows SmartScreen uyarı gösterebilir. Dil paneli ve yazım denetimi ek kurulum gerektirmez. AI düzeltme için uygulama içindeki sihirbaz `llama-server` ve bir GGUF modeli (1–4,5 GB) indirir.
+- **Windows:** kurulum dosyaları imzalı değildir; SmartScreen uyarı gösterebilir.
+- **macOS:** paketler Apple geliştirici sertifikasıyla imzalanmamıştır (yalnızca geçici imza). İlk açılışta Gatekeeper engellerse uygulamaya sağ tıklayıp **Aç** deyin.
+- **Linux:** `webkit2gtk-4.1` gerekir (deb/rpm paketleri bağımlılık olarak ister).
+
+Dil paneli ve yazım denetimi ek kurulum gerektirmez. AI düzeltme için uygulama içindeki sihirbaz `llama-server` ve bir GGUF modeli (1–4,5 GB) indirir.
 
 ## Bilinen sınırlamalar
 
 - AI düzeltme akışı bu sürümde gerçek bir modelle uçtan uca denenmedi (otomatik testler sahte sunucu kullanır).
-- Yalnızca Windows paketi vardır; macOS ve Linux derlenmiş ama çalıştırılmamıştır.
-- Kurulum dosyaları üretildi, ancak temiz bir makinede kurulum denemesi yapılmadı.
+- Uygulama yalnızca Windows x64'te çalıştırılıp denenmiştir. Windows arm64, Linux ve macOS paketleri derlenmiş, ancak çalıştırılmamıştır.
+- Hiçbir paket temiz bir makinede kurulup denenmedi.
 - Eş/zıt anlam verisinde alakasız sonuçlar bulunabilir; deyim/atasözü ayrımı bazı kayıtlarda sezgiseldir.
 - Biçimbilim: birleşik adların iyelikli çekimi ve kısa çizgili/şapkalı kelimelerin üretimi hatalı olabilir.
 - Sözlük verisinin bir bölümünün lisans incelemesi sürmektedir ([kaynaklar.md](kaynaklar.md), 10. bölüm).
