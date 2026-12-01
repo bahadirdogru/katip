@@ -20,6 +20,10 @@ extra_css:
 version: "0.1.0"
 released: false
 
+# GitHub sürüm notu olarak kullanılır, sitede sayfa değildir.
+exclude:
+  - SURUM_0.1.0.md
+
 nav:
   - { title: Başlarken, url: /baslarken.html }
   - { title: Kullanım, url: /kullanim.html }

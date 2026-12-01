@@ -10,7 +10,7 @@ Katip çevrimdışı çalışan bir Tauri 2 uygulamasıdır. Şu an yalnızca Wi
 {% if site.released %}
 ## İndirme
 
-[GitHub sürümler sayfasından]({{ site.repo }}/releases/latest) Windows kurulum dosyasını (`.exe` ya da `.msi`) indirin. Son sürüm: **v{{ site.version }}**. Kurulum dosyaları kod imzalı olmayabilir; Windows SmartScreen bir uyarı gösterebilir.
+[GitHub sürümler sayfasından]({{ site.repo }}/releases/latest) Windows 10/11 (x64) kurulum dosyasını indirin: `Katip_{{ site.version }}_x64-setup.exe` (önerilen) ya da `Katip_{{ site.version }}_x64_tr-TR.msi`. Son sürüm: **v{{ site.version }}**. Kurulum dosyaları imzalı değildir; Windows SmartScreen bir uyarı gösterebilir. Dosyalar temiz bir makinede henüz denenmemiştir.
 {% else %}
 ## İndirme
 
