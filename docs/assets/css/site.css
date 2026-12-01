@@ -1,0 +1,17 @@
+/* Katip sitesi: ortak temanın (theme.css) üzerine ek kurallar. */
+
+.landing .card h3 { margin: 0; }
+.landing .card p { margin: 0; }
+.landing code { padding: .15em .375em; border-radius: calc(var(--radius) - 5px); background: var(--muted); font-size: .85em; overflow-wrap: anywhere; }
+.landing .section > p { max-width: 44rem; }
+
+.shot { width: 100%; margin: 2.5rem 0 0; }
+.shot img, .gallery img { display: block; width: 100%; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-md); }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 1.5rem 1rem; }
+.gallery figure { margin: 0; }
+.gallery a:hover img { border-color: var(--ring); }
+.gallery figcaption strong { color: var(--foreground); font-weight: 600; }
+
+.landing h3.gen { display: flex; align-items: center; gap: .625rem; margin: 2rem 0 .25rem; font-size: 1.125rem; font-weight: 600; letter-spacing: -.015em; }
+.landing h3.gen:first-of-type { margin-top: 0; }
+.gen-note { margin: 0 0 1rem; color: var(--muted-foreground); font-size: .9375rem; }

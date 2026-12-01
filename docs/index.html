@@ -1,0 +1,116 @@
+---
+layout: landing
+title: Katip
+head_title: Katip · Siz tuşlarsınız, Katip yazar
+description: Çevrimdışı çalışan Türkçe masaüstü metin düzenleyici. Sözlükler ve NLP ile LLM olmadan çalışır; ikinci nesil yerel LLM desteği ekler.
+---
+<section class="hero" aria-labelledby="h-baslik">
+  <p class="badge badge-outline">Çevrimdışı · Tauri 2 · AGPL-3.0</p>
+  <h1 id="h-baslik">Siz tuşlarsınız, <span class="grad">Katip yazar.</span></h1>
+  <p class="lede">Katip, çevrimdışı çalışan bir Türkçe masaüstü metin düzenleyicidir. Birinci nesil, sözlükler ve NLP ile LLM olmadan çalışır: tanımlar, eş ve zıt anlamlılar, deyimler, kök ve ek çözümleme, yazım denetimi. İkinci nesil, cihazda çalışan yerel LLM desteğini ekler. Veriler cihazdan çıkmaz.</p>
+  <div class="actions">
+    <a class="btn" href="{{ '/baslarken.html' | relative_url }}">{% if site.released %}İndir{% else %}Başlarken{% endif %}</a>
+    <a class="btn btn-outline" href="{{ '/kullanim.html' | relative_url }}">Neler yapar?</a>
+    <a class="btn btn-ghost" href="{{ site.repo }}">{% include icon.html name="github" %}GitHub</a>
+  </div>
+  <figure class="shot">
+    <a href="{{ '/ekran/02-dil-kelime.png' | relative_url }}"><img src="{{ '/ekran/02-dil-kelime.png' | relative_url }}" width="1280" height="800" alt="Katip dil paneli: &quot;emek&quot; kelimesinin tanımları ve eş anlamlıları"></a>
+  </figure>
+</section>
+
+<section class="section" id="ozellikler" aria-labelledby="h-ozellikler">
+  <div class="section-head">
+    <h2 id="h-ozellikler">Özellikler</h2>
+    <p>Önce LLM'siz sözlük ve NLP, üstüne yerel LLM desteği.</p>
+  </div>
+
+  <h3 class="gen"><span class="badge">1. nesil</span> Sözlükler ve NLP, LLM'siz</h3>
+  <p class="gen-note">Kurulum gerektirmez; internet ve model olmadan her zaman hazırdır.</p>
+  <div class="grid">
+    <article class="card">
+      <h3>Dil paneli (F7)</h3>
+      <p>İmlecin üzerindeki kelime için tanımlar, eş ve zıt anlamlılar (tek tıkla metinde değiştirme), kök ve ekler, çekim tabloları, deyim ve atasözleri, yazım kılavuzu notu.</p>
+    </article>
+    <article class="card">
+      <h3>Kök ve ek çözümleme</h3>
+      <p>Çekimli kelimeyi köke ve eklere ayırır, heceler, çekim tablolarını üretir. Belgedeki tekrarlanan kökleri sayar.</p>
+    </article>
+    <article class="card">
+      <h3>Deyim ve atasözü araması</h3>
+      <p>Tam metin arama. Türkçe karakter yazmadan da bulur.</p>
+    </article>
+    <article class="card">
+      <h3>Yazım denetimi</h3>
+      <p>Hunspell (WASM), sağ tık önerileri ve sık yapılan yanlışlar listesi. ASCII → Türkçe karakter düzeltme.</p>
+    </article>
+  </div>
+
+  <h3 class="gen"><span class="badge">2. nesil</span> Yerel LLM desteği</h3>
+  <p class="gen-note">Cihazda çalışan <code>llama-server</code> ve GGUF modeliyle. İsteğe bağlıdır, sonradan kurulabilir. Arayüz ve akış hazır; bu sürümde gerçek bir modelle uçtan uca denenmemiştir.</p>
+  <div class="grid">
+    <article class="card">
+      <h3>Paragraf iyileştirme</h3>
+      <p>Düzelt, kısalt, akıcılaştır, resmileştir. Kelime bazlı fark gösterimi, onay ve red.</p>
+    </article>
+    <article class="card">
+      <h3>Toplu tarama</h3>
+      <p>Belgedeki bütün paragrafları sırayla denetler; değişiklik bloğu bazında onay veya red.</p>
+    </article>
+    <article class="card">
+      <h3>Hikâye özeti ve tutarlılık</h3>
+      <p>Metinden özet ve tutarlılık taraması; <code>.tarz</code> yayınevi kural profilleri.</p>
+    </article>
+  </div>
+
+  <h3 class="gen"><span class="badge">Her iki nesilde</span> Editör</h3>
+  <div class="grid">
+    <article class="card">
+      <h3><code>.kitap</code> paketleri</h3>
+      <p>Metin, yorumlar, özet ve geçmiş tek dosyada. Yorumlar, gece ve gündüz modu, kurulum sihirbazı.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="ekran-goruntuleri" aria-labelledby="h-ekran">
+  <div class="section-head">
+    <h2 id="h-ekran">Ekran görüntüleri</h2>
+    <p>Görüntüler 0.1.0 sürümünden, Windows'ta alınmıştır. Büyütmek için görsele tıklayın.</p>
+  </div>
+  <div class="gallery">
+    {%- for e in site.data.ekran %}
+    <figure>
+      <a href="{{ '/ekran/' | append: e.file | relative_url }}"><img src="{{ '/ekran/' | append: e.file | relative_url }}" width="1280" height="800" alt="{{ e.title }}" loading="lazy"></a>
+      <figcaption><strong>{{ e.title }}</strong> {{ e.text }}</figcaption>
+    </figure>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section" id="veri" aria-labelledby="h-veri">
+  <div class="section-head">
+    <h2 id="h-veri">Gömülü sözlük verisi</h2>
+    <p>131 bin madde başı, 232 bin tanım, 15,7 bin deyim ve 4,3 bin atasözü; 25 etiketli kaynaktan derlenir.</p>
+  </div>
+  <p>Her kayıt kaynağıyla etiketlidir ve her kaynak kendi lisansını korur. Hangi kaynağın alındığı, hangisinin alınmadığı ve nedeni <a href="{{ '/kaynaklar.html' | relative_url }}">Veri kaynakları</a> sayfasında.</p>
+</section>
+
+<section class="section" id="indir" aria-labelledby="h-indir">
+  <div class="section-head">
+    <h2 id="h-indir">{% if site.released %}İndir{% else %}Kaynaktan derleyin{% endif %}</h2>
+    <p>Şu an yalnızca Windows'ta derlenip çalıştırılmıştır; macOS ve Linux hedeflenir.</p>
+  </div>
+  {%- if site.released %}
+  <div class="table-card">
+    <table>
+      <thead><tr><th scope="col">Platform</th><th scope="col">Dosya</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Windows</th><td>Kurulum dosyası (<code>.exe</code> ya da <code>.msi</code>)</td></tr>
+        <tr><th scope="row">macOS, Linux</th><td>Paket sunulmuyor; <a href="{{ '/baslarken.html' | relative_url }}#kaynaktan-derleme">kaynaktan derleyin</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="actions"><a class="btn" href="{{ site.repo }}/releases/latest">Son sürüm: v{{ site.version }}</a><a class="btn btn-outline" href="{{ site.repo }}/releases">Tüm sürümler</a></p>
+  {%- else %}
+  <p>Henüz yayımlanmış bir sürüm yok. Rust, Node.js 20+ ve Tauri önkoşullarıyla birkaç komutta derlenir; ayrıntı <a href="{{ '/baslarken.html' | relative_url }}#kaynaktan-derleme">Başlarken</a> sayfasında.</p>
+  {%- endif %}
+</section>

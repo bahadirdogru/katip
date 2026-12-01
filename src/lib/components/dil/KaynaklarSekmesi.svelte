@@ -1,6 +1,6 @@
 <script lang="ts">
 	// "Kaynaklar" sekmesi: sözlük verisinin kaynakları, lisansları ve kayıt sayıları
-	// (KAYNAKLAR.md ve veri/README.md dosyalarının uygulama içi karşılığı).
+	// (docs/kaynaklar.md ve veri/README.md dosyalarının uygulama içi karşılığı).
 	import ExternalLinkIcon from '@lucide/svelte/icons/external-link';
 	import { openUrl } from '@tauri-apps/plugin-opener';
 	import { sozlukIstatistik, type Istatistik, type KaynakKaydi, type Sayim } from '$lib/api';
@@ -167,7 +167,7 @@
 			</div>
 
 			<p class="text-muted-foreground/80 text-[11px] leading-snug">
-				Ayrıntılı atıf ve lisans metinleri için depodaki KAYNAKLAR.md ve veri/README.md
+				Ayrıntılı atıf ve lisans metinleri için depodaki docs/kaynaklar.md ve veri/README.md
 				dosyalarına bakın.
 			</p>
 		{/if}

@@ -2,7 +2,7 @@
 
 Bu dosya, Katip ikilisine **gömülen** üçüncü taraf kod ve dil verilerini ve lisanslarını
 listeler. Sözlük veritabanının (`veri/`) kaynak dökümü ve atıfları ayrı tutulur:
-`veri/README.md` ve depo kökündeki `KAYNAKLAR.md`.
+`veri/README.md` ve `docs/kaynaklar.md`.
 
 ## akana-core 0.12.0 — Türkçe biçimbilim motoru
 

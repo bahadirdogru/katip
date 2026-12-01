@@ -1,10 +1,14 @@
+---
+title: "Veri kaynakları"
+description: "Katip'in dil özellikleri için incelenen Türkçe veri kaynaklarının lisans ve karar tasnifi."
+---
 # Katip — Türkçe Dil Kaynakları Tasnifi
 
-> Bu dosya **KAYNAKLAR.md** — Katip'in LLM gerektirmeyen dil özellikleri (sözlük, eş/zıt anlam, deyim, atasözü, kök bulma, çekim, yazım) için incelenen Türkçe dil kaynaklarının açık tasnifidir. Hangi kaynağın ne içerdiğini, hangi lisansla yayımlandığını ve Katip'te nasıl kullanıldığını (ya da neden kullanılmadığını) gösterir.
+> Bu dosya **Veri kaynakları** — Katip'in LLM gerektirmeyen dil özellikleri (sözlük, eş/zıt anlam, deyim, atasözü, kök bulma, çekim, yazım) için incelenen Türkçe dil kaynaklarının açık tasnifidir. Hangi kaynağın ne içerdiğini, hangi lisansla yayımlandığını ve Katip'te nasıl kullanıldığını (ya da neden kullanılmadığını) gösterir.
 >
 > Tarama tarihi: **1 Aralık 2026**. Lisanslar, kaynağın kendi LICENSE dosyası, veri kartı veya site koşullarından okunmuştur; okunamayanlar "doğrulanmadı" olarak işaretlidir. Bu belge hukuki görüş değildir.
 
-Katip **AGPL-3.0** ile yayımlanır. Gömülen her veri kaydı kaynağıyla etiketlenir; her kaynak kendi lisansını korur. Derlenmiş veritabanının kaynak dökümü ve atıf metinleri [`veri/README.md`](veri/README.md) ve `veri/KAYNAKLAR.json` içindedir.
+Katip **AGPL-3.0** ile yayımlanır. Gömülen her veri kaydı kaynağıyla etiketlenir; her kaynak kendi lisansını korur. Derlenmiş veritabanının kaynak dökümü ve atıf metinleri [`veri/README.md`](https://github.com/bahadirdogru/katip/blob/main/veri/README.md) ve `veri/KAYNAKLAR.json` içindedir.
 
 ## Karar anahtarı
 

@@ -51,5 +51,5 @@
 			{/if}
 		{/if}
 	</div>
-	<div>Katip Yazım Motoru v0.0.1</div>
+	<div>Katip v0.1.0</div>
 </footer>

@@ -1,0 +1,12 @@
+- title: Başlarken
+  items:
+    - { title: Kurulum ve indirme, url: /baslarken.html }
+    - { title: Kullanım, url: /kullanim.html }
+- title: Veri
+  items:
+    - { title: Veri kaynakları, url: /kaynaklar.html }
+    - { title: Lisans, url: /lisans.html }
+- title: Geliştirici
+  items:
+    - { title: Mimari, url: /mimari.html }
+    - { title: Tasarım rehberi, url: /tasarim.html }

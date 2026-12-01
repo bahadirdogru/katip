@@ -1,25 +1,106 @@
 # Katip
 
-> Bu dosya **README.md** — kurulum, derleme ve geliştirici giriş noktası. Teknik mimari: `ARCHITECTURE.md`. AI asistanlar için özet: `LLM.md`. Arayüz kuralları: `DESIGN.md`. Dil kaynaklarının tasnifi: `KAYNAKLAR.md`.
+**Siz tuşlarsınız, Katip yazar.**
+
+> Bu dosya **README.md** — kurulum, derleme ve geliştirici giriş noktası. Site: <https://katip.bahadirdogru.com>. Teknik mimari: `docs/mimari.md`. AI asistanlar için özet: `LLM.md`. Arayüz kuralları: `docs/tasarim.md`. Dil kaynaklarının tasnifi: `docs/kaynaklar.md`.
 
 Çevrimdışı çalışan Türkçe masaüstü metin düzenleyici. İki katmanlı dil desteği sunar:
 
-- **LLM'siz dil araçları** (her zaman hazır): sözlük, eş/zıt anlamlılar, deyimler, atasözleri, kök ve ek çözümleme, çekim tabloları, yazım kılavuzu, yazım denetimi, tekrarlanan kök analizi.
-- **Yerel AI düzeltme** (isteğe bağlı): cihazda çalışan `llama-server` + GGUF modelle paragraf iyileştirme, kelime bazlı fark gösterimi ve onay/red akışı.
+- **1. nesil, LLM'siz dil araçları** (sözlükler ve NLP; her zaman hazır): sözlük, eş/zıt anlamlılar, deyimler, atasözleri, kök ve ek çözümleme, çekim tabloları, yazım kılavuzu, yazım denetimi, tekrarlanan kök analizi.
+- **2. nesil, yerel AI düzeltme** (LLM desteği; isteğe bağlı): cihazda çalışan `llama-server` + GGUF modelle paragraf iyileştirme, kelime bazlı fark gösterimi ve onay/red akışı.
 
 Veriler cihazdan çıkmaz. Windows, macOS ve Linux hedeflenir; şu an yalnızca Windows'ta derlenip çalıştırılmıştır.
 
 ## Özellikler
 
-- **Dil paneli (F7)**: imlecin üzerindeki kelime için tanımlar, eş/zıt anlamlılar (tek tıkla metinde değiştirme), kök ve ekler, çekim tabloları, kelimeyi içeren deyim ve atasözleri, yazım kılavuzu notu
-- **Deyim ve atasözü araması**: tam metin arama, Türkçe karakter yazmadan da bulur
-- **Metin araçları**: tekrarlanan kökler, ASCII → Türkçe karakter düzeltme
-- **Yazım denetimi**: hunspell (WASM), sağ tık önerileri, sık yapılan yanlışlar listesi
-- **AI metin iyileştirme**: paragraf ve seçim bazlı, 4 mod (Düzelt / Kısalt / Akıcılaştır / Resmileştir), akış önizlemesi, iptal
-- **Toplu tarama** ve **düzeltme paneli**: değişiklik bloğu bazında onay/red
-- **Hikâye özeti**, tutarlılık taraması, `.tarz` yayınevi kural profilleri
-- **`.kitap` paketleri**: metin, yorumlar, özet ve geçmişi tek dosyada aç/kaydet
-- **Yorumlar**, gece/gündüz modu, kurulum sihirbazı, model kataloğu
+Aşağıdaki görüntüler 0.1.0 sürümünden, Windows'ta alınmıştır.
+
+### 1. Dil paneli: sözlük, eş ve zıt anlamlılar
+
+`F7` ile ya da sağ üstteki **Dil** sekmesiyle açılır. İmlecin üzerinde durduğu kelimeyi kendiliğinden izler; arama kutusu yazarken öneri verir.
+
+- Tanımlar sözcük türüne göre gruplanır; örnek cümleler ve varsa yazarı gösterilir.
+- Eş ve zıt anlamlılar tıklanabilir: tıklayınca o kelimeye bakılır, üzerindeki **değiştir** simgesi metindeki kelimeyi tek adımda (geri alınabilir biçimde) değiştirir.
+- Her tanımın hangi kaynaktan geldiği yanındaki bilgi simgesinde görünür.
+
+![Dil paneli: "emek" maddesi](docs/ekran/02-dil-kelime.png)
+
+### 2. Kök ve ekler
+
+Çekimli bir kelime sorulduğunda sözlük köke yönlendirir («gözlerimizden» → **göz**) ve kelime eklerine ayrılır. Her ekin Türkçe adı (çoğul, 1. çoğul iyelik, ayrılma hâli…) ve kelimenin heceleri gösterilir. Birden çok çözümü olan kelimelerde hepsi listelenir.
+
+Aynı ekranda kelimeyi içeren deyimler ve atasözleri, yazım kılavuzu notu, sıklık sırası ve birleşik sözler de yer alır.
+
+![Kök ve ekler: "gözlerimizden"](docs/ekran/03-dil-kok-ekler.png)
+
+### 3. Çekim tabloları
+
+Adlar için hâl ve iyelik ekleri; fiiller için şimdiki, geniş, görülen geçmiş, duyulan geçmiş ve gelecek zaman ile dilek-şart, gereklilik, istek, emir ve yeterlik kipleri — olumlu ve olumsuz, altı kişi için. Bir biçime tıklamak onu panoya kopyalar. Hem ad hem fiil olabilen kelimelerde (ör. *yüz*) tür seçilir.
+
+![Çekim tablosu: "gitmek"](docs/ekran/04-dil-cekim.png)
+
+### 4. Deyim ve atasözü araması
+
+15 binden fazla deyim ve 4 binden fazla atasözünde tam metin arama. Türkçe karakter yazmadan da bulur (`goz` → *göz*). Sonuçlar deyim/atasözü olarak süzülebilir, anlam ve örnekleriyle açılır, tek tıkla metne eklenir. **Rastgele atasözü** düğmesi de buradadır.
+
+![Deyim ve atasözü araması](docs/ekran/05-deyimler.png)
+
+### 5. Metin araçları: tekrarlanan kökler ve ASCII → Türkçe
+
+- **Tekrarlanan kökler:** belgedeki kelimeler köklerine indirgenip sayılır; *ev, evden, evin, evi* tek kök olarak görünür. Bir köke tıklayınca metindeki sıradaki geçişi seçilir. Etkisiz kelimeler (ve, bir, bu…) gizlenebilir.
+- **ASCII → Türkçe:** Türkçe karakter olmadan yazılmış seçimi düzeltir (*cok guzel* → *çok güzel*); uygulamadan önce önizleme gösterir.
+
+![Tekrarlanan kökler](docs/ekran/06-metin.png)
+
+### 6. Yazım denetimi
+
+Yazım hataları dalgalı çizgiyle işaretlenir. Sağ tık menüsünde öneriler çıkar; sık yapılan yanlışlar (*herkez* → *herkes*) listenin başında ve etiketli gelir. Aynı menüden kelime sözlükte aranabilir ya da kişisel sözlüğe eklenebilir.
+
+![Yazım önerileri ve tekrarlanan kökler](docs/ekran/08-yazim.png)
+
+### 7. Yerel AI ile metin iyileştirme
+
+Cihazda çalışan bir dil modeli paragrafı ya da seçimi düzeltir; öneri, kelime bazlı farkla hem metnin içinde hem sağdaki **Düzeltmeler** panelinde gösterilir.
+
+- Dört mod: **Düzelt**, **Kısalt**, **Akıcılaştır**, **Resmileştir**.
+- Önerinin tümü ya da her değişiklik ayrı ayrı onaylanabilir/reddedilebilir.
+- **Tümünü Tara** belgedeki bütün paragrafları sırayla denetler; duraklatılıp sürdürülebilir.
+- Yanıt gelirken canlı önizleme ve **İptal** düğmesi görünür.
+- Kısayollar: `Ctrl+Shift+I` iyileştir, `Ctrl+Enter` onayla, `Esc` reddet.
+
+![Düzeltme önerisi ve fark gösterimi](docs/ekran/01-duzeltme.png)
+
+> Bu görüntüdeki öneri, arayüzü göstermek için elle eklenmiş bir örnektir; görüntü alınırken model kurulu değildi ("AI Kapalı"). Bu sürümde AI akışı gerçek bir modelle uçtan uca denenmemiştir.
+
+### 8. Model ve sunucu yönetimi
+
+**Ayarlar** penceresinde model kataloğu (donanıma göre "sığar" rozetiyle), HuggingFace'ten GGUF içe aktarma, sunucuyu başlatma/durdurma, sunucu günlüğü, donanım özeti, yazı tipi ve gelişmiş ayarlar bulunur.
+
+![Ayarlar: model merkezi](docs/ekran/10-ayarlar.png)
+
+### 9. Kurulum sihirbazı
+
+İlk açılışta donanımı tanır, uygun modeli önerir ve AI bileşenlerini indirir. Bu adım atlanabilir: dil paneli ve yazım denetimi kurulum gerektirmez.
+
+![Kurulum sihirbazı](docs/ekran/09-kurulum.png)
+
+### 10. Kaynaklar ve atıflar
+
+Sözlükteki her kaydın kaynağı bellidir. **Kaynaklar** sekmesi her kaynağın adını, lisansını, köken notunu ve katkı sayılarını listeler.
+
+![Kaynaklar sekmesi](docs/ekran/07-kaynaklar.png)
+
+### 11. Koyu tema
+
+Bütün arayüz açık ve koyu temada çalışır; tercih hatırlanır.
+
+![Koyu tema](docs/ekran/11-koyu-tema.png)
+
+### Diğer
+
+- **`.kitap` paketleri:** metin, yorumlar, hikâye özeti ve geçmişi tek dosyada aç/kaydet (`Ctrl+O`, `Ctrl+S`); kaydedilmemiş değişiklikle çıkarken onay.
+- **Yorumlar:** metne bağlı, çıktıya yansımayan notlar (`Ctrl+Alt+C`).
+- **Hikâye özeti, tutarlılık taraması ve `.tarz` profilleri:** yayınevi yazım kurallarına göre denetim.
 
 ## Gereksinimler
 
@@ -97,7 +178,7 @@ cargo run --release -- derle --haric <kaynak-kodu>   # bir kaynağı dışarıda
 cargo run --release -- sorgula ara emek
 ```
 
-Kendi listelerinizi `veri/yerel/*.tsv` dosyalarına ekleyebilirsiniz (biçimler: `veri/README.md`). Kaynakların tasnifi, lisansları ve köken notları: **`KAYNAKLAR.md`**.
+Kendi listelerinizi `veri/yerel/*.tsv` dosyalarına ekleyebilirsiniz (biçimler: `veri/README.md`). Kaynakların tasnifi, lisansları ve köken notları: **`docs/kaynaklar.md`**.
 
 ## Veri depolama
 
@@ -117,4 +198,4 @@ Ayarlar, modeller ve `llama-server` kullanıcı yapılandırma dizininde tutulur
 
 ## Lisans
 
-Kod **AGPL-3.0** ile lisanslanmıştır (`LICENSE`). Gömülü veriler kendi kaynak lisanslarını korur; ayrıntılar `KAYNAKLAR.md`, `veri/README.md` ve `src-tauri/THIRD_PARTY_NOTICES.md` içindedir.
+Kod **AGPL-3.0** ile lisanslanmıştır (`LICENSE`). Gömülü veriler kendi kaynak lisanslarını korur; ayrıntılar `docs/kaynaklar.md`, `veri/README.md` ve `src-tauri/THIRD_PARTY_NOTICES.md` içindedir.

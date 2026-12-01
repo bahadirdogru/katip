@@ -1,6 +1,6 @@
 # Katip — LLM Bağlam Özeti
 
-> Bu dosya **LLM.md** — AI asistanlar ve otomatik kod araçları için kısa proje özeti. Kurulum: `README.md`. Mimari: `ARCHITECTURE.md`. Arayüz: `DESIGN.md`. Veri kaynakları: `KAYNAKLAR.md`.
+> Bu dosya **LLM.md** — AI asistanlar ve otomatik kod araçları için kısa proje özeti. Kurulum: `README.md`. Mimari: `docs/mimari.md`. Arayüz: `docs/tasarim.md`. Veri kaynakları: `docs/kaynaklar.md`. Site: <https://katip.bahadirdogru.com>.
 
 ## Kimlik
 
@@ -39,7 +39,7 @@ Yeni komut eklerken: Rust'ta `#[tauri::command]` + `katip_commands![]` listesi, 
 
 - Svelte 5 runes; `$state` içeren store'lar `.svelte.ts`. `any` yok.
 - Komutlar `Result<T, String>` döner; hata metinleri kullanıcıya gösterilen Türkçe cümlelerdir.
-- Sözlük kayıtları kaynak bit maskesiyle etiketlidir; yeni veri kaynağı eklerken lisansı `KAYNAKLAR.md` ve `crates/katip-sozluk/src/sema.rs` kaynak tablosuna işle.
+- Sözlük kayıtları kaynak bit maskesiyle etiketlidir; yeni veri kaynağı eklerken lisansı `docs/kaynaklar.md` ve `crates/katip-sozluk/src/sema.rs` kaynak tablosuna işle.
 - Veri dizini Go sürümüyle aynıdır (`<config>/Katip/`): eski kurulumların ayar ve modelleri çalışmaya devam eder.
 
 ## Bilinen sınırlamalar

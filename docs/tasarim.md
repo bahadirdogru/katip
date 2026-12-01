@@ -1,6 +1,10 @@
+---
+title: "Tasarım rehberi"
+description: "Katip arayüzünün felsefesi, tema belirteçleri, bileşen kalıpları, etkileşim ve klavye kısayolları."
+---
 # Katip — Tasarım ve Stil Rehberi
 
-> Bu dosya **DESIGN.md** — arayüz felsefesi, tema belirteçleri, bileşen kullanımı ve etkileşim kalıpları. Teknik mimari: `ARCHITECTURE.md`. Kurulum: `README.md`. AI özeti: `LLM.md`.
+> Bu dosya **Tasarım rehberi** — arayüz felsefesi, tema belirteçleri, bileşen kullanımı ve etkileşim kalıpları. Teknik mimari: [Mimari](mimari.md). Kurulum: [README](https://github.com/bahadirdogru/katip/blob/main/README.md). AI özeti: [LLM.md](https://github.com/bahadirdogru/katip/blob/main/LLM.md).
 
 ## 1. Tasarım felsefesi
 

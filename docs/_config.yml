@@ -1,0 +1,34 @@
+# katip.bahadirdogru.com: GitHub Pages ("Deploy from a branch", klasör /docs).
+title: Katip
+short_title: Katip
+description: Çevrimdışı çalışan Türkçe masaüstü metin düzenleyici. Sözlükler ve NLP ile LLM olmadan çalışır; ikinci nesil yerel LLM desteği ekler.
+url: https://katip.bahadirdogru.com
+baseurl: ""
+lang: tr
+key: katip
+hue: 90
+repo: https://github.com/bahadirdogru/katip
+license_name: AGPL-3.0
+license_url: https://github.com/bahadirdogru/katip/blob/main/LICENSE
+footer_note: Gömülü dil verileri kendi kaynaklarının lisansını korur; ayrıntı "Veri kaynakları" sayfasındadır.
+docs_source: https://github.com/bahadirdogru/katip/edit/main/docs/
+favicon: /assets/images/favicon.svg
+extra_css:
+  - /assets/css/site.css
+
+# Sürüm bilgisi: ilk sürüm GitHub'da yayımlanınca released: true yapılır, version güncellenir.
+version: "0.1.0"
+released: false
+
+nav:
+  - { title: Başlarken, url: /baslarken.html }
+  - { title: Kullanım, url: /kullanim.html }
+  - { title: Veri kaynakları, url: /kaynaklar.html }
+  - { title: Mimari, url: /mimari.html }
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: docs }
+
+# GitHub Pages varsayılan eklentileri: .md dosyaları front matter'sız da sayfa olur.
+titles_from_headings: { enabled: true, strip_title: false, collections: false }

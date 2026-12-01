@@ -1,6 +1,10 @@
+---
+title: "Mimari"
+description: "Katip'in teknik mimarisi, teknoloji kararları, veri akışları ve bilinen sınırlamaları."
+---
 # Katip — Teknik Mimari
 
-> Bu dosya **ARCHITECTURE.md** — sistemin teknik mimarisi, teknoloji kararları ve veri akışları. Kurulum: `README.md`. AI asistan özeti: `LLM.md`. Arayüz: `DESIGN.md`. Veri kaynakları: `KAYNAKLAR.md`.
+> Bu dosya **Mimari** — sistemin teknik mimarisi, teknoloji kararları ve veri akışları. Kurulum: [README](https://github.com/bahadirdogru/katip/blob/main/README.md). AI asistan özeti: [LLM.md](https://github.com/bahadirdogru/katip/blob/main/LLM.md). Arayüz: [Tasarım rehberi](tasarim.md). Veri kaynakları: [Veri kaynakları](kaynaklar.md).
 
 ## 1. Vizyon
 
@@ -112,7 +116,7 @@ ZIP içinde meta veri (başlık, yazar, özet, yazı tipi), içerik (HTML), yoru
 - macOS ve Linux yolları derlenmiş, çalıştırılmamıştır; paketlenmiş kurulum dosyası üretilmemiştir.
 - AI onayında zengin biçimlendirme düz metne döner; `.kitap` geçmişi yapısal değil, metin olarak saklanır.
 - Biçimbilim: cümle bağlamına göre belirsizlik giderme yok; birleşik adların iyelikli çekimi ve kısa çizgili/şapkalı kelimelerin üretimi hatalı olabilir.
-- Sözlük verisinde eş/zıt anlam gürültüsü ve sezgisel deyim/atasözü ayrımı vardır (`KAYNAKLAR.md`).
+- Sözlük verisinde eş/zıt anlam gürültüsü ve sezgisel deyim/atasözü ayrımı vardır ([Veri kaynakları](kaynaklar.md)).
 - Uygulama çökerse `llama-server` süreci açık kalabilir (olağan kapanışta sonlandırılır).
 
 ## 8. Kapsam dışı

@@ -1,0 +1,12 @@
+# docs/ekran/ altındaki uygulama görüntüleri (1280x800).
+- { file: 01-duzeltme.png, title: Yapay zekâ düzeltme, text: "Kelime bazlı fark gösterimi; her öneri tek tek onaylanır ya da reddedilir. Not: öneriler arayüzü göstermek için elle eklenmiş bir örnektir, görüntü alınırken model kurulu değildi. Bu sürümde yapay zekâ akışı gerçek bir modelle uçtan uca denenmemiştir." }
+- { file: 02-dil-kelime.png, title: Dil paneli, text: "Tanımlar, örnek cümleler ve eş anlamlılar; eş anlamlıya tıklayınca metinde değişir." }
+- { file: 03-dil-kok-ekler.png, title: Kök ve ekler, text: "\"gözlerimizden\" kelimesi köke ve eklere ayrılır; heceleri, deyimleri ve atasözleri de aynı ekranda." }
+- { file: 04-dil-cekim.png, title: Çekim tablosu, text: "\"gitmek\" fiilinin kipleri, olumlu ve olumsuz, altı kişi için; bir biçime tıklamak onu panoya kopyalar." }
+- { file: 05-deyimler.png, title: Deyim ve atasözleri, text: "Türkçe karakter yazmadan da bulan tam metin arama." }
+- { file: 06-metin.png, title: Tekrarlanan kökler, text: "Belgedeki kelimeler köklerine indirgenip sayılır; ASCII → Türkçe düzeltme aynı panelde." }
+- { file: 07-kaynaklar.png, title: Kaynaklar, text: "Sözlük verisinin kaynakları ve lisansları uygulamanın içinde de görünür." }
+- { file: 08-yazim.png, title: Yazım denetimi, text: "Sağ tık önerileri; sık yapılan yanlışlar (herkez → herkes) listenin başında etiketli gelir." }
+- { file: 09-kurulum.png, title: Kurulum sihirbazı, text: "Yapay zekâ için isteğe bağlı model ve sunucu kurulumu." }
+- { file: 10-ayarlar.png, title: Ayarlar, text: "Donanıma göre \"sığar\" rozetli model kataloğu ve HuggingFace GGUF içe aktarma." }
+- { file: 11-koyu-tema.png, title: Koyu tema, text: "Gece çalışması için koyu görünüm." }
