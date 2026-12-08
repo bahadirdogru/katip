@@ -53,8 +53,8 @@ Genel ilkeler:
 | KeNet (yukarıda) | Eş anlam kümeleri; zıt anlam, üst/alt kavram ilişkileri | 23 bin+ eş anlam, ~1.900 zıt anlam ilişkisi | CC BY-SA 4.0 | **GÖMÜLÜ** |
 | Vikisözlük (yukarıda) | Madde içi eş/zıt anlam listeleri | — | CC BY-SA 4.0 | **GÖMÜLÜ** |
 | [agmmnn/turkish-thesaurus-synonyms-antonyms](https://huggingface.co/datasets/agmmnn/turkish-thesaurus-synonyms-antonyms) | Kelime → eş anlamlılar; 1.302 kelimede zıt anlam | 33.587 kelime, 3,1 MB | CC BY-SA 4.0; verinin kökeni belirtilmemiş | **GÖMÜLÜ** (ek kaynak, düşük öncelik, kaynak etiketiyle) |
-| [maidis/mythes-tr](https://github.com/maidis/mythes-tr) | LibreOffice/MyThes eş anlam sözlüğü; ham ilişki dosyaları | 50.950 girdi, 2,2 MB | LGPL-2.1; ilişkiler kısmen TDK sözlüğünden otomatik çıkarılmış, hatalı olduğu belirtiliyor | **ADAY** (yalnızca Vikisözlük kökenli `viki_rels.txt` kısmı düşünülebilir) |
-| [ConceptNet](https://conceptnet.io/) | Çok dilli anlam ağı | çok büyük | CC BY-SA 4.0 (doğrulanmadı) | **ADAY** |
+| [maidis/mythes-tr](https://github.com/maidis/mythes-tr) | LibreOffice/MyThes eş anlam sözlüğü; ham ilişki dosyaları | 50.950 girdi, 2,2 MB | LGPL-2.1; ilişkiler kısmen TDK sözlüğünden otomatik çıkarılmış, hatalı olduğu belirtiliyor | **GÖMÜLÜ** (yalnızca süzülüp elle gözden geçirilen 1.583 çift; düşük öncelik, kaynak etiketiyle) |
+| [ConceptNet 5.7](https://conceptnet.io/) | Çok dilli anlam ağı; Türkçe eş/zıt anlam kenarları | 475 MB (bütün diller) | CC BY-SA 4.0 | **GÖMÜLÜ** (yalnızca süzülüp elle gözden geçirilen 233 çift; düşük öncelik, kaynak etiketiyle) |
 | SentiTurkNet, NRC sözlükleri | Duygu puanları | — | Lisans yok / ticari olmayan | **ALINMADI** |
 
 ## 3. Deyimler ve atasözleri
@@ -211,28 +211,28 @@ Proje sahibinin elindeki derleme klasöründen alınan dosyalar. **Bu dosyaları
 
 Klasörden **alınmayanlar:** `Sözlük_Kelime_Listesi.txt` (1,14 milyon çekimli biçim; çekimleri biçimbilim motoru üretiyor), `tercihrobotu.sql` (konu dışı), `il_ilce_*` dosyaları (`yer_isimleri.txt` yeterli), birebir kopyalar ve harf harf bölünmüş `a.txt`…`z.txt` dilimleri.
 
-Projenin kendi elle hazırlanan listeleri için ayrı, belgelenmiş TSV biçimleri vardır (`veri/yerel/*.tsv`: sözlük, eş/zıt anlam, deyim, atasözü, yanlış-doğru). Bunlar `katip` kaynağı altında, AGPL-3.0 ile ve en yüksek öncelikle birleştirilir.
+Projenin kendi elle hazırlanan listeleri için ayrı, belgelenmiş TSV biçimleri vardır (`veri/yerel/*.tsv`: sözlük, eş/zıt anlam, deyim, atasözü, yanlış-doğru). Bunlar `katip` kaynağı altında, AGPL-3.0 ile ve en yüksek öncelikle birleştirilir. Üçüncü taraf kaynaklardan süzülen çiftler aynı biçimde ama ayrı klasörlerdedir (`veri/yerel/mythes-tr/`, `veri/yerel/conceptnet/`); kendi kaynakları ve lisanslarıyla etiketlenir.
 
 ---
 
 ## Derlenmiş veritabanı (`veri/sozluk.db`)
 
-25 etiketli kaynaktan derlenir; yeniden derleme birebir aynı dosyayı üretir.
+27 etiketli kaynaktan derlenir; yeniden derleme birebir aynı dosyayı üretir.
 
 | Ölçü | Sayı |
 |------|------|
-| Madde başı | 131.124 |
-| Tanım | 232.165 (182.647 ayrı metin) |
-| Eş anlam çifti | 99.750 |
-| Zıt anlam çifti | 7.070 |
-| Deyim | 15.739 |
-| Atasözü | 4.348 |
+| Madde başı | 131.197 |
+| Tanım | 232.277 (182.759 ayrı metin) |
+| Eş anlam çifti | 101.357 |
+| Zıt anlam çifti | 7.236 |
+| Deyim | 15.750 |
+| Atasözü | 4.349 |
 | Yazım listesi kelimesi | 82.009 |
 | Özel ad | 36.056 (23.228'i yer adı) |
-| Yanlış → doğru çifti | 42.401 |
-| Boyut | 49,2 MB |
+| Yanlış → doğru çifti | 42.440 |
+| Boyut | 49,3 MB |
 
-Birleştirmede 178.496 birebir ve 19.285 yakın yinelenen tanım, 60.475 yinelenen ilişki çifti ve 32.959 yinelenen deyim/atasözü kaydı tekilleştirilmiştir. Bilinen nitelik sorunları: KeNet ve agmmnn ilişkilerinde gürültü (alakasız eş/zıt anlamlılar), sözlük dökümlerinde deyim/atasözü ayrımının sezgisel yapılması, yazımı az farklı deyim çeşitlemelerinin ayrı kayıt kalması.
+Birleştirmede 178.496 birebir ve 19.285 yakın yinelenen tanım, 60.518 yinelenen ilişki çifti ve 32.987 yinelenen deyim/atasözü kaydı tekilleştirilmiştir. Bilinen nitelik sorunları: KeNet ve agmmnn ilişkilerinde gürültü (alakasız eş/zıt anlamlılar), sözlük dökümlerinde deyim/atasözü ayrımının sezgisel yapılması, yazımı az farklı deyim çeşitlemelerinin ayrı kayıt kalması.
 
 ---
 
@@ -241,7 +241,7 @@ Birleştirmede 178.496 birebir ve 19.285 yakın yinelenen tanım, 60.475 yinelen
 | Katip özelliği (LLM'siz) | Kaynaklar |
 |--------------------------|-----------|
 | Sözlük (tanım, örnek) | Katip listeleri → yerel derleme (`word_data_all.csv`, `sozluk.xml`) → KeNet → Vikisözlük → `turkce_sozluk.sql` |
-| Eş anlamlılar / zıt anlamlılar | Katip listeleri → KeNet → Vikisözlük → agmmnn → `bulmaca.sql` |
+| Eş anlamlılar / zıt anlamlılar | Katip listeleri → KeNet → Vikisözlük → agmmnn → `bulmaca.sql` → mythes-tr → ConceptNet |
 | Deyimler, atasözleri | Katip listeleri → yerel derleme → Vikisözlük → `deyimler.sql` → Kreb1907 → atasözü metin listeleri |
 | Yazım kılavuzu, özel adlar | Yerel derleme (yazım listeleri, ad ve yer adı listeleri) |
 | Kök bulma, ek çözümleme, çekim tabloları, heceleme | `akana-core` (Zemberek kök sözlüğü üzerine Rust çözümleyici/üretici) |
@@ -253,9 +253,10 @@ Birleştirme sırasında öncelik soldan sağadır: aynı tanım veya ilişki bi
 
 ## Atıf ve lisans yükümlülükleri (özet)
 
-- **CC BY-SA 4.0** (KeNet, Vikisözlük, agmmnn, FrequencyWords): kaynak gösterilir; bu kayıtlardan türetilen veri aynı lisansla paylaşılır.
+- **CC BY-SA 4.0** (KeNet, Vikisözlük, agmmnn, FrequencyWords, ConceptNet): kaynak gösterilir; bu kayıtlardan türetilen veri aynı lisansla paylaşılır.
 - **CC BY 4.0** (Kreb1907): kaynak gösterilir.
 - **MIT / Apache-2.0** (DerlemTR, trstop, Zemberek, Google): telif ve lisans bildirimi korunur.
+- **LGPL-2.1** (mythes-tr): lisans metni ve kaynak belirtilir; değişiklikler `veri/yerel/mythes-tr/` altında açıktır.
 - **GPL-3.0** (Starlang): AGPL-3.0 proje içinde kullanılabilir; lisans metni ve kaynak belirtilir.
 - **MPL-2.0** (hunspell-tr): sözlük dosyaları MPL ile, değişiklikleriyle birlikte erişilebilir tutulur.
 - **AGPL-3.0** (Katip'in kendi listeleri ve kodu).

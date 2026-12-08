@@ -57,7 +57,7 @@ KAYNAK KODLARI (öncelik sırasıyla)
   katip word-data-csv sozluk-xml kenet vikisozluk deyimler-sql atasozu-deyim es-anlam bulmaca-sql
   turkce-sozluk-sql atasozleri-txt atasozleri-json derlemtr frequency-words trstop starlang-yanlis
   imla-kilavuzu kelimelistesi kelime-listesi erkek-isimler kadin-isimler tum-isimler isimler-sozlugu
-  yer-isimleri
+  yer-isimleri yoresel-kelimeler mythes-tr conceptnet
 ";
 
 fn main() -> ExitCode {
@@ -130,10 +130,10 @@ fn derle(arg: &[String]) -> Result<(), String> {
             continue;
         }
         let t = Instant::now();
-        let rapor = if k == Kaynak::Katip {
-            let (rapor, sha256) = yerel::yukle(&veri.join("yerel"), &mut b)?;
+        let rapor = if let Some(klasor) = yerel::klasor(k) {
+            let (rapor, sha256) = yerel::yukle(k, &veri.join("yerel").join(klasor), &mut b)?;
             b.kaynak_dosyasi(k, None, &sha256);
-            dosyalar.push((k, json!({ "dosya": "yerel/*.tsv", "sha256": sha256, "indirilmeTarihi": null, "boyutBayt": null })));
+            dosyalar.push((k, json!({ "dosya": if klasor.is_empty() { "yerel/*.tsv".to_string() } else { format!("yerel/{klasor}/*.tsv") }, "sha256": sha256, "indirilmeTarihi": null, "boyutBayt": null })));
             rapor
         } else if indir::dosya_adi(k).is_none() {
             // Proje sahibinin verdiği ham dosya: indirilmez, depodan okunur.

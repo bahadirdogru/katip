@@ -15,7 +15,7 @@
   - FrequencyWords tam liste: +22,5 bin sözcüğe sıklık sırası
   - UD ağaç bankaları: +43 bin çekimli biçim → kök
   - TurkishWordNet alan sözlükleri: 40 bin tanım, 3,5 bin yeni terim
-  - mythes-tr ve ConceptNet: eş/zıt anlam; ikisi de gürültülü. Süzülüp elle gözden geçirildi; 1.797 eş ve 176 zıt çift eklendi (bölüm 7.2).
+  - mythes-tr ve ConceptNet: eş/zıt anlam; ikisi de gürültülü. Süzülüp elle gözden geçirildi; 1.607 eş ve 166 zıt çift eklendi (bölüm 7.2 ve 7.3).
 - **TDK kökenli Hugging Face setlerinin hiçbiri kullanılamaz.** TDK'nın kopyası, kopyanın kopyası ya da yapay zekâ üretimi oldukları için silindiler. Yalnızca erogluegemen kaldı; bu set `yerel/ham/word_data_all.csv` ile aynı.
 - **Tatoeba silindi.** Örnek cümle verimi çok düşük çıktı.
 - **Kök sözlüklerinden tür listeleri üretildi:** `veri/islenmis/tur/`.
@@ -219,7 +219,7 @@ En az iki kök sözlüğünde geçen ama sozluk.db'de bulunmayan 215 aday (144 a
 | Zaten yanlış yazım listesinde | 15 | buzdolap, hapisane, çukulata | atıldı |
 | Şapkalı biçim (şapkasızı sözlükte var) | 10 | medenî, nihaî | atıldı |
 | Yazım varyantı | 10 | döküman, traş, simulasyon | atıldı |
-| Geriye kalan | 101 | | 54'ü tanım yazılarak `yerel/sozluk.tsv`'ye eklendi (botoks, endorfin, gigabayt, modellemek…). 47'si atıldı: TDK'da ayrı yazılanlar (gök bilimi, iş birliği), kesik bileşikler (gökkuşak, insanoğul), öz-/ön- önekli belirsizler, yabancı yazımlar (piranha, twit) ve emin olunamayanlar. |
+| Geriye kalan | 101 | | 53'ü tanım yazılarak `yerel/sozluk.tsv`'ye eklendi (botoks, endorfin, gigabayt, modellemek…). 48'i atıldı (`pazu` sonradan çıkarıldı; aynı anlam `pazı` maddesinde var): TDK'da ayrı yazılanlar (gök bilimi, iş birliği), kesik bileşikler (gökkuşak, insanoğul), öz-/ön- önekli belirsizler, yabancı yazımlar (piranha, twit) ve emin olunamayanlar. |
 
 Eklenen tanımlar Katip'e aittir (AGPL-3.0). sozluk.db yeniden derlendi; tanımlar ve yanlış→doğru çiftleri veritabanında.
 
@@ -261,20 +261,32 @@ mythes-tr (`th_tr_TR_v2.dat`, `relations.txt` ve `viki_rels.txt`) ile ConceptNet
 | Zıt: yalnız mythes | 123 | 42 |
 | **Toplam** | **5.236** | **1.809 eş, 176 zıt** |
 
-Derleyici, ilişki sözcüklerinde en çok 3 sözcük ve 40 karakter kabul ediyor. Bu yüzden 12 deyim çifti (ah u zar etmek~ağlamak, eli ermez gücü yetmez~çaresiz…) çıkarıldı; dosyalara **1.797 eş, 176 zıt** çift girdi. Derlemeden sonra sozluk.db'deki eş anlam ilişkileri 99.750'den 101.547'ye, zıt anlam ilişkileri 7.070'ten 7.246'ya çıktı.
-
-Kabul edilenler `yerel/es_anlam.tsv` ve `yerel/zit_anlam.tsv` dosyalarının sonuna eklendi. Eklendikleri yeri bir yorum başlığı gösteriyor.
-
-Elle onaylanmalarına rağmen veri mythes-tr (LGPL-2.1) ve ConceptNet (CC BY-SA 4.0) kökenlidir. Yerel dosyalar derlemede "Katip" (AGPL-3.0) kaynağı olarak etiketleniyor. Bu yüzden atıf, `kaynak` tablosunda ayrı kaynak olarak ya da bir lisans notuyla korunmalı (bkz. bölüm 9).
+Derleyici, ilişki sözcüklerinde en çok 3 sözcük ve 40 karakter kabul ediyor. Bu yüzden 12 deyim çifti (ah u zar etmek~ağlamak, eli ermez gücü yetmez~çaresiz…) çıkarıldı; dosyalara **1.797 eş, 176 zıt** çift girdi. Bu ilk derlemeden sonra sozluk.db'deki eş anlam ilişkileri 99.750'den 101.547'ye, zıt anlam ilişkileri 7.070'ten 7.246'ya çıktı.
 
 Sonuç: mythes'in tek başına verdiği eş anlamlıların yaklaşık üçte ikisi kullanılamaz. Tanım onaylı grupta bile adayların yalnızca %34'ü kabul edildi. ConceptNet'in zıt anlamları daha temiz (%76 kabul); hataları çoğunlukla Vikisözlük ayrıştırma kalıntıları (uyu~uyuma, kıl~kılma).
+
+### 7.3 Kaynak ayrımı ve ikinci eleme (2026-12-08)
+
+7.2'de kabul edilen 1.973 çift ilk hâlinde "Katip" (AGPL-3.0) kaynağıyla etiketlenmişti. Bu hem lisansı yanlış gösteriyor hem de çiftlere en yüksek önceliği veriyordu.
+
+- **Kaynak ayrımı.** Her çift mythes-tr deposunda (`491563f`) ve ConceptNet 5.7 dökümünde yeniden arandı; kaynağı bulunamayan çift kalmadı. Çiftler artık `yerel/mythes-tr/` ve `yerel/conceptnet/` altında, en düşük öncelikli iki ayrı kaynaktır. İki kaynakta da geçenler iki etiketi de taşır.
+- **Yazım ikizleri: 157 çift çıkarıldı.** Sözcüğün yalnızca şapka, boşluk, kesme ya da ı/i farkıyla ayrılan biçimi zaten eş anlamlıysa (bilâkis~bilakis, başgöz olmak~baş göz olmak) ya da sözcük yanlış yazım listesindeyse (dükkan) yeni çift alınmadı.
+- **Elle eleme: 43 çift çıkarıldı.** Bozuk yazılmış sözcükler (tercih elmek, tebesüm etmek) ve yanlış ya da yanıltıcı çiftler (nesne~özne, aile~avrat, borç etmek~borçlandırmak).
+
+| Kaynak | Eş | Zıt |
+|---|---:|---:|
+| mythes-tr | 1.545 | 38 |
+| ConceptNet | 103 | 130 |
+| **Tekil toplam** | **1.607** | **166** |
+
+Son durumda eş anlam ilişkileri 99.750'den 101.357'ye, zıt anlam ilişkileri 7.070'ten 7.236'ya çıktı.
 
 ## 8. Öneriler (öncelik sırasıyla)
 
 1. **FrequencyWords tam listesini kullan.** `tools/sozluk-derle`'de 50k yerine `tr_full` listesini oku; sıklık için bir alt eşik koy (örneğin ≥ 5).
 2. **UD ağaç bankalarını yeni kaynak olarak ekle.** Hedef `cekim` tablosu; fiil gövdelerine -mak/-mek eklenmeli; noktalama, özel ad ve sayı satırları dışarıda bırakılmalı.
 3. **TurkishWordNet alan sözlüklerini ekle.** Çekimli madde başları süzülmeli ve kenet ile aynı lisans notu taşımalı.
-4. ~~**Eş/zıt anlam ilişkilerini çift onayla al.**~~ Yapıldı: 1.797 eş ve 176 zıt çift eklendi (bölüm 7.2).
+4. ~~**Eş/zıt anlam ilişkilerini çift onayla al.**~~ Yapıldı: 1.607 eş ve 166 zıt çift eklendi (bölüm 7.2 ve 7.3).
 5. **Tür listelerini kullan.** En az iki kaynağın onayladığı ve sözlükte olmayan sözcükleri yazım listesine ekle; tür çelişkilerini rapor olarak çıkar.
 6. **İfade sıklığını hesapla.** Deyim ve çok sözcüklü maddeler için OzenliDerlem, AkademikDerlem ve Leipzig'den sayım yapılabilir; bu ayrı ve daha büyük bir iş.
 7. **Diskte yer aç.** Ses derlemleri (35 GB), tascib (54 GB) ve FrequencyWords'ün diğer dilleri sözlüğe katkı vermiyor; silinmeleri değerlendirilebilir.
@@ -282,5 +294,5 @@ Sonuç: mythes'in tek başına verdiği eş anlamlıların yaklaşık üçte iki
 ## 9. Açık sorunlar
 
 - **`_yonetim/` betikleri eski yolları kullanıyor.** İndirme ve kalite betikleri hâlâ `.onbellek/katalog/hf-mega` gibi yollara bakıyor. Eski ve yeni yolların karşılığı `veri/kaynak/_yonetim/yol_esleme.tsv` içinde.
-- **Yerel eş/zıt anlam listelerinde üçüncü taraf verisi var.** 7.2'de eklenen çiftler mythes-tr (LGPL-2.1) ve ConceptNet (CC BY-SA 4.0) kökenli, ama derlemede "Katip" kaynağı sayılıyor. Bu çiftler ileride ayrı bir kaynak koduyla (`kaynak` tablosu) ya da atıf notuyla işlenmeli.
+- **mythes-tr'nin asıl kökeni belirsiz.** Projenin lisansı LGPL-2.1'dir, ama ilişkilerinin bir bölümü TDK sözlüğünün tanımlarından otomatik çıkarılmıştır. Gerekirse `sozluk-derle derle --haric mythes-tr` ile bütünüyle çıkarılabilir.
 - **Lisansı doğrulanmayan kaynaklar var.** turkish-nlp-suite setleri, mrfg, yakdas, Leipzig ve SentiTurkNet bunlardan; derlemeye girmeden önce veri kartları okunmalı.

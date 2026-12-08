@@ -10,6 +10,7 @@ salt okunur bir SQLite veritabanıdır. `tools/sozluk-derle` aracıyla üretilir
 | `sozluk.db` | Derlenmiş veritabanı (şema sürümü 2) |
 | `KAYNAKLAR.json` | Makinece okunur kaynak bildirimi: ad, URL/yol, lisans, atıf, indirilme tarihi, SHA-256, ham ve son kayıt sayıları |
 | `yerel/*.tsv` | Katip'in elle yazılmış listeleri (en yüksek öncelik, AGPL-3.0) |
+| `yerel/mythes-tr/`, `yerel/conceptnet/` | Üçüncü taraf kaynaklardan süzülmüş eş/zıt anlam listeleri; kendi lisanslarıyla etiketlenir, düşük öncelik |
 | `yerel/ham/` | Proje sahibinin verdiği ham dosyalar (kökeni/lisansı belgelenmemiş; aşağıya bakın) |
 | `.onbellek/` | `sozluk-derle`'nin indirdiği kaynakların önbelleği (git'e girmez; yalnızca bu araç yazar) |
 | `islenmis/` | Ham kaynaklardan betikle üretilmiş, derlemeye girmeye aday listeler (git'te) |
@@ -92,6 +93,8 @@ uygulamanın "Hakkında" ekranında gösterilmelidir.
 | 19–22 | `erkek-isimler`, `kadin-isimler`, `tum-isimler`, `isimler-sozlugu` | `yerel/ham/*_isimler.txt`, `Türkçe İsimler Sözlüğü.xlsx` | belirtilmemiş | kişi adları (cinsiyet, köken, anlam) |
 | 23 | `yer-isimleri` | `yerel/ham/yer_isimleri.txt` | belirtilmemiş | yer adları |
 | 24 | `yoresel-kelimeler` | `yerel/ham/yoresel_kelimeler_seed.ts` ([erhanmeydan/yoresel-kelimeler](https://github.com/erhanmeydan/yoresel-kelimeler)) | MIT (depo); veri kökeni incelenmeli | il etiketli yöresel kelime, deyim, atasözü |
+| 25 | `mythes-tr` | `yerel/mythes-tr/*.tsv` ([maidis/mythes-tr](https://github.com/maidis/mythes-tr)) | LGPL-2.1 | süzülmüş eş/zıt anlam |
+| 26 | `conceptnet` | `yerel/conceptnet/*.tsv` ([ConceptNet 5.7](https://conceptnet.io)) | CC BY-SA 4.0 | süzülmüş eş/zıt anlam |
 
 ¹ KeNet deposunun README'si veri dosyalarının CC BY-SA 4.0 olduğunu söyler; `kenet.xml` başlığı
 (`license="GPL-3"`) ve depodaki LICENSE dosyası GPL-3.0 der. Burada README esas alınmıştır.
