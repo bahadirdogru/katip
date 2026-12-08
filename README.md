@@ -9,7 +9,7 @@
 - **1. nesil, LLM'siz dil araçları** (sözlükler ve NLP; her zaman hazır): sözlük, eş/zıt anlamlılar, deyimler, atasözleri, kök ve ek çözümleme, çekim tabloları, yazım kılavuzu, yazım denetimi, tekrarlanan kök analizi.
 - **2. nesil, yerel AI düzeltme** (LLM desteği; isteğe bağlı): cihazda çalışan `llama-server` + GGUF modelle paragraf iyileştirme, kelime bazlı fark gösterimi ve onay/red akışı.
 
-Veriler cihazdan çıkmaz. Windows, macOS ve Linux hedeflenir; şu an yalnızca Windows'ta derlenip çalıştırılmıştır.
+Veriler cihazdan çıkmaz. Windows, macOS ve Linux için [paket sunulur](https://github.com/bahadirdogru/katip/releases/latest); şu an yalnızca Windows x64'te çalıştırılıp denenmiştir.
 
 ## Özellikler
 
@@ -102,7 +102,11 @@ Bütün arayüz açık ve koyu temada çalışır; tercih hatırlanır.
 - **Yorumlar:** metne bağlı, çıktıya yansımayan notlar (`Ctrl+Alt+C`).
 - **Hikâye özeti, tutarlılık taraması ve `.tarz` profilleri:** yayınevi yazım kurallarına göre denetim.
 
-## Gereksinimler
+## Sistem gereksinimleri
+
+**macOS:** en az **macOS 13.3 (Ventura)**; Intel ve Apple Silicon. Daha eski sürümler (macOS 10.15 Catalina, 11 Big Sur, 12 Monterey) desteklenmez: arayüz, sistemle gelen WebKit'in Safari 16.4 düzeyinde olmasını gerektirir.
+
+## Geliştirme gereksinimleri
 
 - [Rust](https://rustup.rs/) (stable)
 - [Node.js 20+](https://nodejs.org/)

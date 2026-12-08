@@ -5,19 +5,36 @@ description: Katip'i indirin ya da kaynaktan derleyin, gereksinimler ve ilk kull
 
 # Kurulum ve indirme
 
-Katip çevrimdışı çalışan bir Tauri 2 uygulamasıdır. Şu an yalnızca Windows'ta derlenip çalıştırılmıştır; macOS ve Linux yolları derlenmiş ancak çalıştırılmamıştır.
+Katip çevrimdışı çalışan bir Tauri 2 uygulamasıdır. Şu an yalnızca Windows x64'te çalıştırılıp denenmiştir; diğer paketler derlenmiş, henüz doğrulanmamıştır.
 
 {% if site.released %}
 ## İndirme
 
-[GitHub sürümler sayfasından]({{ site.repo }}/releases/latest) Windows 10/11 (x64) kurulum dosyasını indirin: `Katip_{{ site.version }}_x64-setup.exe` (önerilen) ya da `Katip_{{ site.version }}_x64_tr-TR.msi`. Son sürüm: **v{{ site.version }}**. Kurulum dosyaları imzalı değildir; Windows SmartScreen bir uyarı gösterebilir. Dosyalar temiz bir makinede henüz denenmemiştir.
+Son sürüm: **v{{ site.version }}**. Sisteminize uygun dosyayı [GitHub sürümler sayfasından]({{ site.repo }}/releases/latest) indirin:
+
+| Platform | x64 | arm64 |
+|----------|-----|-------|
+| Windows 10/11 | `Katip_{{ site.version }}_x64-setup.exe` | `Katip_{{ site.version }}_arm64-setup.exe` |
+| macOS 13.3+ | `Katip_{{ site.version }}_x64.dmg` (Intel) | `Katip_{{ site.version }}_aarch64.dmg` (Apple Silicon) |
+| Linux | `Katip_{{ site.version }}_amd64.deb`, `Katip-{{ site.version }}-1.x86_64.rpm`, `Katip_{{ site.version }}_amd64.AppImage` | `Katip_{{ site.version }}_arm64.deb`, `Katip-{{ site.version }}-1.aarch64.rpm`, `Katip_{{ site.version }}_aarch64.AppImage` |
+
+- **Windows:** kurulum dosyaları imzalı değildir; SmartScreen bir uyarı gösterebilir.
+- **macOS:** paketler Apple geliştirici sertifikasıyla imzalanmamıştır; Gatekeeper ilk açılışı engelleyebilir.
+- **Linux:** `webkit2gtk-4.1` gerekir.
+
 {% else %}
 ## İndirme
 
 Henüz yayımlanmış bir sürüm yok. Aşağıdaki gibi kaynaktan derleyebilirsiniz.
 {% endif %}
 
-## Gereksinimler
+## Sistem gereksinimleri
+
+**macOS:** en az **macOS 13.3 (Ventura)**; Intel ve Apple Silicon. Daha eski sürümler (macOS 10.15 Catalina, 11 Big Sur, 12 Monterey) desteklenmez: arayüz, sistemle gelen WebKit'in Safari 16.4 düzeyinde olmasını gerektirir.
+
+Mac'inizin sürümünü Apple menüsü › **Bu Mac Hakkında** bölümünde görebilirsiniz.
+
+## Geliştirme gereksinimleri
 
 - [Rust](https://rustup.rs/) (stable)
 - [Node.js 20+](https://nodejs.org/)

@@ -16,13 +16,14 @@ favicon: /assets/images/favicon.svg
 extra_css:
   - /assets/css/site.css
 
-# Sürüm bilgisi: ilk sürüm GitHub'da yayımlanınca released: true yapılır, version güncellenir.
-version: "0.1.0"
-released: false
+# Sürüm bilgisi: GitHub'da yeni sürüm yayımlanınca version güncellenir.
+version: "0.1.1"
+released: true
 
 # GitHub sürüm notu olarak kullanılır, sitede sayfa değildir.
 exclude:
   - SURUM_0.1.0.md
+  - SURUM_0.1.1.md
 
 nav:
   - { title: Başlarken, url: /baslarken.html }

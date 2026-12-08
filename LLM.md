@@ -44,7 +44,7 @@ Yeni komut eklerken: Rust'ta `#[tauri::command]` + `katip_commands![]` listesi, 
 
 ## Bilinen sınırlamalar
 
-AI onayında zengin biçimlendirme düz metne döner. Biçimbilim motoru kökü sözlük köküne indirir (türetme eklerini ayrı gösterir), cümle bağlamına göre belirsizlik gidermez; birleşik adların iyelikli çekimi ve kısa çizgili/şapkalı kelimelerin üretimi hatalı olabilir. Eş/zıt anlam verisinde gürültü vardır. macOS/Linux yolları derlenmiş ama çalıştırılmamıştır.
+En düşük macOS sürümü 13.3 (Tailwind 4 → Safari 16.4 WebKit). AI onayında zengin biçimlendirme düz metne döner. Biçimbilim motoru kökü sözlük köküne indirir (türetme eklerini ayrı gösterir), cümle bağlamına göre belirsizlik gidermez; birleşik adların iyelikli çekimi ve kısa çizgili/şapkalı kelimelerin üretimi hatalı olabilir. Eş/zıt anlam verisinde gürültü vardır. macOS/Linux yolları derlenmiş ama çalıştırılmamıştır.
 
 ## Komut satırı
 
