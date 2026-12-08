@@ -10,8 +10,51 @@ salt okunur bir SQLite veritabanıdır. `tools/sozluk-derle` aracıyla üretilir
 | `sozluk.db` | Derlenmiş veritabanı (şema sürümü 2) |
 | `KAYNAKLAR.json` | Makinece okunur kaynak bildirimi: ad, URL/yol, lisans, atıf, indirilme tarihi, SHA-256, ham ve son kayıt sayıları |
 | `yerel/*.tsv` | Katip'in elle yazılmış listeleri (en yüksek öncelik, AGPL-3.0) |
+| `yerel/mythes-tr/`, `yerel/conceptnet/` | Üçüncü taraf kaynaklardan süzülmüş eş/zıt anlam listeleri; kendi lisanslarıyla etiketlenir, düşük öncelik |
 | `yerel/ham/` | Proje sahibinin verdiği ham dosyalar (kökeni/lisansı belgelenmemiş; aşağıya bakın) |
-| `.onbellek/` | İndirilen kaynakların önbelleği (git'e girmez) |
+| `.onbellek/` | `sozluk-derle`'nin indirdiği kaynakların önbelleği (git'e girmez; yalnızca bu araç yazar) |
+| `islenmis/` | Ham kaynaklardan betikle üretilmiş, derlemeye girmeye aday listeler (git'te) |
+| `kaynak/` | İndirilmiş ham sözlük/dil kaynakları, olduğu gibi (git'e girmez) |
+| `derlem/` | Büyük metin/konuşma derlemleri (git'e girmez) |
+| `arac/` | Veri değeri az, kod ağırlıklı depolar: başvuru için (git'e girmez) |
+
+## Klasör düzeni (ham → işlenmiş → derleme)
+
+```
+veri/
+├── sozluk.db, KAYNAKLAR.json         derlenmiş çıktı
+├── yerel/                            Katip listeleri + yerel/ham (derlemeye doğrudan girer)
+├── .onbellek/                        sozluk-derle indirme önbelleği (derlemeye doğrudan girer)
+├── islenmis/                         betikle üretilmiş ara ürünler
+│   └── tur/                          sözcük türü listeleri (tools/veri-isle/tur_listeleri.py)
+├── kaynak/                           ham kaynaklar (dokunulmaz)
+│   ├── sozluk/                       WordNet'ler, eş anlam sözlükleri, ConceptNet, küfür listeleri…
+│   │   └── tdk-kokenli/              TDK'dan türemiş setler: lisans sorunlu, derlemeye girmez
+│   ├── morfoloji/                    Zemberek, TRmorph, Nuve, UniMorph, TrMor…
+│   ├── agac/                         UD ağaç bankaları (biçim→kök)
+│   ├── siklik/                       FrequencyWords, DerlemTR, trstop
+│   ├── yazim/                        hunspell-tr, TurkishSpellChecker
+│   └── _yonetim/                     indirme betikleri, kayıtlar, kalite raporu, yol_esleme.tsv
+├── derlem/
+│   ├── metin/                        Özenli/Akademik Derlem, BellaTurca, mahkeme kararları, web…
+│   ├── konusma/                      konuşma derlemleri (ses)
+│   ├── talimat/                      LLM talimat setleri
+│   └── degerlendirme/                TrGLUE
+└── arac/                             fixy, vnlp, mukayese, akana… (kod depoları)
+```
+
+Kural: `kaynak/` ve `derlem/` altındakiler olduğu gibi kalır; onlardan üretilen her şey bir betikle
+`islenmis/` altına yazılır; derlemeye yalnızca `yerel/`, `.onbellek/` ve (eklenirse) `islenmis/` girer.
+Eski `.onbellek/katalog/` yollarının yeni karşılıkları `kaynak/_yonetim/yol_esleme.tsv` içindedir;
+`_yonetim/` altındaki indirme ve kalite betikleri hâlâ eski yolları kullanır.
+
+### Tür listeleri (`islenmis/tur/`)
+
+`python3 -I tools/veri-isle/tur_listeleri.py` ile üretilir. Zemberek (Apache-2.0), Starlang
+Dictionary (GPL-3.0), TRmorph (MIT) ve Nuve (MIT) kök sözlüklerinin türleri sozluk.db tür adlarına
+eşlenir (ek olarak `ikileme`, `yansıma`); eylem gövdelerine -mak/-mek eklenir. `tur_listesi.tsv`
+her (sözcük, tür) için onaylayan kaynakları ve sozluk.db ile karşılaştırmayı (`evet`/`farkli`/`yok`)
+verir; `<tür>.txt` dosyaları düz listelerdir; sayımlar `OZET.md`'de. Birleşik liste GPL-3.0'dır.
 
 ## Lisans
 
@@ -49,6 +92,9 @@ uygulamanın "Hakkında" ekranında gösterilmelidir.
 | 16–18 | `imla-kilavuzu`, `kelimelistesi`, `kelime-listesi` | `yerel/ham/imla_kilavuzu.txt`, `kelimelistesi.txt`, `Kelime_Listesi.txt` | belirtilmemiş | yazım listesi, ek ipucu |
 | 19–22 | `erkek-isimler`, `kadin-isimler`, `tum-isimler`, `isimler-sozlugu` | `yerel/ham/*_isimler.txt`, `Türkçe İsimler Sözlüğü.xlsx` | belirtilmemiş | kişi adları (cinsiyet, köken, anlam) |
 | 23 | `yer-isimleri` | `yerel/ham/yer_isimleri.txt` | belirtilmemiş | yer adları |
+| 24 | `yoresel-kelimeler` | `yerel/ham/yoresel_kelimeler_seed.ts` ([erhanmeydan/yoresel-kelimeler](https://github.com/erhanmeydan/yoresel-kelimeler)) | MIT (depo); veri kökeni incelenmeli | il etiketli yöresel kelime, deyim, atasözü |
+| 25 | `mythes-tr` | `yerel/mythes-tr/*.tsv` ([maidis/mythes-tr](https://github.com/maidis/mythes-tr)) | LGPL-2.1 | süzülmüş eş/zıt anlam |
+| 26 | `conceptnet` | `yerel/conceptnet/*.tsv` ([ConceptNet 5.7](https://conceptnet.io)) | CC BY-SA 4.0 | süzülmüş eş/zıt anlam |
 
 ¹ KeNet deposunun README'si veri dosyalarının CC BY-SA 4.0 olduğunu söyler; `kenet.xml` başlığı
 (`license="GPL-3"`) ve depodaki LICENSE dosyası GPL-3.0 der. Burada README esas alınmıştır.

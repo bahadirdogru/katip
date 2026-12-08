@@ -13,6 +13,9 @@
 //! | `atasozleri.tsv`   | atasozu, anlam                |
 //! | `yanlis_dogru.tsv` | yanlis, dogru, aciklama       |
 //!
+//! Üçüncü taraf kaynaklardan süzülmüş listeler aynı biçimde kendi klasöründedir
+//! (`yerel/mythes-tr/`, `yerel/conceptnet/`) ve kendi kaynağıyla etiketlenir.
+//!
 //! `es_anlamli` / `zit_anlamli` hücresinde `;` ile birden çok sözcük verilebilir.
 
 use crate::indir::onaltilik;
@@ -65,11 +68,10 @@ fn dolu(s: &str) -> Option<&str> {
 }
 
 /// Tek bir yerel dosyanın satırlarını birleştiriciye ekler; kabul edilen kayıt sayısını döndürür.
-pub fn dosya_ekle(ad: &str, icerik: &str, b: &mut Birlestirici) -> Result<u32, String> {
+pub fn dosya_ekle(k: Kaynak, ad: &str, icerik: &str, b: &mut Birlestirici) -> Result<u32, String> {
     let sutunlar = DOSYALAR.iter().find(|(d, _)| *d == ad).ok_or(format!("{ad}: bilinmeyen yerel dosya"))?.1;
     let mut kabul = 0u32;
     for (no, h) in tsv_ayristir(ad, icerik, sutunlar)? {
-        let k = Kaynak::Katip;
         let ok = match ad {
             "sozluk.tsv" => {
                 let tur = Tur::coz(&h[1]).ok_or(format!("{ad}:{no}: bilinmeyen tür '{}'", h[1]))?;
@@ -97,10 +99,23 @@ pub fn dosya_ekle(ad: &str, icerik: &str, b: &mut Birlestirici) -> Result<u32, S
     Ok(kabul)
 }
 
-/// `dizin` altındaki tüm yerel dosyaları ekler. (rapor, dosyaların birleşik SHA-256'sı) döndürür.
-pub fn yukle(dizin: &Path, b: &mut Birlestirici) -> Result<(String, String), String> {
+/// Yerel TSV kaynağının `veri/yerel/` altındaki klasörü (`""`: klasörün kendisi);
+/// başka türden kaynaklar için `None`.
+pub fn klasor(k: Kaynak) -> Option<&'static str> {
+    match k {
+        Kaynak::Katip => Some(""),
+        Kaynak::MythesTr | Kaynak::ConceptNet => Some(k.kod()),
+        _ => None,
+    }
+}
+
+/// `dizin` altındaki tüm yerel dosyaları `k` kaynağıyla ekler; hiç dosya yoksa hata verir. (rapor, dosyaların birleşik SHA-256'sı) döndürür.
+pub fn yukle(k: Kaynak, dizin: &Path, b: &mut Birlestirici) -> Result<(String, String), String> {
     let mut ozet = Sha256::new();
     let mut parcalar = Vec::new();
+    if !DOSYALAR.iter().any(|(ad, _)| dizin.join(ad).exists()) {
+        return Err(format!("[{}] {} içinde liste yok", k.kod(), dizin.display()));
+    }
     for (ad, _) in DOSYALAR {
         let yol = dizin.join(ad);
         if !yol.exists() {
@@ -112,7 +127,7 @@ pub fn yukle(dizin: &Path, b: &mut Birlestirici) -> Result<(String, String), Str
         ozet.update([0]);
         // Satır sonu farkları (CRLF/LF) özeti değiştirmesin.
         ozet.update(icerik.replace("\r\n", "\n").as_bytes());
-        parcalar.push(format!("{ad}: {}", dosya_ekle(ad, &icerik, b)?));
+        parcalar.push(format!("{ad}: {}", dosya_ekle(k, ad, &icerik, b)?));
     }
     Ok((parcalar.join(", "), onaltilik(&ozet.finalize())))
 }
@@ -149,7 +164,7 @@ mod tests {
         b.tanim_ekle(Kaynak::Kenet, "katip", Tur::Ad, "Sekreter", &[], &[]);
         b.soz_ekle(Kaynak::Vikisozluk, SozTipi::Deyim, "Göz boyamak", Some("gösterişle aldatmak"), None);
         b.yanlis_ekle(Kaynak::StarlangYanlis, "herkez", "herkese", None);
-        let (rapor, sha) = yukle(&yerel, &mut b).unwrap();
+        let (rapor, sha) = yukle(Kaynak::Katip, &yerel, &mut b).unwrap();
         assert!(rapor.contains("sozluk.tsv: 1") && rapor.contains("atasozleri.tsv: yok"), "{rapor}");
         assert_eq!(sha.len(), 64);
 
@@ -172,7 +187,25 @@ mod tests {
 
         // Bilinmeyen tür ve boş değer hata verir, sessizce atlanmaz.
         let mut b = Birlestirici::yeni();
-        assert!(dosya_ekle("sozluk.tsv", "kelime\ttur\ttanim\tornek\nx\tbilinmez\ty\t\n", &mut b).unwrap_err().contains("bilinmeyen tür"));
-        assert!(dosya_ekle("es_anlam.tsv", "kelime\tes_anlamli\nx\t\n", &mut b).is_err());
+        assert!(dosya_ekle(Kaynak::Katip, "sozluk.tsv", "kelime\ttur\ttanim\tornek\nx\tbilinmez\ty\t\n", &mut b).unwrap_err().contains("bilinmeyen tür"));
+        assert!(dosya_ekle(Kaynak::Katip, "es_anlam.tsv", "kelime\tes_anlamli\nx\t\n", &mut b).is_err());
+    }
+
+    #[test]
+    fn ucuncu_taraf_listesi_kendi_kaynagiyla_ve_dusuk_oncelikle() {
+        let d = tempfile::tempdir().unwrap();
+        let dizin = d.path().join("yerel").join(klasor(Kaynak::MythesTr).unwrap());
+        let mut b = Birlestirici::yeni();
+        assert!(yukle(Kaynak::MythesTr, &dizin, &mut b).unwrap_err().contains("liste yok"));
+        std::fs::create_dir_all(&dizin).unwrap();
+        std::fs::write(dizin.join("es_anlam.tsv"), "kelime\tes_anlamli\nevlenmek\tbaşı bağlanmak\n").unwrap();
+        yukle(Kaynak::MythesTr, &dizin, &mut b).unwrap();
+        b.iliski_ekle(Kaynak::Kenet, IliskiTipi::EsAnlam, "evlenmek", "yuva kurmak");
+
+        let db = d.path().join("s.db");
+        b.yaz(&db).unwrap();
+        let es = Sozluk::ac(&db).unwrap().es_anlamlilar("evlenmek").unwrap();
+        assert_eq!(es.iter().map(|e| e.kelime.as_str()).collect::<Vec<_>>(), ["yuva kurmak", "başı bağlanmak"]);
+        assert_eq!(es[1].kaynaklar, ["mythes-tr"]);
     }
 }

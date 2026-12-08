@@ -38,6 +38,10 @@ pub enum Kaynak {
     IsimlerSozlugu = 22,
     YerIsimleri = 23,
     YoreselKelimeler = 24,
+    /// `veri/yerel/mythes-tr/*.tsv`: mythes-tr'den süzülmüş eş/zıt anlam çiftleri.
+    MythesTr = 25,
+    /// `veri/yerel/conceptnet/*.tsv`: ConceptNet'ten süzülmüş eş/zıt anlam çiftleri.
+    ConceptNet = 26,
 }
 
 /// Bir kaynağın değişmeyen tanıtım, lisans ve atıf bilgisi.
@@ -75,7 +79,7 @@ const fn ham(kod: &'static str, dosya: &'static str, url: &'static str, atif: &'
     KaynakBilgisi { kod, ad: dosya, url, lisans: LISANS_BELIRSIZ, lisans_url: "", atif, notlar }
 }
 
-const BILGILER: [KaynakBilgisi; 25] = [
+const BILGILER: [KaynakBilgisi; 27] = [
     b("katip", "Katip", "veri/yerel/*.tsv", ("AGPL-3.0", "https://www.gnu.org/licenses/agpl-3.0.html"),
       "Katip projesinin kendi sözcük, deyim, atasözü ve yazım listeleri (Katip katkıcıları).",
       "Depodaki elle yazılmış veri/yerel/*.tsv dosyaları; birleştirmede en yüksek öncelik."),
@@ -127,10 +131,17 @@ const BILGILER: [KaynakBilgisi; 25] = [
       ("MIT (depo); veri kökeni ayrıca incelenmeli", "https://github.com/erhanmeydan/yoresel-kelimeler/blob/develop/LICENSE"),
       "erhanmeydan/yoresel-kelimeler (Yöresel Kelimeler Haritası), https://github.com/erhanmeydan/yoresel-kelimeler (MIT). Örnek kayıtlar değiştirilerek kullanılmıştır.",
       "Deponun örnek (seed) kayıtları: il bilgili yöresel kelime, deyim ve atasözleri. Depo README'si bu kayıtların \"TDK Yöresel Ağız Sözlüğü ve kültürel kaynaklardan\" derlendiğini söyler. Kayıtlar \"yöresel\" ve il adı etiketiyle, en düşük öncelikle eklenir. Dosya: veri/yerel/ham/yoresel_kelimeler_seed.ts"),
+    b("mythes-tr", "mythes-tr (Türkçe Eşanlamlılar Sözlüğü)", "https://github.com/maidis/mythes-tr",
+      ("LGPL-2.1", "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html"),
+      "mythes-tr katkıcıları, https://github.com/maidis/mythes-tr (LGPL-2.1). Süzülerek ve değiştirilerek kullanılmıştır.",
+      "Süzülmüş ve elle gözden geçirilmiş eş/zıt anlam çiftleri (RESEARCH.md, bölüm 7.2–7.3); düşük öncelikle kullanılır. Yalnızca projenin Vikisözlük kökenli `viki_rels.txt` dosyasında geçen çiftler alınmıştır. Dosyalar: veri/yerel/mythes-tr/*.tsv"),
+    b("conceptnet", "ConceptNet 5.7", "https://s3.amazonaws.com/conceptnet/downloads/2019/edges/conceptnet-assertions-5.7.0.csv.gz", BY_SA,
+      "Bu veri ConceptNet 5'ten bilgi içerir (https://conceptnet.io, CC BY-SA 4.0): Robyn Speer, Joshua Chin, Catherine Havasi ve ConceptNet katkıcıları. Süzülerek ve değiştirilerek kullanılmıştır.",
+      "Türkçe Synonym/Antonym kenarlarından süzülmüş ve elle gözden geçirilmiş çiftler (RESEARCH.md, bölüm 7.2–7.3); düşük öncelikle kullanılır. Dosyalar: veri/yerel/conceptnet/*.tsv"),
 ];
 
 impl Kaynak {
-    pub const HEPSI: [Kaynak; 25] = [
+    pub const HEPSI: [Kaynak; 27] = [
         Kaynak::Katip,
         Kaynak::WordDataCsv,
         Kaynak::SozlukXml,
@@ -156,6 +167,8 @@ impl Kaynak {
         Kaynak::IsimlerSozlugu,
         Kaynak::YerIsimleri,
         Kaynak::YoreselKelimeler,
+        Kaynak::MythesTr,
+        Kaynak::ConceptNet,
     ];
 
     pub fn id(self) -> u8 {
