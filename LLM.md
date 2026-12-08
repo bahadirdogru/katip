@@ -30,7 +30,7 @@ veri/{sozluk.db,KAYNAKLAR.json,yerel/}              # derlenmiş veri ve yerel l
 - Sunucu/kurulum: `get_llm_status`, `start_llm_server`, `stop_llm_server`, `check_setup_status`, `download_llama_server*`, `download_model`, `select_model`, `delete_model`, …
 - Dosya/kural: `save_kitap`, `load_kitap`, `get_tarz_profiles`, `check_tarz_style`
 - Biçimbilim: `dil_cozumle`, `dil_cekimle`, `dil_hecele`, `dil_deasciify`, `dil_kok_sayimi`
-- Sözlük: `sozluk_ara`, `sozluk_onerile`, `sozluk_es_anlamlilar`, `sozluk_zit_anlamlilar`, `sozluk_deyim_ara`, `sozluk_rastgele_atasozu`, `sozluk_yazim`, `sozluk_yanlis_yazim`, `sozluk_ozel_ad`, `sozluk_bulmaca_ara`, `sozluk_kaynaklar`, `sozluk_istatistik`, `sozluk_etkisiz_kelimeler`
+- Sözlük: `sozluk_ara`, `sozluk_onerile`, `sozluk_es_anlamlilar`, `sozluk_zit_anlamlilar`, `sozluk_deyim_ara`, `sozluk_rastgele_atasozu`, `sozluk_yazim`, `sozluk_yanlis_yazim`, `sozluk_ozel_ad`, `sozluk_bulmaca_ara`, `sozluk_kaynaklar`, `sozluk_istatistik`, `sozluk_etkisiz_kelimeler`, `sozluk_metin_istatistigi`
 - Olaylar: `improve-stream`, `download-progress`
 
 Yeni komut eklerken: Rust'ta `#[tauri::command]` + `katip_commands![]` listesi, ön yüzde `src/lib/api/*.ts` sarmalayıcısı. `cargo test` ikisini karşılaştırır.

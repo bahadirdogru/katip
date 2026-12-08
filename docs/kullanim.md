@@ -11,7 +11,7 @@ Sözlükler ve NLP ile çalışan bu araçlar kurulum gerektirmez; internet ve m
 
 - **Dil paneli (`F7`):** İmlecin üzerindeki kelime için tanımlar, eş ve zıt anlamlılar (tek tıkla metinde değiştirme), kök ve ekler, çekim tabloları, kelimeyi içeren deyim ve atasözleri, yazım kılavuzu notu.
 - **Deyim ve atasözü araması:** Tam metin arama. Türkçe karakter yazmadan da bulur.
-- **Metin araçları:** Tekrarlanan kökler, ASCII → Türkçe karakter düzeltme.
+- **Metin araçları:** Metin istatistikleri (kelime, harf, farklı kavram, deyim ve atasözü sayısı), tekrarlanan kökler, ASCII → Türkçe karakter düzeltme.
 - **Yazım denetimi:** Hunspell (WASM), sağ tık önerileri, sık yapılan yanlışlar listesi.
 
 ## Yapay zekâ düzeltme: 2. nesil, yerel LLM

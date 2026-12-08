@@ -223,3 +223,29 @@ export const sozlukBulmacaAra = (sorgu: string, limit?: number) =>
 
 /** Tüm etkisiz (stop) sözcükler, alfabetik. */
 export const sozlukEtkisizKelimeler = () => invoke<string[]>('sozluk_etkisiz_kelimeler');
+
+/** Metinde geçen bir deyim ya da atasözü */
+export interface BulunanSoz {
+	soz: Soz;
+	adet: number;
+	/** Metindeki farklı yazılışları (ör. "göz attı"), en çok 5 */
+	bicimler: string[];
+}
+
+export interface MetinIstatistigi {
+	/** Boşlukla ayrılmış, en az bir harf ya da rakam içeren parçalar */
+	kelime: number;
+	/** Yalnızca harfler; rakam, boşluk ve noktalama sayılmaz */
+	harf: number;
+	/** Sözlükte tanımı olan farklı madde başları; etkisiz kelimeler (ve, bir, bu…) sayılmaz */
+	kavram: number;
+	/** Geçiş sayıları; farklı söz sayısı `sozler` listesinden çıkar */
+	deyim: number;
+	atasozu: number;
+	/** Çok geçenden aza, eşitlikte metindeki sırayla */
+	sozler: BulunanSoz[];
+}
+
+/** Metnin kelime, harf, kavram, deyim ve atasözü sayıları (sözlük veritabanına göre). */
+export const sozlukMetinIstatistigi = (metin: string) =>
+	invoke<MetinIstatistigi>('sozluk_metin_istatistigi', { metin });

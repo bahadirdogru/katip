@@ -558,6 +558,29 @@ impl Sozluk {
         self.sozleri_yukle(idler)
     }
 
+    /// Tüm deyim ve atasözlerinin kimliği, tipi ve metni (metin içinde arama dizini için).
+    pub fn soz_metinleri(&self) -> Result<Vec<(i64, SozTipi, String)>, Hata> {
+        let mut st = self.conn.prepare_cached("SELECT id, tip, metin FROM soz ORDER BY id")?;
+        let v = st
+            .query_map([], |r| Ok((r.get(0)?, SozTipi::koddan(r.get(1)?), r.get(2)?)))?
+            .collect::<Result<_, _>>()?;
+        Ok(v)
+    }
+
+    /// Kimliği verilen deyim ya da atasözü.
+    pub fn soz(&self, id: i64) -> Result<Option<Soz>, Hata> {
+        self.soz_yukle(id)
+    }
+
+    /// Sözcük, tanımı olan bir madde başı mı? (Aksanlar ayırt edilir, çekim çözülmez.)
+    pub fn tanimli_mi(&self, kelime: &str) -> Result<bool, Hata> {
+        let anahtar = normalle(kelime);
+        Ok(self
+            .conn
+            .prepare_cached("SELECT 1 FROM kelime WHERE duz = ?1 AND anahtar = ?2 AND bayrak & 1")?
+            .exists([&duzle_anahtar(&anahtar), &anahtar])?)
+    }
+
     /// Rastgele bir atasözü (anlamı bilinenler arasından).
     pub fn rastgele_atasozu(&self) -> Result<Option<Soz>, Hata> {
         let id: Option<i64> = self

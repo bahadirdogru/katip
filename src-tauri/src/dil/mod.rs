@@ -9,6 +9,7 @@
 mod cekim;
 mod cozumle;
 mod etiket;
+mod istatistik;
 mod sayim;
 
 use std::sync::OnceLock;
@@ -17,6 +18,7 @@ use akana_core::{TurkishDeasciifier, TurkishMorphology, TurkishSyllabifier};
 
 pub use cekim::{cekimle, CekimBolumu, CekimSatiri, CekimTablosu};
 pub use cozumle::{cozumle, EkBilgisi, KelimeAnalizi, KelimeCozumu};
+pub use istatistik::{metin_istatistigi, BulunanSoz, MetinIstatistigi};
 pub use sayim::{kok_sayimi, KokSayimi};
 
 /// Bundan uzun "kelimeler" çözümleyiciye verilmez (Türkçenin en uzun

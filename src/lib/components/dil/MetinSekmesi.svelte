@@ -1,10 +1,16 @@
 <script lang="ts">
 	// "Metin" sekmesi: belgenin tamamı üzerinde çalışan araçlar —
-	// tekrarlanan kökler ve seçimi ASCII'den Türkçe karakterlere çevirme.
+	// istatistikler, tekrarlanan kökler ve seçimi ASCII'den Türkçe karakterlere çevirme.
 	import type { Editor } from '@tiptap/core';
 	import type { Node as PMNode } from '@tiptap/pm/model';
 	import RefreshCwIcon from '@lucide/svelte/icons/refresh-cw';
-	import { dilDeasciify, dilKokSayimi, type KokSayimi } from '$lib/api';
+	import {
+		dilDeasciify,
+		dilKokSayimi,
+		sozlukMetinIstatistigi,
+		type KokSayimi,
+		type MetinIstatistigi
+	} from '$lib/api';
 	import { Button } from '$lib/components/ui/button';
 	import { ScrollArea } from '$lib/components/ui/scroll-area';
 	import { Switch } from '$lib/components/ui/switch';
@@ -20,6 +26,7 @@
 	import { dilStore } from '$lib/stores/dilStore.svelte';
 	import { errorText, toastStore } from '$lib/stores/toastStore.svelte';
 	import Bolum from './Bolum.svelte';
+	import SozKarti from './SozKarti.svelte';
 
 	interface Props {
 		editor: Editor;
@@ -32,6 +39,44 @@
 	const EN_AZ_SECENEKLERI = [2, 3, 5, 10];
 	const BUYUK_BELGE = 40_000;
 	const kimlik = $props.id();
+
+	// --- İstatistikler ---
+	let istatistik = $state.raw<MetinIstatistigi | null>(null);
+	let istatistikHatasi = $state<string | null>(null);
+	let istatistikAcik = $state(true);
+	let tumSozler = $state(false);
+	const GORUNEN_SOZ = 20;
+
+	let olcumler = $derived.by(() => {
+		if (!istatistik) return [];
+		const farkli = (tip: string) => istatistik?.sozler.filter((s) => s.soz.tip === tip).length ?? 0;
+		const { kelime, harf, kavram, deyim, atasozu } = istatistik;
+		return [
+			{ ad: 'kelime', deger: kelime, aciklama: 'Boşlukla ayrılmış kelimeler' },
+			{ ad: 'harf', deger: harf, aciklama: 'Rakam, boşluk ve noktalama sayılmaz' },
+			{
+				ad: 'farklı kavram',
+				deger: kavram,
+				aciklama: 'Sözlükte tanımı olan farklı kelimeler; çekimli biçimler tek sayılır, etkisiz kelimeler (ve, bir, bu…) sayılmaz'
+			},
+			{ ad: 'deyim', deger: deyim, aciklama: `${farkli('deyim')} farklı deyim` },
+			{ ad: 'atasözü', deger: atasozu, aciklama: `${farkli('atasozu')} farklı atasözü` }
+		];
+	});
+	let gorunenSozler = $derived(
+		tumSozler ? (istatistik?.sozler ?? []) : (istatistik?.sozler ?? []).slice(0, GORUNEN_SOZ)
+	);
+
+	async function istatistikCikar(no: number) {
+		try {
+			const sonuc = await sozlukMetinIstatistigi(belgeMetni());
+			if (no !== istekNo) return;
+			istatistik = sonuc;
+			istatistikHatasi = null;
+		} catch (e) {
+			if (no === istekNo) istatistikHatasi = errorText(e);
+		}
+	}
 
 	// --- Tekrarlanan kökler ---
 	let sayimlar = $state.raw<KokSayimi[] | null>(null);
@@ -59,6 +104,7 @@
 		sayilanBelge = belge;
 		const no = ++istekNo;
 		yukleniyor = true;
+		void istatistikCikar(no);
 		try {
 			const [liste, stop] = await Promise.all([
 				dilKokSayimi(belgeMetni(), KOK_SINIRI),
@@ -209,6 +255,44 @@
 
 <ScrollArea class="h-full min-h-0">
 	<div class="w-full min-w-0">
+		<Bolum baslik="İstatistikler" bind:acik={istatistikAcik}>
+			{#if istatistikHatasi}
+				<p class="text-muted-foreground text-xs">{istatistikHatasi}</p>
+			{:else if istatistik === null}
+				<p class="text-muted-foreground text-xs">Sayılıyor…</p>
+			{:else}
+				<dl class="grid grid-cols-3 gap-x-2 gap-y-2">
+					{#each olcumler as o (o.ad)}
+						<div class="flex flex-col-reverse" title={o.aciklama}>
+							<dt class="text-muted-foreground text-[11px]">{o.ad}</dt>
+							<dd class="text-base leading-tight font-semibold tabular-nums">
+								{o.deger.toLocaleString('tr-TR')}
+							</dd>
+						</div>
+					{/each}
+				</dl>
+				{#if istatistik.sozler.length > 0}
+					<ul class="mt-2 border-t pt-1" aria-label="Metinde geçen deyim ve atasözleri">
+						{#each gorunenSozler as s (s.soz.id)}
+							<SozKarti soz={s.soz} tipGoster />
+							<li class="text-muted-foreground -mt-1 pb-1.5 pl-4 text-[11px] break-words">
+								{s.adet} kez: {s.bicimler.map((b) => `“${b}”`).join(', ')}
+							</li>
+						{/each}
+					</ul>
+					{#if istatistik.sozler.length > GORUNEN_SOZ}
+						<button
+							type="button"
+							class="text-muted-foreground hover:text-foreground text-[11px] underline-offset-2 hover:underline"
+							onclick={() => (tumSozler = !tumSozler)}
+						>
+							{tumSozler ? 'daha az göster' : `tümünü göster (${istatistik.sozler.length})`}
+						</button>
+					{/if}
+				{/if}
+			{/if}
+		</Bolum>
+
 		<Bolum baslik="Tekrarlanan kökler" sayi={sayimlar ? suzulmus.length : undefined} bind:acik={koklerAcik}>
 			<div class="flex flex-col gap-2">
 				<p class="text-muted-foreground text-[11px] leading-snug">
