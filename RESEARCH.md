@@ -15,7 +15,7 @@
   - FrequencyWords tam liste: +22,5 bin sözcüğe sıklık sırası
   - UD ağaç bankaları: +43 bin çekimli biçim → kök
   - TurkishWordNet alan sözlükleri: 40 bin tanım, 3,5 bin yeni terim
-  - mythes-tr ve ConceptNet: eş/zıt anlam; ikisi de gürültülü. Süzülüp elle gözden geçirildi; 1.607 eş ve 166 zıt çift eklendi (bölüm 7.2 ve 7.3).
+  - mythes-tr ve ConceptNet: eş/zıt anlam; ikisi de gürültülü. Süzülüp elle gözden geçirildi; 176 eş ve 149 zıt çift eklendi (bölüm 7.2 ve 7.3).
 - **TDK kökenli Hugging Face setlerinin hiçbiri kullanılamaz.** TDK'nın kopyası, kopyanın kopyası ya da yapay zekâ üretimi oldukları için silindiler. Yalnızca erogluegemen kaldı; bu set `yerel/ham/word_data_all.csv` ile aynı.
 - **Tatoeba silindi.** Örnek cümle verimi çok düşük çıktı.
 - **Kök sözlüklerinden tür listeleri üretildi:** `veri/islenmis/tur/`.
@@ -58,8 +58,8 @@ Yollar `veri/` dizinine göredir.
 | Kaynak | Lisans | Boyut | İçerik ve nitelik | Durum |
 |---|---|---:|---|---|
 | [StarlangSoftware/TurkishWordNet](https://github.com/StarlangSoftware/TurkishWordNet) | LICENSE: GPL-3.0; README: CC BY-SA 4.0 (çelişkili) | 278 MB | `kenet.xml`, `.onbellek/kenet.xml` ile birebir aynı. Ek olarak 38 alan sözlüğü (sağlık, ekonomi, spor…) var: **40.451 tanım** ve sözlükte olmayan **3.512 sözcük** (ablasyon, adenovirüs…). Bazı girdiler çekimli biçim (`açılan`, `açıdan`). | kenet kullanılıyor; alan sözlükleri **aday** (süzerek) |
-| [maidis/mythes-tr](https://github.com/maidis/mythes-tr) | LGPL-2.1 | 15 MB | 62.663 eş anlam çifti; mevcut ilişkilerde olmayan **18.116** çift. `relations.txt` ayrıca 29.672 yeni çift veriyor. **Gürültülü:** düğüm–iplik, baba–usul, bakıcı–ege. Tek sözcüklük TDK tanımlarından türetilmiş görünüyor. | **kullanıldı** (süzülerek; bölüm 7.2) |
-| [ConceptNet 5.7](https://github.com/commonsense/conceptnet5/wiki/Downloads) | CC BY-SA 4.0 | 475 MB | Türkçe Synonym/Antonym ilişkileri: 2.341 eş, 828 zıt; yeni olanlar **+677 eş, +210 zıt**. Hatalı çiftler var (istemek–sormak, emniyet–zabıta). | **kullanıldı** (süzülerek; bölüm 7.2) |
+| [maidis/mythes-tr](https://github.com/maidis/mythes-tr) | LGPL-2.1 | 15 MB | 62.663 eş anlam çifti; mevcut ilişkilerde olmayan **18.116** çift. `relations.txt` ayrıca 29.672 yeni çift veriyor. **Gürültülü:** düğüm–iplik, baba–usul, bakıcı–ege. Tek sözcüklük TDK tanımlarından türetilmiş görünüyor. | **kullanıldı** (süzülerek; bölüm 7.2 ve 7.3) |
+| [ConceptNet 5.7](https://github.com/commonsense/conceptnet5/wiki/Downloads) | CC BY-SA 4.0 | 475 MB | Türkçe Synonym/Antonym ilişkileri: 2.341 eş, 828 zıt; yeni olanlar **+677 eş, +210 zıt**. Hatalı çiftler var (istemek–sormak, emniyet–zabıta). | **kullanıldı** (süzülerek; bölüm 7.2 ve 7.3) |
 | [StarlangSoftware/Dictionary](https://github.com/StarlangSoftware/Dictionary) | GPL-3.0 | 11 MB | `turkish_misspellings.txt` derlemede kullanılıyor. `turkish_dictionary.txt`: 62.120 kök ve tür etiketleri; sözlükte olmayan 16.282 kök çoğunlukla ad ve fiil gövdesi. | yazım yanlışı listesi kullanılıyor; kök listesi **işlendi** (tür listeleri) |
 | [erhanmeydan/yoresel-kelimeler](https://github.com/erhanmeydan/yoresel-kelimeler) | MIT (depo); veri kökeni incelenmeli | 2,7 MB | Örnek (seed) kayıtlar: 59 madde. README, kayıtların TDK Yöresel Ağız Sözlüğü'nden derlendiğini söylüyor. | kullanılıyor (kaynak 24) |
 | [ooguz/turkce-kufur-karaliste](https://github.com/ooguz/turkce-kufur-karaliste) | CC BY-SA 4.0 | 176 KB | Küfür ve hakaret listesi. Fazla geniş: "allah", "ahmak", "abaza" gibi sözcükleri de içeriyor. | başvuru; kaba söz etiketi eklenecekse elle ayıklanarak |
@@ -272,21 +272,22 @@ Sonuç: mythes'in tek başına verdiği eş anlamlıların yaklaşık üçte iki
 - **Kaynak ayrımı.** Her çift mythes-tr deposunda (`491563f`) ve ConceptNet 5.7 dökümünde yeniden arandı; kaynağı bulunamayan çift kalmadı. Çiftler artık `yerel/mythes-tr/` ve `yerel/conceptnet/` altında, en düşük öncelikli iki ayrı kaynaktır. İki kaynakta da geçenler iki etiketi de taşır.
 - **Yazım ikizleri: 157 çift çıkarıldı.** Sözcüğün yalnızca şapka, boşluk, kesme ya da ı/i farkıyla ayrılan biçimi zaten eş anlamlıysa (bilâkis~bilakis, başgöz olmak~baş göz olmak) ya da sözcük yanlış yazım listesindeyse (dükkan) yeni çift alınmadı.
 - **Elle eleme: 43 çift çıkarıldı.** Bozuk yazılmış sözcükler (tercih elmek, tebesüm etmek) ve yanlış ya da yanıltıcı çiftler (nesne~özne, aile~avrat, borç etmek~borçlandırmak).
+- **Köken elemesi: mythes-tr'den yalnızca 101 çift bırakıldı.** mythes-tr'nin ilişkilerinin bir bölümü TDK sözlüğünün tanımlarından otomatik çıkarılmıştır. Bu yüzden yalnızca Vikisözlük kökenli `veriler/viki_rels.txt` dosyasında geçen çiftler tutuldu; öteki 1.482 mythes-tr çifti (1.464 eş, 18 zıt) çıkarıldı. ConceptNet'te de geçenler ConceptNet etiketiyle kaldı.
 
 | Kaynak | Eş | Zıt |
 |---|---:|---:|
-| mythes-tr | 1.545 | 38 |
+| mythes-tr (`viki_rels.txt`) | 81 | 20 |
 | ConceptNet | 103 | 130 |
-| **Tekil toplam** | **1.607** | **166** |
+| **Tekil toplam** | **176** | **149** |
 
-Son durumda eş anlam ilişkileri 99.750'den 101.357'ye, zıt anlam ilişkileri 7.070'ten 7.236'ya çıktı.
+Son durumda eş anlam ilişkileri 99.750'den 99.926'ya, zıt anlam ilişkileri 7.070'ten 7.219'a çıktı.
 
 ## 8. Öneriler (öncelik sırasıyla)
 
 1. **FrequencyWords tam listesini kullan.** `tools/sozluk-derle`'de 50k yerine `tr_full` listesini oku; sıklık için bir alt eşik koy (örneğin ≥ 5).
 2. **UD ağaç bankalarını yeni kaynak olarak ekle.** Hedef `cekim` tablosu; fiil gövdelerine -mak/-mek eklenmeli; noktalama, özel ad ve sayı satırları dışarıda bırakılmalı.
 3. **TurkishWordNet alan sözlüklerini ekle.** Çekimli madde başları süzülmeli ve kenet ile aynı lisans notu taşımalı.
-4. ~~**Eş/zıt anlam ilişkilerini çift onayla al.**~~ Yapıldı: 1.607 eş ve 166 zıt çift eklendi (bölüm 7.2 ve 7.3).
+4. ~~**Eş/zıt anlam ilişkilerini çift onayla al.**~~ Yapıldı: 176 eş ve 149 zıt çift eklendi (bölüm 7.2 ve 7.3).
 5. **Tür listelerini kullan.** En az iki kaynağın onayladığı ve sözlükte olmayan sözcükleri yazım listesine ekle; tür çelişkilerini rapor olarak çıkar.
 6. **İfade sıklığını hesapla.** Deyim ve çok sözcüklü maddeler için OzenliDerlem, AkademikDerlem ve Leipzig'den sayım yapılabilir; bu ayrı ve daha büyük bir iş.
 7. **Diskte yer aç.** Ses derlemleri (35 GB), tascib (54 GB) ve FrequencyWords'ün diğer dilleri sözlüğe katkı vermiyor; silinmeleri değerlendirilebilir.
@@ -294,5 +295,5 @@ Son durumda eş anlam ilişkileri 99.750'den 101.357'ye, zıt anlam ilişkileri 
 ## 9. Açık sorunlar
 
 - **`_yonetim/` betikleri eski yolları kullanıyor.** İndirme ve kalite betikleri hâlâ `.onbellek/katalog/hf-mega` gibi yollara bakıyor. Eski ve yeni yolların karşılığı `veri/kaynak/_yonetim/yol_esleme.tsv` içinde.
-- **mythes-tr'nin asıl kökeni belirsiz.** Projenin lisansı LGPL-2.1'dir, ama ilişkilerinin bir bölümü TDK sözlüğünün tanımlarından otomatik çıkarılmıştır. Gerekirse `sozluk-derle derle --haric mythes-tr` ile bütünüyle çıkarılabilir.
+- **mythes-tr'nin geri kalanı kullanılmamalı.** Projenin lisansı LGPL-2.1'dir, ama `viki_rels.txt` dışındaki ilişkilerinin bir bölümü TDK sözlüğünün tanımlarından otomatik çıkarılmıştır. Sözlükte yalnızca `viki_rels.txt` çiftleri vardır (bölüm 7.3).
 - **Lisansı doğrulanmayan kaynaklar var.** turkish-nlp-suite setleri, mrfg, yakdas, Leipzig ve SentiTurkNet bunlardan; derlemeye girmeden önce veri kartları okunmalı.

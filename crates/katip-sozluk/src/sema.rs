@@ -134,7 +134,7 @@ const BILGILER: [KaynakBilgisi; 27] = [
     b("mythes-tr", "mythes-tr (Türkçe Eşanlamlılar Sözlüğü)", "https://github.com/maidis/mythes-tr",
       ("LGPL-2.1", "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html"),
       "mythes-tr katkıcıları, https://github.com/maidis/mythes-tr (LGPL-2.1). Süzülerek ve değiştirilerek kullanılmıştır.",
-      "Süzülmüş ve elle gözden geçirilmiş eş/zıt anlam çiftleri (RESEARCH.md, bölüm 7.2–7.3); düşük öncelikle kullanılır. Projenin ilişkilerinin bir bölümü sözlük tanımlarından otomatik çıkarılmıştır. Dosyalar: veri/yerel/mythes-tr/*.tsv"),
+      "Süzülmüş ve elle gözden geçirilmiş eş/zıt anlam çiftleri (RESEARCH.md, bölüm 7.2–7.3); düşük öncelikle kullanılır. Yalnızca projenin Vikisözlük kökenli `viki_rels.txt` dosyasında geçen çiftler alınmıştır. Dosyalar: veri/yerel/mythes-tr/*.tsv"),
     b("conceptnet", "ConceptNet 5.7", "https://s3.amazonaws.com/conceptnet/downloads/2019/edges/conceptnet-assertions-5.7.0.csv.gz", BY_SA,
       "Bu veri ConceptNet 5'ten bilgi içerir (https://conceptnet.io, CC BY-SA 4.0): Robyn Speer, Joshua Chin, Catherine Havasi ve ConceptNet katkıcıları. Süzülerek ve değiştirilerek kullanılmıştır.",
       "Türkçe Synonym/Antonym kenarlarından süzülmüş ve elle gözden geçirilmiş çiftler (RESEARCH.md, bölüm 7.2–7.3); düşük öncelikle kullanılır. Dosyalar: veri/yerel/conceptnet/*.tsv"),

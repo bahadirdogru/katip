@@ -5,7 +5,7 @@
     "iliskiAksansizTasinan": 725,
     "iliskiCelisen": 20,
     "iliskiReddedilen": 1644,
-    "iliskiTekrar": 60518,
+    "iliskiTekrar": 60484,
     "sozAnlamTekrar": 4974,
     "sozReddedilen": 310,
     "sozTekrar": 32987,
@@ -1309,7 +1309,7 @@
         "bulmaca": 0,
         "cekim": 0,
         "deyim": 0,
-        "esAnlam": 1545,
+        "esAnlam": 81,
         "etkisiz": 0,
         "koken": 0,
         "madde": 0,
@@ -1318,23 +1318,23 @@
         "tanim": 0,
         "yanlis": 0,
         "yazim": 0,
-        "zitAnlam": 38
+        "zitAnlam": 20
       },
       "indirilmeTarihi": null,
       "kod": "mythes-tr",
       "lisans": "LGPL-2.1",
       "lisansUrl": "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html",
       "maskeBiti": 33554432,
-      "notlar": "Süzülmüş ve elle gözden geçirilmiş eş/zıt anlam çiftleri (RESEARCH.md, bölüm 7.2–7.3); düşük öncelikle kullanılır. Projenin ilişkilerinin bir bölümü sözlük tanımlarından otomatik çıkarılmıştır. Dosyalar: veri/yerel/mythes-tr/*.tsv",
+      "notlar": "Süzülmüş ve elle gözden geçirilmiş eş/zıt anlam çiftleri (RESEARCH.md, bölüm 7.2–7.3); düşük öncelikle kullanılır. Yalnızca projenin Vikisözlük kökenli `viki_rels.txt` dosyasında geçen çiftler alınmıştır. Dosyalar: veri/yerel/mythes-tr/*.tsv",
       "oncelik": 25,
-      "sha256": "ba83729f9e92b0a023773de6da42586492f76cda3f7af72953b19d3e96f2944a",
+      "sha256": "b72bb2e564bff65d1ede84cb4909517d06a45d011b772cae3215fc479caa1f3e",
       "son": {
         "atasozu": 0,
         "birlesik": 0,
         "bulmaca": 0,
         "cekim": 0,
         "deyim": 0,
-        "esAnlam": 1545,
+        "esAnlam": 81,
         "etkisiz": 0,
         "koken": 0,
         "madde": 0,
@@ -1343,7 +1343,7 @@
         "tanim": 0,
         "yanlis": 0,
         "yazim": 0,
-        "zitAnlam": 38
+        "zitAnlam": 20
       },
       "url": "https://github.com/maidis/mythes-tr"
     },
@@ -1411,7 +1411,7 @@
     "bulmaca": 497,
     "cekim": 106316,
     "deyim": 15750,
-    "esAnlam": 101357,
+    "esAnlam": 99926,
     "etkisiz": 277,
     "koken": 19666,
     "madde": 131197,
@@ -1420,11 +1420,11 @@
     "tanim": 232277,
     "yanlis": 42440,
     "yazim": 82009,
-    "zitAnlam": 7236
+    "zitAnlam": 7219
   },
   "veritabani": {
-    "boyutBayt": 51654656,
+    "boyutBayt": 51613696,
     "dosya": "sozluk.db",
-    "sha256": "aacaad369aa39033e817934e15c1c35f7e87e19adfa948c6af8065ebe969728a"
+    "sha256": "436c899c5595146adb130635e55600db92d561bc93609568635bc0994abbf501"
   }
 }

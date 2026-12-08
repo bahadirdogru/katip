@@ -53,7 +53,7 @@ Genel ilkeler:
 | KeNet (yukarıda) | Eş anlam kümeleri; zıt anlam, üst/alt kavram ilişkileri | 23 bin+ eş anlam, ~1.900 zıt anlam ilişkisi | CC BY-SA 4.0 | **GÖMÜLÜ** |
 | Vikisözlük (yukarıda) | Madde içi eş/zıt anlam listeleri | — | CC BY-SA 4.0 | **GÖMÜLÜ** |
 | [agmmnn/turkish-thesaurus-synonyms-antonyms](https://huggingface.co/datasets/agmmnn/turkish-thesaurus-synonyms-antonyms) | Kelime → eş anlamlılar; 1.302 kelimede zıt anlam | 33.587 kelime, 3,1 MB | CC BY-SA 4.0; verinin kökeni belirtilmemiş | **GÖMÜLÜ** (ek kaynak, düşük öncelik, kaynak etiketiyle) |
-| [maidis/mythes-tr](https://github.com/maidis/mythes-tr) | LibreOffice/MyThes eş anlam sözlüğü; ham ilişki dosyaları | 50.950 girdi, 2,2 MB | LGPL-2.1; ilişkiler kısmen TDK sözlüğünden otomatik çıkarılmış, hatalı olduğu belirtiliyor | **GÖMÜLÜ** (yalnızca süzülüp elle gözden geçirilen 1.583 çift; düşük öncelik, kaynak etiketiyle) |
+| [maidis/mythes-tr](https://github.com/maidis/mythes-tr) | LibreOffice/MyThes eş anlam sözlüğü; ham ilişki dosyaları | 50.950 girdi, 2,2 MB | LGPL-2.1; ilişkiler kısmen TDK sözlüğünden otomatik çıkarılmış, hatalı olduğu belirtiliyor | **GÖMÜLÜ** (yalnızca Vikisözlük kökenli `viki_rels.txt` dosyasından süzülüp elle gözden geçirilen 101 çift; düşük öncelik, kaynak etiketiyle) |
 | [ConceptNet 5.7](https://conceptnet.io/) | Çok dilli anlam ağı; Türkçe eş/zıt anlam kenarları | 475 MB (bütün diller) | CC BY-SA 4.0 | **GÖMÜLÜ** (yalnızca süzülüp elle gözden geçirilen 233 çift; düşük öncelik, kaynak etiketiyle) |
 | SentiTurkNet, NRC sözlükleri | Duygu puanları | — | Lisans yok / ticari olmayan | **ALINMADI** |
 
@@ -223,16 +223,16 @@ Projenin kendi elle hazırlanan listeleri için ayrı, belgelenmiş TSV biçimle
 |------|------|
 | Madde başı | 131.197 |
 | Tanım | 232.277 (182.759 ayrı metin) |
-| Eş anlam çifti | 101.357 |
-| Zıt anlam çifti | 7.236 |
+| Eş anlam çifti | 99.926 |
+| Zıt anlam çifti | 7.219 |
 | Deyim | 15.750 |
 | Atasözü | 4.349 |
 | Yazım listesi kelimesi | 82.009 |
 | Özel ad | 36.056 (23.228'i yer adı) |
 | Yanlış → doğru çifti | 42.440 |
-| Boyut | 49,3 MB |
+| Boyut | 49,2 MB |
 
-Birleştirmede 178.496 birebir ve 19.285 yakın yinelenen tanım, 60.518 yinelenen ilişki çifti ve 32.987 yinelenen deyim/atasözü kaydı tekilleştirilmiştir. Bilinen nitelik sorunları: KeNet ve agmmnn ilişkilerinde gürültü (alakasız eş/zıt anlamlılar), sözlük dökümlerinde deyim/atasözü ayrımının sezgisel yapılması, yazımı az farklı deyim çeşitlemelerinin ayrı kayıt kalması.
+Birleştirmede 178.496 birebir ve 19.285 yakın yinelenen tanım, 60.484 yinelenen ilişki çifti ve 32.987 yinelenen deyim/atasözü kaydı tekilleştirilmiştir. Bilinen nitelik sorunları: KeNet ve agmmnn ilişkilerinde gürültü (alakasız eş/zıt anlamlılar), sözlük dökümlerinde deyim/atasözü ayrımının sezgisel yapılması, yazımı az farklı deyim çeşitlemelerinin ayrı kayıt kalması.
 
 ---
 
