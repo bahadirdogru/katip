@@ -48,6 +48,10 @@ Adlar için hâl ve iyelik ekleri; fiiller için şimdiki, geniş, görülen ge�
 ### 5. Metin araçları: tekrarlanan kökler ve ASCII → Türkçe
 
 - **İstatistikler:** toplam kelime ve harf, farklı kavram, deyim ve atasözü sayısı. Deyimler çekimli hâlleriyle de bulunur (*göz attılar* → **göz atmak**); bulunanlar anlamlarıyla listelenir. Kavram, sözlükte tanımı olan farklı kelimedir; etkisiz kelimeler (ve, bir, bu…) sayılmaz.
+- **Okunabilirlik:** Ateşman puanı (kolay / orta / zor), en zor cümleler ve tahminî okuma süresi.
+- **Yakın tekrarlar:** birkaç cümle içinde yinelenen kelimeler; eş anlamlıları metindeki ekleriyle önerilir (*bahçenin* → *bostanın*) ve tek tıkla değiştirilir.
+- **Az bilinen kelimeler:** sıklık listesine göre okurun bilmeyebileceği kelimeler, tanımlarıyla.
+- **Üslup:** kelime çeşitliliği, edilgen cümle oranı, cümle ritmi, art arda aynı zamanla biten cümleler, köken dağılımı ve başlıklara göre bölüm karşılaştırması. Yalnızca seçili bölüm de incelenebilir.
 - **Tekrarlanan kökler:** belgedeki kelimeler köklerine indirgenip sayılır; *ev, evden, evin, evi* tek kök olarak görünür. Bir köke tıklayınca metindeki sıradaki geçişi seçilir. Etkisiz kelimeler (ve, bir, bu…) gizlenebilir.
 - **ASCII → Türkçe:** Türkçe karakter olmadan yazılmış seçimi düzeltir (*cok guzel* → *çok güzel*); uygulamadan önce önizleme gösterir.
 

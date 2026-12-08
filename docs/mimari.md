@@ -75,7 +75,9 @@ Başlatma → sağlık yoklaması → `get_llm_status`. Çıktılar halka tampon
   dil_cekimle   → hâl / iyelik ya da zaman-kip × kişi tabloları (istek üzerine)
   sozluk_deyim_ara → deyim ve atasözlerinde tam metin arama (aksansız eşleşme)
   dil_kok_sayimi   → metindeki tekrarlanan kökler
-  sozluk_metin_istatistigi → kelime, harf, farklı kavram, deyim ve atasözü sayısı (deyimler çekimli hâlleriyle eşleşir)
+  sozluk_metin_istatistigi → sayılar, deyimler (çekimli hâlleriyle), az bilinen kelimeler, köken, okunabilirlik, üslup, yakın tekrarlar
+  dil_uyarla       → eş anlamlıyı metindeki kelimenin ekleriyle çekimler (güzeldi + hoş → hoştu)
+  dil_bolum_olcumleri → başlıklara göre bölüm karşılaştırması
 ```
 
 Biçimbilim motoru ilk kullanımda yüklenir (~0,2 sn) ve arka plan iş parçacığında çalışır. Sözlük veritabanı ilk sorguda salt okunur açılır; bulunamazsa panel bunu bildirir, uygulamanın geri kalanı çalışır.

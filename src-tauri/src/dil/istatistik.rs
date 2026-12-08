@@ -12,6 +12,7 @@ use katip_sozluk::{metin, Hata, Soz, SozTipi, Sozluk};
 use serde::Serialize;
 
 use super::sayim::kelimeler;
+use super::uslup::{uslup, Aralik, Konumlar, Uslup};
 use super::{cok_uzun, kesme_mi, kucuk, motor};
 
 /// Söz başına dönen en çok farklı yazılış.
@@ -23,10 +24,40 @@ const ARAYA_GIREN: &[&str] = &[
     "de", "da", "bile", "mi", "mı", "mu", "mü", "hiç", "çok", "pek",
 ];
 
+/// Bu kadar ya da daha az geçen kök (alt yazı derleminde, tüm çekimleriyle) nadirdir.
+const NADIR_SINIRI: u64 = 400;
+const EN_COK_NADIR: usize = 60;
+/// Bulunan sözün türü. Veritabanı "yardım etmek" gibi yardımcı fiille kurulan
+/// sıradan birleşik fiilleri de deyim sayar; bunlar ayrılır.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum SozTuru {
+    Deyim,
+    BirlesikFiil,
+    Atasozu,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct NadirKelime {
+    pub kelime: String,
+    pub tanim: Option<String>,
+    /// Metindeki geçişleri.
+    pub gecisler: Vec<Aralik>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct KokenPayi {
+    pub dil: String,
+    /// Bu kökenden farklı kavram sayısı.
+    pub adet: usize,
+}
+
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct BulunanSoz {
     pub soz: Soz,
+    pub tur: SozTuru,
+    pub gecisler: Vec<Aralik>,
     pub adet: usize,
     /// Metindeki farklı yazılışları.
     pub bicimler: Vec<String>,
@@ -39,8 +70,14 @@ pub struct MetinIstatistigi {
     pub harf: usize,
     pub kavram: usize,
     pub deyim: usize,
+    pub birlesik_fiil: usize,
     pub atasozu: usize,
     pub sozler: Vec<BulunanSoz>,
+    /// Az bilinen kelimeler, en nadirden başlayarak.
+    pub nadir: Vec<NadirKelime>,
+    /// Kavramların köken dağılımı, çoktan aza; kökeni kayıtlı olmayanlar hariç.
+    pub kokenler: Vec<KokenPayi>,
+    pub uslup: Uslup,
 }
 
 // ---------------------------------------------------------------------------
@@ -458,33 +495,69 @@ fn sozleri_bul(dizin: &Dizin, metin: &str) -> Vec<(i64, SozTipi, usize, usize)> 
 // Kavramlar
 // ---------------------------------------------------------------------------
 
-/// Sözcüğün sözlükteki karşılığı: yapım ekleriyle kurulan en uzun tanımlı
-/// madde ("gözlükçüler" → gözlükçü), yoksa kök ("kitaplar" → kitap).
-fn kavram(sozluk: &Sozluk, kelime: &str) -> Result<Option<String>, Hata> {
+/// Sözcüğün sözlükteki karşılığı ve kökü.
+struct Kavram {
+    /// Yapım ekleriyle kurulan en uzun tanımlı madde ("gözlükçüler" → gözlükçü),
+    /// yoksa kök ("kitaplar" → kitap).
+    ad: String,
+    kok: String,
+    ozel: bool,
+}
+
+fn kavram(sozluk: &Sozluk, kelime: &str) -> Result<Option<Kavram>, Hata> {
     if cok_uzun(kelime) {
         return Ok(None);
     }
     let cozumler = motor().analyze(kelime);
     let Some(p) = cozumler.first() else {
         let k = metin::normalle(kelime);
-        return Ok(sozluk.tanimli_mi(&k)?.then_some(k));
+        return Ok(sozluk.tanimli_mi(&k)?.then(|| Kavram {
+            ad: k.clone(),
+            kok: k,
+            ozel: false,
+        }));
     };
-    let mut bulunan = None;
     let kok = metin::normalle(p.display_lemma());
-    if sozluk.tanimli_mi(&kok)? {
-        bulunan = Some(kok);
-    }
+    let mut ad = sozluk.tanimli_mi(&kok)?.then(|| kok.clone());
     for aday in turemis_govdeler(&p.analysis) {
         if sozluk.tanimli_mi(&aday)? {
-            bulunan = Some(aday);
+            ad = Some(aday);
         }
     }
-    Ok(bulunan)
+    let ozel = matches!(
+        p.secondary_pos,
+        akana_core::SecondaryPos::ProperNoun | akana_core::SecondaryPos::Abbreviation
+    );
+    Ok(ad.map(|ad| Kavram { ad, kok, ozel }))
+}
+
+/// Köklerin derlemdeki toplam geçişi. Sıklık listesi yüzey biçimleriyledir
+/// ("parladı"); her biçim köküne toplanır.
+static KOK_SIKLIGI: OnceLock<HashMap<String, u64>> = OnceLock::new();
+
+fn kok_sikligi(sozluk: &Sozluk) -> Result<&'static HashMap<String, u64>, Hata> {
+    if let Some(s) = KOK_SIKLIGI.get() {
+        return Ok(s);
+    }
+    let adetler = sozluk.siklik_adetleri()?;
+    Ok(KOK_SIKLIGI.get_or_init(|| {
+        let mut toplam: HashMap<String, u64> = HashMap::new();
+        for (kelime, adet) in adetler {
+            if let Some(p) = motor().analyze(&kelime).first() {
+                let kok = metin::normalle(p.display_lemma());
+                if kok != kelime {
+                    *toplam.entry(kok).or_default() += adet;
+                }
+            }
+            *toplam.entry(kelime).or_default() += adet;
+        }
+        toplam
+    }))
 }
 
 /// Çözümdeki yapım eklerinin kurduğu gövdeler, kısadan uzuna, sözlük
 /// biçimiyle (fiiller mastar). Çekim, çatı edilgeni ve fiilimsiler katılmaz.
-fn turemis_govdeler(analysis: &str) -> Vec<String> {
+pub(crate) fn turemis_govdeler(analysis: &str) -> Vec<String> {
     let govdeler = analysis.split_once("] ").map_or(analysis, |(_, k)| k);
     let mut yigin = String::new();
     let mut sonuc = Vec::new();
@@ -535,7 +608,7 @@ fn turemis_govdeler(analysis: &str) -> Vec<String> {
 }
 
 /// Etkisiz sözcük mü? Fiillerde listede gövde de bulunabilir ("ol" → olmak).
-fn etkisiz_mi(etkisiz: &HashSet<String>, kavram: &str) -> bool {
+pub(crate) fn etkisiz_mi(etkisiz: &HashSet<String>, kavram: &str) -> bool {
     etkisiz.contains(kavram)
         || kavram
             .strip_suffix("mak")
@@ -543,43 +616,176 @@ fn etkisiz_mi(etkisiz: &HashSet<String>, kavram: &str) -> bool {
             .is_some_and(|govde| etkisiz.contains(govde))
 }
 
-fn kavram_sayisi(sozluk: &Sozluk, metin: &str) -> Result<usize, Hata> {
-    let etkisiz: HashSet<String> = sozluk.etkisiz_kelimeler()?.into_iter().collect();
-    let farkli: HashSet<&str> = kelimeler(metin).collect();
-    let mut kavramlar = HashSet::new();
-    for kelime in farkli {
-        let kelime: String = kelime
+struct KavramOzeti {
+    sayi: usize,
+    nadir: Vec<NadirKelime>,
+    kokenler: Vec<KokenPayi>,
+}
+
+fn kavramlar(
+    sozluk: &Sozluk,
+    metin: &str,
+    etkisiz: &HashSet<String>,
+    konumlar: &Konumlar,
+) -> Result<KavramOzeti, Hata> {
+    let mut yerler: HashMap<&str, Vec<usize>> = HashMap::new();
+    for k in kelimeler(metin) {
+        let bas = k.as_ptr() as usize - metin.as_ptr() as usize;
+        yerler.entry(k).or_default().push(bas);
+    }
+    // Kavram → kökü, özel ad olup olmadığı ve geçişleri (bayt aralıkları).
+    type Kayit = (String, bool, Vec<(usize, usize)>);
+    let mut bulunan: HashMap<String, Kayit> = HashMap::new();
+    for (ham, baslar) in yerler {
+        let kelime: String = ham
             .chars()
             .map(|c| if kesme_mi(c) { '\'' } else { c })
             .collect();
         if etkisiz.contains(&metin::normalle(&kelime)) {
             continue;
         }
-        if let Some(k) = kavram(sozluk, &kelime)? {
-            if !etkisiz_mi(&etkisiz, &k) {
-                kavramlar.insert(k);
-            }
+        let Some(k) = kavram(sozluk, &kelime)? else {
+            continue;
+        };
+        if etkisiz_mi(etkisiz, &k.ad) {
+            continue;
+        }
+        // Hep büyük harfle yazılan kelime özel ad olabilir; küçüğü görülürse değildir.
+        let buyuk = ham.chars().next().is_some_and(char::is_uppercase);
+        let e = bulunan
+            .entry(k.ad)
+            .or_insert_with(|| (k.kok, true, Vec::new()));
+        e.1 &= k.ozel || buyuk;
+        e.2.extend(baslar.into_iter().map(|b| (b, b + ham.len())));
+    }
+
+    let siklik = kok_sikligi(sozluk)?;
+    let adet = |k: &str| siklik.get(k).copied().unwrap_or(0);
+    let mut nadir: Vec<(u64, &String, &Kayit)> = Vec::new();
+    let mut diller: HashMap<&'static str, usize> = HashMap::new();
+    for (ad, kayit) in &bulunan {
+        let (kok, ozel, _) = kayit;
+        // Kökü bilinen türemiş kelime ("kitapçık") nadir sayılmaz.
+        let n = adet(ad).max(adet(kok));
+        if !ozel && n <= NADIR_SINIRI {
+            nadir.push((n, ad, kayit));
+        }
+        let koken = match sozluk.koken(ad)? {
+            None if ad != kok => sozluk.koken(kok)?,
+            k => k,
+        };
+        if let Some(dil) = koken.as_deref().and_then(koken_dili) {
+            *diller.entry(dil).or_default() += 1;
         }
     }
-    Ok(kavramlar.len())
+    nadir.sort_by(|a, b| (a.0, a.1).cmp(&(b.0, b.1)));
+    nadir.truncate(EN_COK_NADIR);
+    let nadir = nadir
+        .into_iter()
+        .map(|(_, ad, (_, _, yer))| {
+            let mut yer = yer.clone();
+            yer.sort_unstable();
+            Ok(NadirKelime {
+                kelime: ad.clone(),
+                tanim: sozluk.ilk_tanim(ad)?,
+                gecisler: yer.iter().map(|&(b, s)| konumlar.aralik(b, s)).collect(),
+            })
+        })
+        .collect::<Result<_, Hata>>()?;
+    let mut kokenler: Vec<KokenPayi> = diller
+        .into_iter()
+        .map(|(dil, adet)| KokenPayi {
+            dil: dil.to_owned(),
+            adet,
+        })
+        .collect();
+    kokenler.sort_by(|a, b| b.adet.cmp(&a.adet).then_with(|| a.dil.cmp(&b.dil)));
+    Ok(KavramOzeti {
+        sayi: bulunan.len(),
+        nadir,
+        kokenler,
+    })
 }
 
-/// Metnin istatistiğini sözlük veritabanına göre çıkarır. İlk çağrıda söz
-/// dizini kurulur; arayüz iş parçacığında çağrılmamalıdır.
+/// Köken kaydının dili ("Arapça kitāb" → Arapça); tanınmayan kayıt için `None`.
+fn koken_dili(koken: &str) -> Option<&'static str> {
+    const DILLER: &[&str] = &[
+        "Arapça",
+        "Farsça",
+        "Fransızca",
+        "İtalyanca",
+        "İngilizce",
+        "Rumca",
+        "Türkçe",
+        "Almanca",
+        "Latince",
+        "Rusça",
+        "Yunanca",
+        "İspanyolca",
+        "Ermenice",
+        "Bulgarca",
+        "Macarca",
+        "Moğolca",
+        "Japonca",
+        "Sırpça",
+        "İbranice",
+    ];
+    let ilk = koken.split_whitespace().next()?;
+    DILLER.iter().copied().find(|d| *d == ilk)
+}
+
+/// Yardımcı fiille kurulan sıradan birleşik fiil mi ("yardım etmek", "izin vermek")?
+fn birlesik_fiil_mi(soz: &Soz) -> bool {
+    let sozcukler: Vec<&str> = soz.metin.split_whitespace().collect();
+    let [ad, fiil] = sozcukler[..] else {
+        return false;
+    };
+    // "gözden düşmek", "elini vermek": ekli ad deyime işarettir.
+    let b = bicim(ad);
+    let yalin = b.okumalar.is_empty()
+        || b.okumalar
+            .iter()
+            .any(|o| o.kok == b.yazilis && o.hal.is_empty() && !o.iyelik);
+    if !yalin {
+        return false;
+    }
+    // Deyim derlemelerinde de yer alan söz, gerçek deyim sayılır.
+    let deyim_kaynagi = soz
+        .kaynaklar
+        .iter()
+        .any(|k| ["katip", "vikisozluk", "deyimler-sql", "atasozu-deyim"].contains(&k.as_str()));
+    match fiil {
+        "etmek" | "olmak" | "eylemek" | "kılmak" | "edilmek" => true,
+        "yapmak" | "vermek" | "almak" | "bulunmak" | "göstermek" | "duymak" => !deyim_kaynagi,
+        _ => soz.anlamlar.is_empty() && !deyim_kaynagi,
+    }
+}
+
+fn soz_turu(soz: &Soz) -> SozTuru {
+    match soz.tip {
+        SozTipi::Atasozu => SozTuru::Atasozu,
+        SozTipi::Deyim if birlesik_fiil_mi(soz) => SozTuru::BirlesikFiil,
+        SozTipi::Deyim => SozTuru::Deyim,
+    }
+}
+
+/// Metnin istatistiğini sözlük veritabanına göre çıkarır. İlk çağrıda söz ve
+/// sıklık dizinleri kurulur; arayüz iş parçacığında çağrılmamalıdır.
 pub fn metin_istatistigi(sozluk: &Sozluk, metin: &str) -> Result<MetinIstatistigi, Hata> {
-    let bulunan = sozleri_bul(dizin(sozluk)?, metin);
-    let say = |tip| bulunan.iter().filter(|b| b.1 == tip).count();
-    let (deyim, atasozu) = (say(SozTipi::Deyim), say(SozTipi::Atasozu));
+    let konumlar = Konumlar::yeni(metin);
+    let etkisiz: HashSet<String> = sozluk.etkisiz_kelimeler()?.into_iter().collect();
 
     let mut sozler: Vec<BulunanSoz> = Vec::new();
     let mut sira: HashMap<i64, usize> = HashMap::new();
-    for (id, _, bas, son) in bulunan {
+    for (id, _, bas, son) in sozleri_bul(dizin(sozluk)?, metin) {
         let i = match sira.get(&id) {
             Some(&i) => i,
             None => {
                 let Some(soz) = sozluk.soz(id)? else { continue };
                 sozler.push(BulunanSoz {
+                    tur: soz_turu(&soz),
                     soz,
+                    gecisler: Vec::new(),
                     adet: 0,
                     bicimler: Vec::new(),
                 });
@@ -589,12 +795,15 @@ pub fn metin_istatistigi(sozluk: &Sozluk, metin: &str) -> Result<MetinIstatistig
         };
         let s = &mut sozler[i];
         s.adet += 1;
+        s.gecisler.push(konumlar.aralik(bas, son));
         let yazilis = metin[bas..son].to_owned();
         if s.bicimler.len() < EN_COK_BICIM && !s.bicimler.contains(&yazilis) {
             s.bicimler.push(yazilis);
         }
     }
     sozler.sort_by_key(|s| std::cmp::Reverse(s.adet));
+    let say = |tur| -> usize { sozler.iter().filter(|s| s.tur == tur).map(|s| s.adet).sum() };
+    let kavramlar = kavramlar(sozluk, metin, &etkisiz, &konumlar)?;
 
     Ok(MetinIstatistigi {
         kelime: metin
@@ -602,10 +811,14 @@ pub fn metin_istatistigi(sozluk: &Sozluk, metin: &str) -> Result<MetinIstatistig
             .filter(|p| p.chars().any(char::is_alphanumeric))
             .count(),
         harf: metin.chars().filter(|c| c.is_alphabetic()).count(),
-        kavram: kavram_sayisi(sozluk, metin)?,
-        deyim,
-        atasozu,
+        kavram: kavramlar.sayi,
+        deyim: say(SozTuru::Deyim),
+        birlesik_fiil: say(SozTuru::BirlesikFiil),
+        atasozu: say(SozTuru::Atasozu),
         sozler,
+        nadir: kavramlar.nadir,
+        kokenler: kavramlar.kokenler,
+        uslup: uslup(metin, &etkisiz, &konumlar),
     })
 }
 
@@ -695,6 +908,29 @@ mod tests {
         assert_eq!((i.deyim, i.atasozu), (0, 2), "{:?}", i.sozler);
         assert_eq!((i.sozler.len(), i.sozler[0].adet), (1, 2));
         assert_eq!(i.sozler[0].bicimler, ["Damlaya damlaya göl olur"]);
+    }
+
+    #[test]
+    fn birlesik_fiil_deyimden_ayrilir() {
+        let Some(s) = sozluk() else { return };
+        let i =
+            metin_istatistigi(&s, "Ona yardım etti. Kitaba göz attı. Baltayı taşa vurdu.").unwrap();
+        assert_eq!((i.deyim, i.birlesik_fiil), (2, 1), "{:?}", i.sozler);
+    }
+
+    #[test]
+    fn nadir_kelime_ve_koken() {
+        let Some(s) = sozluk() else { return };
+        let i =
+            metin_istatistigi(&s, "Kitabı okurken istihza ile güldü, pencereye baktı.").unwrap();
+        let n: Vec<&str> = i.nadir.iter().map(|n| n.kelime.as_str()).collect();
+        assert_eq!(n, ["istihza"]);
+        assert!(i.nadir[0].tanim.is_some() && i.nadir[0].gecisler.len() == 1);
+        assert!(
+            i.kokenler.iter().any(|k| k.dil == "Arapça" && k.adet >= 2),
+            "{:?}",
+            i.kokenler
+        );
     }
 
     #[test]

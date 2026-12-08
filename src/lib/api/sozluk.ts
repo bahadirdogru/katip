@@ -4,6 +4,7 @@
 // karşı doğrulanır; burada alan eklerken/çıkarırken Rust yapısını da güncelleyin.
 // Veritabanı bulunamazsa her komut "Sözlük veritabanı bulunamadı …" metniyle reddedilir.
 import { invoke } from '@tauri-apps/api/core';
+import type { BolumOlcumu } from './dil';
 
 /** Kaynak kodu (ör. "kenet", "vikisozluk"); ayrıntıları `sozlukKaynaklar()` verir. */
 export type KaynakKodu = string;
@@ -224,9 +225,53 @@ export const sozlukBulmacaAra = (sorgu: string, limit?: number) =>
 /** Tüm etkisiz (stop) sözcükler, alfabetik. */
 export const sozlukEtkisizKelimeler = () => invoke<string[]>('sozluk_etkisiz_kelimeler');
 
-/** Metinde geçen bir deyim ya da atasözü */
+/** Metinde [bas, son) aralığı (JavaScript dizgi konumları) */
+export interface Aralik {
+	bas: number;
+	son: number;
+}
+
+export interface CumleAlintisi {
+	aralik: Aralik;
+	/** Uzun cümlede kısaltılmış */
+	metin: string;
+	kelime: number;
+}
+
+export interface YakinTekrar {
+	kok: string;
+	tur: string;
+	gecisler: { aralik: Aralik; metin: string }[];
+}
+
+export interface Uslup {
+	olcum: BolumOlcumu;
+	/** Tahminî okuma süresi (saniye) */
+	okumaSuresi: number;
+	zorCumleler: CumleAlintisi[];
+	edilgenCumleler: CumleAlintisi[];
+	/** Cümlelerin kelime sayıları, metindeki sırayla (ilk 300) */
+	uzunluklar: number[];
+	/** Beş cümleden az metinde null */
+	ritim: 'tekdüze' | 'dengeli' | 'değişken' | null;
+	/** Art arda aynı zamanla biten cümleler */
+	ayniEkler: { zaman: string; adet: number; aralik: Aralik }[];
+	/** 25 kelimeden yakın aralıkla yinelenen kökler */
+	tekrarlar: YakinTekrar[];
+}
+
+export interface NadirKelime {
+	kelime: string;
+	tanim: string | null;
+	gecisler: Aralik[];
+}
+
+/** Metinde geçen bir deyim, birleşik fiil ya da atasözü */
 export interface BulunanSoz {
 	soz: Soz;
+	/** "yardım etmek" gibi yardımcı fiille kurulan sıradan sözler deyimden ayrılır */
+	tur: 'deyim' | 'birlesik-fiil' | 'atasozu';
+	gecisler: Aralik[];
 	adet: number;
 	/** Metindeki farklı yazılışları (ör. "göz attı"), en çok 5 */
 	bicimler: string[];
@@ -241,9 +286,15 @@ export interface MetinIstatistigi {
 	kavram: number;
 	/** Geçiş sayıları; farklı söz sayısı `sozler` listesinden çıkar */
 	deyim: number;
+	birlesikFiil: number;
 	atasozu: number;
 	/** Çok geçenden aza, eşitlikte metindeki sırayla */
 	sozler: BulunanSoz[];
+	/** Az bilinen kelimeler, en nadirden başlayarak (en çok 60) */
+	nadir: NadirKelime[];
+	/** Kavramların köken dağılımı; kökeni kayıtlı olmayanlar (çoğu Türkçe) hariç */
+	kokenler: { dil: string; adet: number }[];
+	uslup: Uslup;
 }
 
 /** Metnin kelime, harf, kavram, deyim ve atasözü sayıları (sözlük veritabanına göre). */

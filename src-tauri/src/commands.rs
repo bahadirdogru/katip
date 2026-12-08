@@ -792,6 +792,20 @@ pub async fn dil_kok_sayimi(metin: String, limit: Option<usize>) -> CmdResult<Ve
     blocking(move || dil::kok_sayimi(&metin, limit)).await
 }
 
+#[tauri::command]
+pub async fn dil_bolum_olcumleri(metinler: Vec<String>) -> CmdResult<Vec<dil::BolumOlcumu>> {
+    blocking(move || dil::bolum_olcumleri(&metinler)).await
+}
+
+#[tauri::command]
+pub async fn dil_uyarla(
+    kelime: String,
+    kok: String,
+    yeniler: Vec<String>,
+) -> CmdResult<Vec<Option<String>>> {
+    blocking(move || dil::uyarla(&kelime, &kok, &yeniler)).await
+}
+
 // ---------------------------------------------------------------------------
 // Sözlük: çevrimdışı sözlük veritabanı (sözleşme: src/lib/api/sozluk.ts)
 // ---------------------------------------------------------------------------
@@ -1012,6 +1026,8 @@ katip_commands![
     dil_hecele,
     dil_deasciify,
     dil_kok_sayimi,
+    dil_bolum_olcumleri,
+    dil_uyarla,
     sozluk_ara,
     sozluk_onerile,
     sozluk_es_anlamlilar,
@@ -1090,6 +1106,8 @@ mod tests {
             "dil_cekimle" => &["kelime", "tur"],
             "dil_deasciify" | "sozluk_metin_istatistigi" => &["metin"],
             "dil_kok_sayimi" => &["metin", "limit"],
+            "dil_bolum_olcumleri" => &["metinler"],
+            "dil_uyarla" => &["kelime", "kok", "yeniler"],
             "sozluk_ara"
             | "sozluk_es_anlamlilar"
             | "sozluk_zit_anlamlilar"
@@ -1106,7 +1124,7 @@ mod tests {
     /// Arayüzün `invoke` çağırdığı sözleşme dosyaları ve her birinde beklenen
     /// en az komut sayısı (ayrıştırıcının sessizce boş dönmesine karşı).
     const CONTRACT_FILES: &[(&str, usize)] =
-        &[("commands.ts", 30), ("dil.ts", 5), ("sozluk.ts", 14)];
+        &[("commands.ts", 30), ("dil.ts", 7), ("sozluk.ts", 14)];
 
     fn read_contract(file: &str) -> Vec<(String, Vec<String>)> {
         let path = format!("{}/../src/lib/api/{file}", env!("CARGO_MANIFEST_DIR"));
@@ -1151,7 +1169,7 @@ mod tests {
                 .collect(),
         );
         assert_eq!(rust_names, ts_names);
-        assert_eq!(rust_names.len(), 5);
+        assert_eq!(rust_names.len(), 7);
     }
 
     #[test]
@@ -1284,6 +1302,7 @@ mod tests {
         let v = v.unwrap();
         assert_shape("MetinIstatistigi", &v);
         assert_shape("BulunanSoz", &v["sozler"][0]);
+        assert_shape("Uslup", &v["uslup"]);
 
         // Kaynaklar ve istatistik.
         let v = serde_json::to_value(s.kaynaklar()).unwrap();

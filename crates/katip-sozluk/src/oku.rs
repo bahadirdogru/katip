@@ -581,6 +581,46 @@ impl Sozluk {
             .exists([&duzle_anahtar(&anahtar), &anahtar])?)
     }
 
+    /// Sıklık listesindeki tüm yüzey biçimleri ve geçiş sayıları (alt yazı
+    /// derlemi; orada yoksa genel derlem).
+    pub fn siklik_adetleri(&self) -> Result<Vec<(String, u64)>, Hata> {
+        let mut st = self
+            .conn
+            .prepare_cached("SELECT kelime, coalesce(altyazi_adet, derlem_adet, 0) FROM siklik")?;
+        let v = st
+            .query_map([], |r| Ok((r.get(0)?, r.get::<_, i64>(1)?.max(0) as u64)))?
+            .collect::<Result<_, _>>()?;
+        Ok(v)
+    }
+
+    /// Madde başının kökeni ("Arapça kitāb"); kayıtlı değilse `None`.
+    pub fn koken(&self, kelime: &str) -> Result<Option<String>, Hata> {
+        let anahtar = normalle(kelime);
+        Ok(self
+            .conn
+            .prepare_cached(
+                "SELECT e.koken FROM kelime k JOIN kelime_ek e ON e.kelime_id = k.id
+                 WHERE k.duz = ?1 AND k.anahtar = ?2",
+            )?
+            .query_row([&duzle_anahtar(&anahtar), &anahtar], |r| r.get(0))
+            .optional()?
+            .flatten())
+    }
+
+    /// Madde başının ilk tanımı.
+    pub fn ilk_tanim(&self, kelime: &str) -> Result<Option<String>, Hata> {
+        let anahtar = normalle(kelime);
+        Ok(self
+            .conn
+            .prepare_cached(
+                "SELECT a.metin FROM kelime k JOIN tanim t ON t.kelime_id = k.id
+                 JOIN anlam a ON a.id = t.anlam_id
+                 WHERE k.duz = ?1 AND k.anahtar = ?2 ORDER BY t.tur, t.sira LIMIT 1",
+            )?
+            .query_row([&duzle_anahtar(&anahtar), &anahtar], |r| r.get(0))
+            .optional()?)
+    }
+
     /// Rastgele bir atasözü (anlamı bilinenler arasından).
     pub fn rastgele_atasozu(&self) -> Result<Option<Soz>, Hata> {
         let id: Option<i64> = self

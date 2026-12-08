@@ -88,3 +88,33 @@ export interface KokSayimi {
  */
 export const dilKokSayimi = (metin: string, limit?: number) =>
 	invoke<KokSayimi[]>('dil_kok_sayimi', { metin, limit });
+
+export interface Okunabilirlik {
+	/** Ateşman puanı, 0–100; büyük olan kolaydır */
+	puan: number;
+	duzey: 'çok kolay' | 'kolay' | 'orta' | 'zor' | 'çok zor';
+}
+
+/** Bir bölümün ya da metnin karşılaştırılabilir ölçüleri */
+export interface BolumOlcumu {
+	kelime: number;
+	cumle: number;
+	/** Cümle başına kelime */
+	ortalamaCumle: number;
+	okunabilirlik: Okunabilirlik | null;
+	/** 100 kelimelik pencerelerde farklı kök yüzdesi; 100 kelimeden kısa metinde null */
+	cesitlilik: number | null;
+	/** Yüklemi edilgen cümlelerin yüzdesi */
+	edilgen: number | null;
+}
+
+/** Bölümlerin ölçüleri, verilen sırayla. */
+export const dilBolumOlcumleri = (metinler: string[]) =>
+	invoke<BolumOlcumu[]>('dil_bolum_olcumleri', { metinler });
+
+/**
+ * `yeniler`i `kelime`nin ekleriyle çekimler ("güzeldi" + "hoş" → "hoştu").
+ * `kok` kelimenin sözlük biçimidir. Üretilemeyen biçim null döner.
+ */
+export const dilUyarla = (kelime: string, kok: string, yeniler: string[]) =>
+	invoke<(string | null)[]>('dil_uyarla', { kelime, kok, yeniler });
