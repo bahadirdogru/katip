@@ -97,15 +97,17 @@ description: Çevrimdışı çalışan Türkçe masaüstü metin düzenleyici. S
 <section class="section" id="indir" aria-labelledby="h-indir">
   <div class="section-head">
     <h2 id="h-indir">{% if site.released %}İndir{% else %}Kaynaktan derleyin{% endif %}</h2>
-    <p>Şu an yalnızca Windows'ta derlenip çalıştırılmıştır; macOS ve Linux hedeflenir.</p>
+    <p>Windows, macOS ve Linux için paket sunulur. Şu an yalnızca Windows x64'te çalıştırılıp denenmiştir; diğer paketler derlenmiş, henüz doğrulanmamıştır.</p>
+    <p>Mac için en az <strong>macOS 13.3 (Ventura)</strong> gerekir; daha eski sürümler desteklenmez.</p>
   </div>
   {%- if site.released %}
   <div class="table-card">
     <table>
-      <thead><tr><th scope="col">Platform</th><th scope="col">Dosya</th></tr></thead>
+      <thead><tr><th scope="col">Platform</th><th scope="col">x64</th><th scope="col">arm64</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Windows 10/11 (x64)</th><td><code>Katip_{{ site.version }}_x64-setup.exe</code> (önerilen) ya da <code>Katip_{{ site.version }}_x64_tr-TR.msi</code></td></tr>
-        <tr><th scope="row">macOS, Linux</th><td>Paket sunulmuyor; <a href="{{ '/baslarken.html' | relative_url }}#kaynaktan-derleme">kaynaktan derleyin</a></td></tr>
+        <tr><th scope="row">Windows 10/11</th><td><code>Katip_{{ site.version }}_x64-setup.exe</code></td><td><code>Katip_{{ site.version }}_arm64-setup.exe</code></td></tr>
+        <tr><th scope="row">macOS 13.3+</th><td><code>Katip_{{ site.version }}_x64.dmg</code> (Intel)</td><td><code>Katip_{{ site.version }}_aarch64.dmg</code> (Apple Silicon)</td></tr>
+        <tr><th scope="row">Linux</th><td><code>Katip_{{ site.version }}_amd64.deb</code>, <code>Katip-{{ site.version }}-1.x86_64.rpm</code>, <code>Katip_{{ site.version }}_amd64.AppImage</code></td><td><code>Katip_{{ site.version }}_arm64.deb</code>, <code>Katip-{{ site.version }}-1.aarch64.rpm</code>, <code>Katip_{{ site.version }}_aarch64.AppImage</code></td></tr>
       </tbody>
     </table>
   </div>

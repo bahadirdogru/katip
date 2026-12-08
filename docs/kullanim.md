@@ -11,7 +11,7 @@ Sözlükler ve NLP ile çalışan bu araçlar kurulum gerektirmez; internet ve m
 
 - **Dil paneli (`F7`):** İmlecin üzerindeki kelime için tanımlar, eş ve zıt anlamlılar (tek tıkla metinde değiştirme), kök ve ekler, çekim tabloları, kelimeyi içeren deyim ve atasözleri, yazım kılavuzu notu.
 - **Deyim ve atasözü araması:** Tam metin arama. Türkçe karakter yazmadan da bulur.
-- **Metin araçları:** Tekrarlanan kökler, ASCII → Türkçe karakter düzeltme.
+- **Metin araçları:** Metin istatistikleri (kelime, harf, farklı kavram, deyim ve atasözü sayısı), okunabilirlik, eş anlamlı önerili yakın tekrarlar, az bilinen kelimeler, üslup göstergeleri, bölüm karşılaştırması, tekrarlanan kökler, ASCII → Türkçe karakter düzeltme.
 - **Yazım denetimi:** Hunspell (WASM), sağ tık önerileri, sık yapılan yanlışlar listesi.
 
 ## Yapay zekâ düzeltme: 2. nesil, yerel LLM
@@ -43,8 +43,9 @@ Onay ve red kısayolları, bir pencere, menü ya da form alanı odaktayken çal�
 
 ## Bilinen sınırlamalar
 
+- macOS 13.3 (Ventura) öncesi desteklenmez; ayrıntı [Kurulum](baslarken.md#sistem-gereksinimleri) sayfasında.
 - Gerçek `llama-server` ve modelle uçtan uca çalışma bu sürümde denenmedi; testler sahte sunucu kullanır.
-- macOS ve Linux yolları derlenmiş, çalıştırılmamıştır; paketlenmiş kurulum dosyası üretilmemiştir.
+- Uygulama yalnızca Windows x64'te çalıştırılıp denenmiştir; Windows arm64, macOS ve Linux paketleri derlenmiş, henüz doğrulanmamıştır.
 - Onayda zengin biçimlendirme düz metne döner; `.kitap` geçmişi yapısal değil, metin olarak saklanır.
 - Biçimbilimde cümle bağlamına göre belirsizlik giderme yoktur. Birleşik adların iyelikli çekimi ile kısa çizgili ve şapkalı kelimelerin üretimi hatalı olabilir.
 - Sözlük verisinde eş ve zıt anlam gürültüsü ve sezgisel deyim ile atasözü ayrımı vardır; ayrıntı [Veri kaynakları](kaynaklar.md) sayfasında.

@@ -792,6 +792,20 @@ pub async fn dil_kok_sayimi(metin: String, limit: Option<usize>) -> CmdResult<Ve
     blocking(move || dil::kok_sayimi(&metin, limit)).await
 }
 
+#[tauri::command]
+pub async fn dil_bolum_olcumleri(metinler: Vec<String>) -> CmdResult<Vec<dil::BolumOlcumu>> {
+    blocking(move || dil::bolum_olcumleri(&metinler)).await
+}
+
+#[tauri::command]
+pub async fn dil_uyarla(
+    kelime: String,
+    kok: String,
+    yeniler: Vec<String>,
+) -> CmdResult<Vec<Option<String>>> {
+    blocking(move || dil::uyarla(&kelime, &kok, &yeniler)).await
+}
+
 // ---------------------------------------------------------------------------
 // Sözlük: çevrimdışı sözlük veritabanı (sözleşme: src/lib/api/sozluk.ts)
 // ---------------------------------------------------------------------------
@@ -950,6 +964,15 @@ pub async fn sozluk_etkisiz_kelimeler(
     sozluk_ile(&app, &state, |s| s.etkisiz_kelimeler()).await
 }
 
+#[tauri::command]
+pub async fn sozluk_metin_istatistigi(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    metin: String,
+) -> CmdResult<dil::MetinIstatistigi> {
+    sozluk_ile(&app, &state, move |s| dil::metin_istatistigi(s, &metin)).await
+}
+
 /// Komut listesini tek yerde tutar: hem `invoke_handler` hem de sözleşme testi
 /// (`commands.ts`, `dil.ts` ve `sozluk.ts` ile karşılaştırma) aynı listeden üretilir.
 macro_rules! katip_commands {
@@ -1003,6 +1026,8 @@ katip_commands![
     dil_hecele,
     dil_deasciify,
     dil_kok_sayimi,
+    dil_bolum_olcumleri,
+    dil_uyarla,
     sozluk_ara,
     sozluk_onerile,
     sozluk_es_anlamlilar,
@@ -1016,6 +1041,7 @@ katip_commands![
     sozluk_ozel_ad,
     sozluk_bulmaca_ara,
     sozluk_etkisiz_kelimeler,
+    sozluk_metin_istatistigi,
 ];
 
 #[cfg(test)]
@@ -1078,8 +1104,10 @@ mod tests {
             "load_kitap" => &["filePath"],
             "dil_cozumle" | "dil_hecele" => &["kelime"],
             "dil_cekimle" => &["kelime", "tur"],
-            "dil_deasciify" => &["metin"],
+            "dil_deasciify" | "sozluk_metin_istatistigi" => &["metin"],
             "dil_kok_sayimi" => &["metin", "limit"],
+            "dil_bolum_olcumleri" => &["metinler"],
+            "dil_uyarla" => &["kelime", "kok", "yeniler"],
             "sozluk_ara"
             | "sozluk_es_anlamlilar"
             | "sozluk_zit_anlamlilar"
@@ -1096,7 +1124,7 @@ mod tests {
     /// Arayüzün `invoke` çağırdığı sözleşme dosyaları ve her birinde beklenen
     /// en az komut sayısı (ayrıştırıcının sessizce boş dönmesine karşı).
     const CONTRACT_FILES: &[(&str, usize)] =
-        &[("commands.ts", 30), ("dil.ts", 5), ("sozluk.ts", 13)];
+        &[("commands.ts", 30), ("dil.ts", 7), ("sozluk.ts", 14)];
 
     fn read_contract(file: &str) -> Vec<(String, Vec<String>)> {
         let path = format!("{}/../src/lib/api/{file}", env!("CARGO_MANIFEST_DIR"));
@@ -1141,7 +1169,7 @@ mod tests {
                 .collect(),
         );
         assert_eq!(rust_names, ts_names);
-        assert_eq!(rust_names.len(), 5);
+        assert_eq!(rust_names.len(), 7);
     }
 
     #[test]
@@ -1156,7 +1184,7 @@ mod tests {
                 .collect(),
         );
         assert_eq!(rust_names, ts_names);
-        assert_eq!(rust_names.len(), 13);
+        assert_eq!(rust_names.len(), 14);
     }
 
     // --- Sözlük: gerçek veritabanı ve sozluk.ts JSON şekilleri ---
@@ -1268,6 +1296,13 @@ mod tests {
         }
         let etkisiz = s.etkisiz_kelimeler().unwrap();
         assert!(etkisiz.iter().any(|k| k == "ve"));
+
+        // Metin istatistiği.
+        let v = serde_json::to_value(dil::metin_istatistigi(&s, "Kitaba göz attı.").unwrap());
+        let v = v.unwrap();
+        assert_shape("MetinIstatistigi", &v);
+        assert_shape("BulunanSoz", &v["sozler"][0]);
+        assert_shape("Uslup", &v["uslup"]);
 
         // Kaynaklar ve istatistik.
         let v = serde_json::to_value(s.kaynaklar()).unwrap();

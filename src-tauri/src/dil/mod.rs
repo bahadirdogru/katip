@@ -9,7 +9,9 @@
 mod cekim;
 mod cozumle;
 mod etiket;
+mod istatistik;
 mod sayim;
+mod uslup;
 
 use std::sync::OnceLock;
 
@@ -17,7 +19,9 @@ use akana_core::{TurkishDeasciifier, TurkishMorphology, TurkishSyllabifier};
 
 pub use cekim::{cekimle, CekimBolumu, CekimSatiri, CekimTablosu};
 pub use cozumle::{cozumle, EkBilgisi, KelimeAnalizi, KelimeCozumu};
+pub use istatistik::{metin_istatistigi, BulunanSoz, MetinIstatistigi, NadirKelime};
 pub use sayim::{kok_sayimi, KokSayimi};
+pub use uslup::{bolum_olcumleri, uyarla, BolumOlcumu, Uslup};
 
 /// Bundan uzun "kelimeler" çözümleyiciye verilmez (Türkçenin en uzun
 /// sözcükleri 70 harf dolayındadır; fazlası yapıştırılmış çöp metindir).

@@ -20,10 +20,10 @@ Görüntülü özellik anlatımı: [README](../README.md#özellikler).
 |----------|-------------|-------|
 | Windows 10/11 | `Katip_0.1.0_x64-setup.exe` | `Katip_0.1.0_arm64-setup.exe` |
 | Linux | `Katip_0.1.0_amd64.deb`, `Katip-0.1.0-1.x86_64.rpm`, `Katip_0.1.0_amd64.AppImage` | `Katip_0.1.0_arm64.deb`, `Katip-0.1.0-1.aarch64.rpm`, `Katip_0.1.0_aarch64.AppImage` |
-| macOS | `Katip_0.1.0_x64.dmg` (Intel) | `Katip_0.1.0_aarch64.dmg` (Apple Silicon) |
+| macOS 13.3+ | `Katip_0.1.0_x64.dmg` (Intel) | `Katip_0.1.0_aarch64.dmg` (Apple Silicon) |
 
 - **Windows:** kurulum dosyaları imzalı değildir; SmartScreen uyarı gösterebilir.
-- **macOS:** paketler Apple geliştirici sertifikasıyla imzalanmamıştır (yalnızca geçici imza). İlk açılışta Gatekeeper engellerse uygulamaya sağ tıklayıp **Aç** deyin.
+- **macOS:** en az macOS 13.3 (Ventura) gerekir; daha eski sürümler desteklenmez (macOS 10.15'te uygulama açılışta çöker). Paketler Apple geliştirici sertifikasıyla imzalanmamıştır (yalnızca geçici imza). İlk açılışta Gatekeeper engellerse uygulamaya sağ tıklayıp **Aç** deyin.
 - **Linux:** `webkit2gtk-4.1` gerekir (deb/rpm paketleri bağımlılık olarak ister).
 
 Dil paneli ve yazım denetimi ek kurulum gerektirmez. AI düzeltme için uygulama içindeki sihirbaz `llama-server` ve bir GGUF modeli (1–4,5 GB) indirir.

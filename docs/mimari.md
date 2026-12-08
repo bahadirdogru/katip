@@ -75,6 +75,9 @@ Başlatma → sağlık yoklaması → `get_llm_status`. Çıktılar halka tampon
   dil_cekimle   → hâl / iyelik ya da zaman-kip × kişi tabloları (istek üzerine)
   sozluk_deyim_ara → deyim ve atasözlerinde tam metin arama (aksansız eşleşme)
   dil_kok_sayimi   → metindeki tekrarlanan kökler
+  sozluk_metin_istatistigi → sayılar, deyimler (çekimli hâlleriyle), az bilinen kelimeler, köken, okunabilirlik, üslup, yakın tekrarlar
+  dil_uyarla       → eş anlamlıyı metindeki kelimenin ekleriyle çekimler (güzeldi + hoş → hoştu)
+  dil_bolum_olcumleri → başlıklara göre bölüm karşılaştırması
 ```
 
 Biçimbilim motoru ilk kullanımda yüklenir (~0,2 sn) ve arka plan iş parçacığında çalışır. Sözlük veritabanı ilk sorguda salt okunur açılır; bulunamazsa panel bunu bildirir, uygulamanın geri kalanı çalışır.
@@ -112,8 +115,9 @@ ZIP içinde meta veri (başlık, yazar, özet, yazı tipi), içerik (HTML), yoru
 
 ## 7. Bilinen sınırlamalar
 
+- En düşük macOS sürümü 13.3'tür (`tauri.conf.json` › `bundle.macOS.minimumSystemVersion`). Tailwind 4 Safari 16.4 ister ve WebKit sistemden gelir; ayrıca `rfd`/`objc2-app-kit` macOS 11 ile gelen `UniformTypeIdentifiers` framework'üne bağlanır, bu yüzden 10.15'te uygulama açılışta çöker.
 - Gerçek `llama-server` ve modelle uçtan uca çalışma bu sürümde denenmedi (testler sahte sunucu kullanır).
-- macOS ve Linux yolları derlenmiş, çalıştırılmamıştır; paketlenmiş kurulum dosyası üretilmemiştir.
+- Uygulama yalnızca Windows x64'te çalıştırılıp denenmiştir; Windows arm64, macOS ve Linux paketleri derlenmiş, henüz doğrulanmamıştır.
 - AI onayında zengin biçimlendirme düz metne döner; `.kitap` geçmişi yapısal değil, metin olarak saklanır.
 - Biçimbilim: cümle bağlamına göre belirsizlik giderme yok; birleşik adların iyelikli çekimi ve kısa çizgili/şapkalı kelimelerin üretimi hatalı olabilir.
 - Sözlük verisinde eş/zıt anlam gürültüsü ve sezgisel deyim/atasözü ayrımı vardır ([Veri kaynakları](kaynaklar.md)).

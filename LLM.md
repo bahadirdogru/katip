@@ -18,7 +18,7 @@ src/lib/editor/                                     # aiReviewService, diffDecor
 src/lib/stores/*.svelte.ts                          # $state store'ları
 src-tauri/src/{commands,state,config,diff,hardware,kitap,tarz,sozluk}.rs
 src-tauri/src/llm/{client,manager,downloader,models,model_manage,fit}.rs
-src-tauri/src/dil/{mod,cozumle,cekim,sayim,etiket}.rs   # akana-core üzerine biçimbilim
+src-tauri/src/dil/{mod,cozumle,cekim,sayim,istatistik,uslup,etiket}.rs   # akana-core üzerine biçimbilim
 crates/katip-sozluk/                                # sozluk.db şeması + okuma API'si
 tools/sozluk-derle/                                 # veri hattı (indir, ayrıştır, birleştir)
 veri/{sozluk.db,KAYNAKLAR.json,yerel/}              # derlenmiş veri ve yerel listeler
@@ -29,8 +29,8 @@ veri/{sozluk.db,KAYNAKLAR.json,yerel/}              # derlenmiş veri ve yerel l
 - AI: `improve_paragraph`, `improve_selection`, `cancel_improvement`, `generate_plot_summary`, `check_consistency`
 - Sunucu/kurulum: `get_llm_status`, `start_llm_server`, `stop_llm_server`, `check_setup_status`, `download_llama_server*`, `download_model`, `select_model`, `delete_model`, …
 - Dosya/kural: `save_kitap`, `load_kitap`, `get_tarz_profiles`, `check_tarz_style`
-- Biçimbilim: `dil_cozumle`, `dil_cekimle`, `dil_hecele`, `dil_deasciify`, `dil_kok_sayimi`
-- Sözlük: `sozluk_ara`, `sozluk_onerile`, `sozluk_es_anlamlilar`, `sozluk_zit_anlamlilar`, `sozluk_deyim_ara`, `sozluk_rastgele_atasozu`, `sozluk_yazim`, `sozluk_yanlis_yazim`, `sozluk_ozel_ad`, `sozluk_bulmaca_ara`, `sozluk_kaynaklar`, `sozluk_istatistik`, `sozluk_etkisiz_kelimeler`
+- Biçimbilim: `dil_cozumle`, `dil_cekimle`, `dil_hecele`, `dil_deasciify`, `dil_kok_sayimi`, `dil_bolum_olcumleri`, `dil_uyarla`
+- Sözlük: `sozluk_ara`, `sozluk_onerile`, `sozluk_es_anlamlilar`, `sozluk_zit_anlamlilar`, `sozluk_deyim_ara`, `sozluk_rastgele_atasozu`, `sozluk_yazim`, `sozluk_yanlis_yazim`, `sozluk_ozel_ad`, `sozluk_bulmaca_ara`, `sozluk_kaynaklar`, `sozluk_istatistik`, `sozluk_etkisiz_kelimeler`, `sozluk_metin_istatistigi`
 - Olaylar: `improve-stream`, `download-progress`
 
 Yeni komut eklerken: Rust'ta `#[tauri::command]` + `katip_commands![]` listesi, ön yüzde `src/lib/api/*.ts` sarmalayıcısı. `cargo test` ikisini karşılaştırır.
@@ -44,7 +44,7 @@ Yeni komut eklerken: Rust'ta `#[tauri::command]` + `katip_commands![]` listesi, 
 
 ## Bilinen sınırlamalar
 
-AI onayında zengin biçimlendirme düz metne döner. Biçimbilim motoru kökü sözlük köküne indirir (türetme eklerini ayrı gösterir), cümle bağlamına göre belirsizlik gidermez; birleşik adların iyelikli çekimi ve kısa çizgili/şapkalı kelimelerin üretimi hatalı olabilir. Eş/zıt anlam verisinde gürültü vardır. macOS/Linux yolları derlenmiş ama çalıştırılmamıştır.
+En düşük macOS sürümü 13.3 (Tailwind 4 → Safari 16.4 WebKit). AI onayında zengin biçimlendirme düz metne döner. Biçimbilim motoru kökü sözlük köküne indirir (türetme eklerini ayrı gösterir), cümle bağlamına göre belirsizlik gidermez; birleşik adların iyelikli çekimi ve kısa çizgili/şapkalı kelimelerin üretimi hatalı olabilir. Eş/zıt anlam verisinde gürültü vardır. macOS/Linux yolları derlenmiş ama çalıştırılmamıştır.
 
 ## Komut satırı
 
