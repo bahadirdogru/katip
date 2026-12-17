@@ -2,6 +2,7 @@
   items:
     - { title: Kurulum ve indirme, url: /baslarken.html }
     - { title: Kullanım, url: /kullanim.html }
+    - { title: Sürüm notları, url: /surumler.html }
 - title: Veri
   items:
     - { title: Veri kaynakları, url: /kaynaklar.html }

@@ -17,7 +17,8 @@ Katip **AGPL-3.0** ile yayımlanır. Gömülen her veri kaydı kaynağıyla etik
 | **GÖMÜLÜ** | Lisansı yeniden dağıtıma açıkça izin veriyor; veri derleme hattıyla (`tools/sozluk-derle`) işlenip uygulamayla dağıtılır. |
 | **DERLEME** | Çalışma zamanında değil, derleme/sınama aşamasında kullanılır (sözlük dosyası, sınama verisi, sıklık önceliği). |
 | **BAĞLANTI** | Yararlı ama yeniden dağıtılamaz; yalnızca dış bağlantı olarak anılır, repoya ve uygulamaya alınmaz. |
-| **ALINMADI** | Lisansı yok/uygunsuz, kaynağı telifli bir sözlükten kazınmış ya da çalışma zamanı gereksinimi (JVM, Python, sinir ağı) Katip'e uymuyor. |
+| **ALINMADI** | Lisansı yok/uygunsuz, kaynağı telifli bir sözlükten kazınmış ya da çalışma zamanı gereksinimi (JVM, Python, ağır sinir ağı çatısı) Katip'e uymuyor. |
+| **İNDİRİLİR** | Uygulamayla dağıtılmaz; kullanıcı isterse Ayarlar'dan indirir. |
 | **ADAY** | Lisansı uygun; ihtiyaç olursa eklenebilir, şimdilik kullanılmıyor. |
 
 Genel ilkeler:
@@ -25,7 +26,7 @@ Genel ilkeler:
 1. **TDK kaynaklı kazıma veriler internetten indirilip gömülmez.** sozluk.gov.tr içeriği "Tüm hakları saklıdır"; ondan kazınan listeler depo lisansı ne derse desin türev risk taşır. **İstisna:** proje sahibinin sağladığı yerel derleme dosyaları (bkz. [10. bölüm](#10-yerel-derleme-dosyaları-veriyerelham)) proje sahibinin kararıyla depoya alınmıştır; bunların kökeni TDK biçimli görünmektedir ve lisans incelemesi proje sahibince sürdürülmektedir.
 2. **Ticari olmayan (NC) lisanslı veriler gömülmez** (ör. UD Turkish-IMST).
 3. **"Aynı lisansla paylaş" (CC BY-SA) veriler** kaynak ve lisans etiketiyle, atıf verilerek gömülür.
-4. **Çalışma zamanında yalnızca Rust (ve web görünümünde WASM/JS) çalışır**; JVM, Python veya sinir ağı gerektiren araçlar doğrudan kullanılmaz, yalnızca verilerinden veya tasarımlarından yararlanılır.
+4. **Çalışma zamanında yalnızca Rust (ve web görünümünde WASM/JS) çalışır**; JVM veya Python gerektiren araçlar doğrudan kullanılmaz, yalnızca verilerinden veya tasarımlarından yararlanılır. Tek sinir ağı, isteğe bağlı indirilen ve saf Rust'ta çalışan GECTurk dil bilgisi modelidir ([5. bölüm](#5-yazım-denetimi-ve-düzeltme)).
 
 ---
 
@@ -98,7 +99,9 @@ Açık lisanslı, kapsamlı bir deyim/atasözü sözlüğü **bulunmuyor**; en b
 | [tdd-ai/hunspell-tr](https://github.com/tdd-ai/hunspell-tr) | Hunspell yazım sözlüğü (75.909 girdi) | MPL-2.0 | **GÖMÜLÜ** (`static/dictionaries/`, hunspell-wasm ile) |
 | [Starlang `turkish_misspellings.txt`](https://github.com/StarlangSoftware/Dictionary) | Yanlış → doğru çiftleri | ~149 bin satır; GPL-3.0 | **GÖMÜLÜ** (nitelik süzgecinden geçirilerek) |
 | [emres/turkish-deasciifier](https://github.com/emres/turkish-deasciifier) | Yüret örüntü tablosu (ASCII → Türkçe karakter) | "Public Domain" beyanı; LICENSE dosyası yok | **ADAY** |
-| [Fixy](https://github.com/Fixy-TR/fixy) | de/da, ki, mi düzeltici sinir ağı modelleri | MIT | **ALINMADI** (Python/Keras; kural tabanlı çözüm tercih edilir) |
+| [GECTurk `gec-tr-seq-tagger`](https://huggingface.co/GGLab/gec-tr-seq-tagger) ([depo](https://github.com/GGLAB-KU/gecturk)) | 25 yazım kuralını kelime kelime etiketleyen BERT modeli; 440 MB | Model **Apache-2.0**; GitHub deposundaki Python düzeltme kodunun lisansı belirtilmemiş | **İNDİRİLİR** (dil bilgisi denetimi; düzeltme kuralları Katip'te yeniden yazıldı, Python kodu kullanılmadı) |
+| [BERTurk](https://huggingface.co/dbmdz/bert-base-turkish-cased) kelime dağarcığı | GECTurk modelinin girdi sözlüğü (`vocab.txt`) | MIT | **GÖMÜLÜ** (`crates/katip-dilbilgisi/veri/`) |
+| [Fixy](https://github.com/Fixy-TR/fixy) | de/da, ki, mi düzeltici sinir ağı modelleri | MIT | **ALINMADI** (Python/Keras; bu iş için GECTurk kullanılıyor) |
 | trspell-10 ([mukayese](https://github.com/alisafaya/mukayese)) | 9.488 yapay yazım hatası çifti | Veri lisansı belirtilmemiş | **ALINMADI** |
 | Starlang TurkishSpellChecker / TurkishDeasciifier | N-gram tabanlı denetleyici | GPL-3.0; veri 65–82 MB | **ALINMADI** (boyut) |
 
@@ -246,6 +249,7 @@ Birleştirmede 178.496 birebir ve 19.285 yakın yinelenen tanım, 60.484 yinelen
 | Yazım kılavuzu, özel adlar | Yerel derleme (yazım listeleri, ad ve yer adı listeleri) |
 | Kök bulma, ek çözümleme, çekim tabloları, heceleme | `akana-core` (Zemberek kök sözlüğü üzerine Rust çözümleyici/üretici) |
 | Yazım denetimi | tdd-ai hunspell-tr |
+| Dil bilgisi denetimi | GECTurk modeli (indirilir), BERTurk kelime dağarcığı, `akana-core` doğrulaması |
 | Sık yapılan yanlışlar | Katip listeleri → Starlang |
 | Sıklık, etkisiz kelimeler | DerlemTR, FrequencyWords, trstop |
 
@@ -255,7 +259,7 @@ Birleştirme sırasında öncelik soldan sağadır: aynı tanım veya ilişki bi
 
 - **CC BY-SA 4.0** (KeNet, Vikisözlük, agmmnn, FrequencyWords, ConceptNet): kaynak gösterilir; bu kayıtlardan türetilen veri aynı lisansla paylaşılır.
 - **CC BY 4.0** (Kreb1907): kaynak gösterilir.
-- **MIT / Apache-2.0** (DerlemTR, trstop, Zemberek, Google): telif ve lisans bildirimi korunur.
+- **MIT / Apache-2.0** (DerlemTR, trstop, Zemberek, Google, BERTurk, GECTurk modeli): telif ve lisans bildirimi korunur.
 - **LGPL-2.1** (mythes-tr): lisans metni ve kaynak belirtilir; değişiklikler `veri/yerel/mythes-tr/` altında açıktır.
 - **GPL-3.0** (Starlang): AGPL-3.0 proje içinde kullanılabilir; lisans metni ve kaynak belirtilir.
 - **MPL-2.0** (hunspell-tr): sözlük dosyaları MPL ile, değişiklikleriyle birlikte erişilebilir tutulur.

@@ -89,6 +89,8 @@ Sağ panel sekmeleri: **Düzeltmeler**, **Yorumlar**, **Özet**, **Dil**. Açık
 
 **Editör içi fark:** silinen metin `.diff-delete` (üstü çizili, pastel zemin), eklenen metin `.diff-insert-widget` (altı çizili, pastel zemin). Kartta ve editörde aynı sınıflar kullanılır.
 
+**Dil bilgisi denetimi:** Düzeltmeler panelinin başındadır. Model kurulu değilse Ayarlar'a götüren kısa bir not, kuruluysa denetleme düğmesi ve "-de/-da" anahtarı görünür; denetim sürerken yerini ilerleme çubuğu ve **Durdur** alır. Bulgular aynı düzeltme kartlarını kullanır.
+
 **Akış önizlemesi:** AI yanıtı gelirken editörün üzerinde küçük bir kart canlı metni ve **İptal** düğmesini gösterir.
 
 **Yazım denetimi:** `.spell-error` dalgalı alt çizgi; sağ tık menüsünde öneriler, "sık yapılan yanlış" düzeltmesi ve "Sözlükte ara".

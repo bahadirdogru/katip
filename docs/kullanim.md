@@ -1,18 +1,42 @@
 ---
 title: Kullanım
-description: Katip'in dil paneli, yazım denetimi, yerel yapay zekâ düzeltme, .kitap paketleri ve klavye kısayolları.
+description: Katip'in dil paneli, metin çözümlemesi, yazım ve dil bilgisi denetimi, yerel yapay zekâ düzeltme, .kitap paketleri ve klavye kısayolları.
 ---
 
 # Kullanım
 
 ## Dil araçları: 1. nesil, LLM'siz
 
-Sözlükler ve NLP ile çalışan bu araçlar kurulum gerektirmez; internet ve model olmadan her zaman hazırdır.
+Sözlükler ve NLP ile çalışan bu araçlar internet ve model olmadan her zaman hazırdır. Tek istisna, küçük bir model indirmeyi gerektiren [dil bilgisi denetimidir](#dil-bilgisi-denetimi).
 
 - **Dil paneli (`F7`):** İmlecin üzerindeki kelime için tanımlar, eş ve zıt anlamlılar (tek tıkla metinde değiştirme), kök ve ekler, çekim tabloları, kelimeyi içeren deyim ve atasözleri, yazım kılavuzu notu.
 - **Deyim ve atasözü araması:** Tam metin arama. Türkçe karakter yazmadan da bulur.
-- **Metin araçları:** Metin istatistikleri (kelime, harf, farklı kavram, deyim ve atasözü sayısı), okunabilirlik, eş anlamlı önerili yakın tekrarlar, az bilinen kelimeler, üslup göstergeleri, bölüm karşılaştırması, tekrarlanan kökler, ASCII → Türkçe karakter düzeltme.
-- **Yazım denetimi:** Hunspell (WASM), sağ tık önerileri, sık yapılan yanlışlar listesi.
+- **Yazım denetimi:** Hatalı kelimeler dalgalı çizgiyle işaretlenir. Sağ tık menüsü öneri verir; sık yapılan yanlışlar (*herkez* → *herkes*) listenin başında gelir. Kelime aynı menüden sözlükte aranabilir ya da kişisel sözlüğe eklenebilir.
+- **Kaynaklar:** Dil panelinin **Kaynaklar** sekmesi, sözlük verisinin kaynaklarını ve lisanslarını listeler.
+
+### Metin çözümlemesi
+
+**Dil paneli › Metin** sekmesindedir. Belgenin tamamını ya da yalnızca seçili bölümü inceler; listedeki bir ögeye tıklayınca metindeki yeri seçilir.
+
+- **İstatistikler:** kelime, harf, cümle, farklı kavram, deyim, atasözü ve birleşik fiil sayısı; tahminî okuma süresi. Deyimler çekimli hâlleriyle de bulunur (*göz attılar* → **göz atmak**).
+- **Okunabilirlik:** Ateşman puanı ve en zor cümleler.
+- **Yakın tekrarlar:** birkaç cümle içinde yinelenen kelimeler. Eş anlamlıları metindeki ekleriyle önerilir (*bahçenin* → *bostanın*) ve tek tıkla değiştirilir.
+- **Az bilinen kelimeler:** okurun bilmeyebileceği kelimeler, tanımlarıyla.
+- **Üslup:** kelime çeşitliliği, edilgen cümle oranı, cümle ritmi, art arda aynı zamanla biten cümleler, köken dağılımı ve başlıklara göre bölüm karşılaştırması.
+- **Tekrarlanan kökler:** *ev, evden, evin* tek kök olarak sayılır.
+- **ASCII → Türkçe:** Türkçe karakter olmadan yazılmış seçimi düzeltir (*cok guzel* → *çok güzel*); uygulamadan önce önizleme gösterir.
+
+### Dil bilgisi denetimi
+
+Yazım denetimi tek tek kelimelere bakar. Dil bilgisi denetimi ise cümlenin bütününe bakarak kural hatalarını bulur: *Bende geliyorum* → *Ben de*, *geliyormusun* → *geliyor musun*, *red etti* → *reddetti*.
+
+1. **Ayarlar › Model Merkezi**'nden modeli indirin (GECTurk, 420 MB, bir kez). LLM ve `llama-server` gerekmez.
+2. **Düzeltmeler** panelinde **Dil bilgisini denetle** düğmesine basın. Belgenin tamamı taranır; **Durdur** ile kesebilirsiniz.
+3. Her bulguyu, kuralının açıklamasıyla birlikte tek tek onaylayın ya da reddedin. Siz onaylamadan metin değişmez; kalın ve italik yazı korunur.
+
+**Ayrı yazılmış "-de/-da" ekini de ara** anahtarı, *Kitabım sen de kalmış* → *sende* türü hataları da arar. Doğru yazılmış *de/da*'yı da işaretleyebildiği için varsayılan olarak kapalıdır.
+
+Denetim her hatayı bulmaz. Elle yazılmış 36 hatalı cümlenin 27'sini düzeltti, 24 doğru cümlede yanlış alarm vermedi; 1.000 edebî cümlenin 2'sini yersiz işaretledi (anahtar kapalıyken). Denendiği bilgisayarda 150 paragraf yaklaşık 25 saniye sürdü. Bütün ölçümler: [katip-dilbilgisi]({{ site.repo }}/blob/main/crates/katip-dilbilgisi/README.md).
 
 ## Yapay zekâ düzeltme: 2. nesil, yerel LLM
 
@@ -46,7 +70,9 @@ Onay ve red kısayolları, bir pencere, menü ya da form alanı odaktayken çal�
 - macOS 13.3 (Ventura) öncesi desteklenmez; ayrıntı [Kurulum](baslarken.md#sistem-gereksinimleri) sayfasında.
 - Gerçek `llama-server` ve modelle uçtan uca çalışma bu sürümde denenmedi; testler sahte sunucu kullanır.
 - Uygulama yalnızca Windows x64'te çalıştırılıp denenmiştir; Windows arm64, macOS ve Linux paketleri derlenmiş, henüz doğrulanmamıştır.
-- Onayda zengin biçimlendirme düz metne döner; `.kitap` geçmişi yapısal değil, metin olarak saklanır.
+- Yapay zekâ önerisi onaylanınca zengin biçimlendirme düz metne döner (dil bilgisi önerilerinde korunur); `.kitap` geçmişi yapısal değil, metin olarak saklanır.
+- Dil bilgisi denetimi bazı yanlışları kaçırır (ör. *farkettim*, *herşey*); bunların bir bölümünü yazım denetimi yakalar.
+- Yakın tekrarlarda önerilen eş anlamlılar her zaman bağlama uymaz. Az bilinen kelimeler film alt yazısı sıklığına dayandığından bildik kelimeler de listeye girebilir.
 - Biçimbilimde cümle bağlamına göre belirsizlik giderme yoktur. Birleşik adların iyelikli çekimi ile kısa çizgili ve şapkalı kelimelerin üretimi hatalı olabilir.
 - Sözlük verisinde eş ve zıt anlam gürültüsü ve sezgisel deyim ile atasözü ayrımı vardır; ayrıntı [Veri kaynakları](kaynaklar.md) sayfasında.
 - Uygulama çökerse `llama-server` süreci açık kalabilir; olağan kapanışta sonlandırılır.

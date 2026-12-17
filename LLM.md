@@ -6,7 +6,7 @@
 
 Katip: çevrimdışı Türkçe masaüstü metin düzenleyici. Tauri 2 (Rust) + SvelteKit SPA (Svelte 5 runes, TypeScript, shadcn-svelte, Tailwind 4, TipTap 2). Lisans AGPL-3.0.
 
-İki katman: (1) LLM gerektirmeyen dil araçları — sözlük, eş/zıt anlam, deyim, atasözü, kök/ek, çekim, yazım; (2) isteğe bağlı yerel LLM düzeltme (`llama-server` alt süreci, OpenAI uyumlu HTTP, SSE akışı).
+İki katman: (1) LLM gerektirmeyen dil araçları — sözlük, eş/zıt anlam, deyim, atasözü, kök/ek, çekim, yazım, metin çözümlemesi ve indirilebilir modelle dil bilgisi denetimi; (2) isteğe bağlı yerel LLM düzeltme (`llama-server` alt süreci, OpenAI uyumlu HTTP, SSE akışı).
 
 ## Dizin (kritik)
 
@@ -46,7 +46,7 @@ Yeni komut eklerken: Rust'ta `#[tauri::command]` + `katip_commands![]` listesi, 
 
 ## Bilinen sınırlamalar
 
-En düşük macOS sürümü 13.3 (Tailwind 4 → Safari 16.4 WebKit). AI onayında zengin biçimlendirme düz metne döner. Biçimbilim motoru kökü sözlük köküne indirir (türetme eklerini ayrı gösterir), cümle bağlamına göre belirsizlik gidermez; birleşik adların iyelikli çekimi ve kısa çizgili/şapkalı kelimelerin üretimi hatalı olabilir. Eş/zıt anlam verisinde gürültü vardır. macOS/Linux yolları derlenmiş ama çalıştırılmamıştır.
+En düşük macOS sürümü 13.3 (Tailwind 4 → Safari 16.4 WebKit). AI onayında zengin biçimlendirme düz metne döner (dil bilgisi önerilerinde korunur). Dil bilgisi denetimi bazı yanlışları kaçırır; ölçümler `crates/katip-dilbilgisi/README.md`. Biçimbilim motoru kökü sözlük köküne indirir (türetme eklerini ayrı gösterir), cümle bağlamına göre belirsizlik gidermez; birleşik adların iyelikli çekimi ve kısa çizgili/şapkalı kelimelerin üretimi hatalı olabilir. Eş/zıt anlam verisinde gürültü vardır. macOS/Linux yolları derlenmiş ama çalıştırılmamıştır.
 
 ## Komut satırı
 

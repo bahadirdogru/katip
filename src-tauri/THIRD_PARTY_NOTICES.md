@@ -36,6 +36,21 @@ ikilisiyle birlikte dağıtılır. Tam metin ve değişiklik dökümü için cra
   Katip onu değiştirmeden kullanır. Ağaç yapılarının yazarları ve atıf metinleri crate'in
   `THIRD_PARTY_NOTICES` dosyasında sayılmıştır.
 
+## candle 0.9 — sinir ağı çıkarımı
+
+- Kullanım: `crates/katip-dilbilgisi` (`candle-core`, `candle-nn`), dil bilgisi denetimi.
+- Kaynak: <https://github.com/huggingface/candle>
+- Lisans: **MIT OR Apache-2.0** (seçimli).
+
+## BERTurk kelime dağarcığı
+
+- Kaynak: <https://huggingface.co/dbmdz/bert-base-turkish-cased>
+- Lisans: **MIT**
+- Gömülü biçim: `crates/katip-dilbilgisi/veri/vocab.txt`.
+
+GECTurk modeli (<https://huggingface.co/GGLab/gec-tr-seq-tagger>, Apache-2.0) ikiliye gömülmez;
+kullanıcı isterse uygulama içinden indirir.
+
 ## Lisans metinleri
 
 - MIT: <https://opensource.org/license/mit>

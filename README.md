@@ -6,14 +6,14 @@
 
 Çevrimdışı çalışan Türkçe masaüstü metin düzenleyici. İki katmanlı dil desteği sunar:
 
-- **1. nesil, LLM'siz dil araçları** (sözlükler ve NLP; her zaman hazır): sözlük, eş/zıt anlamlılar, deyimler, atasözleri, kök ve ek çözümleme, çekim tabloları, yazım kılavuzu, yazım denetimi, tekrarlanan kök analizi.
+- **1. nesil, LLM'siz dil araçları** (sözlükler ve NLP; her zaman hazır): sözlük, eş/zıt anlamlılar, deyimler, atasözleri, kök ve ek çözümleme, çekim tabloları, yazım kılavuzu, yazım denetimi, metin çözümlemesi; isteğe bağlı küçük bir modelle dil bilgisi denetimi.
 - **2. nesil, yerel AI düzeltme** (LLM desteği; isteğe bağlı): cihazda çalışan `llama-server` + GGUF modelle paragraf iyileştirme, kelime bazlı fark gösterimi ve onay/red akışı.
 
 Veriler cihazdan çıkmaz. Windows, macOS ve Linux için [paket sunulur](https://github.com/bahadirdogru/katip/releases/latest); şu an yalnızca Windows x64'te çalıştırılıp denenmiştir.
 
 ## Özellikler
 
-Aşağıdaki görüntüler 0.1.0 sürümünden, Windows'ta alınmıştır.
+Görüntüler Windows'ta alınmıştır; dil bilgisi, metin çözümlemesi ve ayarlar 0.3.0, ötekiler 0.1.0 sürümündendir.
 
 ### 1. Dil paneli: sözlük, eş ve zıt anlamlılar
 
@@ -45,7 +45,7 @@ Adlar için hâl ve iyelik ekleri; fiiller için şimdiki, geniş, görülen ge�
 
 ![Deyim ve atasözü araması](docs/ekran/05-deyimler.png)
 
-### 5. Metin araçları: tekrarlanan kökler ve ASCII → Türkçe
+### 5. Metin çözümlemesi
 
 - **İstatistikler:** toplam kelime ve harf, farklı kavram, deyim ve atasözü sayısı. Deyimler çekimli hâlleriyle de bulunur (*göz attılar* → **göz atmak**); bulunanlar anlamlarıyla listelenir. Kavram, sözlükte tanımı olan farklı kelimedir; etkisiz kelimeler (ve, bir, bu…) sayılmaz.
 - **Okunabilirlik:** Ateşman puanı (kolay / orta / zor), en zor cümleler ve tahminî okuma süresi.
@@ -54,6 +54,10 @@ Adlar için hâl ve iyelik ekleri; fiiller için şimdiki, geniş, görülen ge�
 - **Üslup:** kelime çeşitliliği, edilgen cümle oranı, cümle ritmi, art arda aynı zamanla biten cümleler, köken dağılımı ve başlıklara göre bölüm karşılaştırması. Yalnızca seçili bölüm de incelenebilir.
 - **Tekrarlanan kökler:** belgedeki kelimeler köklerine indirgenip sayılır; *ev, evden, evin, evi* tek kök olarak görünür. Bir köke tıklayınca metindeki sıradaki geçişi seçilir. Etkisiz kelimeler (ve, bir, bu…) gizlenebilir.
 - **ASCII → Türkçe:** Türkçe karakter olmadan yazılmış seçimi düzeltir (*cok guzel* → *çok güzel*); uygulamadan önce önizleme gösterir.
+
+![Metin istatistikleri, okunabilirlik ve yakın tekrarlar](docs/ekran/13-istatistik.png)
+
+![Metindeki deyimler, az bilinen kelimeler ve üslup](docs/ekran/14-uslup.png)
 
 ![Tekrarlanan kökler](docs/ekran/06-metin.png)
 
@@ -67,7 +71,9 @@ Yazım hataları dalgalı çizgiyle işaretlenir. Sağ tık menüsünde önerile
 
 **Düzeltmeler** panelindeki **Dil bilgisini denetle** düğmesi belgenin tamamını tarar: ayrı/bitişik yazılan *de*, *ki*, *mi*, birleşik fiiller ve kelimeler, ünlü düşmesi, ünsüz yumuşaması (*geliyormusun* → *geliyor musun*, *red etti* → *reddetti*). Her bulgu tek tek onaylanır, kendiliğinden uygulanmaz.
 
-Model (GECTurk, 420 MB) **Ayarlar › Model Merkezi**'nden bir kez indirilir; `llama-server` gerektirmez, yalnızca işlemcide çalışır. "sen de kalmış → sende" türü düzeltmeler doğru yazılmış *de/da*'yı da işaretleyebildiği için ayrı bir anahtarla açılır.
+Model (GECTurk, 420 MB) **Ayarlar › Model Merkezi**'nden bir kez indirilir; `llama-server` gerektirmez, yalnızca işlemcide çalışır. "sen de kalmış → sende" türü düzeltmeler doğru yazılmış *de/da*'yı da işaretleyebildiği için ayrı bir anahtarla açılır. Ölçümler: `crates/katip-dilbilgisi/README.md`.
+
+![Dil bilgisi denetimi](docs/ekran/12-dilbilgisi.png)
 
 ### 7. Yerel AI ile metin iyileştirme
 
@@ -126,7 +132,7 @@ Bütün arayüz açık ve koyu temada çalışır; tercih hatırlanır.
 ## Hızlı başlangıç
 
 ```bash
-git clone <repo-url> katip
+git clone https://github.com/bahadirdogru/katip.git
 cd katip
 npm install
 npm run tauri dev
@@ -143,11 +149,12 @@ Denetimler:
 ```bash
 npm run check                 # Svelte + TypeScript
 cd src-tauri && cargo test    # Rust backend testleri
+cd crates/katip-dilbilgisi && cargo test --release    # dil bilgisi denetimi
 ```
 
 ## İlk kullanım
 
-Dil paneli ve yazım denetimi kurulum gerektirmez. AI düzeltme için kurulum sihirbazı `llama-server` ve bir GGUF modeli indirir (model ~1–4,5 GB); bu adım atlanabilir ve sonradan Ayarlar'dan yapılabilir.
+Dil paneli ve yazım denetimi kurulum gerektirmez. AI düzeltme için kurulum sihirbazı `llama-server` ve bir GGUF modeli indirir (model ~1–4,5 GB); bu adım atlanabilir ve sonradan Ayarlar'dan yapılabilir. Dil bilgisi denetiminin modeli (420 MB) ayrıdır ve Ayarlar › Model Merkezi'nden indirilir.
 
 ## Mimari (kısa)
 
@@ -185,7 +192,7 @@ katip/
 
 ## Sözlük verisi
 
-`veri/sozluk.db`, 25 etiketli kaynaktan derlenir (131 bin madde başı, 232 bin tanım, 15,7 bin deyim, 4,3 bin atasözü). Her kayıt kaynağıyla etiketlidir. Yeniden derlemek için:
+`veri/sozluk.db`, 27 etiketli kaynaktan derlenir (131 bin madde başı, 232 bin tanım, 15,7 bin deyim, 4,3 bin atasözü). Her kayıt kaynağıyla etiketlidir. Yeniden derlemek için:
 
 ```bash
 cd tools/sozluk-derle
@@ -199,7 +206,7 @@ Kendi listelerinizi `veri/yerel/*.tsv` dosyalarına ekleyebilirsiniz (biçimler:
 
 ## Veri depolama
 
-Ayarlar, modeller ve `llama-server` kullanıcı yapılandırma dizininde tutulur:
+Ayarlar, modeller (dil bilgisi modeli dâhil) ve `llama-server` kullanıcı yapılandırma dizininde tutulur:
 
 | Platform | Dizin |
 |----------|-------|

@@ -7,7 +7,7 @@ description: Çevrimdışı çalışan Türkçe masaüstü metin düzenleyici. S
 <section class="hero" aria-labelledby="h-baslik">
   <p class="badge badge-outline">Çevrimdışı · Tauri 2 · AGPL-3.0</p>
   <h1 id="h-baslik">Siz tuşlarsınız, <span class="grad">Katip yazar.</span></h1>
-  <p class="lede">Katip, çevrimdışı çalışan bir Türkçe masaüstü metin düzenleyicidir. Birinci nesil, sözlükler ve NLP ile LLM olmadan çalışır: tanımlar, eş ve zıt anlamlılar, deyimler, kök ve ek çözümleme, yazım denetimi. İkinci nesil, cihazda çalışan yerel LLM desteğini ekler. Veriler cihazdan çıkmaz.</p>
+  <p class="lede">Katip, çevrimdışı çalışan bir Türkçe masaüstü metin düzenleyicidir. Birinci nesil, sözlükler ve NLP ile LLM olmadan çalışır: tanımlar, eş ve zıt anlamlılar, deyimler, kök ve ek çözümleme, yazım ve dil bilgisi denetimi, metin çözümlemesi. İkinci nesil, cihazda çalışan yerel LLM desteğini ekler. Veriler cihazdan çıkmaz.</p>
   <div class="actions">
     <a class="btn" href="{{ '/baslarken.html' | relative_url }}">{% if site.released %}İndir{% else %}Başlarken{% endif %}</a>
     <a class="btn btn-outline" href="{{ '/kullanim.html' | relative_url }}">Neler yapar?</a>
@@ -25,7 +25,7 @@ description: Çevrimdışı çalışan Türkçe masaüstü metin düzenleyici. S
   </div>
 
   <h3 class="gen"><span class="badge">1. nesil</span> Sözlükler ve NLP, LLM'siz</h3>
-  <p class="gen-note">Kurulum gerektirmez; internet ve model olmadan her zaman hazırdır.</p>
+  <p class="gen-note">İnternet ve model olmadan her zaman hazırdır; yalnızca dil bilgisi denetimi bir kez indirilen küçük bir model ister.</p>
   <div class="grid">
     <article class="card">
       <h3>Dil paneli (F7)</h3>
@@ -33,7 +33,7 @@ description: Çevrimdışı çalışan Türkçe masaüstü metin düzenleyici. S
     </article>
     <article class="card">
       <h3>Kök ve ek çözümleme</h3>
-      <p>Çekimli kelimeyi köke ve eklere ayırır, heceler, çekim tablolarını üretir. Belgedeki tekrarlanan kökleri sayar.</p>
+      <p>Çekimli kelimeyi köke ve eklere ayırır, heceler, çekim tablolarını üretir.</p>
     </article>
     <article class="card">
       <h3>Deyim ve atasözü araması</h3>
@@ -42,6 +42,14 @@ description: Çevrimdışı çalışan Türkçe masaüstü metin düzenleyici. S
     <article class="card">
       <h3>Yazım denetimi</h3>
       <p>Hunspell (WASM), sağ tık önerileri ve sık yapılan yanlışlar listesi. ASCII → Türkçe karakter düzeltme.</p>
+    </article>
+    <article class="card">
+      <h3>Dil bilgisi denetimi</h3>
+      <p>Ayrı ve bitişik yazılan <em>de</em>, <em>ki</em>, <em>mi</em> ile birleşik kelimeleri cümle içinde denetler. İsteğe bağlı 420 MB'lık model işlemcide çalışır, LLM gerektirmez.</p>
+    </article>
+    <article class="card">
+      <h3>Metin çözümlemesi</h3>
+      <p>Kelime ve deyim sayıları, okunabilirlik, eş anlamlı önerili yakın tekrarlar, az bilinen kelimeler, üslup göstergeleri ve bölüm karşılaştırması.</p>
     </article>
   </div>
 
@@ -74,7 +82,7 @@ description: Çevrimdışı çalışan Türkçe masaüstü metin düzenleyici. S
 <section class="section" id="ekran-goruntuleri" aria-labelledby="h-ekran">
   <div class="section-head">
     <h2 id="h-ekran">Ekran görüntüleri</h2>
-    <p>Görüntüler 0.1.0 sürümünden, Windows'ta alınmıştır. Büyütmek için görsele tıklayın.</p>
+    <p>Görüntüler Windows'ta alınmıştır; dil bilgisi, metin çözümlemesi ve ayarlar 0.3.0, ötekiler 0.1.0 sürümündendir. Büyütmek için görsele tıklayın.</p>
   </div>
   <div class="gallery">
     {%- for e in site.data.ekran %}
@@ -89,7 +97,7 @@ description: Çevrimdışı çalışan Türkçe masaüstü metin düzenleyici. S
 <section class="section" id="veri" aria-labelledby="h-veri">
   <div class="section-head">
     <h2 id="h-veri">Gömülü sözlük verisi</h2>
-    <p>131 bin madde başı, 232 bin tanım, 15,7 bin deyim ve 4,3 bin atasözü; 25 etiketli kaynaktan derlenir.</p>
+    <p>131 bin madde başı, 232 bin tanım, 15,7 bin deyim ve 4,3 bin atasözü; 27 etiketli kaynaktan derlenir.</p>
   </div>
   <p>Her kayıt kaynağıyla etiketlidir ve her kaynak kendi lisansını korur. Hangi kaynağın alındığı, hangisinin alınmadığı ve nedeni <a href="{{ '/kaynaklar.html' | relative_url }}">Veri kaynakları</a> sayfasında.</p>
 </section>
@@ -111,7 +119,7 @@ description: Çevrimdışı çalışan Türkçe masaüstü metin düzenleyici. S
       </tbody>
     </table>
   </div>
-  <p class="actions"><a class="btn" href="{{ site.repo }}/releases/latest">Son sürüm: v{{ site.version }}</a><a class="btn btn-outline" href="{{ site.repo }}/releases">Tüm sürümler</a></p>
+  <p class="actions"><a class="btn" href="{{ site.repo }}/releases/latest">Son sürüm: v{{ site.version }}</a><a class="btn btn-outline" href="{{ '/surumler.html' | relative_url }}">Sürüm notları</a><a class="btn btn-ghost" href="{{ site.repo }}/releases">Tüm sürümler</a></p>
   {%- else %}
   <p>Henüz yayımlanmış bir sürüm yok. Rust, Node.js 20+ ve Tauri önkoşullarıyla birkaç komutta derlenir; ayrıntı <a href="{{ '/baslarken.html' | relative_url }}#kaynaktan-derleme">Başlarken</a> sayfasında.</p>
   {%- endif %}

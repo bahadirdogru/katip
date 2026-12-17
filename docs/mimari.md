@@ -8,7 +8,7 @@ description: "Katip'in teknik mimarisi, teknoloji kararları, veri akışları v
 
 ## 1. Vizyon
 
-Katip, bireysel yazar ve editörün metne odaklanmasını hedefleyen, tamamen çevrimdışı bir Türkçe metin düzenleyicidir. Dil desteği iki katmandır: her zaman hazır olan **LLM'siz dil araçları** ve isteğe bağlı **yerel LLM düzeltme**. İşbirliği, her şeyi tek dosyada taşıyan `.kitap` paketleriyle e-posta üzerinden yürür; takım/yetki yönetimi ve eşzamanlı düzenleme kapsam dışıdır.
+Katip, bireysel yazar ve editörün metne odaklanmasını hedefleyen, tamamen çevrimdışı bir Türkçe metin düzenleyicidir. Dil desteği iki katmandır: her zaman hazır olan **LLM'siz dil araçları** (dil bilgisi denetimi isteğe bağlı küçük bir model indirir) ve isteğe bağlı **yerel LLM düzeltme**. İşbirliği, her şeyi tek dosyada taşıyan `.kitap` paketleriyle e-posta üzerinden yürür; takım/yetki yönetimi ve eşzamanlı düzenleme kapsam dışıdır.
 
 ## 2. Teknoloji kararları
 
@@ -20,6 +20,7 @@ Katip, bireysel yazar ve editörün metne odaklanmasını hedefleyen, tamamen ç
 | **TipTap 2 / ProseMirror** | Zengin metin; fark, yazım ve yorum gösterimleri dekorasyon eklentileriyle |
 | **llama-server alt süreci** | OpenAI uyumlu HTTP; modelden bağımsız (herhangi bir GGUF); C bağlaması yok |
 | **akana-core** (biçimbilim) | Saf Rust, Zemberek kök sözlüğü üzerine çözümleyici + üretici; JVM/Python gerektirmez |
+| **candle** (dil bilgisi denetimi) | BERT etiketleyicisini saf Rust'ta, işlemcide çalıştırır; ONNX Runtime, Python ya da ek DLL gerektirmez |
 | **SQLite** (`veri/sozluk.db`) | Tek dosya, salt okunur, indeksli ve tam metin aramalı; bellek yüklemez |
 | **hunspell-wasm + hunspell-tr** | Yazım denetimi web görünümünde, backend'e gidip gelmeden |
 
@@ -32,6 +33,7 @@ Katip, bireysel yazar ve editörün metne odaklanmasını hedefleyen, tamamen ç
 │  ├ llm/   istemci, süreç, indirme       routes/+page.svelte      │
 │  ├ dil/   kök, ek, çekim, hece          components/ (paneller)   │
 │  ├ sozluk veri/sozluk.db okuyucu        editor/ (TipTap)         │
+│  ├ dilbilgisi  GECTurk modeli (candle)                           │
 │  └ kitap, tarz, diff, hardware, config  stores/                  │
 │        │ HTTP /v1/chat/completions (SSE)                         │
 │        ▼                                                         │
@@ -40,7 +42,7 @@ Katip, bireysel yazar ve editörün metne odaklanmasını hedefleyen, tamamen ç
         veri hattı (derleme zamanı): tools/sozluk-derle → veri/sozluk.db
 ```
 
-**Sözleşme:** `src/lib/api/{types,commands,events,dil,sozluk}.ts`. Her sarmalayıcı aynı adlı bir `#[tauri::command]` ile eşleşir; `cargo test` komut ve argüman adlarını bu dosyalardan okuyup karşılaştırır. Komutlar `Result<T, String>` döner; hata metinleri kullanıcıya gösterilen Türkçe cümlelerdir.
+**Sözleşme:** `src/lib/api/{types,commands,events,dil,dilbilgisi,sozluk}.ts`. Her sarmalayıcı aynı adlı bir `#[tauri::command]` ile eşleşir; `cargo test` komut ve argüman adlarını bu dosyalardan okuyup karşılaştırır. Komutlar `Result<T, String>` döner; hata metinleri kullanıcıya gösterilen Türkçe cümlelerdir.
 
 ## 4. Veri akışları
 
@@ -63,7 +65,7 @@ Başlatma → sağlık yoklaması → `get_llm_status`. Çıktılar halka tampon
 
 ### 4.3 İndirme
 
-`llama-server`: GitHub sürümlerinden işletim sistemi/mimari/backend'e göre arşiv seçilir (CUDA için çalışma zamanı arşivi de), açılır, yol ayarlara yazılır. Model: HuggingFace'ten `.part` dosyasına, `Range` ile kaldığı yerden. İlerleme `download-progress` olayıyla bildirilir.
+`llama-server`: GitHub sürümlerinden işletim sistemi/mimari/backend'e göre arşiv seçilir (CUDA için çalışma zamanı arşivi de), açılır, yol ayarlara yazılır. Model: HuggingFace'ten `.part` dosyasına, `Range` ile kaldığı yerden. Dil bilgisi modeli: HuggingFace'teki sabit bir sürümden, aynı `.part` düzeniyle; kurulmadan önce SHA-256 ile doğrulanır. İlerleme `download-progress` olayıyla bildirilir.
 
 ### 4.4 Dil paneli (LLM'siz)
 
@@ -82,7 +84,18 @@ Başlatma → sağlık yoklaması → `get_llm_status`. Çıktılar halka tampon
 
 Biçimbilim motoru ilk kullanımda yüklenir (~0,2 sn) ve arka plan iş parçacığında çalışır. Sözlük veritabanı ilk sorguda salt okunur açılır; bulunamazsa panel bunu bildirir, uygulamanın geri kalanı çalışır.
 
-### 4.5 Sözlük veri hattı
+### 4.5 Dil bilgisi denetimi (LLM'siz)
+
+```
+Düzeltmeler paneli → dilBilgisiStore → dilbilgisi_denetle (paragraflar, "-de/-da" anahtarı)
+  → cümlelere bölme → WordPiece → GECTurk BERT etiketleyicisi (kelime başına 25 kural + güven)
+  → kurala göre yeni yazım → güven eşiği ve biçimbilim doğrulaması (akana-core)
+  → bulgu: konum, asıl, öneri, açıklama → reviewStore → tek tek onay-red
+```
+
+Model uygulamayla dağıtılmaz. İlk denetimde yüklenir (~0,6 sn), iki dakika kullanılmayınca bellekten bırakılır. Onaylanan bulgu yalnızca ilgili kelimeyi değiştirir; kalın ve italik yazı korunur. Eşikler, ölçümler ve sınama: [`crates/katip-dilbilgisi/README.md`](https://github.com/bahadirdogru/katip/blob/main/crates/katip-dilbilgisi/README.md).
+
+### 4.6 Sözlük veri hattı
 
 `tools/sozluk-derle` kaynakları `veri/.onbellek/` altına indirir (sha256 kaydıyla), `veri/yerel/` altındaki yerel dosyaları okur, ayrıştırır ve birleştirir:
 
@@ -93,7 +106,7 @@ Biçimbilim motoru ilk kullanımda yüklenir (~0,2 sn) ve arka plan iş parçac�
 
 Şema ve kaynak tablosu: `crates/katip-sozluk/src/sema.rs`. Kaynak dökümü: `veri/KAYNAKLAR.json`.
 
-### 4.6 `.kitap` paketi
+### 4.7 `.kitap` paketi
 
 ZIP içinde meta veri (başlık, yazar, özet, yazı tipi), içerik (HTML), yorumlar ve geçmiş. Kaydetme geçici dosya + yeniden adlandırma ile yapılır. Go sürümünün dosyalarıyla uyumludur.
 
@@ -103,6 +116,7 @@ ZIP içinde meta veri (başlık, yazar, özet, yazı tipi), içerik (HTML), yoru
 |------|-------|
 | Ayarlar | `<yapılandırma dizini>/Katip/config.json` |
 | llama-server, modeller | `<yapılandırma dizini>/Katip/llama-server/`, `models/` |
+| Dil bilgisi modeli | `<yapılandırma dizini>/Katip/dilbilgisi/` |
 | `.tarz` profilleri | `<yapılandırma dizini>/Katip/profiles/` |
 | Sözlük veritabanı | Uygulama kaynak dizini (`sozluk.db`); geliştirmede `veri/sozluk.db` |
 | Arayüz tercihleri, kullanıcı sözlüğü | Web görünümü yerel deposu |
@@ -110,6 +124,7 @@ ZIP içinde meta veri (başlık, yazar, özet, yazı tipi), içerik (HTML), yoru
 ## 6. Sınama
 
 - `src-tauri`: birim testleri + sahte HTTP sunucusuyla akış, iptal, `Range` ile sürdürme; sözleşme testi; gerçek `sozluk.db` üzerinde biçim testi.
+- `crates/katip-dilbilgisi`: kelime parçalama, kural ve eşik testleri; gerçek modelle çalışan testler `KATIP_GEC_MODEL` ortam değişkeni verilince koşar.
 - `crates/katip-sozluk`, `tools/sozluk-derle`: normalleştirme, birleştirme ve ayrıştırıcı testleri.
 - Ön yüz: `npm run check` (svelte-check). Arayüz için otomatik test yoktur.
 
@@ -118,6 +133,7 @@ ZIP içinde meta veri (başlık, yazar, özet, yazı tipi), içerik (HTML), yoru
 - En düşük macOS sürümü 13.3'tür (`tauri.conf.json` › `bundle.macOS.minimumSystemVersion`). Tailwind 4 Safari 16.4 ister ve WebKit sistemden gelir; ayrıca `rfd`/`objc2-app-kit` macOS 11 ile gelen `UniformTypeIdentifiers` framework'üne bağlanır, bu yüzden 10.15'te uygulama açılışta çöker.
 - Gerçek `llama-server` ve modelle uçtan uca çalışma bu sürümde denenmedi (testler sahte sunucu kullanır).
 - Uygulama yalnızca Windows x64'te çalıştırılıp denenmiştir; Windows arm64, macOS ve Linux paketleri derlenmiş, henüz doğrulanmamıştır.
+- Dil bilgisi denetimi bazı yanlışları kaçırır (ör. *farkettim*); "sen de kalmış → sende" kuralı yanlış alarmı artırdığı için varsayılan olarak kapalıdır.
 - AI onayında zengin biçimlendirme düz metne döner; `.kitap` geçmişi yapısal değil, metin olarak saklanır.
 - Biçimbilim: cümle bağlamına göre belirsizlik giderme yok; birleşik adların iyelikli çekimi ve kısa çizgili/şapkalı kelimelerin üretimi hatalı olabilir.
 - Sözlük verisinde eş/zıt anlam gürültüsü ve sezgisel deyim/atasözü ayrımı vardır ([Veri kaynakları](kaynaklar.md)).

@@ -18,6 +18,14 @@ Sözlük veritabanı bir derlemedir ve tek bir lisansı yoktur. Her kayıt geldi
 - Kaynak bazında lisanslar, kararlar ve notlar: [Veri kaynakları](kaynaklar.md)
 - Derlenmiş veritabanının dökümü ve atıflar: [veri/README.md]({{ site.repo }}/blob/main/veri/README.md)
 
+## Dil bilgisi modeli
+
+Dil bilgisi denetiminin modeli, GECTurk'ün [`gec-tr-seq-tagger`](https://huggingface.co/GGLab/gec-tr-seq-tagger) etiketleyicisidir ve **Apache-2.0** ile lisanslıdır. Uygulamayla dağıtılmaz; Ayarlar'dan siz indirirsiniz. Uygulamaya gömülü kelime dağarcığı [BERTurk](https://huggingface.co/dbmdz/bert-base-turkish-cased)'ündür (MIT).
+
+## Yapay zekâ modelleri
+
+İndirdiğiniz GGUF modelleri kendi lisanslarına tabidir. Koşulları modelin Hugging Face sayfasında bulabilirsiniz.
+
 ## Üçüncü taraf bileşenler
 
 Katip ikilisine gömülen kod ve dil verilerinin listesi [THIRD_PARTY_NOTICES.md]({{ site.repo }}/blob/main/src-tauri/THIRD_PARTY_NOTICES.md) dosyasındadır.
