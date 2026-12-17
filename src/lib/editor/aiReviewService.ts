@@ -185,6 +185,35 @@ function guardLLM(llmState?: LLMState): boolean {
 	return false;
 }
 
+/** Dil bilgisi bulgusunu, yalnızca ilgili kelimeleri kapsayan öneri kartına çevirir. */
+export function addGrammarReview(
+	editor: Editor,
+	range: { from: number; to: number },
+	finding: { asil: string; oneri: string; aciklama: string }
+): boolean {
+	const { doc } = editor.view.state;
+	// Denetim sürerken metin değiştiyse ya da araya satır sonu girdiyse atla.
+	if (range.to > doc.content.size) return false;
+	if (doc.textBetween(range.from, range.to, ' ') !== finding.asil) return false;
+	const $from = doc.resolve(range.from);
+	const paragraphPos = $from.before($from.depth);
+	addReviewFromResult(
+		editor,
+		{
+			paragraphId: `p-${paragraphPos}`,
+			original: finding.asil,
+			improved: finding.oneri,
+			summary: finding.aciklama,
+			diffs: [
+				{ type: 'delete', text: finding.asil },
+				{ type: 'insert', text: finding.oneri }
+			]
+		},
+		{ paragraphPos, kind: 'grammar', selectionFrom: range.from, selectionTo: range.to }
+	);
+	return true;
+}
+
 function hasChanges(result: DiffResult | null | undefined): result is DiffResult {
 	return !!result?.diffs?.some((d) => d.type !== 'equal');
 }
@@ -366,8 +395,11 @@ function applyReview(editor: Editor, review: Review, improvedText: string): bool
 		}
 		clearReviewDecorations(editor, review.id);
 		const { state } = editor.view;
+		// Dil bilgisi önerisi birkaç kelimedir: insertText kelimenin biçimini (kalın, italik) korur.
 		const tr = improvedText
-			? state.tr.replaceWith(range.from, range.to, state.schema.text(improvedText))
+			? review.kind === 'grammar'
+				? state.tr.insertText(improvedText, range.from, range.to)
+				: state.tr.replaceWith(range.from, range.to, state.schema.text(improvedText))
 			: state.tr.delete(range.from, range.to);
 		editor.view.dispatch(tr);
 		versionHistoryStore.addEntry({

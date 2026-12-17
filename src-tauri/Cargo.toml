@@ -33,6 +33,9 @@ chrono = { version = "0.4", default-features = false, features = ["std", "clock"
 akana-core = { version = "=0.12.0", default-features = false }
 # Çevrimdışı sözlük veritabanının (veri/sozluk.db) okuma API'si.
 katip-sozluk = { path = "../crates/katip-sozluk" }
+# LLM'siz dil bilgisi denetimi (saf Rust çıkarım).
+katip-dilbilgisi = { path = "../crates/katip-dilbilgisi" }
+sha2 = "0.10"
 tauri-plugin-opener = "2"
 
 [target.'cfg(unix)'.dependencies]
@@ -40,6 +43,18 @@ libc = "0.2"
 
 [dev-dependencies]
 tempfile = "3"
+
+# Matris çarpımı "s" ile belirgin yavaşlar; yalnızca hesap kitaplıkları hıza göre derlenir.
+[profile.release.package.candle-core]
+opt-level = 3
+[profile.release.package.candle-nn]
+opt-level = 3
+[profile.release.package.gemm]
+opt-level = 3
+[profile.release.package.gemm-common]
+opt-level = 3
+[profile.release.package.gemm-f32]
+opt-level = 3
 
 [profile.release]
 opt-level = "s"

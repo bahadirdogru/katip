@@ -63,6 +63,12 @@ Yazım hataları dalgalı çizgiyle işaretlenir. Sağ tık menüsünde önerile
 
 ![Yazım önerileri ve tekrarlanan kökler](docs/ekran/08-yazim.png)
 
+#### Dil bilgisi denetimi (isteğe bağlı, LLM'siz)
+
+**Düzeltmeler** panelindeki **Dil bilgisini denetle** düğmesi belgenin tamamını tarar: ayrı/bitişik yazılan *de*, *ki*, *mi*, birleşik fiiller ve kelimeler, ünlü düşmesi, ünsüz yumuşaması (*geliyormusun* → *geliyor musun*, *red etti* → *reddetti*). Her bulgu tek tek onaylanır, kendiliğinden uygulanmaz.
+
+Model (GECTurk, 420 MB) **Ayarlar › Model Merkezi**'nden bir kez indirilir; `llama-server` gerektirmez, yalnızca işlemcide çalışır. "sen de kalmış → sende" türü düzeltmeler doğru yazılmış *de/da*'yı da işaretleyebildiği için ayrı bir anahtarla açılır.
+
 ### 7. Yerel AI ile metin iyileştirme
 
 Cihazda çalışan bir dil modeli paragrafı ya da seçimi düzeltir; öneri, kelime bazlı farkla hem metnin içinde hem sağdaki **Düzeltmeler** panelinde gösterilir.
@@ -151,6 +157,7 @@ Tauri 2
 │   ├── llm/      llama-server süreci, akışlı istemci, indirme
 │   ├── dil/      biçimbilim (akana-core)
 │   ├── sozluk    veri/sozluk.db okuyucu (crates/katip-sozluk)
+│   ├── dilbilgisi  LLM'siz dil bilgisi denetimi (crates/katip-dilbilgisi)
 │   └── kitap, tarz, diff, hardware, config
 └── SvelteKit SPA (src/)   Svelte 5 + TypeScript + shadcn-svelte + TipTap
          ↕ HTTP (OpenAI uyumlu)
@@ -170,6 +177,7 @@ katip/
 │       └── stores/           # durum (*.svelte.ts)
 ├── src-tauri/                # Rust backend (Tauri komutları)
 ├── crates/katip-sozluk/      # sözlük veritabanı şeması ve okuma kitaplığı
+├── crates/katip-dilbilgisi/  # dil bilgisi denetimi: model çıkarımı (candle) ve düzeltme kuralları
 ├── tools/sozluk-derle/       # kaynakları indirip birleştiren veri hattı
 ├── veri/                     # sozluk.db, KAYNAKLAR.json, yerel listeler
 └── static/dictionaries/      # hunspell tr_TR

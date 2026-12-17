@@ -1,7 +1,7 @@
 //! Arayüzün çağırdığı Tauri komutları. Adlar ve argümanlar
 //! `src/lib/api/commands.ts`, dönüş şekilleri `src/lib/api/types.ts` ile birebirdir;
 //! `dil_*` komutlarının sözleşmesi `src/lib/api/dil.ts`, `sozluk_*` komutlarınınki
-//! `src/lib/api/sozluk.ts` dosyasıdır.
+//! `src/lib/api/sozluk.ts`, `dilbilgisi_*` komutlarınınki `src/lib/api/dilbilgisi.ts` dosyasıdır.
 
 use std::future::Future;
 use std::path::PathBuf;
@@ -16,6 +16,7 @@ use tauri::{AppHandle, Emitter, Manager as _, State};
 
 use crate::diff::{self, DiffChunk, DiffType};
 use crate::dil;
+use crate::dilbilgisi::{self, DilBilgisiBulgusu, DilBilgisiDurumu};
 use crate::hardware::{self, GpuInfo, Profile};
 use crate::kitap;
 use crate::llm::client::{StreamProgress, MODE_FIX};
@@ -807,6 +808,60 @@ pub async fn dil_uyarla(
 }
 
 // ---------------------------------------------------------------------------
+// Dil bilgisi denetimi (sözleşme: src/lib/api/dilbilgisi.ts)
+// ---------------------------------------------------------------------------
+
+/// Son denetimden bu kadar sonra model bellekten (~450 MB) bırakılır.
+const DILBILGISI_BOSTA: std::time::Duration = std::time::Duration::from_secs(120);
+
+#[tauri::command]
+pub async fn dilbilgisi_durumu(state: State<'_, AppState>) -> CmdResult<DilBilgisiDurumu> {
+    let dilbilgisi = state.dilbilgisi.clone();
+    blocking(move || dilbilgisi.durum()).await
+}
+
+#[tauri::command]
+pub async fn dilbilgisi_indir(app: AppHandle, state: State<'_, AppState>) -> CmdResult<()> {
+    let slot = state.dilbilgisi_download.clone();
+    let hedef = state.dilbilgisi.dosya();
+    start_download(&app, slot, MODEL_BUSY, move |report| async move {
+        dilbilgisi::indir(hedef, &*report).await
+    })
+}
+
+#[tauri::command]
+pub async fn dilbilgisi_indirme_durumu(state: State<'_, AppState>) -> CmdResult<DownloadProgress> {
+    Ok(state.dilbilgisi_download.progress())
+}
+
+#[tauri::command]
+pub async fn dilbilgisi_sil(state: State<'_, AppState>) -> CmdResult<()> {
+    if state.dilbilgisi_download.is_active() {
+        return Err(MODEL_BUSY.to_owned());
+    }
+    let dilbilgisi = state.dilbilgisi.clone();
+    blocking(move || dilbilgisi.sil()).await?
+}
+
+/// Her metnin (paragrafın) bulgularını verilen sırayla döner.
+#[tauri::command]
+pub async fn dilbilgisi_denetle(
+    state: State<'_, AppState>,
+    metinler: Vec<String>,
+    ayri_de: bool,
+) -> CmdResult<Vec<Vec<DilBilgisiBulgusu>>> {
+    let dilbilgisi = state.dilbilgisi.clone();
+    let kasa = dilbilgisi.clone();
+    let sonuc = blocking(move || kasa.denetle(&metinler, ayri_de)).await?;
+    let sira = dilbilgisi.sira();
+    tauri::async_runtime::spawn(async move {
+        tokio::time::sleep(DILBILGISI_BOSTA).await;
+        let _ = blocking(move || dilbilgisi.bosta_birak(sira)).await;
+    });
+    sonuc
+}
+
+// ---------------------------------------------------------------------------
 // Sözlük: çevrimdışı sözlük veritabanı (sözleşme: src/lib/api/sozluk.ts)
 // ---------------------------------------------------------------------------
 // Veritabanı ilk sorguda açılır; tüm sorgular engelleyici havuzda çalışır.
@@ -974,7 +1029,7 @@ pub async fn sozluk_metin_istatistigi(
 }
 
 /// Komut listesini tek yerde tutar: hem `invoke_handler` hem de sözleşme testi
-/// (`commands.ts`, `dil.ts` ve `sozluk.ts` ile karşılaştırma) aynı listeden üretilir.
+/// (`commands.ts`, `dil.ts`, `dilbilgisi.ts` ve `sozluk.ts` ile karşılaştırma) aynı listeden üretilir.
 macro_rules! katip_commands {
     ($($name:ident),* $(,)?) => {
         /// Kayıtlı tüm komut adları.
@@ -1028,6 +1083,11 @@ katip_commands![
     dil_kok_sayimi,
     dil_bolum_olcumleri,
     dil_uyarla,
+    dilbilgisi_durumu,
+    dilbilgisi_indir,
+    dilbilgisi_indirme_durumu,
+    dilbilgisi_sil,
+    dilbilgisi_denetle,
     sozluk_ara,
     sozluk_onerile,
     sozluk_es_anlamlilar,
@@ -1108,6 +1168,7 @@ mod tests {
             "dil_kok_sayimi" => &["metin", "limit"],
             "dil_bolum_olcumleri" => &["metinler"],
             "dil_uyarla" => &["kelime", "kok", "yeniler"],
+            "dilbilgisi_denetle" => &["metinler", "ayriDe"],
             "sozluk_ara"
             | "sozluk_es_anlamlilar"
             | "sozluk_zit_anlamlilar"
@@ -1123,8 +1184,12 @@ mod tests {
 
     /// Arayüzün `invoke` çağırdığı sözleşme dosyaları ve her birinde beklenen
     /// en az komut sayısı (ayrıştırıcının sessizce boş dönmesine karşı).
-    const CONTRACT_FILES: &[(&str, usize)] =
-        &[("commands.ts", 30), ("dil.ts", 7), ("sozluk.ts", 14)];
+    const CONTRACT_FILES: &[(&str, usize)] = &[
+        ("commands.ts", 30),
+        ("dil.ts", 7),
+        ("dilbilgisi.ts", 5),
+        ("sozluk.ts", 14),
+    ];
 
     fn read_contract(file: &str) -> Vec<(String, Vec<String>)> {
         let path = format!("{}/../src/lib/api/{file}", env!("CARGO_MANIFEST_DIR"));
@@ -1145,7 +1210,7 @@ mod tests {
         let rust_names = sorted(COMMAND_NAMES.to_vec());
         assert_eq!(
             rust_names, ts_names,
-            "komut adları commands.ts + dil.ts + sozluk.ts ile aynı olmalı"
+            "komut adları commands.ts + dil.ts + dilbilgisi.ts + sozluk.ts ile aynı olmalı"
         );
 
         for (name, args) in &ts {

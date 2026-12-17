@@ -6,6 +6,7 @@
 	import { Input } from '$lib/components/ui/input';
 	import { Progress } from '$lib/components/ui/progress';
 	import { cn } from '$lib/utils';
+	import DilBilgisiModeli from './DilBilgisiModeli.svelte';
 	import { formatBytes } from './format';
 	import type { SettingsController } from './settingsController.svelte';
 
@@ -67,6 +68,8 @@
 </script>
 
 <div class="space-y-6">
+	<DilBilgisiModeli />
+
 	<section>
 		<div class="mb-1 flex items-baseline justify-between gap-2">
 			<h3 class="text-sm font-medium">GGUF Model Kataloğu</h3>

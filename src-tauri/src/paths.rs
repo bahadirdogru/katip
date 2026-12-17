@@ -33,6 +33,11 @@ pub fn model_path(filename: &str) -> PathBuf {
     model_dir().join(filename)
 }
 
+/// LLM'siz dil bilgisi denetiminin indirilen modeli.
+pub fn dilbilgisi_dir() -> PathBuf {
+    data_dir().join("dilbilgisi")
+}
+
 pub fn profiles_dir() -> PathBuf {
     data_dir().join("profiles")
 }

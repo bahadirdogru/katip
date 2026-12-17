@@ -316,6 +316,7 @@
 								onReject={handleReject}
 								onAcceptDiff={handleAcceptDiff}
 								onRejectDiff={handleRejectDiff}
+								onOpenSettings={() => (showSettings = true)}
 							/>
 						</Tabs.Content>
 						<Tabs.Content value="comments" class="min-h-0">

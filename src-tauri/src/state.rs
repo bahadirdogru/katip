@@ -6,6 +6,7 @@ use std::sync::{Arc, Mutex, RwLock};
 use std::time::{Duration, Instant};
 
 use crate::config::AppConfig;
+use crate::dilbilgisi::DilBilgisi;
 use crate::llm::client::Client;
 use crate::llm::downloader::DownloadProgress;
 use crate::llm::manager::Manager;
@@ -23,7 +24,7 @@ struct EmitState {
 
 /// Tek bir indirme türünün (llama-server ya da model) durumu.
 pub struct DownloadSlot {
-    /// Olay yükündeki tür: `"llama"` | `"model"`.
+    /// Olay yükündeki tür: `"llama"` | `"model"` | `"dilbilgisi"`.
     pub kind: &'static str,
     active: AtomicBool,
     progress: Mutex<DownloadProgress>,
@@ -94,6 +95,9 @@ pub struct AppState {
     pub model_download: Arc<DownloadSlot>,
     /// Çevrimdışı sözlük; ilk sorguda açılır.
     pub sozluk: Arc<SozlukKasasi>,
+    /// Dil bilgisi denetimi; modeli ilk denetimde yüklenir.
+    pub dilbilgisi: Arc<DilBilgisi>,
+    pub dilbilgisi_download: Arc<DownloadSlot>,
 }
 
 impl AppState {
@@ -112,6 +116,8 @@ impl AppState {
             llama_download: Arc::new(DownloadSlot::new("llama")),
             model_download: Arc::new(DownloadSlot::new("model")),
             sozluk: Arc::new(SozlukKasasi::new()),
+            dilbilgisi: Arc::new(DilBilgisi::new(paths::dilbilgisi_dir())),
+            dilbilgisi_download: Arc::new(DownloadSlot::new("dilbilgisi")),
         }
     }
 

@@ -159,7 +159,9 @@
 						{changeTypeLabels[review.changeType] ?? review.changeType}
 					</Badge>
 				{/if}
-				<span class="text-muted-foreground/60 text-[9px]">AI önerisi</span>
+				<span class="text-muted-foreground/60 text-[9px]">
+					{review.kind === 'grammar' ? 'Dil bilgisi' : 'AI önerisi'}
+				</span>
 			</div>
 			<span class="text-muted-foreground/70 shrink-0 text-[10px]">{timeAgo}</span>
 		</div>

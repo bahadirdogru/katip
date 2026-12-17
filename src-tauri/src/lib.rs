@@ -3,6 +3,7 @@
 //! Modüller Go sürümündeki paketleri izler: `config`, `diff`, `hardware`, `kitap`,
 //! `tarz`, `llm::{client, manager, downloader, models, model_manage, fit}`;
 //! `dil` LLM'siz biçimbilimdir (çözümleme, çekim, hece, deasciify, kök sayımı);
+//! `dilbilgisi` indirilebilir küçük modelle dil bilgisi denetimidir (`katip-dilbilgisi`);
 //! `sozluk` çevrimdışı sözlük veritabanına erişimdir (`katip-sozluk` kitaplığı);
 //! `commands` arayüze açılan komutları, `state` paylaşılan durumu içerir.
 
@@ -10,6 +11,7 @@ pub mod commands;
 pub mod config;
 pub mod diff;
 pub mod dil;
+pub mod dilbilgisi;
 pub mod hardware;
 pub mod kitap;
 pub mod llm;

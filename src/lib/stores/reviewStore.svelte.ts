@@ -7,7 +7,7 @@ export interface DiffItem extends ApiDiffItem {
 	accepted?: boolean;
 }
 
-export type ReviewKind = 'improvement' | 'consistency' | 'style';
+export type ReviewKind = 'improvement' | 'consistency' | 'style' | 'grammar';
 export type ReviewStatus = 'pending' | 'accepted' | 'rejected' | 'partial';
 
 export interface Review {

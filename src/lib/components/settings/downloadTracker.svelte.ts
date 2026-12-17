@@ -1,4 +1,5 @@
 import {
+	dilbilgisiIndirmeDurumu,
 	getDownloadProgress,
 	getModelDownloadProgress,
 	onDownloadProgress,
@@ -7,6 +8,13 @@ import {
 import { clampPercent } from './format';
 
 type Unlisten = () => void;
+type DownloadKind = 'llama' | 'model' | 'dilbilgisi';
+
+const READERS: Record<DownloadKind, () => Promise<DownloadProgress>> = {
+	llama: getDownloadProgress,
+	model: getModelDownloadProgress,
+	dilbilgisi: dilbilgisiIndirmeDurumu
+};
 
 export interface DownloadTrackerOptions {
 	onDone?: () => void;
@@ -16,7 +24,7 @@ export interface DownloadTrackerOptions {
 const FALLBACK_POLL_MS = 1500;
 
 /**
- * llama-server ('llama') veya model ('model') indirmesinin ilerlemesini izler.
+ * llama-server ('llama'), model ('model') veya dil bilgisi modeli ('dilbilgisi') indirmesinin ilerlemesini izler.
  * Birincil kaynak `download-progress` olayıdır; olay kaçarsa diye indirme sürerken
  * seyrek bir yedek okuma da yapılır. `attach()` açılışta tek seferlik okuma ile
  * hâlihazırda süren bir indirmeyi de devralır.
@@ -27,20 +35,20 @@ export class DownloadTracker {
 	status = $state('');
 	error = $state('');
 
-	readonly #kind: 'llama' | 'model';
+	readonly #kind: DownloadKind;
 	readonly #options: DownloadTrackerOptions;
 	#unlisten: Unlisten | null = null;
 	#timer: ReturnType<typeof setInterval> | null = null;
 	#generation = 0;
 	#attached = false;
 
-	constructor(kind: 'llama' | 'model', options: DownloadTrackerOptions = {}) {
+	constructor(kind: DownloadKind, options: DownloadTrackerOptions = {}) {
 		this.#kind = kind;
 		this.#options = options;
 	}
 
 	#read(): Promise<DownloadProgress> {
-		return this.#kind === 'llama' ? getDownloadProgress() : getModelDownloadProgress();
+		return READERS[this.#kind]();
 	}
 
 	/** Olayları dinlemeye başlar ve süren bir indirme varsa devralır. */

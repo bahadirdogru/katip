@@ -11,15 +11,16 @@ Katip: çevrimdışı Türkçe masaüstü metin düzenleyici. Tauri 2 (Rust) + S
 ## Dizin (kritik)
 
 ```
-src/lib/api/{types,commands,events,dil,sozluk}.ts   # ön yüz ↔ Rust sözleşmesi
+src/lib/api/{types,commands,events,dil,dilbilgisi,sozluk}.ts   # ön yüz ↔ Rust sözleşmesi
 src/routes/+page.svelte                             # uygulama kabuğu
 src/lib/components/                                 # Editor, Toolbar, *Panel, dil/, settings/, ui/
 src/lib/editor/                                     # aiReviewService, diffDecorations, spellcheck*, kitapFile
 src/lib/stores/*.svelte.ts                          # $state store'ları
-src-tauri/src/{commands,state,config,diff,hardware,kitap,tarz,sozluk}.rs
+src-tauri/src/{commands,state,config,diff,hardware,kitap,tarz,sozluk,dilbilgisi}.rs
 src-tauri/src/llm/{client,manager,downloader,models,model_manage,fit}.rs
 src-tauri/src/dil/{mod,cozumle,cekim,sayim,istatistik,uslup,etiket}.rs   # akana-core üzerine biçimbilim
 crates/katip-sozluk/                                # sozluk.db şeması + okuma API'si
+crates/katip-dilbilgisi/                            # GECTurk etiketleyicisi (candle, saf Rust) + düzeltme kuralları
 tools/sozluk-derle/                                 # veri hattı (indir, ayrıştır, birleştir)
 veri/{sozluk.db,KAYNAKLAR.json,yerel/}              # derlenmiş veri ve yerel listeler
 ```
@@ -31,6 +32,7 @@ veri/{sozluk.db,KAYNAKLAR.json,yerel/}              # derlenmiş veri ve yerel l
 - Dosya/kural: `save_kitap`, `load_kitap`, `get_tarz_profiles`, `check_tarz_style`
 - Biçimbilim: `dil_cozumle`, `dil_cekimle`, `dil_hecele`, `dil_deasciify`, `dil_kok_sayimi`, `dil_bolum_olcumleri`, `dil_uyarla`
 - Sözlük: `sozluk_ara`, `sozluk_onerile`, `sozluk_es_anlamlilar`, `sozluk_zit_anlamlilar`, `sozluk_deyim_ara`, `sozluk_rastgele_atasozu`, `sozluk_yazim`, `sozluk_yanlis_yazim`, `sozluk_ozel_ad`, `sozluk_bulmaca_ara`, `sozluk_kaynaklar`, `sozluk_istatistik`, `sozluk_etkisiz_kelimeler`, `sozluk_metin_istatistigi`
+- Dil bilgisi (indirilebilir model, LLM'siz): `dilbilgisi_durumu`, `dilbilgisi_indir`, `dilbilgisi_indirme_durumu`, `dilbilgisi_sil`, `dilbilgisi_denetle`
 - Olaylar: `improve-stream`, `download-progress`
 
 Yeni komut eklerken: Rust'ta `#[tauri::command]` + `katip_commands![]` listesi, ön yüzde `src/lib/api/*.ts` sarmalayıcısı. `cargo test` ikisini karşılaştırır.

@@ -9,6 +9,7 @@
 	import { Separator } from '$lib/components/ui/separator';
 	import { acceptAllPending, rejectAllPending, scrollToReview } from '$lib/editor/aiReviewService';
 	import { reviewStore } from '$lib/stores/reviewStore.svelte';
+	import DilBilgisiDenetimi from './DilBilgisiDenetimi.svelte';
 	import ReviewCard from './ReviewCard.svelte';
 	import TooltipButton from './TooltipButton.svelte';
 
@@ -18,9 +19,10 @@
 		onReject: (id: string) => void;
 		onAcceptDiff?: (reviewId: string, diffIndex: number) => void;
 		onRejectDiff?: (reviewId: string, diffIndex: number) => void;
+		onOpenSettings: () => void;
 	}
 
-	let { editor, onAccept, onReject, onAcceptDiff, onRejectDiff }: Props = $props();
+	let { editor, onAccept, onReject, onAcceptDiff, onRejectDiff, onOpenSettings }: Props = $props();
 
 	let pendingCount = $derived(reviewStore.pendingReviews.length);
 	let hasCompleted = $derived(
@@ -50,6 +52,10 @@
 				<Badge variant="secondary" class="h-4 px-1.5 text-[10px]">{pendingCount}</Badge>
 			{/if}
 		</div>
+
+		{#if editor}
+			<DilBilgisiDenetimi {editor} {onOpenSettings} />
+		{/if}
 
 		{#if pendingCount > 0}
 			<div class="flex flex-wrap items-center gap-1">
@@ -106,7 +112,8 @@
 		<div class="px-6 py-12 text-center">
 			<p class="text-muted-foreground text-sm">Henüz düzeltme yok.</p>
 			<p class="text-muted-foreground/70 mt-2 text-xs leading-relaxed">
-				Bir paragrafı seçip "AI İyileştir" butonuna tıklayın.
+				Metnin tamamını "Dil bilgisini denetle" ile tarayın ya da bir paragrafı seçip "AI İyileştir"
+				butonuna tıklayın.
 			</p>
 		</div>
 	{:else}

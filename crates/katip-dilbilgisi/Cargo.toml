@@ -1,0 +1,21 @@
+[package]
+name = "katip-dilbilgisi"
+version = "0.1.0"
+license = "AGPL-3.0-or-later"
+description = "Katip'in LLM'siz Türkçe dil bilgisi denetimi (GECTurk dizi etiketleyicisi, saf Rust)"
+edition = "2021"
+publish = false
+rust-version = "1.82"
+
+[dependencies]
+# Öneriler biçimbilimle doğrulanır; sürüm src-tauri ile aynı olmalı.
+akana-core = { version = "=0.12.0", default-features = false }
+candle-core = { version = "0.9", default-features = false }
+candle-nn = { version = "0.9", default-features = false }
+
+# Sınamalar ve örnekler yavaş kalmasın: matris çarpımı eniyileştirilmiş derlenir.
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+debug = false
