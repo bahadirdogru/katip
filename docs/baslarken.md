@@ -22,7 +22,7 @@ Son sürüm: **v{{ site.version }}**. Sisteminize uygun dosyayı [GitHub sürüm
 - **macOS:** paketler Apple geliştirici sertifikasıyla imzalanmamıştır; Gatekeeper ilk açılışı engellerse uygulamaya sağ tıklayıp **Aç** deyin.
 - **Linux:** `webkit2gtk-4.1` gerekir; deb ve rpm paketleri bunu bağımlılık olarak ister.
 
-**Güncellemeler** *(sonraki sürümden itibaren)*: Katip açılırken GitHub'daki son sürüme bakar. Yeni sürüm varsa bir bildirimle sorar; **Güncelle** derseniz paketi indirir, imzasını doğrular, kurar ve yeniden açılır. Sizin onayınız olmadan bir şey kurulmaz. Denetim **Ayarlar › Gelişmiş › Güncellemeler**'den kapatılabilir; aynı yerden elle de denetlenebilir. Kendini güncelleyebilen paketler Windows kurulum dosyası, macOS uygulaması ve Linux AppImage'dır; deb ve rpm kurulumlarını yeni paketle elle güncelleyin. 0.3.0 ve öncesinde güncelleyici yoktur: güncelleyicili ilk sürümü bir kez elle kurmanız gerekir.
+**Güncellemeler:** Katip açılırken GitHub'daki son sürüme bakar. Yeni sürüm varsa bir bildirimle sorar; **Güncelle** derseniz paketi indirir, imzasını doğrular, kurar ve yeniden açılır. Sizin onayınız olmadan bir şey kurulmaz. Denetim **Ayarlar › Gelişmiş › Güncellemeler**'den kapatılabilir; aynı yerden elle de denetlenebilir. Güncelleme Windows, macOS ve Linux paketlerinin hepsi için yayımlanır; deb ve rpm kurulumunda sistem yönetici parolası ister. 0.3.0 ve öncesinde güncelleyici yoktur: güncelleyicili ilk sürümü bir kez elle kurmanız gerekir.
 
 Sürümler arasındaki farklar [Sürüm notları](surumler.md) sayfasındadır.
 
@@ -39,7 +39,8 @@ Sözlük, yazım denetimi ve metin çözümlemesi ek gereksinim istemez. İsteğ
 | Özellik | İndirme | Çalışırken bellek |
 |---------|---------|-------------------|
 | Dil bilgisi denetimi | 420 MB | Yaklaşık 450 MB ek; iki dakika kullanılmayınca bırakılır |
-| Cümleye göre eş anlamlı (sonraki sürümde) | 424 MB | Yaklaşık 450 MB ek; beş dakika kullanılmayınca bırakılır |
+| Cümleye göre eş anlamlı | 424 MB | Yaklaşık 450 MB ek; beş dakika kullanılmayınca bırakılır |
+| Anlamsal arama | 793 MB, ayrıca `llama-server` | Yaklaşık 1 GB ek; on dakika kullanılmayınca bırakılır |
 | Yapay zekâ düzeltme | Yaklaşık 1 ile 4,5 GB model, ayrıca `llama-server` | Modele göre değişir; katalogdaki modeller için en az 2 ile 8 GB RAM belirtilir |
 
 **macOS:** en az **macOS 13.3 (Ventura)**; Intel ve Apple Silicon. Daha eski sürümler (macOS 10.15 Catalina, 11 Big Sur, 12 Monterey) desteklenmez: arayüz, sistemle gelen WebKit'in Safari 16.4 düzeyinde olmasını gerektirir.
@@ -79,15 +80,15 @@ cd crates/katip-dilbilgisi && cargo test --release    # dil bilgisi denetimi
 
 Dil paneli ve yazım denetimi kurulum gerektirmez. Yapay zekâ düzeltme için kurulum sihirbazı `llama-server` ve bir GGUF modeli indirir (model yaklaşık 1 ile 4,5 GB). Bu adım atlanabilir, sonradan Ayarlar'dan yapılabilir.
 
-Dil bilgisi denetimi için **Ayarlar › Model Merkezi**'nden ayrı bir model indirilir (420 MB). Bu modelin `llama-server` ile ilgisi yoktur; yapay zekâ kurulumu yapmadan da kullanılır. Ayrıntı: [Dil bilgisi denetimi](kullanim.md#dil-bilgisi-denetimi). Eş anlamlıları cümleye göre sıralayan BERTurk modeli de aynı yerden indirilir (424 MB, sonraki sürümde). Anlamsal arama modeli Bilge-embedding-1B de oradadır (793 MB, sonraki sürümde); o `llama-server` ile çalışır. Ayrıntı: [Anlamsal arama](kullanim.md#anlamsal-arama).
+Dil bilgisi denetimi için **Ayarlar › Model Merkezi**'nden ayrı bir model indirilir (420 MB). Bu modelin `llama-server` ile ilgisi yoktur; yapay zekâ kurulumu yapmadan da kullanılır. Ayrıntı: [Dil bilgisi denetimi](kullanim.md#dil-bilgisi-denetimi). Eş anlamlıları cümleye göre sıralayan BERTurk modeli de aynı yerden indirilir (424 MB). Anlamsal arama modeli Bilge-embedding-1B de oradadır (793 MB); o `llama-server` ile çalışır. Ayrıntı: [Anlamsal arama](kullanim.md#anlamsal-arama).
 
-Denemek için hazır bir metin isterseniz **Dosya › Örnek metin**, Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinden bir bölüm açar (sonraki sürümde).
+Denemek için hazır bir metin isterseniz **Dosya › Örnek metin**, Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinden bir bölüm açar.
 
 ## İnternet ve gizlilik
 
 Yazdığınız metin cihazdan çıkmaz. Katip internete yalnızca şu durumlarda bağlanır:
 
-- açılışta güncelleme denetlerken GitHub'a *(sonraki sürümden itibaren; Ayarlar › Gelişmiş'ten kapatılabilir)*. Bu istekte yalnızca uygulamanın sürüm listesi indirilir; metin, ayar ya da kimlik bilgisi gönderilmez
+- açılışta güncelleme denetlerken GitHub'a (Ayarlar › Gelişmiş'ten kapatılabilir). Bu istekte yalnızca uygulamanın sürüm listesi indirilir; metin, ayar ya da kimlik bilgisi gönderilmez
 - siz istediğinizde: `llama-server` indirirken GitHub'a
 - siz istediğinizde: yapay zekâ, dil bilgisi, bağlam ya da anlamsal arama modeli indirirken ve Ayarlar'da model ararken Hugging Face'e, güncellemeyi onayladığınızda GitHub'a
 

@@ -22,7 +22,7 @@ Görüntüler Windows'ta alınmıştır; dil bilgisi, metin çözümlemesi ve ay
 - Tanımlar sözcük türüne göre gruplanır; örnek cümleler ve varsa yazarı gösterilir.
 - Eş ve zıt anlamlılar tıklanabilir: tıklayınca o kelimeye bakılır, üzerindeki **değiştir** simgesi metindeki kelimeyi tek adımda (geri alınabilir biçimde) değiştirir.
 - Her tanımın hangi kaynaktan geldiği yanındaki bilgi simgesinde görünür.
-- **Cümleye göre sıralama** (isteğe bağlı, LLM'siz; sonraki sürümde): BERTurk modeli (424 MB) kuruluysa eş anlamlılar imlecin bulunduğu cümleye en iyi oturandan başlayarak sıralanır ve kelimenin ekleriyle çekimlenir (*Kapıda fakirler oturuyordu* → *yoksullar*). 60 cümlelik denemede ilk öneri 46 cümlede cümleye uygundu; sözlük sırasında bu sayı 18'di.
+- **Cümleye göre sıralama** (isteğe bağlı, LLM'siz): BERTurk modeli (424 MB) kuruluysa eş anlamlılar imlecin bulunduğu cümleye en iyi oturandan başlayarak sıralanır ve kelimenin ekleriyle çekimlenir (*Kapıda fakirler oturuyordu* → *yoksullar*). 60 cümlelik denemede ilk öneri 46 cümlede cümleye uygundu; sözlük sırasında bu sayı 18'di.
 
 ![Dil paneli: "emek" maddesi](docs/ekran/02-dil-kelime.png)
 
@@ -50,7 +50,7 @@ Adlar için hâl ve iyelik ekleri; fiiller için şimdiki, geniş, görülen ge�
 
 - **İstatistikler:** toplam kelime ve harf, farklı kavram, deyim ve atasözü sayısı. Deyimler çekimli hâlleriyle de bulunur (*göz attılar* → **göz atmak**); bulunanlar anlamlarıyla listelenir. Kavram, sözlükte tanımı olan farklı kelimedir; etkisiz kelimeler (ve, bir, bu…) sayılmaz.
 - **Okunabilirlik:** Ateşman puanı (kolay / orta / zor), en zor cümleler ve tahminî okuma süresi.
-- **Anlamsal arama** (isteğe bağlı; sonraki sürümde): metni anlama göre arar; aranan kelimeler geçmese de o konudaki paragraflar bulunur. TÜBİTAK BİLGEM'in Bilge-embedding-1B modeli (793 MB) `llama-server` ile çalışır. Bilge ile geliştirilmiştir ([lisans](https://bilge.gov.tr/license)).
+- **Anlamsal arama** (isteğe bağlı): metni anlama göre arar; aranan kelimeler geçmese de o konudaki paragraflar bulunur. TÜBİTAK BİLGEM'in Bilge-embedding-1B modeli (793 MB) `llama-server` ile çalışır. Bilge ile geliştirilmiştir ([lisans](https://bilge.gov.tr/license)).
 - **Yakın tekrarlar:** birkaç cümle içinde yinelenen kelimeler; eş anlamlıları metindeki ekleriyle önerilir (*bahçenin* → *bostanın*) ve tek tıkla değiştirilir.
 - **Az bilinen kelimeler:** sıklık listesine göre okurun bilmeyebileceği kelimeler, tanımlarıyla.
 - **Üslup:** kelime çeşitliliği, edilgen cümle oranı, cümle ritmi, art arda aynı zamanla biten cümleler, köken dağılımı ve başlıklara göre bölüm karşılaştırması. Yalnızca seçili bölüm de incelenebilir.
@@ -118,7 +118,7 @@ Bütün arayüz açık ve koyu temada çalışır; tercih hatırlanır.
 ### Diğer
 
 - **`.kitap` paketleri:** metin, yorumlar, hikâye özeti ve geçmişi tek dosyada aç/kaydet (`Ctrl+O`, `Ctrl+S`); kaydedilmemiş değişiklikle çıkarken onay.
-- **İçe aktarma** (sonraki sürümde): Word (.docx), PDF ve düz metin dosyaları **Dosya › İçe aktar** ile ya da pencereye sürüklenerek açılır. Word'den başlık ve biçimler gelir; PDF'ten yalnızca metin (paragraflar tahminî).
+- **İçe aktarma:** Word (.docx), PDF ve düz metin dosyaları **Dosya › İçe aktar** ile ya da pencereye sürüklenerek açılır. Word'den başlık ve biçimler gelir; PDF'ten yalnızca metin (paragraflar tahminî).
 - **Yorumlar:** metne bağlı, çıktıya yansımayan notlar (`Ctrl+Alt+C`).
 - **Hikâye özeti, tutarlılık taraması ve `.tarz` profilleri:** yayınevi yazım kurallarına göre denetim.
 
@@ -159,7 +159,7 @@ cd crates/katip-dilbilgisi && cargo test --release    # dil bilgisi denetimi
 
 Dil paneli ve yazım denetimi kurulum gerektirmez. AI düzeltme için kurulum sihirbazı `llama-server` ve bir GGUF modeli indirir (model ~1–4,5 GB); bu adım atlanabilir ve sonradan Ayarlar'dan yapılabilir. Dil bilgisi denetiminin modeli (420 MB) eş anlamlıları cümleye göre sıralayan BERTurk modeli (424 MB) ve anlamsal arama modeli Bilge-embedding-1B (793 MB; `llama-server` ister) ayrıdır ve Ayarlar › Model Merkezi'nden indirilir.
 
-Sonraki sürümden itibaren Katip açılışta GitHub'daki son sürüme bakar ve yeni sürüm varsa güncellemeyi önerir; onaylarsanız imzası doğrulanmış paketi kurup yeniden açılır. Bu denetim Ayarlar › Gelişmiş'ten kapatılabilir. Metniniz hiçbir zaman gönderilmez.
+Katip açılışta GitHub'daki son sürüme bakar ve yeni sürüm varsa güncellemeyi önerir; onaylarsanız imzası doğrulanmış paketi kurup yeniden açılır. Bu denetim Ayarlar › Gelişmiş'ten kapatılabilir. Metniniz hiçbir zaman gönderilmez.
 
 Denemek için **Dosya › Örnek metin**, Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinden kamu malı bir bölüm açar ([`ornekler/`](ornekler/README.md)).
 

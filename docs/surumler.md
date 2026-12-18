@@ -7,6 +7,18 @@ description: Katip sürümlerinde neler değişti; 0.1.0'dan bugüne yenilikler.
 
 Kurulum dosyaları ve her sürümün tam notları [GitHub sürümler sayfasındadır]({{ site.repo }}/releases).
 
+## 0.4.0
+
+18 Aralık 2026
+
+- **İçe aktarma:** Word (.docx), PDF ve düz metin dosyaları Dosya menüsünden ya da pencereye sürüklenerek açılır. Ayrıntı: [Metin ve proje araçları](kullanim.md#metin-ve-proje-araçları).
+- **Anlamsal arama:** metni kelimeye göre değil anlama göre arar; isteğe bağlı Bilge-embedding-1B modeliyle. Nasıl kullanılır: [Anlamsal arama](kullanim.md#anlamsal-arama).
+- **Cümleye göre eş anlamlı:** öneriler imlecin bulunduğu cümleye uygunluğuna göre sıralanır; isteğe bağlı BERTurk modeliyle. Nasıl kullanılır: [Cümleye göre eş anlamlı](kullanim.md#cümleye-göre-eş-anlamlı).
+- **Otomatik güncelleme:** açılışta yeni sürüm denetlenir, onayınızla kurulur. 0.3.0 ve öncesinden bu sürüme elle geçmek gerekir.
+- **Örnek metin:** Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinden bir bölüm.
+
+[Tam notlar]({{ site.repo }}/releases/tag/v0.4.0)
+
 ## 0.3.0
 
 17 Aralık 2026

@@ -28,7 +28,7 @@ Sözlükler ve NLP ile çalışan bu araçlar internet ve model olmadan her zama
 
 ### Cümleye göre eş anlamlı
 
-*(Sonraki sürümde; 0.3.0'da yok.)* Sözlükteki eş anlamlılar kelimenin bütün anlamlarını kapsar: *ağır* için *ciddi*, *kilolu* ve *yavaş* aynı listededir. Bağlam modeli kuruluysa Dil paneli bu listeyi imlecin bulunduğu cümleye göre sıralar: *Yaşlı adam ağır adımlarla yürüyordu* cümlesinde *yavaş* başa gelir, *Hastanın durumu çok ağır* cümlesinde *ciddi*.
+Sözlükteki eş anlamlılar kelimenin bütün anlamlarını kapsar: *ağır* için *ciddi*, *kilolu* ve *yavaş* aynı listededir. Bağlam modeli kuruluysa Dil paneli bu listeyi imlecin bulunduğu cümleye göre sıralar: *Yaşlı adam ağır adımlarla yürüyordu* cümlesinde *yavaş* başa gelir, *Hastanın durumu çok ağır* cümlesinde *ciddi*.
 
 1. **Ayarlar › Model Merkezi**'nden **BERTurk** modelini indirin (424 MB, bir kez). LLM ve `llama-server` gerekmez.
 2. Metinde bir kelimenin üzerine gelin. Dil panelindeki **Eş anlamlılar** cümleye en iyi oturandan başlayarak sıralanır.
@@ -40,7 +40,7 @@ Model sözlüğe yeni kelime eklemez, yalnızca sözlüğün önerilerini sıral
 
 ### Anlamsal arama
 
-*(Sonraki sürümde; 0.3.0'da yok.)* **Dil paneli › Metin** sekmesinin başındaki **Anlamsal arama**, metni kelimeye göre değil anlama göre arar. *Kitap okuyarak vakit geçiren varlıklı biri* diye aradığınızda, bu kelimeler hiç geçmese de *Biraz zengindir. Vaktini okumakla geçirir.* paragrafı bulunur. Sonuca tıklayınca paragraf metinde seçilir.
+**Dil paneli › Metin** sekmesinin başındaki **Anlamsal arama**, metni kelimeye göre değil anlama göre arar. *Kitap okuyarak vakit geçiren varlıklı biri* diye aradığınızda, bu kelimeler hiç geçmese de *Biraz zengindir. Vaktini okumakla geçirir.* paragrafı bulunur. Sonuca tıklayınca paragraf metinde seçilir.
 
 1. **Ayarlar › Motor & Sunucu**'dan `llama-server`'ı indirin (yapay zekâ düzeltme kurulduysa zaten vardır). Sohbet modeli gerekmez.
 2. **Ayarlar › Model Merkezi**'nden **Bilge-embedding-1B** modelini indirin (793 MB, bir kez).
@@ -73,10 +73,10 @@ Değişiklikler kelime bazlı fark olarak gösterilir. Her öneriyi onaylar ya d
 ## Metin ve proje araçları
 
 - **Hikâye özeti** ve tutarlılık taraması.
-- **İçe aktarma:** **Dosya › İçe aktar** ya da dosyayı pencereye sürükleyip bırakmak, Word (.docx), PDF ve düz metin (.txt, .md) dosyasını yeni bir belge olarak açar; özgün dosyaya dokunulmaz, kaydederken .kitap olur. Word'den başlıklar, kalın, italik, altı ve üstü çizili yazı, ortalanmış paragraflar ve satır sonları gelir; izlenen değişikliklerde silinenler alınmaz. PDF'ten yalnızca metin gelir: paragraf ve satır bölmeleri tahminîdir (satır sonunda bölünen kelimeler birleştirilir, sayfa numaraları atılır), taranmış PDF'ler okunamaz. Eski .doc biçimi desteklenmez; Word'de .docx olarak kaydedin. Görüntüler, tablolar, dipnotlar ve sayfa düzeni alınmaz. *(Sonraki sürümde; 0.3.0'da yok.)*
+- **İçe aktarma:** **Dosya › İçe aktar** ya da dosyayı pencereye sürükleyip bırakmak, Word (.docx), PDF ve düz metin (.txt, .md) dosyasını yeni bir belge olarak açar; özgün dosyaya dokunulmaz, kaydederken .kitap olur. Word'den başlıklar, kalın, italik, altı ve üstü çizili yazı, ortalanmış paragraflar ve satır sonları gelir; izlenen değişikliklerde silinenler alınmaz. PDF'ten yalnızca metin gelir: paragraf ve satır bölmeleri tahminîdir (satır sonunda bölünen kelimeler birleştirilir, sayfa numaraları atılır), taranmış PDF'ler okunamaz. Eski .doc biçimi desteklenmez; Word'de .docx olarak kaydedin. Görüntüler, tablolar, dipnotlar ve sayfa düzeni alınmaz.
 - **`.tarz` dosyaları:** Yayınevi kural profilleri.
 - **`.kitap` paketleri:** Metin, yorumlar, özet ve geçmiş tek dosyada açılır ve kaydedilir.
-- **Örnek metin:** **Dosya › Örnek metin**, Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinin ilk iki bölümünü (kamu malı) yeni bir belge olarak açar. Araçları denemek için hazır bir metindir. *(Sonraki sürümde; 0.3.0'da yok.)*
+- **Örnek metin:** **Dosya › Örnek metin**, Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinin ilk iki bölümünü (kamu malı) yeni bir belge olarak açar. Araçları denemek için hazır bir metindir.
 - **Yorumlar**, gece ve gündüz modu, kurulum sihirbazı ve model kataloğu.
 
 ## Klavye kısayolları
