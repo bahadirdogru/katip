@@ -920,6 +920,77 @@ pub async fn baglam_sirala(
 }
 
 // ---------------------------------------------------------------------------
+// Anlamsal arama (sözleşme: src/lib/api/dilbilgisi.ts)
+// ---------------------------------------------------------------------------
+
+/// Arama ve dizinleme arasında sunucu açık kalsın; sonra (~1 GB) kapatılır.
+const ANLAM_BOSTA: std::time::Duration = std::time::Duration::from_secs(600);
+
+fn anlam_bosta_birak(anlam: Arc<crate::anlam::Anlam>) {
+    let sira = anlam.sira();
+    tauri::async_runtime::spawn(async move {
+        tokio::time::sleep(ANLAM_BOSTA).await;
+        anlam.bosta_birak(sira).await;
+    });
+}
+
+#[tauri::command]
+pub async fn anlam_durumu(state: State<'_, AppState>) -> CmdResult<DilBilgisiDurumu> {
+    let anlam = state.anlam.clone();
+    blocking(move || anlam.durum()).await
+}
+
+#[tauri::command]
+pub async fn anlam_indir(app: AppHandle, state: State<'_, AppState>) -> CmdResult<()> {
+    let slot = state.anlam_download.clone();
+    let hedef = state.anlam.dosya();
+    start_download(&app, slot, MODEL_BUSY, move |report| async move {
+        dilbilgisi::indir(hedef, &crate::anlam::ANLAM_MODELI, &*report).await
+    })
+}
+
+#[tauri::command]
+pub async fn anlam_indirme_durumu(state: State<'_, AppState>) -> CmdResult<DownloadProgress> {
+    Ok(state.anlam_download.progress())
+}
+
+#[tauri::command]
+pub async fn anlam_sil(state: State<'_, AppState>) -> CmdResult<()> {
+    if state.anlam_download.is_active() {
+        return Err(MODEL_BUSY.to_owned());
+    }
+    state.anlam.sil().await
+}
+
+/// Önbellekte olmayan paragrafları vektöre çevirir; yeni işlenenlerin sayısını döndürür.
+#[tauri::command]
+pub async fn anlam_dizinle(
+    state: State<'_, AppState>,
+    paragraflar: Vec<String>,
+) -> CmdResult<usize> {
+    let anlam = state.anlam.clone();
+    let ikili = state.config().server_binary;
+    let sonuc = anlam.dizinle(&ikili, &paragraflar).await;
+    anlam_bosta_birak(anlam);
+    sonuc
+}
+
+/// Paragrafları sorguya anlamca yakınlığına göre sıralar.
+#[tauri::command]
+pub async fn anlam_ara(
+    state: State<'_, AppState>,
+    sorgu: String,
+    paragraflar: Vec<String>,
+    en_cok: usize,
+) -> CmdResult<Vec<crate::anlam::AnlamSonucu>> {
+    let anlam = state.anlam.clone();
+    let ikili = state.config().server_binary;
+    let sonuc = anlam.ara(&ikili, &sorgu, &paragraflar, en_cok).await;
+    anlam_bosta_birak(anlam);
+    sonuc
+}
+
+// ---------------------------------------------------------------------------
 // Sözlük: çevrimdışı sözlük veritabanı (sözleşme: src/lib/api/sozluk.ts)
 // ---------------------------------------------------------------------------
 // Veritabanı ilk sorguda açılır; tüm sorgular engelleyici havuzda çalışır.
@@ -1151,6 +1222,12 @@ katip_commands![
     baglam_indirme_durumu,
     baglam_sil,
     baglam_sirala,
+    anlam_durumu,
+    anlam_indir,
+    anlam_indirme_durumu,
+    anlam_sil,
+    anlam_dizinle,
+    anlam_ara,
     sozluk_ara,
     sozluk_onerile,
     sozluk_es_anlamlilar,
@@ -1233,6 +1310,8 @@ mod tests {
             "dil_uyarla" => &["kelime", "kok", "yeniler"],
             "dilbilgisi_denetle" => &["metinler", "ayriDe"],
             "baglam_sirala" => &["once", "sonra", "kelime", "kok", "adaylar"],
+            "anlam_dizinle" => &["paragraflar"],
+            "anlam_ara" => &["sorgu", "paragraflar", "enCok"],
             "sozluk_ara"
             | "sozluk_es_anlamlilar"
             | "sozluk_zit_anlamlilar"
@@ -1251,7 +1330,7 @@ mod tests {
     const CONTRACT_FILES: &[(&str, usize)] = &[
         ("commands.ts", 30),
         ("dil.ts", 7),
-        ("dilbilgisi.ts", 10),
+        ("dilbilgisi.ts", 16),
         ("sozluk.ts", 14),
     ];
 

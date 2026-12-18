@@ -35,6 +35,7 @@ veri/{sozluk.db,KAYNAKLAR.json,yerel/}              # derlenmiş veri ve yerel l
 - Sözlük: `sozluk_ara`, `sozluk_onerile`, `sozluk_es_anlamlilar`, `sozluk_zit_anlamlilar`, `sozluk_deyim_ara`, `sozluk_rastgele_atasozu`, `sozluk_yazim`, `sozluk_yanlis_yazim`, `sozluk_ozel_ad`, `sozluk_bulmaca_ara`, `sozluk_kaynaklar`, `sozluk_istatistik`, `sozluk_etkisiz_kelimeler`, `sozluk_metin_istatistigi`
 - Dil bilgisi (indirilebilir model, LLM'siz): `dilbilgisi_durumu`, `dilbilgisi_indir`, `dilbilgisi_indirme_durumu`, `dilbilgisi_sil`, `dilbilgisi_denetle`
 - Bağlama göre sıralama (indirilebilir BERTurk, LLM'siz): `baglam_durumu`, `baglam_indir`, `baglam_indirme_durumu`, `baglam_sil`, `baglam_sirala`
+- Anlamsal arama (indirilebilir Bilge-embedding-1B, ayrı `llama-server` gömme süreci; `src-tauri/src/anlam.rs`): `anlam_durumu`, `anlam_indir`, `anlam_indirme_durumu`, `anlam_sil`, `anlam_dizinle`, `anlam_ara`. Lisans bildirimi "Bilge ile geliştirilmiştir" ayar kartında ve belgelerde kalmalı.
 - Olaylar: `improve-stream`, `download-progress`
 
 Yeni komut eklerken: Rust'ta `#[tauri::command]` + `katip_commands![]` listesi, ön yüzde `src/lib/api/*.ts` sarmalayıcısı. `cargo test` ikisini karşılaştırır.

@@ -34,6 +34,7 @@ Katip, bireysel yazar ve editörün metne odaklanmasını hedefleyen, tamamen ç
 │  ├ dil/   kök, ek, çekim, hece          components/ (paneller)   │
 │  ├ sozluk veri/sozluk.db okuyucu        editor/ (TipTap)         │
 │  ├ dilbilgisi  GECTurk ve BERTurk modelleri (candle)             │
+│  ├ anlam  Bilge-embedding-1B, ayrı llama-server (gömme kipi)    │
 │  └ kitap, tarz, diff, hardware, config  stores/                  │
 │        │ HTTP /v1/chat/completions (SSE)                         │
 │        ▼                                                         │
@@ -109,7 +110,23 @@ Dil paneli (Eş anlamlılar) ya da Metin › Yakın tekrarlar → baglamStore
 
 Model ilk sıralamada yüklenir (~0,6 sn), beş dakika kullanılmayınca bellekten bırakılır. Sonuçlar arayüzde önbelleğe alınır; model kurulu değilse ya da sıralama yapılamazsa sözlük sırası korunur.
 
-### 4.7 Sözlük veri hattı
+### 4.7 Anlamsal arama
+
+```
+Metin › Anlamsal arama → paragraflar (≥ 4 kelime) 16'şar 16'şar anlam_dizinle → anlam_ara
+  → paragraf metninin özeti önbellekte yoksa: ikinci bir llama-server (gömme kipi, kendi boş portunda)
+    -m bilge-embedding-1b-q4_k_m.gguf --embedding --pooling mean
+    --override-kv tokenizer.ggml.pre=str:llama-bpe
+  → /v1/embeddings → L2 normalle → <Katip>/anlam/vektorler.bin'e ekle
+  → sorgu "Yönerge: Bir soru verildiğinde, soruyu yanıtlayan pasajları getirin\nSorgu: " önekiyle gömülür
+  → kosinüs benzerliği → en yakın 8 paragraf
+```
+
+Model çift yönlü dikkatli bir Llama'dır (1,27 milyar parametre, 2048 boyutlu vektör). Gömme sunucusu sohbet sunucusundan bağımsızdır; ilk aramada açılır, on dakika kullanılmayınca ve uygulama kapanırken kapatılır. Resmî llama.cpp Bilge'nin kesme işaretinden sonraki ekleri bölme kuralını (`bilge`) henüz tanımadığı için en yakın kural (`llama-bpe`) zorlanır; yalnızca kesme işaretli satırlarda vektör çok az değişir.
+
+Aynı model saf Rust'ta (candle) da denendi: vektörler llama.cpp ile 0,99995 benzerlikte çıktı, ama candle'ın nicemlenmiş çarpımı ağırlıkları her token için yeniden okuduğundan 3 ile 10 kat yavaştı (i7-6700'de saniyede 10–37 token; llama.cpp ~98). Bu yüzden `llama-server` seçildi.
+
+### 4.8 Sözlük veri hattı
 
 `tools/sozluk-derle` kaynakları `veri/.onbellek/` altına indirir (sha256 kaydıyla), `veri/yerel/` altındaki yerel dosyaları okur, ayrıştırır ve birleştirir:
 
@@ -120,7 +137,7 @@ Model ilk sıralamada yüklenir (~0,6 sn), beş dakika kullanılmayınca bellekt
 
 Şema ve kaynak tablosu: `crates/katip-sozluk/src/sema.rs`. Kaynak dökümü: `veri/KAYNAKLAR.json`.
 
-### 4.8 `.kitap` paketi
+### 4.9 `.kitap` paketi
 
 ZIP içinde meta veri (başlık, yazar, özet, yazı tipi), içerik (HTML), yorumlar ve geçmiş. Kaydetme geçici dosya + yeniden adlandırma ile yapılır. Go sürümünün dosyalarıyla uyumludur.
 
@@ -132,6 +149,7 @@ ZIP içinde meta veri (başlık, yazar, özet, yazı tipi), içerik (HTML), yoru
 | llama-server, modeller | `<yapılandırma dizini>/Katip/llama-server/`, `models/` |
 | Dil bilgisi modeli | `<yapılandırma dizini>/Katip/dilbilgisi/` |
 | Bağlam modeli (BERTurk) | `<yapılandırma dizini>/Katip/baglam/` |
+| Anlamsal arama modeli ve paragraf vektörleri | `<yapılandırma dizini>/Katip/anlam/` (`vektorler.bin`, 256 MB'ı aşınca sıfırlanır) |
 | Örnek metin | `ornekler/pembe-incili-kaftan.md`, derlemede arayüze gömülür |
 | `.tarz` profilleri | `<yapılandırma dizini>/Katip/profiles/` |
 | Sözlük veritabanı | Uygulama kaynak dizini (`sozluk.db`); geliştirmede `veri/sozluk.db` |
@@ -140,7 +158,7 @@ ZIP içinde meta veri (başlık, yazar, özet, yazı tipi), içerik (HTML), yoru
 ## 6. Sınama
 
 - `src-tauri`: birim testleri + sahte HTTP sunucusuyla akış, iptal, `Range` ile sürdürme; sözleşme testi; gerçek `sozluk.db` üzerinde biçim testi.
-- `crates/katip-dilbilgisi`: kelime parçalama, kural ve eşik testleri; gerçek modelle çalışan testler `KATIP_GEC_MODEL` ve `KATIP_BERTURK` ortam değişkenleri verilince koşar (`src-tauri` için `KATIP_GEC_DIZIN`, `KATIP_BERTURK_DIZIN`).
+- `crates/katip-dilbilgisi`: kelime parçalama, kural ve eşik testleri; gerçek modelle çalışan testler `KATIP_GEC_MODEL` ve `KATIP_BERTURK` ortam değişkenleri verilince koşar (`src-tauri` için `KATIP_GEC_DIZIN`, `KATIP_BERTURK_DIZIN`; anlamsal arama için `KATIP_ANLAM_MODEL` ve `KATIP_LLAMA_SERVER`).
 - `crates/katip-sozluk`, `tools/sozluk-derle`: normalleştirme, birleştirme ve ayrıştırıcı testleri.
 - Ön yüz: `npm run check` (svelte-check). Arayüz için otomatik test yoktur.
 

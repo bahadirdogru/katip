@@ -79,7 +79,7 @@ cd crates/katip-dilbilgisi && cargo test --release    # dil bilgisi denetimi
 
 Dil paneli ve yazım denetimi kurulum gerektirmez. Yapay zekâ düzeltme için kurulum sihirbazı `llama-server` ve bir GGUF modeli indirir (model yaklaşık 1 ile 4,5 GB). Bu adım atlanabilir, sonradan Ayarlar'dan yapılabilir.
 
-Dil bilgisi denetimi için **Ayarlar › Model Merkezi**'nden ayrı bir model indirilir (420 MB). Bu modelin `llama-server` ile ilgisi yoktur; yapay zekâ kurulumu yapmadan da kullanılır. Ayrıntı: [Dil bilgisi denetimi](kullanim.md#dil-bilgisi-denetimi). Eş anlamlıları cümleye göre sıralayan BERTurk modeli de aynı yerden indirilir (424 MB, sonraki sürümde).
+Dil bilgisi denetimi için **Ayarlar › Model Merkezi**'nden ayrı bir model indirilir (420 MB). Bu modelin `llama-server` ile ilgisi yoktur; yapay zekâ kurulumu yapmadan da kullanılır. Ayrıntı: [Dil bilgisi denetimi](kullanim.md#dil-bilgisi-denetimi). Eş anlamlıları cümleye göre sıralayan BERTurk modeli de aynı yerden indirilir (424 MB, sonraki sürümde). Anlamsal arama modeli Bilge-embedding-1B de oradadır (793 MB, sonraki sürümde); o `llama-server` ile çalışır. Ayrıntı: [Anlamsal arama](kullanim.md#anlamsal-arama).
 
 Denemek için hazır bir metin isterseniz **Dosya › Örnek metin**, Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinden bir bölüm açar (sonraki sürümde).
 
@@ -89,7 +89,7 @@ Yazdığınız metin cihazdan çıkmaz. Katip internete yalnızca şu durumlarda
 
 - açılışta güncelleme denetlerken GitHub'a *(sonraki sürümden itibaren; Ayarlar › Gelişmiş'ten kapatılabilir)*. Bu istekte yalnızca uygulamanın sürüm listesi indirilir; metin, ayar ya da kimlik bilgisi gönderilmez
 - siz istediğinizde: `llama-server` indirirken GitHub'a
-- siz istediğinizde: yapay zekâ, dil bilgisi ya da bağlam modeli indirirken ve Ayarlar'da model ararken Hugging Face'e, güncellemeyi onayladığınızda GitHub'a
+- siz istediğinizde: yapay zekâ, dil bilgisi, bağlam ya da anlamsal arama modeli indirirken ve Ayarlar'da model ararken Hugging Face'e, güncellemeyi onayladığınızda GitHub'a
 
 Dil panelindeki TDK bağlantısı, `sozluk.gov.tr` sayfasını kendi tarayıcınızda açar.
 

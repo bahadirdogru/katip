@@ -7,6 +7,7 @@
 //! `sozluk` çevrimdışı sözlük veritabanına erişimdir (`katip-sozluk` kitaplığı);
 //! `commands` arayüze açılan komutları, `state` paylaşılan durumu içerir.
 
+pub mod anlam;
 pub mod commands;
 pub mod config;
 pub mod diff;
@@ -40,7 +41,9 @@ pub fn run() {
     app.run(|handle, event| {
         // Uygulama kapanırken (son pencere kapandığında da) llama-server'ı sonlandır.
         if let tauri::RunEvent::Exit = event {
-            handle.state::<AppState>().manager.kill_blocking();
+            let durum = handle.state::<AppState>();
+            durum.manager.kill_blocking();
+            durum.anlam.kapat_hemen();
         }
     });
 }

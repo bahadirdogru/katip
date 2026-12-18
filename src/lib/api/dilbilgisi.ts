@@ -72,3 +72,29 @@ export const baglamSirala = (
 	kok: string | null,
 	adaylar: string[]
 ) => invoke<SiraliAday[]>('baglam_sirala', { once, sonra, kelime, kok, adaylar });
+
+// --- Anlamsal arama (Bilge-embedding-1B, llama-server ile; Rust: src-tauri/src/anlam.rs) ---
+
+export interface AnlamSonucu {
+	/** Gönderilen paragraf listesindeki sıra */
+	indeks: number;
+	/** Kosinüs benzerliği (büyük olan daha yakın) */
+	puan: number;
+}
+
+export const anlamDurumu = () => invoke<DilBilgisiDurumu>('anlam_durumu');
+
+/** Modeli arka planda indirir; ilerleme `download-progress` olayıyla ('anlam') gelir. */
+export const anlamIndir = () => invoke<void>('anlam_indir');
+
+export const anlamIndirmeDurumu = () => invoke<DownloadProgress>('anlam_indirme_durumu');
+
+export const anlamSil = () => invoke<void>('anlam_sil');
+
+/** Önbellekte olmayan paragrafları vektöre çevirir; yeni işlenenlerin sayısını döndürür. */
+export const anlamDizinle = (paragraflar: string[]) =>
+	invoke<number>('anlam_dizinle', { paragraflar });
+
+/** Paragrafları sorguya anlamca yakınlığına göre sıralar (eksik olanları önce dizinler). */
+export const anlamAra = (sorgu: string, paragraflar: string[], enCok: number) =>
+	invoke<AnlamSonucu[]>('anlam_ara', { sorgu, paragraflar, enCok });

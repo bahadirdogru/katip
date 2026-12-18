@@ -102,6 +102,7 @@ Açık lisanslı, kapsamlı bir deyim/atasözü sözlüğü **bulunmuyor**; en b
 | [GECTurk `gec-tr-seq-tagger`](https://huggingface.co/GGLab/gec-tr-seq-tagger) ([depo](https://github.com/GGLAB-KU/gecturk)) | 25 yazım kuralını kelime kelime etiketleyen BERT modeli; 440 MB | Model **Apache-2.0**; GitHub deposundaki Python düzeltme kodunun lisansı belirtilmemiş | **İNDİRİLİR** (dil bilgisi denetimi; düzeltme kuralları Katip'te yeniden yazıldı, Python kodu kullanılmadı) |
 | [BERTurk](https://huggingface.co/dbmdz/bert-base-turkish-cased) kelime dağarcığı | GECTurk modelinin girdi sözlüğü (`vocab.txt`) | MIT | **GÖMÜLÜ** (`crates/katip-dilbilgisi/veri/`) |
 | [BERTurk](https://huggingface.co/dbmdz/bert-base-turkish-cased) modeli | Maskeli dil modeli; eş anlamlıları cümleye göre sıralar; 424 MB | MIT | **İNDİRİLİR** (Ayarlar › Model Merkezi; sabit sürüm, SHA-256 ile doğrulanır) |
+| [Bilge-embedding-1B](https://huggingface.co/BILGEM-AI/Bilge-embedding-1B) ([GGUF](https://huggingface.co/risorc/risorc-Bilge-embedding-1B-GGUF)) | TÜBİTAK BİLGEM'in Türkçe gömme modeli; anlamsal arama; Q4_K_M, 793 MB | bilge-community-1.0 ("Bilge ile geliştirilmiştir") | **İNDİRİLİR** (Ayarlar › Model Merkezi; sabit sürüm, SHA-256 ile doğrulanır; `llama-server` ile çalışır) |
 | [Vikikaynak: *Pembe İncili Kaftan*](https://tr.wikisource.org/wiki/Pembe_%C4%B0ncili_Kaftan) | Ömer Seyfettin'in hikâyesi; örnek metin olarak ilk iki bölümü | Kamu malı | **GÖMÜLÜ** (`ornekler/`) |
 | [Fixy](https://github.com/Fixy-TR/fixy) | de/da, ki, mi düzeltici sinir ağı modelleri | MIT | **ALINMADI** (Python/Keras; bu iş için GECTurk kullanılıyor) |
 | trspell-10 ([mukayese](https://github.com/alisafaya/mukayese)) | 9.488 yapay yazım hatası çifti | Veri lisansı belirtilmemiş | **ALINMADI** |
@@ -263,6 +264,7 @@ Birleştirme sırasında öncelik soldan sağadır: aynı tanım veya ilişki bi
 - **CC BY 4.0** (Kreb1907): kaynak gösterilir.
 - **MIT / Apache-2.0** (DerlemTR, trstop, Zemberek, Google, BERTurk, GECTurk modeli): telif ve lisans bildirimi korunur.
 - **LGPL-2.1** (mythes-tr): lisans metni ve kaynak belirtilir; değişiklikler `veri/yerel/mythes-tr/` altında açıktır.
+- **bilge-community-1.0** (Bilge-embedding-1B): Apache-2.0 koşullarına ek olarak "Bilge ile geliştirilmiştir" bildirimi ve <https://bilge.gov.tr/license> bağlantısı gösterilir; TÜBİTAK onayı ima edilmez.
 - **GPL-3.0** (Starlang): AGPL-3.0 proje içinde kullanılabilir; lisans metni ve kaynak belirtilir.
 - **MPL-2.0** (hunspell-tr): sözlük dosyaları MPL ile, değişiklikleriyle birlikte erişilebilir tutulur.
 - **AGPL-3.0** (Katip'in kendi listeleri ve kodu).

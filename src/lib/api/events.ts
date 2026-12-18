@@ -6,7 +6,7 @@ export const EVENT_IMPROVE_STREAM = 'improve-stream';
 export const EVENT_DOWNLOAD_PROGRESS = 'download-progress';
 
 export interface DownloadProgressEvent {
-	kind: 'llama' | 'model' | 'dilbilgisi' | 'baglam';
+	kind: 'llama' | 'model' | 'dilbilgisi' | 'baglam' | 'anlam';
 	progress: DownloadProgress;
 }
 
@@ -14,7 +14,7 @@ export interface DownloadProgressEvent {
 export const onImproveStream = (cb: (p: StreamProgress) => void): Promise<UnlistenFn> =>
 	listen<StreamProgress>(EVENT_IMPROVE_STREAM, (e) => cb(e.payload));
 
-/** llama-server ('llama'), model ('model') , dil bilgisi modeli ('dilbilgisi') ve bağlam modeli ('baglam') indirme ilerlemesi. percent=100 bitti, -1 hata. */
+/** llama-server ('llama'), model ('model') , dil bilgisi modeli ('dilbilgisi') bağlam modeli ('baglam') ve anlamsal arama modeli ('anlam') indirme ilerlemesi. percent=100 bitti, -1 hata. */
 export const onDownloadProgress = (
 	cb: (e: DownloadProgressEvent) => void
 ): Promise<UnlistenFn> =>

@@ -1,6 +1,6 @@
 <script lang="ts">
 	// Model Merkezi'nde LLM'siz küçük bir modelin kartı: indirme, ilerleme, silme.
-	import { onMount } from 'svelte';
+	import { onMount, type Snippet } from 'svelte';
 	import DownloadIcon from '@lucide/svelte/icons/download';
 	import { Badge } from '$lib/components/ui/badge';
 	import { Button } from '$lib/components/ui/button';
@@ -20,9 +20,11 @@
 		indir: () => Promise<void>;
 		sil: () => Promise<void>;
 		yenile: () => Promise<void>;
+		/** Açıklamanın altına ek bilgi (lisans notu vb.) */
+		ek?: Snippet;
 	}
 
-	let { tur, ad, aciklama, kurulu, boyut, masaustu, mesgul = false, indir, sil, yenile }: Props =
+	let { tur, ad, aciklama, kurulu, boyut, masaustu, mesgul = false, indir, sil, yenile, ek }: Props =
 		$props();
 
 	// svelte-ignore state_referenced_locally
@@ -72,6 +74,7 @@
 				{/if}
 			</div>
 			<p class="text-muted-foreground mt-1 text-xs">{aciklama}</p>
+			{@render ek?.()}
 		</div>
 		<div class="flex shrink-0 gap-1">
 			{#if indirme.active}

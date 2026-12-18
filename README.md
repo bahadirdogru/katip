@@ -50,6 +50,7 @@ Adlar için hâl ve iyelik ekleri; fiiller için şimdiki, geniş, görülen ge�
 
 - **İstatistikler:** toplam kelime ve harf, farklı kavram, deyim ve atasözü sayısı. Deyimler çekimli hâlleriyle de bulunur (*göz attılar* → **göz atmak**); bulunanlar anlamlarıyla listelenir. Kavram, sözlükte tanımı olan farklı kelimedir; etkisiz kelimeler (ve, bir, bu…) sayılmaz.
 - **Okunabilirlik:** Ateşman puanı (kolay / orta / zor), en zor cümleler ve tahminî okuma süresi.
+- **Anlamsal arama** (isteğe bağlı; sonraki sürümde): metni anlama göre arar; aranan kelimeler geçmese de o konudaki paragraflar bulunur. TÜBİTAK BİLGEM'in Bilge-embedding-1B modeli (793 MB) `llama-server` ile çalışır. Bilge ile geliştirilmiştir ([lisans](https://bilge.gov.tr/license)).
 - **Yakın tekrarlar:** birkaç cümle içinde yinelenen kelimeler; eş anlamlıları metindeki ekleriyle önerilir (*bahçenin* → *bostanın*) ve tek tıkla değiştirilir.
 - **Az bilinen kelimeler:** sıklık listesine göre okurun bilmeyebileceği kelimeler, tanımlarıyla.
 - **Üslup:** kelime çeşitliliği, edilgen cümle oranı, cümle ritmi, art arda aynı zamanla biten cümleler, köken dağılımı ve başlıklara göre bölüm karşılaştırması. Yalnızca seçili bölüm de incelenebilir.
@@ -155,7 +156,7 @@ cd crates/katip-dilbilgisi && cargo test --release    # dil bilgisi denetimi
 
 ## İlk kullanım
 
-Dil paneli ve yazım denetimi kurulum gerektirmez. AI düzeltme için kurulum sihirbazı `llama-server` ve bir GGUF modeli indirir (model ~1–4,5 GB); bu adım atlanabilir ve sonradan Ayarlar'dan yapılabilir. Dil bilgisi denetiminin modeli (420 MB) ve eş anlamlıları cümleye göre sıralayan BERTurk modeli (424 MB) ayrıdır ve Ayarlar › Model Merkezi'nden indirilir.
+Dil paneli ve yazım denetimi kurulum gerektirmez. AI düzeltme için kurulum sihirbazı `llama-server` ve bir GGUF modeli indirir (model ~1–4,5 GB); bu adım atlanabilir ve sonradan Ayarlar'dan yapılabilir. Dil bilgisi denetiminin modeli (420 MB) eş anlamlıları cümleye göre sıralayan BERTurk modeli (424 MB) ve anlamsal arama modeli Bilge-embedding-1B (793 MB; `llama-server` ister) ayrıdır ve Ayarlar › Model Merkezi'nden indirilir.
 
 Sonraki sürümden itibaren Katip açılışta GitHub'daki son sürüme bakar ve yeni sürüm varsa güncellemeyi önerir; onaylarsanız imzası doğrulanmış paketi kurup yeniden açılır. Bu denetim Ayarlar › Gelişmiş'ten kapatılabilir. Metniniz hiçbir zaman gönderilmez.
 

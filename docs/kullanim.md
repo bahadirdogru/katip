@@ -38,6 +38,20 @@ Sözlükler ve NLP ile çalışan bu araçlar internet ve model olmadan her zama
 
 Model sözlüğe yeni kelime eklemez, yalnızca sözlüğün önerilerini sıralar; ilgisiz öneriler listeden çıkmaz, sona iner. 60 cümlelik denemede ilk öneri 46 cümlede cümleye uygundu; sözlük sırasında bu sayı 18'di. Sıralama cümle başına yaklaşık üç saniyenin onda biri sürer. Ölçüm ayrıntısı: [katip-dilbilgisi]({{ site.repo }}/blob/main/crates/katip-dilbilgisi/README.md).
 
+### Anlamsal arama
+
+*(Sonraki sürümde; 0.3.0'da yok.)* **Dil paneli › Metin** sekmesinin başındaki **Anlamsal arama**, metni kelimeye göre değil anlama göre arar. *Kitap okuyarak vakit geçiren varlıklı biri* diye aradığınızda, bu kelimeler hiç geçmese de *Biraz zengindir. Vaktini okumakla geçirir.* paragrafı bulunur. Sonuca tıklayınca paragraf metinde seçilir.
+
+1. **Ayarlar › Motor & Sunucu**'dan `llama-server`'ı indirin (yapay zekâ düzeltme kurulduysa zaten vardır). Sohbet modeli gerekmez.
+2. **Ayarlar › Model Merkezi**'nden **Bilge-embedding-1B** modelini indirin (793 MB, bir kez).
+3. Metin sekmesinde ne aradığınızı bir cümleyle yazıp **Ara**'ya basın.
+
+İlk aramada her paragraf bir kez işlenir; bu, kitabın uzunluğuna ve bilgisayara göre uzun sürebilir (4 çekirdekli bir işlemcide saniyede ~100 token, 100 bin kelimelik bir kitap için yarım saat kadar). İşlenen paragraflar diske kaydedilir; sonraki aramalarda yalnızca değişen paragraflar işlenir ve arama bir saniyenin altında sonuç verir. Dört kelimeden kısa paragraflar (*— Evet.*) aranmaz.
+
+Model, `llama-server`'la ayrı bir süreçte çalışır ve on dakika kullanılmayınca kapatılır (~1 GB bellek). Pembe İncili Kaftan üzerinde, metindeki kelimeleri kullanmadan yazılmış 8 sorgunun 6'sında aranan paragraf ilk sırada, 8'inde ilk üçteydi; kelime eşleşmesiyle bu sayılar 4 ve 6'ydı. Küçük bir deneme olduğu için yön gösterir, kesin bir ölçüm değildir.
+
+Bilge ile geliştirilmiştir: model TÜBİTAK BİLGEM'in [Bilge-embedding-1B](https://huggingface.co/BILGEM-AI/Bilge-embedding-1B)'sidir ([lisans](https://bilge.gov.tr/license)).
+
 ### Dil bilgisi denetimi
 
 Yazım denetimi tek tek kelimelere bakar. Dil bilgisi denetimi ise cümlenin bütününe bakarak kural hatalarını bulur: *Bende geliyorum* → *Ben de*, *geliyormusun* → *geliyor musun*, *red etti* → *reddetti*.

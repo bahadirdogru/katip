@@ -52,6 +52,15 @@ GECTurk modeli (<https://huggingface.co/GGLab/gec-tr-seq-tagger>, Apache-2.0) ve
 ağırlıkları (<https://huggingface.co/dbmdz/bert-base-turkish-cased>, MIT) ikiliye gömülmez;
 kullanıcı isterse uygulama içinden indirir.
 
+## Bilge-embedding-1B
+
+- Kaynak: <https://huggingface.co/BILGEM-AI/Bilge-embedding-1B> (GGUF: <https://huggingface.co/risorc/risorc-Bilge-embedding-1B-GGUF>)
+- Copyright © 2026 TÜBİTAK BİLGEM
+- Lisans: TÜBİTAK Bilge Community License Agreement 1.0 (`bilge-community-1.0`)
+- Built with Bilge — Bilge ile geliştirilmiştir — <https://bilge.gov.tr/license>
+
+Ağırlıklar ikiliye gömülmez; kullanıcı isterse uygulama içinden indirir ve `llama-server` ile çalıştırılır.
+
 ## Örnek metin
 
 - Ömer Seyfettin, "Pembe İncili Kaftan" (1917), ilk iki bölüm.

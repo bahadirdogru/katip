@@ -24,6 +24,8 @@ Dil bilgisi denetiminin modeli, GECTurk'ün [`gec-tr-seq-tagger`](https://huggin
 
 Eş anlamlıları cümleye göre sıralayan bağlam modeli BERTurk'ün kendisidir (`dbmdz/bert-base-turkish-cased`, **MIT**). O da uygulamayla dağıtılmaz; Ayarlar'dan siz indirirsiniz.
 
+Anlamsal arama modeli TÜBİTAK BİLGEM'in [Bilge-embedding-1B](https://huggingface.co/BILGEM-AI/Bilge-embedding-1B)'sidir; Katip, aynı ağırlıkların [topluluk GGUF dönüşümünü](https://huggingface.co/risorc/risorc-Bilge-embedding-1B-GGUF) indirir. Lisansı **TÜBİTAK Bilge Topluluk Lisansı 1.0**'dır (`bilge-community-1.0`: Apache-2.0 ve ek koşullar). Uygulamayla dağıtılmaz; Ayarlar'dan siz indirirsiniz. Lisansın istediği bildirim: **Bilge ile geliştirilmiştir** — <https://bilge.gov.tr/license>. Katip TÜBİTAK ya da TÜBİTAK BİLGEM tarafından onaylanmış, sınanmış ya da desteklenmiş değildir.
+
 ## Örnek metin
 
 **Dosya › Örnek metin** ile açılan metin, Ömer Seyfettin'in (1884–1920) *Pembe İncili Kaftan* hikâyesinden bir bölümdür. Yazar 1920'de öldüğü için eser **kamu malıdır**. Metin [Vikikaynak](https://tr.wikisource.org/wiki/Pembe_%C4%B0ncili_Kaftan)'tan alındı; yapılan değişiklikler [`ornekler/README.md`]({{ site.repo }}/blob/main/ornekler/README.md) dosyasındadır.

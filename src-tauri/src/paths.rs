@@ -38,6 +38,11 @@ pub fn dilbilgisi_dir() -> PathBuf {
     data_dir().join("dilbilgisi")
 }
 
+/// Anlamsal arama modeli (Bilge-embedding-1B) ve vektör önbelleği dizini.
+pub fn anlam_dir() -> PathBuf {
+    data_dir().join("anlam")
+}
+
 /// Bağlam modeli (BERTurk) dizini.
 pub fn baglam_dir() -> PathBuf {
     data_dir().join("baglam")
