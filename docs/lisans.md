@@ -22,6 +22,12 @@ Sözlük veritabanı bir derlemedir ve tek bir lisansı yoktur. Her kayıt geldi
 
 Dil bilgisi denetiminin modeli, GECTurk'ün [`gec-tr-seq-tagger`](https://huggingface.co/GGLab/gec-tr-seq-tagger) etiketleyicisidir ve **Apache-2.0** ile lisanslıdır. Uygulamayla dağıtılmaz; Ayarlar'dan siz indirirsiniz. Uygulamaya gömülü kelime dağarcığı [BERTurk](https://huggingface.co/dbmdz/bert-base-turkish-cased)'ündür (MIT).
 
+Eş anlamlıları cümleye göre sıralayan bağlam modeli BERTurk'ün kendisidir (`dbmdz/bert-base-turkish-cased`, **MIT**). O da uygulamayla dağıtılmaz; Ayarlar'dan siz indirirsiniz.
+
+## Örnek metin
+
+**Dosya › Örnek metin** ile açılan metin, Ömer Seyfettin'in (1884–1920) *Pembe İncili Kaftan* hikâyesinden bir bölümdür. Yazar 1920'de öldüğü için eser **kamu malıdır**. Metin [Vikikaynak](https://tr.wikisource.org/wiki/Pembe_%C4%B0ncili_Kaftan)'tan alındı; yapılan değişiklikler [`ornekler/README.md`]({{ site.repo }}/blob/main/ornekler/README.md) dosyasındadır.
+
 ## Yapay zekâ modelleri
 
 İndirdiğiniz GGUF modelleri kendi lisanslarına tabidir. Koşulları modelin Hugging Face sayfasında bulabilirsiniz.

@@ -22,6 +22,7 @@ Görüntüler Windows'ta alınmıştır; dil bilgisi, metin çözümlemesi ve ay
 - Tanımlar sözcük türüne göre gruplanır; örnek cümleler ve varsa yazarı gösterilir.
 - Eş ve zıt anlamlılar tıklanabilir: tıklayınca o kelimeye bakılır, üzerindeki **değiştir** simgesi metindeki kelimeyi tek adımda (geri alınabilir biçimde) değiştirir.
 - Her tanımın hangi kaynaktan geldiği yanındaki bilgi simgesinde görünür.
+- **Cümleye göre sıralama** (isteğe bağlı, LLM'siz; sonraki sürümde): BERTurk modeli (424 MB) kuruluysa eş anlamlılar imlecin bulunduğu cümleye en iyi oturandan başlayarak sıralanır ve kelimenin ekleriyle çekimlenir (*Kapıda fakirler oturuyordu* → *yoksullar*). 60 cümlelik denemede ilk öneri 46 cümlede cümleye uygundu; sözlük sırasında bu sayı 18'di.
 
 ![Dil paneli: "emek" maddesi](docs/ekran/02-dil-kelime.png)
 
@@ -154,7 +155,9 @@ cd crates/katip-dilbilgisi && cargo test --release    # dil bilgisi denetimi
 
 ## İlk kullanım
 
-Dil paneli ve yazım denetimi kurulum gerektirmez. AI düzeltme için kurulum sihirbazı `llama-server` ve bir GGUF modeli indirir (model ~1–4,5 GB); bu adım atlanabilir ve sonradan Ayarlar'dan yapılabilir. Dil bilgisi denetiminin modeli (420 MB) ayrıdır ve Ayarlar › Model Merkezi'nden indirilir.
+Dil paneli ve yazım denetimi kurulum gerektirmez. AI düzeltme için kurulum sihirbazı `llama-server` ve bir GGUF modeli indirir (model ~1–4,5 GB); bu adım atlanabilir ve sonradan Ayarlar'dan yapılabilir. Dil bilgisi denetiminin modeli (420 MB) ve eş anlamlıları cümleye göre sıralayan BERTurk modeli (424 MB) ayrıdır ve Ayarlar › Model Merkezi'nden indirilir.
+
+Denemek için **Dosya › Örnek metin**, Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinden kamu malı bir bölüm açar ([`ornekler/`](ornekler/README.md)).
 
 ## Mimari (kısa)
 

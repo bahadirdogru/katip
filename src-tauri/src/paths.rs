@@ -38,6 +38,11 @@ pub fn dilbilgisi_dir() -> PathBuf {
     data_dir().join("dilbilgisi")
 }
 
+/// Bağlam modeli (BERTurk) dizini.
+pub fn baglam_dir() -> PathBuf {
+    data_dir().join("baglam")
+}
+
 pub fn profiles_dir() -> PathBuf {
     data_dir().join("profiles")
 }

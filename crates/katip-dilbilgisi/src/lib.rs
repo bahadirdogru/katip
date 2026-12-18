@@ -4,12 +4,18 @@
 //! kelimeyi ve hatanın türünü bulur; düzeltmeyi `kurallar` üretir. Ağırlıklar
 //! pakete girmez, [`MODEL`] ile tanımlı tek dosya olarak indirilir. Çıkarım
 //! saf Rust'tır (candle, yalnızca işlemci); ek çalıştırıcı gerekmez.
+//!
+//! [`Siralayici`] aynı BERT gövdesinin maskeli dil modeli başlığıyla (BERTurk,
+//! MIT) eş anlamlıları cümleye uygunluğuna göre sıralar; o da ayrı indirilir.
 
+mod baglam;
 mod kurallar;
 mod model;
 mod parcala;
 
 use std::path::Path;
+
+pub use baglam::{cumle_sinirla, Siralayici, BAGLAM_MODELI};
 
 use akana_core::TurkishMorphology;
 use kurallar::Bilinen;
@@ -29,8 +35,8 @@ pub const MODEL: ModelDosyasi = ModelDosyasi {
     sha256: "7946f2feb1e8fb3b7be28385916b7492e3a9eaf5e19a69f79bba271ae6870a94",
 };
 
-const CLS: u32 = 2;
-const SEP: u32 = 3;
+pub(crate) const CLS: u32 = 2;
+pub(crate) const SEP: u32 = 3;
 /// Daha uzun "kelimeler" çözümleyiciye verilmez (yapıştırılmış çöp metin).
 const EN_UZUN_KELIME: usize = 80;
 /// Bulunma ekinin ayrı yazılması; doğru yazılmış “de/da”yı da sık işaretler.

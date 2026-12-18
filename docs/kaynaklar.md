@@ -101,6 +101,8 @@ Açık lisanslı, kapsamlı bir deyim/atasözü sözlüğü **bulunmuyor**; en b
 | [emres/turkish-deasciifier](https://github.com/emres/turkish-deasciifier) | Yüret örüntü tablosu (ASCII → Türkçe karakter) | "Public Domain" beyanı; LICENSE dosyası yok | **ADAY** |
 | [GECTurk `gec-tr-seq-tagger`](https://huggingface.co/GGLab/gec-tr-seq-tagger) ([depo](https://github.com/GGLAB-KU/gecturk)) | 25 yazım kuralını kelime kelime etiketleyen BERT modeli; 440 MB | Model **Apache-2.0**; GitHub deposundaki Python düzeltme kodunun lisansı belirtilmemiş | **İNDİRİLİR** (dil bilgisi denetimi; düzeltme kuralları Katip'te yeniden yazıldı, Python kodu kullanılmadı) |
 | [BERTurk](https://huggingface.co/dbmdz/bert-base-turkish-cased) kelime dağarcığı | GECTurk modelinin girdi sözlüğü (`vocab.txt`) | MIT | **GÖMÜLÜ** (`crates/katip-dilbilgisi/veri/`) |
+| [BERTurk](https://huggingface.co/dbmdz/bert-base-turkish-cased) modeli | Maskeli dil modeli; eş anlamlıları cümleye göre sıralar; 424 MB | MIT | **İNDİRİLİR** (Ayarlar › Model Merkezi; sabit sürüm, SHA-256 ile doğrulanır) |
+| [Vikikaynak: *Pembe İncili Kaftan*](https://tr.wikisource.org/wiki/Pembe_%C4%B0ncili_Kaftan) | Ömer Seyfettin'in hikâyesi; örnek metin olarak ilk iki bölümü | Kamu malı | **GÖMÜLÜ** (`ornekler/`) |
 | [Fixy](https://github.com/Fixy-TR/fixy) | de/da, ki, mi düzeltici sinir ağı modelleri | MIT | **ALINMADI** (Python/Keras; bu iş için GECTurk kullanılıyor) |
 | trspell-10 ([mukayese](https://github.com/alisafaya/mukayese)) | 9.488 yapay yazım hatası çifti | Veri lisansı belirtilmemiş | **ALINMADI** |
 | Starlang TurkishSpellChecker / TurkishDeasciifier | N-gram tabanlı denetleyici | GPL-3.0; veri 65–82 MB | **ALINMADI** (boyut) |
@@ -244,7 +246,7 @@ Birleştirmede 178.496 birebir ve 19.285 yakın yinelenen tanım, 60.484 yinelen
 | Katip özelliği (LLM'siz) | Kaynaklar |
 |--------------------------|-----------|
 | Sözlük (tanım, örnek) | Katip listeleri → yerel derleme (`word_data_all.csv`, `sozluk.xml`) → KeNet → Vikisözlük → `turkce_sozluk.sql` |
-| Eş anlamlılar / zıt anlamlılar | Katip listeleri → KeNet → Vikisözlük → agmmnn → `bulmaca.sql` → mythes-tr → ConceptNet |
+| Eş anlamlılar / zıt anlamlılar | Katip listeleri → KeNet → Vikisözlük → agmmnn → `bulmaca.sql` → mythes-tr → ConceptNet; cümleye göre sıralama: BERTurk modeli (indirilir) |
 | Deyimler, atasözleri | Katip listeleri → yerel derleme → Vikisözlük → `deyimler.sql` → Kreb1907 → atasözü metin listeleri |
 | Yazım kılavuzu, özel adlar | Yerel derleme (yazım listeleri, ad ve yer adı listeleri) |
 | Kök bulma, ek çözümleme, çekim tabloları, heceleme | `akana-core` (Zemberek kök sözlüğü üzerine Rust çözümleyici/üretici) |

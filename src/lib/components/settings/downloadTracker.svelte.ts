@@ -1,4 +1,5 @@
 import {
+	baglamIndirmeDurumu,
 	dilbilgisiIndirmeDurumu,
 	getDownloadProgress,
 	getModelDownloadProgress,
@@ -8,12 +9,13 @@ import {
 import { clampPercent } from './format';
 
 type Unlisten = () => void;
-type DownloadKind = 'llama' | 'model' | 'dilbilgisi';
+export type DownloadKind = 'llama' | 'model' | 'dilbilgisi' | 'baglam';
 
 const READERS: Record<DownloadKind, () => Promise<DownloadProgress>> = {
 	llama: getDownloadProgress,
 	model: getModelDownloadProgress,
-	dilbilgisi: dilbilgisiIndirmeDurumu
+	dilbilgisi: dilbilgisiIndirmeDurumu,
+	baglam: baglamIndirmeDurumu
 };
 
 export interface DownloadTrackerOptions {
@@ -24,7 +26,7 @@ export interface DownloadTrackerOptions {
 const FALLBACK_POLL_MS = 1500;
 
 /**
- * llama-server ('llama'), model ('model') veya dil bilgisi modeli ('dilbilgisi') indirmesinin ilerlemesini izler.
+ * llama-server ('llama'), model ('model') dil bilgisi modeli ('dilbilgisi') veya bağlam modeli ('baglam') indirmesinin ilerlemesini izler.
  * Birincil kaynak `download-progress` olayıdır; olay kaçarsa diye indirme sürerken
  * seyrek bir yedek okuma da yapılır. `attach()` açılışta tek seferlik okuma ile
  * hâlihazırda süren bir indirmeyi de devralır.

@@ -16,9 +16,10 @@
 		type YakinTekrar
 	} from '$lib/api';
 	import { Button } from '$lib/components/ui/button';
-	import { araligiDegistir, araligiSec, buyukHarfiKoru } from '$lib/editor/kelime';
+	import { araligiDegistir, araligiSec, buyukHarfiKoru, hedefBaglami, kelimeAnahtari } from '$lib/editor/kelime';
 	import { belgeAraligi, bolumler, konumluMetin, type Bolum, type KonumluMetin } from '$lib/editor/konum';
 	import { aiStore } from '$lib/stores/aiStore.svelte';
+	import { baglamStore } from '$lib/stores/baglamStore.svelte';
 	import { dilStore } from '$lib/stores/dilStore.svelte';
 	import { errorText, toastStore } from '$lib/stores/toastStore.svelte';
 	import BolumKutusu from './Bolum.svelte';
@@ -186,9 +187,20 @@
 		acik = { anahtar, gecis, oneriler: null };
 		let oneriler: { metin: string; uyarlandi: boolean }[] = [];
 		try {
-			const es = (await sozlukEsAnlamlilar(t.kok)).slice(0, EN_COK_ONERI).map((e) => e.kelime);
-			const uyarlanan = es.length > 0 ? await dilUyarla(gecis.metin, t.kok, es) : [];
-			oneriler = es.map((e, i) => ({ metin: uyarlanan[i] ?? e, uyarlandi: uyarlanan[i] != null }));
+			const hepsi = (await sozlukEsAnlamlilar(t.kok)).map((e) => e.kelime);
+			// Bağlam modeli kuruluysa tüm eş anlamlılar bu cümleye göre sıralanır, en iyileri önerilir.
+			const yer = yeriniBul(gecis.aralik);
+			const baglam = yer && hedefBaglami(editor.state.doc, { ...yer, metin: gecis.metin, cokSozcuklu: false });
+			const sirali = baglam ? await baglamStore.sirala(baglam.once, baglam.sonra, gecis.metin, t.kok, hepsi) : null;
+			if (sirali) {
+				oneriler = sirali
+					.slice(0, EN_COK_ONERI)
+					.map((a) => ({ metin: a.bicim ?? a.kelime, uyarlandi: a.bicim != null || kelimeAnahtari(gecis.metin) === kelimeAnahtari(t.kok) }));
+			} else {
+				const es = hepsi.slice(0, EN_COK_ONERI);
+				const uyarlanan = es.length > 0 ? await dilUyarla(gecis.metin, t.kok, es) : [];
+				oneriler = es.map((e, i) => ({ metin: uyarlanan[i] ?? e, uyarlandi: uyarlanan[i] != null }));
+			}
 		} catch (e) {
 			toastStore.warning(errorText(e));
 		}

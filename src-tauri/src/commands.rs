@@ -1,7 +1,7 @@
 //! Arayüzün çağırdığı Tauri komutları. Adlar ve argümanlar
 //! `src/lib/api/commands.ts`, dönüş şekilleri `src/lib/api/types.ts` ile birebirdir;
 //! `dil_*` komutlarının sözleşmesi `src/lib/api/dil.ts`, `sozluk_*` komutlarınınki
-//! `src/lib/api/sozluk.ts`, `dilbilgisi_*` komutlarınınki `src/lib/api/dilbilgisi.ts` dosyasıdır.
+//! `src/lib/api/sozluk.ts`, `dilbilgisi_*` ve `baglam_*` komutlarınınki `src/lib/api/dilbilgisi.ts` dosyasıdır.
 
 use std::future::Future;
 use std::path::PathBuf;
@@ -16,7 +16,7 @@ use tauri::{AppHandle, Emitter, Manager as _, State};
 
 use crate::diff::{self, DiffChunk, DiffType};
 use crate::dil;
-use crate::dilbilgisi::{self, DilBilgisiBulgusu, DilBilgisiDurumu};
+use crate::dilbilgisi::{self, DilBilgisiBulgusu, DilBilgisiDurumu, SiraliAday};
 use crate::hardware::{self, GpuInfo, Profile};
 use crate::kitap;
 use crate::llm::client::{StreamProgress, MODE_FIX};
@@ -825,7 +825,7 @@ pub async fn dilbilgisi_indir(app: AppHandle, state: State<'_, AppState>) -> Cmd
     let slot = state.dilbilgisi_download.clone();
     let hedef = state.dilbilgisi.dosya();
     start_download(&app, slot, MODEL_BUSY, move |report| async move {
-        dilbilgisi::indir(hedef, &*report).await
+        dilbilgisi::indir(hedef, &katip_dilbilgisi::MODEL, &*report).await
     })
 }
 
@@ -857,6 +857,64 @@ pub async fn dilbilgisi_denetle(
     tauri::async_runtime::spawn(async move {
         tokio::time::sleep(DILBILGISI_BOSTA).await;
         let _ = blocking(move || dilbilgisi.bosta_birak(sira)).await;
+    });
+    sonuc
+}
+
+// ---------------------------------------------------------------------------
+// Eş anlamlıları cümleye göre sıralama (sözleşme: src/lib/api/dilbilgisi.ts)
+// ---------------------------------------------------------------------------
+
+/// İmleç kelimeden kelimeye geçerken model yüklü kalsın; sonra (~450 MB) bırakılır.
+const BAGLAM_BOSTA: std::time::Duration = std::time::Duration::from_secs(300);
+
+#[tauri::command]
+pub async fn baglam_durumu(state: State<'_, AppState>) -> CmdResult<DilBilgisiDurumu> {
+    let baglam = state.baglam.clone();
+    blocking(move || baglam.durum()).await
+}
+
+#[tauri::command]
+pub async fn baglam_indir(app: AppHandle, state: State<'_, AppState>) -> CmdResult<()> {
+    let slot = state.baglam_download.clone();
+    let hedef = state.baglam.dosya();
+    start_download(&app, slot, MODEL_BUSY, move |report| async move {
+        dilbilgisi::indir(hedef, &katip_dilbilgisi::BAGLAM_MODELI, &*report).await
+    })
+}
+
+#[tauri::command]
+pub async fn baglam_indirme_durumu(state: State<'_, AppState>) -> CmdResult<DownloadProgress> {
+    Ok(state.baglam_download.progress())
+}
+
+#[tauri::command]
+pub async fn baglam_sil(state: State<'_, AppState>) -> CmdResult<()> {
+    if state.baglam_download.is_active() {
+        return Err(MODEL_BUSY.to_owned());
+    }
+    let baglam = state.baglam.clone();
+    blocking(move || baglam.sil()).await?
+}
+
+/// Eş anlamlıları, hedefin cümlesindeki yerine ne kadar oturduklarına göre sıralar.
+#[tauri::command]
+pub async fn baglam_sirala(
+    state: State<'_, AppState>,
+    once: String,
+    sonra: String,
+    kelime: String,
+    kok: Option<String>,
+    adaylar: Vec<String>,
+) -> CmdResult<Vec<SiraliAday>> {
+    let baglam = state.baglam.clone();
+    let kasa = baglam.clone();
+    let sonuc =
+        blocking(move || kasa.sirala(&once, &sonra, &kelime, kok.as_deref(), &adaylar)).await?;
+    let sira = baglam.sira();
+    tauri::async_runtime::spawn(async move {
+        tokio::time::sleep(BAGLAM_BOSTA).await;
+        let _ = blocking(move || baglam.bosta_birak(sira)).await;
     });
     sonuc
 }
@@ -1088,6 +1146,11 @@ katip_commands![
     dilbilgisi_indirme_durumu,
     dilbilgisi_sil,
     dilbilgisi_denetle,
+    baglam_durumu,
+    baglam_indir,
+    baglam_indirme_durumu,
+    baglam_sil,
+    baglam_sirala,
     sozluk_ara,
     sozluk_onerile,
     sozluk_es_anlamlilar,
@@ -1169,6 +1232,7 @@ mod tests {
             "dil_bolum_olcumleri" => &["metinler"],
             "dil_uyarla" => &["kelime", "kok", "yeniler"],
             "dilbilgisi_denetle" => &["metinler", "ayriDe"],
+            "baglam_sirala" => &["once", "sonra", "kelime", "kok", "adaylar"],
             "sozluk_ara"
             | "sozluk_es_anlamlilar"
             | "sozluk_zit_anlamlilar"
@@ -1187,7 +1251,7 @@ mod tests {
     const CONTRACT_FILES: &[(&str, usize)] = &[
         ("commands.ts", 30),
         ("dil.ts", 7),
-        ("dilbilgisi.ts", 5),
+        ("dilbilgisi.ts", 10),
         ("sozluk.ts", 14),
     ];
 

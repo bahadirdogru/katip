@@ -6,7 +6,7 @@ use std::sync::{Arc, Mutex, RwLock};
 use std::time::{Duration, Instant};
 
 use crate::config::AppConfig;
-use crate::dilbilgisi::DilBilgisi;
+use crate::dilbilgisi::{BaglamSiralama, DilBilgisi};
 use crate::llm::client::Client;
 use crate::llm::downloader::DownloadProgress;
 use crate::llm::manager::Manager;
@@ -24,7 +24,7 @@ struct EmitState {
 
 /// Tek bir indirme türünün (llama-server ya da model) durumu.
 pub struct DownloadSlot {
-    /// Olay yükündeki tür: `"llama"` | `"model"` | `"dilbilgisi"`.
+    /// Olay yükündeki tür: `"llama"` | `"model"` | `"dilbilgisi"` | `"baglam"`.
     pub kind: &'static str,
     active: AtomicBool,
     progress: Mutex<DownloadProgress>,
@@ -98,6 +98,9 @@ pub struct AppState {
     /// Dil bilgisi denetimi; modeli ilk denetimde yüklenir.
     pub dilbilgisi: Arc<DilBilgisi>,
     pub dilbilgisi_download: Arc<DownloadSlot>,
+    /// Eş anlamlıları cümleye göre sıralama (BERTurk); modeli ilk sıralamada yüklenir.
+    pub baglam: Arc<BaglamSiralama>,
+    pub baglam_download: Arc<DownloadSlot>,
 }
 
 impl AppState {
@@ -118,6 +121,8 @@ impl AppState {
             sozluk: Arc::new(SozlukKasasi::new()),
             dilbilgisi: Arc::new(DilBilgisi::new(paths::dilbilgisi_dir())),
             dilbilgisi_download: Arc::new(DownloadSlot::new("dilbilgisi")),
+            baglam: Arc::new(BaglamSiralama::new(paths::baglam_dir())),
+            baglam_download: Arc::new(DownloadSlot::new("baglam")),
         }
     }
 

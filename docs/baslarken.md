@@ -37,6 +37,7 @@ Sözlük, yazım denetimi ve metin çözümlemesi ek gereksinim istemez. İsteğ
 | Özellik | İndirme | Çalışırken bellek |
 |---------|---------|-------------------|
 | Dil bilgisi denetimi | 420 MB | Yaklaşık 450 MB ek; iki dakika kullanılmayınca bırakılır |
+| Cümleye göre eş anlamlı (sonraki sürümde) | 424 MB | Yaklaşık 450 MB ek; beş dakika kullanılmayınca bırakılır |
 | Yapay zekâ düzeltme | Yaklaşık 1 ile 4,5 GB model, ayrıca `llama-server` | Modele göre değişir; katalogdaki modeller için en az 2 ile 8 GB RAM belirtilir |
 
 **macOS:** en az **macOS 13.3 (Ventura)**; Intel ve Apple Silicon. Daha eski sürümler (macOS 10.15 Catalina, 11 Big Sur, 12 Monterey) desteklenmez: arayüz, sistemle gelen WebKit'in Safari 16.4 düzeyinde olmasını gerektirir.
@@ -76,14 +77,16 @@ cd crates/katip-dilbilgisi && cargo test --release    # dil bilgisi denetimi
 
 Dil paneli ve yazım denetimi kurulum gerektirmez. Yapay zekâ düzeltme için kurulum sihirbazı `llama-server` ve bir GGUF modeli indirir (model yaklaşık 1 ile 4,5 GB). Bu adım atlanabilir, sonradan Ayarlar'dan yapılabilir.
 
-Dil bilgisi denetimi için **Ayarlar › Model Merkezi**'nden ayrı bir model indirilir (420 MB). Bu modelin `llama-server` ile ilgisi yoktur; yapay zekâ kurulumu yapmadan da kullanılır. Ayrıntı: [Dil bilgisi denetimi](kullanim.md#dil-bilgisi-denetimi).
+Dil bilgisi denetimi için **Ayarlar › Model Merkezi**'nden ayrı bir model indirilir (420 MB). Bu modelin `llama-server` ile ilgisi yoktur; yapay zekâ kurulumu yapmadan da kullanılır. Ayrıntı: [Dil bilgisi denetimi](kullanim.md#dil-bilgisi-denetimi). Eş anlamlıları cümleye göre sıralayan BERTurk modeli de aynı yerden indirilir (424 MB, sonraki sürümde).
+
+Denemek için hazır bir metin isterseniz **Dosya › Örnek metin**, Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinden bir bölüm açar (sonraki sürümde).
 
 ## İnternet ve gizlilik
 
 Yazdığınız metin cihazdan çıkmaz. Katip yalnızca siz istediğinizde internete bağlanır:
 
 - `llama-server` indirirken GitHub'a
-- yapay zekâ ya da dil bilgisi modeli indirirken ve Ayarlar'da model ararken Hugging Face'e
+- yapay zekâ, dil bilgisi ya da bağlam modeli indirirken ve Ayarlar'da model ararken Hugging Face'e
 
 Dil panelindeki TDK bağlantısı, `sozluk.gov.tr` sayfasını kendi tarayıcınızda açar.
 

@@ -7,13 +7,14 @@
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 	import ExternalLinkIcon from '@lucide/svelte/icons/external-link';
 	import { openUrl } from '@tauri-apps/plugin-opener';
-	import { sozlukOnerile } from '$lib/api';
+	import { sozlukOnerile, type SiraliAday } from '$lib/api';
 	import { ScrollArea } from '$lib/components/ui/scroll-area';
 	import { Switch } from '$lib/components/ui/switch';
 	import TooltipButton from '$lib/components/TooltipButton.svelte';
 	import { Button } from '$lib/components/ui/button';
-	import { imlecHedefi, kelimeAnahtari } from '$lib/editor/kelime';
+	import { hedefBaglami, imlecHedefi, kelimeAnahtari } from '$lib/editor/kelime';
 	import { aiStore } from '$lib/stores/aiStore.svelte';
+	import { baglamStore } from '$lib/stores/baglamStore.svelte';
 	import { dilStore } from '$lib/stores/dilStore.svelte';
 	import { toastStore } from '$lib/stores/toastStore.svelte';
 	import Anlamlar from './Anlamlar.svelte';
@@ -105,6 +106,54 @@
 			sonuc.ozelAdlar.length === 0 &&
 			sonuc.sozler.length === 0
 	);
+
+	// Bağlam modeli kuruluysa eş anlamlılar, imlecin bulunduğu cümleye göre sıralanır.
+	let sirali = $state<SiraliAday[] | null>(null);
+	let siralaniyor = $state(false);
+	/** Gösterilen biçimden sözlük biçimine (çekimlenmiş öneriler için). */
+	let uyarlananlar = $derived(new Map((sirali ?? []).filter((a) => a.bicim).map((a) => [a.bicim!, a.kelime])));
+	let esAnlamlilar = $derived(
+		sirali ? sirali.map((a) => a.bicim ?? a.kelime) : (madde?.esAnlamlilar.map((x) => x.kelime) ?? [])
+	);
+
+	$effect(() => {
+		const s = sonuc;
+		const m = madde;
+		sirali = null;
+		siralaniyor = false;
+		if (!s || !m || s.cokSozcuklu || m.esAnlamlilar.length < 2 || !baglamStore.kurulu) return;
+		// Yalnızca bakılan kelime metinde imlecin altındaysa: bağlam o cümledir.
+		const hedef = untrack(() => (editor.isDestroyed ? null : imlecHedefi(editor.state)));
+		if (!hedef || hedef.cokSozcuklu || kelimeAnahtari(hedef.metin) !== kelimeAnahtari(s.sorgu)) return;
+		const baglam = untrack(() => hedefBaglami(editor.state.doc, hedef));
+		if (!baglam) return;
+		let iptal = false;
+		siralaniyor = true;
+		const kok = s.kok ?? (yonlendi ? null : m.kelime);
+		void baglamStore
+			.sirala(baglam.once, baglam.sonra, hedef.metin, kok, m.esAnlamlilar.map((x) => x.kelime))
+			.then((r) => {
+				if (!iptal) sirali = r;
+			})
+			.finally(() => {
+				if (!iptal) siralaniyor = false;
+			});
+		return () => {
+			iptal = true;
+		};
+	});
+
+	$effect(() => {
+		if (baglamStore.kurulu === null) void baglamStore.yenile();
+	});
+
+	function esAnlamliyaBak(kelime: string) {
+		bak(uyarlananlar.get(kelime) ?? kelime);
+	}
+
+	function esAnlamliyiKoy(kelime: string) {
+		hedefiDegistir(editor, kelime, { cekimli: cekimli && !uyarlananlar.has(kelime) });
+	}
 
 	function bak(kelime: string) {
 		void dilStore.ara(kelime);
@@ -291,13 +340,23 @@
 							<Bolum baslik="Eş anlamlılar" sayi={madde.esAnlamlilar.length} bind:acik={acik.es}>
 								<KelimeCipleri
 									etiket="Eş anlamlılar"
-									kelimeler={madde.esAnlamlilar.map((x) => x.kelime)}
-									onSec={bak}
-									onDegistir={degistir}
+									kelimeler={esAnlamlilar}
+									onSec={esAnlamliyaBak}
+									onDegistir={esAnlamliyiKoy}
 								/>
-								{#if cekimli}
+								{#if sirali}
 									<p class="text-muted-foreground mt-2 text-[11px]">
-										«{sonuc.sorgu}» çekimli: değiştirirseniz ekleri kendiniz uyarlayın.
+										Cümleye en iyi oturandan başlayarak sıralandı (BERTurk).{#if uyarlananlar.size > 0}
+											Öneriler «{sonuc.sorgu}» kelimesinin ekleriyle çekimlendi.{/if}
+									</p>
+								{:else if siralaniyor}
+									<p class="text-muted-foreground mt-2 text-[11px]">Cümleye göre sıralanıyor…</p>
+								{/if}
+								{#if cekimli && (!sirali || uyarlananlar.size < esAnlamlilar.length)}
+									<p class="text-muted-foreground mt-2 text-[11px]">
+										«{sonuc.sorgu}» çekimli: {sirali && uyarlananlar.size > 0
+											? 'çekimlenemeyenleri'
+											: ''} değiştirirseniz ekleri kendiniz uyarlayın.
 									</p>
 								{/if}
 							</Bolum>

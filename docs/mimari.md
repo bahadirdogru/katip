@@ -20,7 +20,7 @@ Katip, bireysel yazar ve editörün metne odaklanmasını hedefleyen, tamamen ç
 | **TipTap 2 / ProseMirror** | Zengin metin; fark, yazım ve yorum gösterimleri dekorasyon eklentileriyle |
 | **llama-server alt süreci** | OpenAI uyumlu HTTP; modelden bağımsız (herhangi bir GGUF); C bağlaması yok |
 | **akana-core** (biçimbilim) | Saf Rust, Zemberek kök sözlüğü üzerine çözümleyici + üretici; JVM/Python gerektirmez |
-| **candle** (dil bilgisi denetimi) | BERT etiketleyicisini saf Rust'ta, işlemcide çalıştırır; ONNX Runtime, Python ya da ek DLL gerektirmez |
+| **candle** (dil bilgisi denetimi, bağlama göre sıralama) | BERT modellerini saf Rust'ta, işlemcide çalıştırır; ONNX Runtime, Python ya da ek DLL gerektirmez. GECTurk etiketleyicisi ile BERTurk dil modeli aynı gövde kodunu paylaşır |
 | **SQLite** (`veri/sozluk.db`) | Tek dosya, salt okunur, indeksli ve tam metin aramalı; bellek yüklemez |
 | **hunspell-wasm + hunspell-tr** | Yazım denetimi web görünümünde, backend'e gidip gelmeden |
 
@@ -33,7 +33,7 @@ Katip, bireysel yazar ve editörün metne odaklanmasını hedefleyen, tamamen ç
 │  ├ llm/   istemci, süreç, indirme       routes/+page.svelte      │
 │  ├ dil/   kök, ek, çekim, hece          components/ (paneller)   │
 │  ├ sozluk veri/sozluk.db okuyucu        editor/ (TipTap)         │
-│  ├ dilbilgisi  GECTurk modeli (candle)                           │
+│  ├ dilbilgisi  GECTurk ve BERTurk modelleri (candle)             │
 │  └ kitap, tarz, diff, hardware, config  stores/                  │
 │        │ HTTP /v1/chat/completions (SSE)                         │
 │        ▼                                                         │
@@ -65,7 +65,7 @@ Başlatma → sağlık yoklaması → `get_llm_status`. Çıktılar halka tampon
 
 ### 4.3 İndirme
 
-`llama-server`: GitHub sürümlerinden işletim sistemi/mimari/backend'e göre arşiv seçilir (CUDA için çalışma zamanı arşivi de), açılır, yol ayarlara yazılır. Model: HuggingFace'ten `.part` dosyasına, `Range` ile kaldığı yerden. Dil bilgisi modeli: HuggingFace'teki sabit bir sürümden, aynı `.part` düzeniyle; kurulmadan önce SHA-256 ile doğrulanır. İlerleme `download-progress` olayıyla bildirilir.
+`llama-server`: GitHub sürümlerinden işletim sistemi/mimari/backend'e göre arşiv seçilir (CUDA için çalışma zamanı arşivi de), açılır, yol ayarlara yazılır. Model: HuggingFace'ten `.part` dosyasına, `Range` ile kaldığı yerden. Dil bilgisi ve bağlam modelleri: HuggingFace'teki sabit bir sürümden, aynı `.part` düzeniyle; kurulmadan önce SHA-256 ile doğrulanır. İlerleme `download-progress` olayıyla bildirilir.
 
 ### 4.4 Dil paneli (LLM'siz)
 
@@ -95,7 +95,19 @@ Düzeltmeler paneli → dilBilgisiStore → dilbilgisi_denetle (paragraflar, "-d
 
 Model uygulamayla dağıtılmaz. İlk denetimde yüklenir (~0,6 sn), iki dakika kullanılmayınca bellekten bırakılır. Onaylanan bulgu yalnızca ilgili kelimeyi değiştirir; kalın ve italik yazı korunur. Eşikler, ölçümler ve sınama: [`crates/katip-dilbilgisi/README.md`](https://github.com/bahadirdogru/katip/blob/main/crates/katip-dilbilgisi/README.md).
 
-### 4.6 Sözlük veri hattı
+### 4.6 Eş anlamlıları cümleye göre sıralama (LLM'siz)
+
+```
+Dil paneli (Eş anlamlılar) ya da Metin › Yakın tekrarlar → baglamStore
+  → baglam_sirala (hedefin paragrafta önü ve ardı, hedef kelime, kök, sözlükteki eş anlamlılar)
+  → bağlam hedefin cümlesine indirilir → adaylar hedefin ekleriyle çekimlenir (dil::uyarla)
+  → BERTurk: hedefin yeri adayın parça sayısı kadar [MASK] ile doldurulur, her parça sayısı için tek geçiş
+  → puan: adayın parçalarının log olasılık ortalaması → sıralı liste (kelime, çekimli biçim, puan)
+```
+
+Model ilk sıralamada yüklenir (~0,6 sn), beş dakika kullanılmayınca bellekten bırakılır. Sonuçlar arayüzde önbelleğe alınır; model kurulu değilse ya da sıralama yapılamazsa sözlük sırası korunur.
+
+### 4.7 Sözlük veri hattı
 
 `tools/sozluk-derle` kaynakları `veri/.onbellek/` altına indirir (sha256 kaydıyla), `veri/yerel/` altındaki yerel dosyaları okur, ayrıştırır ve birleştirir:
 
@@ -106,7 +118,7 @@ Model uygulamayla dağıtılmaz. İlk denetimde yüklenir (~0,6 sn), iki dakika 
 
 Şema ve kaynak tablosu: `crates/katip-sozluk/src/sema.rs`. Kaynak dökümü: `veri/KAYNAKLAR.json`.
 
-### 4.7 `.kitap` paketi
+### 4.8 `.kitap` paketi
 
 ZIP içinde meta veri (başlık, yazar, özet, yazı tipi), içerik (HTML), yorumlar ve geçmiş. Kaydetme geçici dosya + yeniden adlandırma ile yapılır. Go sürümünün dosyalarıyla uyumludur.
 
@@ -117,6 +129,8 @@ ZIP içinde meta veri (başlık, yazar, özet, yazı tipi), içerik (HTML), yoru
 | Ayarlar | `<yapılandırma dizini>/Katip/config.json` |
 | llama-server, modeller | `<yapılandırma dizini>/Katip/llama-server/`, `models/` |
 | Dil bilgisi modeli | `<yapılandırma dizini>/Katip/dilbilgisi/` |
+| Bağlam modeli (BERTurk) | `<yapılandırma dizini>/Katip/baglam/` |
+| Örnek metin | `ornekler/pembe-incili-kaftan.md`, derlemede arayüze gömülür |
 | `.tarz` profilleri | `<yapılandırma dizini>/Katip/profiles/` |
 | Sözlük veritabanı | Uygulama kaynak dizini (`sozluk.db`); geliştirmede `veri/sozluk.db` |
 | Arayüz tercihleri, kullanıcı sözlüğü | Web görünümü yerel deposu |
@@ -124,7 +138,7 @@ ZIP içinde meta veri (başlık, yazar, özet, yazı tipi), içerik (HTML), yoru
 ## 6. Sınama
 
 - `src-tauri`: birim testleri + sahte HTTP sunucusuyla akış, iptal, `Range` ile sürdürme; sözleşme testi; gerçek `sozluk.db` üzerinde biçim testi.
-- `crates/katip-dilbilgisi`: kelime parçalama, kural ve eşik testleri; gerçek modelle çalışan testler `KATIP_GEC_MODEL` ortam değişkeni verilince koşar.
+- `crates/katip-dilbilgisi`: kelime parçalama, kural ve eşik testleri; gerçek modelle çalışan testler `KATIP_GEC_MODEL` ve `KATIP_BERTURK` ortam değişkenleri verilince koşar (`src-tauri` için `KATIP_GEC_DIZIN`, `KATIP_BERTURK_DIZIN`).
 - `crates/katip-sozluk`, `tools/sozluk-derle`: normalleştirme, birleştirme ve ayrıştırıcı testleri.
 - Ön yüz: `npm run check` (svelte-check). Arayüz için otomatik test yoktur.
 

@@ -84,6 +84,22 @@ export function imlecHedefi(state: EditorState): KelimeHedefi | null {
 	return kelimeKonumda(state.doc, head);
 }
 
+/**
+ * Hedefin paragrafındaki önceki ve sonraki metin (bağlama göre sıralama için).
+ * Metin olmayan satır içi düğümler boşluk sayılır.
+ */
+export function hedefBaglami(
+	doc: PMNode,
+	hedef: KelimeHedefi
+): { once: string; sonra: string } | null {
+	const $from = doc.resolve(hedef.from);
+	if (!$from.parent.isTextblock || hedef.to > $from.end()) return null;
+	const metin = blokMetni($from.parent).replaceAll(YAPRAK, ' ');
+	const bas = hedef.from - $from.start();
+	const son = hedef.to - $from.start();
+	return { once: metin.slice(0, bas), sonra: metin.slice(son) };
+}
+
 /** Özgün kelime büyük harfle başlıyorsa yenisinin ilk harfini de büyütür. */
 export function buyukHarfiKoru(ozgun: string, yeni: string): string {
 	const ilk = ozgun.charAt(0);

@@ -48,8 +48,16 @@ ikilisiyle birlikte dağıtılır. Tam metin ve değişiklik dökümü için cra
 - Lisans: **MIT**
 - Gömülü biçim: `crates/katip-dilbilgisi/veri/vocab.txt`.
 
-GECTurk modeli (<https://huggingface.co/GGLab/gec-tr-seq-tagger>, Apache-2.0) ikiliye gömülmez;
+GECTurk modeli (<https://huggingface.co/GGLab/gec-tr-seq-tagger>, Apache-2.0) ve BERTurk modelinin
+ağırlıkları (<https://huggingface.co/dbmdz/bert-base-turkish-cased>, MIT) ikiliye gömülmez;
 kullanıcı isterse uygulama içinden indirir.
+
+## Örnek metin
+
+- Ömer Seyfettin, "Pembe İncili Kaftan" (1917), ilk iki bölüm.
+- Kaynak: <https://tr.wikisource.org/wiki/Pembe_%C4%B0ncili_Kaftan>
+- Durum: **Kamu malı** (yazar 1920'de öldü).
+- Gömülü biçim: `ornekler/pembe-incili-kaftan.md`.
 
 ## Lisans metinleri
 

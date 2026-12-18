@@ -7,7 +7,7 @@ description: Katip'in dil paneli, metin çözümlemesi, yazım ve dil bilgisi de
 
 ## Dil araçları: 1. nesil, LLM'siz
 
-Sözlükler ve NLP ile çalışan bu araçlar internet ve model olmadan her zaman hazırdır. Tek istisna, küçük bir model indirmeyi gerektiren [dil bilgisi denetimidir](#dil-bilgisi-denetimi).
+Sözlükler ve NLP ile çalışan bu araçlar internet ve model olmadan her zaman hazırdır. İstisnalar, küçük bir model indirmeyi gerektiren [dil bilgisi denetimi](#dil-bilgisi-denetimi) ve [eş anlamlıların cümleye göre sıralanmasıdır](#cümleye-göre-eş-anlamlı).
 
 - **Dil paneli (`F7`):** İmlecin üzerindeki kelime için tanımlar, eş ve zıt anlamlılar (tek tıkla metinde değiştirme), kök ve ekler, çekim tabloları, kelimeyi içeren deyim ve atasözleri, yazım kılavuzu notu.
 - **Deyim ve atasözü araması:** Tam metin arama. Türkçe karakter yazmadan da bulur.
@@ -25,6 +25,18 @@ Sözlükler ve NLP ile çalışan bu araçlar internet ve model olmadan her zama
 - **Üslup:** kelime çeşitliliği, edilgen cümle oranı, cümle ritmi, art arda aynı zamanla biten cümleler, köken dağılımı ve başlıklara göre bölüm karşılaştırması.
 - **Tekrarlanan kökler:** *ev, evden, evin* tek kök olarak sayılır.
 - **ASCII → Türkçe:** Türkçe karakter olmadan yazılmış seçimi düzeltir (*cok guzel* → *çok güzel*); uygulamadan önce önizleme gösterir.
+
+### Cümleye göre eş anlamlı
+
+*(Sonraki sürümde; 0.3.0'da yok.)* Sözlükteki eş anlamlılar kelimenin bütün anlamlarını kapsar: *ağır* için *ciddi*, *kilolu* ve *yavaş* aynı listededir. Bağlam modeli kuruluysa Dil paneli bu listeyi imlecin bulunduğu cümleye göre sıralar: *Yaşlı adam ağır adımlarla yürüyordu* cümlesinde *yavaş* başa gelir, *Hastanın durumu çok ağır* cümlesinde *ciddi*.
+
+1. **Ayarlar › Model Merkezi**'nden **BERTurk** modelini indirin (424 MB, bir kez). LLM ve `llama-server` gerekmez.
+2. Metinde bir kelimenin üzerine gelin. Dil panelindeki **Eş anlamlılar** cümleye en iyi oturandan başlayarak sıralanır.
+3. Kelime çekimliyse öneriler de aynı eklerle gelir (*fakirler* → *yoksullar*); değiştir simgesi bu biçimi koyar.
+
+**Yakın tekrarlar** bölümündeki öneriler de aynı yolla, o cümleye en iyi oturan eş anlamlılardan seçilir.
+
+Model sözlüğe yeni kelime eklemez, yalnızca sözlüğün önerilerini sıralar; ilgisiz öneriler listeden çıkmaz, sona iner. 60 cümlelik denemede ilk öneri 46 cümlede cümleye uygundu; sözlük sırasında bu sayı 18'di. Sıralama cümle başına yaklaşık üç saniyenin onda biri sürer. Ölçüm ayrıntısı: [katip-dilbilgisi]({{ site.repo }}/blob/main/crates/katip-dilbilgisi/README.md).
 
 ### Dil bilgisi denetimi
 
@@ -49,6 +61,7 @@ Değişiklikler kelime bazlı fark olarak gösterilir. Her öneriyi onaylar ya d
 - **Hikâye özeti** ve tutarlılık taraması.
 - **`.tarz` dosyaları:** Yayınevi kural profilleri.
 - **`.kitap` paketleri:** Metin, yorumlar, özet ve geçmiş tek dosyada açılır ve kaydedilir.
+- **Örnek metin:** **Dosya › Örnek metin**, Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinin ilk iki bölümünü (kamu malı) yeni bir belge olarak açar. Araçları denemek için hazır bir metindir. *(Sonraki sürümde; 0.3.0'da yok.)*
 - **Yorumlar**, gece ve gündüz modu, kurulum sihirbazı ve model kataloğu.
 
 ## Klavye kısayolları
@@ -72,7 +85,7 @@ Onay ve red kısayolları, bir pencere, menü ya da form alanı odaktayken çal�
 - Uygulama yalnızca Windows x64'te çalıştırılıp denenmiştir; Windows arm64, macOS ve Linux paketleri derlenmiş, henüz doğrulanmamıştır.
 - Yapay zekâ önerisi onaylanınca zengin biçimlendirme düz metne döner (dil bilgisi önerilerinde korunur); `.kitap` geçmişi yapısal değil, metin olarak saklanır.
 - Dil bilgisi denetimi bazı yanlışları kaçırır (ör. *farkettim*, *herşey*); bunların bir bölümünü yazım denetimi yakalar.
-- Yakın tekrarlarda önerilen eş anlamlılar her zaman bağlama uymaz. Az bilinen kelimeler film alt yazısı sıklığına dayandığından bildik kelimeler de listeye girebilir.
+- Eş anlamlılar, bağlam modeli kurulu değilse sözlük sırasıyla gelir ve her zaman cümleye uymaz; model kuruluyken de ilk öneri her cümlede doğru değildir. Az bilinen kelimeler film alt yazısı sıklığına dayandığından bildik kelimeler de listeye girebilir.
 - Biçimbilimde cümle bağlamına göre belirsizlik giderme yoktur. Birleşik adların iyelikli çekimi ile kısa çizgili ve şapkalı kelimelerin üretimi hatalı olabilir.
 - Sözlük verisinde eş ve zıt anlam gürültüsü ve sezgisel deyim ile atasözü ayrımı vardır; ayrıntı [Veri kaynakları](kaynaklar.md) sayfasında.
 - Uygulama çökerse `llama-server` süreci açık kalabilir; olağan kapanışta sonlandırılır.

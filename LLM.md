@@ -20,7 +20,8 @@ src-tauri/src/{commands,state,config,diff,hardware,kitap,tarz,sozluk,dilbilgisi}
 src-tauri/src/llm/{client,manager,downloader,models,model_manage,fit}.rs
 src-tauri/src/dil/{mod,cozumle,cekim,sayim,istatistik,uslup,etiket}.rs   # akana-core üzerine biçimbilim
 crates/katip-sozluk/                                # sozluk.db şeması + okuma API'si
-crates/katip-dilbilgisi/                            # GECTurk etiketleyicisi (candle, saf Rust) + düzeltme kuralları
+crates/katip-dilbilgisi/                            # GECTurk etiketleyicisi + BERTurk bağlam sıralayıcısı (candle, saf Rust) + düzeltme kuralları
+ornekler/                                           # örnek metin (Pembe İncili Kaftan, kamu malı); Dosya › Örnek metin
 tools/sozluk-derle/                                 # veri hattı (indir, ayrıştır, birleştir)
 veri/{sozluk.db,KAYNAKLAR.json,yerel/}              # derlenmiş veri ve yerel listeler
 ```
@@ -33,6 +34,7 @@ veri/{sozluk.db,KAYNAKLAR.json,yerel/}              # derlenmiş veri ve yerel l
 - Biçimbilim: `dil_cozumle`, `dil_cekimle`, `dil_hecele`, `dil_deasciify`, `dil_kok_sayimi`, `dil_bolum_olcumleri`, `dil_uyarla`
 - Sözlük: `sozluk_ara`, `sozluk_onerile`, `sozluk_es_anlamlilar`, `sozluk_zit_anlamlilar`, `sozluk_deyim_ara`, `sozluk_rastgele_atasozu`, `sozluk_yazim`, `sozluk_yanlis_yazim`, `sozluk_ozel_ad`, `sozluk_bulmaca_ara`, `sozluk_kaynaklar`, `sozluk_istatistik`, `sozluk_etkisiz_kelimeler`, `sozluk_metin_istatistigi`
 - Dil bilgisi (indirilebilir model, LLM'siz): `dilbilgisi_durumu`, `dilbilgisi_indir`, `dilbilgisi_indirme_durumu`, `dilbilgisi_sil`, `dilbilgisi_denetle`
+- Bağlama göre sıralama (indirilebilir BERTurk, LLM'siz): `baglam_durumu`, `baglam_indir`, `baglam_indirme_durumu`, `baglam_sil`, `baglam_sirala`
 - Olaylar: `improve-stream`, `download-progress`
 
 Yeni komut eklerken: Rust'ta `#[tauri::command]` + `katip_commands![]` listesi, ön yüzde `src/lib/api/*.ts` sarmalayıcısı. `cargo test` ikisini karşılaştırır.

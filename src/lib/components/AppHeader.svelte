@@ -6,6 +6,7 @@
 	import type { Editor } from '@tiptap/core';
 	import BookOpenIcon from '@lucide/svelte/icons/book-open';
 	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
+	import FileTextIcon from '@lucide/svelte/icons/file-text';
 	import FolderOpenIcon from '@lucide/svelte/icons/folder-open';
 	import MoonIcon from '@lucide/svelte/icons/moon';
 	import SaveAllIcon from '@lucide/svelte/icons/save-all';
@@ -17,7 +18,7 @@
 	import * as DropdownMenu from '$lib/components/ui/dropdown-menu';
 	import * as Tabs from '$lib/components/ui/tabs';
 	import * as Tooltip from '$lib/components/ui/tooltip';
-	import { openKitapFile, saveKitapFile, saveKitapFileAs } from '$lib/editor/kitapFile';
+	import { openKitapFile, openSample, saveKitapFile, saveKitapFileAs } from '$lib/editor/kitapFile';
 	import type { LLMState } from '$lib/stores/aiStore.svelte';
 	import { commentStore } from '$lib/stores/commentStore.svelte';
 	import { DIL_KISAYOLU } from '$lib/stores/dilStore.svelte';
@@ -99,6 +100,9 @@
 				<DropdownMenu.Item disabled={!editor} onSelect={() => editor && openKitapFile(editor)}>
 					<FolderOpenIcon /> Aç...
 					<DropdownMenu.Shortcut>Ctrl+O</DropdownMenu.Shortcut>
+				</DropdownMenu.Item>
+				<DropdownMenu.Item disabled={!editor} onSelect={() => editor && openSample(editor)}>
+					<FileTextIcon /> Örnek metin
 				</DropdownMenu.Item>
 				<DropdownMenu.Separator />
 				<DropdownMenu.Item disabled={!editor} onSelect={() => editor && saveKitapFile(editor)}>
