@@ -118,6 +118,7 @@ Bütün arayüz açık ve koyu temada çalışır; tercih hatırlanır.
 ### Diğer
 
 - **`.kitap` paketleri:** metin, yorumlar, hikâye özeti ve geçmişi tek dosyada aç/kaydet (`Ctrl+O`, `Ctrl+S`); kaydedilmemiş değişiklikle çıkarken onay.
+- **İçe aktarma** (sonraki sürümde): Word (.docx), PDF ve düz metin dosyaları **Dosya › İçe aktar** ile ya da pencereye sürüklenerek açılır. Word'den başlık ve biçimler gelir; PDF'ten yalnızca metin (paragraflar tahminî).
 - **Yorumlar:** metne bağlı, çıktıya yansımayan notlar (`Ctrl+Alt+C`).
 - **Hikâye özeti, tutarlılık taraması ve `.tarz` profilleri:** yayınevi yazım kurallarına göre denetim.
 

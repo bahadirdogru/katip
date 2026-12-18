@@ -39,6 +39,8 @@ sha2 = "0.10"
 tauri-plugin-opener = "2"
 tauri-plugin-updater = "2"
 tauri-plugin-process = "2"
+pdf-extract = "0.12"
+quick-xml = "0.42"
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"

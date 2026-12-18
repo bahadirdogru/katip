@@ -35,7 +35,7 @@
 		scrollToReview
 	} from '$lib/editor/aiReviewService';
 	import { imlecHedefi } from '$lib/editor/kelime';
-	import { openKitapFile, saveKitapFile, saveKitapFileAs } from '$lib/editor/kitapFile';
+	import { importDocument, openKitapFile, saveKitapFile, saveKitapFileAs } from '$lib/editor/kitapFile';
 	import type { LLMState } from '$lib/stores/aiStore.svelte';
 	import { dilStore } from '$lib/stores/dilStore.svelte';
 	import { fileStore } from '$lib/stores/fileStore.svelte';
@@ -114,7 +114,23 @@
 
 		// Kaydedilmemiş değişiklik varken pencere kapatılırsa onay iste.
 		let unlistenClose: (() => void) | null = null;
+		let unlistenDrop: (() => void) | null = null;
 		let disposed = false;
+		// Pencereye bırakılan Word, PDF ya da metin dosyası içe aktarılır.
+		(async () => {
+			try {
+				const { getCurrentWebview } = await import('@tauri-apps/api/webview');
+				const off = await getCurrentWebview().onDragDropEvent((event) => {
+					if (event.payload.type !== 'drop' || !editor) return;
+					const yol = event.payload.paths.find((p) => /\.(docx|pdf|txt|md)$/i.test(p));
+					if (yol) void importDocument(editor, yol);
+				});
+				if (disposed) off();
+				else unlistenDrop = off;
+			} catch {
+				/* Tauri dışında (tarayıcı) sürükle-bırak olayı yok */
+			}
+		})();
 		(async () => {
 			try {
 				const { getCurrentWindow } = await import('@tauri-apps/api/window');
@@ -137,6 +153,7 @@
 		return () => {
 			disposed = true;
 			unlistenClose?.();
+			unlistenDrop?.();
 			clearInterval(statusTimer);
 			clearInterval(monitorTimer);
 		};

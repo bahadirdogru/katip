@@ -920,6 +920,16 @@ pub async fn baglam_sirala(
 }
 
 // ---------------------------------------------------------------------------
+// İçe aktarma: Word, PDF, düz metin (sözleşme: src/lib/api/commands.ts)
+// ---------------------------------------------------------------------------
+
+/// Word (.docx), PDF ya da düz metin dosyasını düzenleyicinin HTML'ine çevirir.
+#[tauri::command]
+pub async fn belge_ice_aktar(yol: String) -> CmdResult<crate::ice_aktar::IceAktarilan> {
+    blocking(move || crate::ice_aktar::ice_aktar(std::path::Path::new(&yol))).await?
+}
+
+// ---------------------------------------------------------------------------
 // Anlamsal arama (sözleşme: src/lib/api/dilbilgisi.ts)
 // ---------------------------------------------------------------------------
 
@@ -1222,6 +1232,7 @@ katip_commands![
     baglam_indirme_durumu,
     baglam_sil,
     baglam_sirala,
+    belge_ice_aktar,
     anlam_durumu,
     anlam_indir,
     anlam_indirme_durumu,
@@ -1311,6 +1322,7 @@ mod tests {
             "dilbilgisi_denetle" => &["metinler", "ayriDe"],
             "baglam_sirala" => &["once", "sonra", "kelime", "kok", "adaylar"],
             "anlam_dizinle" => &["paragraflar"],
+            "belge_ice_aktar" => &["yol"],
             "anlam_ara" => &["sorgu", "paragraflar", "enCok"],
             "sozluk_ara"
             | "sozluk_es_anlamlilar"
@@ -1328,7 +1340,7 @@ mod tests {
     /// Arayüzün `invoke` çağırdığı sözleşme dosyaları ve her birinde beklenen
     /// en az komut sayısı (ayrıştırıcının sessizce boş dönmesine karşı).
     const CONTRACT_FILES: &[(&str, usize)] = &[
-        ("commands.ts", 30),
+        ("commands.ts", 31),
         ("dil.ts", 7),
         ("dilbilgisi.ts", 16),
         ("sozluk.ts", 14),

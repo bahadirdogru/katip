@@ -14,6 +14,7 @@ pub mod diff;
 pub mod dil;
 pub mod dilbilgisi;
 pub mod hardware;
+pub mod ice_aktar;
 pub mod kitap;
 pub mod llm;
 pub mod paths;

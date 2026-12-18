@@ -73,6 +73,7 @@ Değişiklikler kelime bazlı fark olarak gösterilir. Her öneriyi onaylar ya d
 ## Metin ve proje araçları
 
 - **Hikâye özeti** ve tutarlılık taraması.
+- **İçe aktarma:** **Dosya › İçe aktar** ya da dosyayı pencereye sürükleyip bırakmak, Word (.docx), PDF ve düz metin (.txt, .md) dosyasını yeni bir belge olarak açar; özgün dosyaya dokunulmaz, kaydederken .kitap olur. Word'den başlıklar, kalın, italik, altı ve üstü çizili yazı, ortalanmış paragraflar ve satır sonları gelir; izlenen değişikliklerde silinenler alınmaz. PDF'ten yalnızca metin gelir: paragraf ve satır bölmeleri tahminîdir (satır sonunda bölünen kelimeler birleştirilir, sayfa numaraları atılır), taranmış PDF'ler okunamaz. Eski .doc biçimi desteklenmez; Word'de .docx olarak kaydedin. Görüntüler, tablolar, dipnotlar ve sayfa düzeni alınmaz. *(Sonraki sürümde; 0.3.0'da yok.)*
 - **`.tarz` dosyaları:** Yayınevi kural profilleri.
 - **`.kitap` paketleri:** Metin, yorumlar, özet ve geçmiş tek dosyada açılır ve kaydedilir.
 - **Örnek metin:** **Dosya › Örnek metin**, Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinin ilk iki bölümünü (kamu malı) yeni bir belge olarak açar. Araçları denemek için hazır bir metindir. *(Sonraki sürümde; 0.3.0'da yok.)*

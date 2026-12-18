@@ -90,3 +90,16 @@ export const getSystemMonitor = () => invoke<SystemMonitor>('get_system_monitor'
 export const saveKitap = (filePath: string, doc: KitapDocument) =>
 	invoke<void>('save_kitap', { filePath, doc });
 export const loadKitap = (filePath: string) => invoke<KitapDocument>('load_kitap', { filePath });
+
+/** İçe aktarılan belge: düzenleyiciye konacak sade HTML. */
+export interface IceAktarilan {
+	html: string;
+	/** Uzantısız dosya adı */
+	ad: string;
+	paragraf: number;
+	/** Kullanıcıya gösterilecek not (ör. PDF'te paragrafların tahminî olduğu) */
+	not: string | null;
+}
+
+/** Word (.docx), PDF ya da düz metin (.txt, .md) dosyasını içe aktarır. */
+export const belgeIceAktar = (yol: string) => invoke<IceAktarilan>('belge_ice_aktar', { yol });

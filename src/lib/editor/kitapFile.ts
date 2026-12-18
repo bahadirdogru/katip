@@ -2,7 +2,7 @@
 import type { Editor } from '@tiptap/core';
 import { EditorState } from '@tiptap/pm/state';
 import { confirm, open, save } from '@tauri-apps/plugin-dialog';
-import { loadKitap, saveKitap, type KitapDocument } from '$lib/api';
+import { belgeIceAktar, loadKitap, saveKitap, type KitapDocument } from '$lib/api';
 import { commentStore } from '$lib/stores/commentStore.svelte';
 import { documentStore } from '$lib/stores/documentStore.svelte';
 import { fileStore, titleOf } from '$lib/stores/fileStore.svelte';
@@ -14,6 +14,12 @@ import { clearReviewDecorations } from './diffDecorations';
 import { ORNEK_ADI, ornekHtml } from './ornek';
 
 const FILTERS = [{ name: 'Katip Belgesi', extensions: ['kitap'] }];
+const ICE_AKTARMA_FILTRELERI = [
+	{ name: 'Word, PDF ve metin', extensions: ['docx', 'pdf', 'txt', 'md'] },
+	{ name: 'Word belgesi', extensions: ['docx'] },
+	{ name: 'PDF', extensions: ['pdf'] },
+	{ name: 'Düz metin', extensions: ['txt', 'md'] }
+];
 
 function isTauri(): boolean {
 	return typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
@@ -109,21 +115,49 @@ export async function openKitapFile(editor: Editor): Promise<void> {
 	}
 }
 
-/** Örnek metni (Pembe İncili Kaftan) kaydedilmemiş yeni bir belge olarak açar. */
-export async function openSample(editor: Editor): Promise<void> {
-	if (fileStore.dirty) {
-		const soru = 'Kaydedilmemiş değişiklikler var. Yine de örnek metin açılsın mı?';
-		const proceed = isTauri()
-			? await confirm(soru, { title: 'Katip', kind: 'warning', okLabel: 'Aç', cancelLabel: 'Vazgeç' })
-			: window.confirm(soru);
-		if (!proceed) return;
-	}
-	setFreshContent(editor, ornekHtml());
+async function degisikliklerGitsinMi(soru: string): Promise<boolean> {
+	if (!fileStore.dirty) return true;
+	return isTauri()
+		? await confirm(soru, { title: 'Katip', kind: 'warning', okLabel: 'Aç', cancelLabel: 'Vazgeç' })
+		: window.confirm(soru);
+}
+
+/** Metni kaydedilmemiş yeni bir belge olarak açar (kaydederken `ad` önerilir). */
+function taslakAc(editor: Editor, html: string, ad: string): void {
+	setFreshContent(editor, html);
 	documentStore.setPlotSummary('');
 	commentStore.load([]);
 	versionHistoryStore.loadRevisions([]);
-	fileStore.yeniTaslak(ORNEK_ADI);
+	fileStore.yeniTaslak(ad);
+}
+
+/** Örnek metni (Pembe İncili Kaftan) kaydedilmemiş yeni bir belge olarak açar. */
+export async function openSample(editor: Editor): Promise<void> {
+	if (!(await degisikliklerGitsinMi('Kaydedilmemiş değişiklikler var. Yine de örnek metin açılsın mı?')))
+		return;
+	taslakAc(editor, ornekHtml(), ORNEK_ADI);
 	toastStore.success(`Örnek metin açıldı: Ömer Seyfettin, “${ORNEK_ADI}”.`);
+}
+
+/**
+ * Word (.docx), PDF ya da düz metin dosyasını yeni bir belge olarak içe aktarır.
+ * Özgün dosyaya dokunulmaz; kaydederken .kitap olarak kaydedilir.
+ */
+export async function importDocument(editor: Editor, yol?: string): Promise<void> {
+	if (!requireDesktop()) return;
+	try {
+		if (!(await degisikliklerGitsinMi('Kaydedilmemiş değişiklikler var. Yine de dosya içe aktarılsın mı?')))
+			return;
+		const secilen = yol ?? (await open({ multiple: false, directory: false, filters: ICE_AKTARMA_FILTRELERI }));
+		if (!secilen) return;
+		const sonuc = await belgeIceAktar(secilen);
+		taslakAc(editor, sonuc.html, sonuc.ad);
+		const ozet = `“${sonuc.ad}” içe aktarıldı (${sonuc.paragraf} paragraf).`;
+		if (sonuc.not) toastStore.warning(`${ozet} ${sonuc.not}`);
+		else toastStore.success(ozet);
+	} catch (err) {
+		toastStore.error('Dosya içe aktarılamadı: ' + errorText(err));
+	}
 }
 
 /** Farklı kaydet: her zaman konum sorar. */
