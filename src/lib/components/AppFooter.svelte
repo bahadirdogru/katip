@@ -51,5 +51,5 @@
 			{/if}
 		{/if}
 	</div>
-	<div>Katip v0.3.0</div>
+	<div>Katip v0.4.0</div>
 </footer>
