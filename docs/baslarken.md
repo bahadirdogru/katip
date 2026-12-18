@@ -22,6 +22,8 @@ Son sürüm: **v{{ site.version }}**. Sisteminize uygun dosyayı [GitHub sürüm
 - **macOS:** paketler Apple geliştirici sertifikasıyla imzalanmamıştır; Gatekeeper ilk açılışı engellerse uygulamaya sağ tıklayıp **Aç** deyin.
 - **Linux:** `webkit2gtk-4.1` gerekir; deb ve rpm paketleri bunu bağımlılık olarak ister.
 
+**Güncellemeler** *(sonraki sürümden itibaren)*: Katip açılırken GitHub'daki son sürüme bakar. Yeni sürüm varsa bir bildirimle sorar; **Güncelle** derseniz paketi indirir, imzasını doğrular, kurar ve yeniden açılır. Sizin onayınız olmadan bir şey kurulmaz. Denetim **Ayarlar › Gelişmiş › Güncellemeler**'den kapatılabilir; aynı yerden elle de denetlenebilir. Kendini güncelleyebilen paketler Windows kurulum dosyası, macOS uygulaması ve Linux AppImage'dır; deb ve rpm kurulumlarını yeni paketle elle güncelleyin. 0.3.0 ve öncesinde güncelleyici yoktur: güncelleyicili ilk sürümü bir kez elle kurmanız gerekir.
+
 Sürümler arasındaki farklar [Sürüm notları](surumler.md) sayfasındadır.
 
 {% else %}
@@ -83,10 +85,11 @@ Denemek için hazır bir metin isterseniz **Dosya › Örnek metin**, Ömer Seyf
 
 ## İnternet ve gizlilik
 
-Yazdığınız metin cihazdan çıkmaz. Katip yalnızca siz istediğinizde internete bağlanır:
+Yazdığınız metin cihazdan çıkmaz. Katip internete yalnızca şu durumlarda bağlanır:
 
-- `llama-server` indirirken GitHub'a
-- yapay zekâ, dil bilgisi ya da bağlam modeli indirirken ve Ayarlar'da model ararken Hugging Face'e
+- açılışta güncelleme denetlerken GitHub'a *(sonraki sürümden itibaren; Ayarlar › Gelişmiş'ten kapatılabilir)*. Bu istekte yalnızca uygulamanın sürüm listesi indirilir; metin, ayar ya da kimlik bilgisi gönderilmez
+- siz istediğinizde: `llama-server` indirirken GitHub'a
+- siz istediğinizde: yapay zekâ, dil bilgisi ya da bağlam modeli indirirken ve Ayarlar'da model ararken Hugging Face'e, güncellemeyi onayladığınızda GitHub'a
 
 Dil panelindeki TDK bağlantısı, `sozluk.gov.tr` sayfasını kendi tarayıcınızda açar.
 

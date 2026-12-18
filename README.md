@@ -157,6 +157,8 @@ cd crates/katip-dilbilgisi && cargo test --release    # dil bilgisi denetimi
 
 Dil paneli ve yazım denetimi kurulum gerektirmez. AI düzeltme için kurulum sihirbazı `llama-server` ve bir GGUF modeli indirir (model ~1–4,5 GB); bu adım atlanabilir ve sonradan Ayarlar'dan yapılabilir. Dil bilgisi denetiminin modeli (420 MB) ve eş anlamlıları cümleye göre sıralayan BERTurk modeli (424 MB) ayrıdır ve Ayarlar › Model Merkezi'nden indirilir.
 
+Sonraki sürümden itibaren Katip açılışta GitHub'daki son sürüme bakar ve yeni sürüm varsa güncellemeyi önerir; onaylarsanız imzası doğrulanmış paketi kurup yeniden açılır. Bu denetim Ayarlar › Gelişmiş'ten kapatılabilir. Metniniz hiçbir zaman gönderilmez.
+
 Denemek için **Dosya › Örnek metin**, Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinden kamu malı bir bölüm açar ([`ornekler/`](ornekler/README.md)).
 
 ## Mimari (kısa)

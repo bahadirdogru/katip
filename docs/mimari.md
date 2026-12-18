@@ -67,6 +67,8 @@ Başlatma → sağlık yoklaması → `get_llm_status`. Çıktılar halka tampon
 
 `llama-server`: GitHub sürümlerinden işletim sistemi/mimari/backend'e göre arşiv seçilir (CUDA için çalışma zamanı arşivi de), açılır, yol ayarlara yazılır. Model: HuggingFace'ten `.part` dosyasına, `Range` ile kaldığı yerden. Dil bilgisi ve bağlam modelleri: HuggingFace'teki sabit bir sürümden, aynı `.part` düzeniyle; kurulmadan önce SHA-256 ile doğrulanır. İlerleme `download-progress` olayıyla bildirilir.
 
+Uygulama güncellemesi (`tauri-plugin-updater`): açılıştan 5 sn sonra (kapatılmadıysa) `releases/latest/download/latest.json` okunur. Yeni sürüm varsa kullanıcıya sorulur; onaylanırsa paket indirilir, `tauri.conf.json`'daki açık anahtarla imzası doğrulanır, kurulur ve uygulama yeniden başlatılır (`tauri-plugin-process`). `latest.json` ve `.sig` dosyalarını sürüm iş akışı (`tauri-action`) üretir; gizli imza anahtarı GitHub depo sırrıdır (`TAURI_SIGNING_PRIVATE_KEY`).
+
 ### 4.4 Dil paneli (LLM'siz)
 
 ```
@@ -133,7 +135,7 @@ ZIP içinde meta veri (başlık, yazar, özet, yazı tipi), içerik (HTML), yoru
 | Örnek metin | `ornekler/pembe-incili-kaftan.md`, derlemede arayüze gömülür |
 | `.tarz` profilleri | `<yapılandırma dizini>/Katip/profiles/` |
 | Sözlük veritabanı | Uygulama kaynak dizini (`sozluk.db`); geliştirmede `veri/sozluk.db` |
-| Arayüz tercihleri, kullanıcı sözlüğü | Web görünümü yerel deposu |
+| Arayüz tercihleri (güncelleme denetimi dâhil), kullanıcı sözlüğü | Web görünümü yerel deposu |
 
 ## 6. Sınama
 

@@ -1,5 +1,8 @@
 <script lang="ts">
+	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
+	import { Switch } from '$lib/components/ui/switch';
+	import { guncellemeStore } from '$lib/stores/guncellemeStore.svelte';
 	import { Label } from '$lib/components/ui/label';
 	import { Textarea } from '$lib/components/ui/textarea';
 	import type { SettingsController } from './settingsController.svelte';
@@ -14,6 +17,44 @@
 </script>
 
 <div class="space-y-6">
+	<section>
+		<h3 class="mb-1 text-sm font-medium">Güncellemeler</h3>
+		<p class="text-muted-foreground mb-2 text-xs">
+			Katip açılırken GitHub'daki son sürüme bakar; yeni sürüm varsa sorar, onayınız olmadan kurmaz.
+			İndirilen paketin imzası doğrulanır. Metniniz gönderilmez.
+		</p>
+		<div class="flex flex-wrap items-center gap-3">
+			<div class="flex items-center gap-2">
+				<Switch
+					id="guncellemeAcilista"
+					size="sm"
+					checked={guncellemeStore.acilista}
+					onCheckedChange={(v) => guncellemeStore.setAcilista(v)}
+				/>
+				<label for="guncellemeAcilista" class="cursor-pointer text-xs select-none">Açılışta denetle</label>
+			</div>
+			<Button
+				size="xs"
+				variant="outline"
+				disabled={!guncellemeStore.masaustu ||
+					guncellemeStore.durum === 'denetleniyor' ||
+					guncellemeStore.durum === 'indiriliyor'}
+				onclick={() =>
+					guncellemeStore.durum === 'var' ? guncellemeStore.kur() : guncellemeStore.denetle()}
+			>
+				{guncellemeStore.durum === 'var' ? `${guncellemeStore.yeni} sürümüne güncelle` : 'Şimdi denetle'}
+			</Button>
+			<span class="text-muted-foreground text-xs" aria-live="polite">
+				{#if guncellemeStore.surum}Kullanılan sürüm: {guncellemeStore.surum}.{/if}
+				{#if guncellemeStore.durum === 'denetleniyor'}Denetleniyor…
+				{:else if guncellemeStore.durum === 'guncel'}Güncel.
+				{:else if guncellemeStore.durum === 'indiriliyor'}İndiriliyor: %{guncellemeStore.ilerleme}
+				{:else if guncellemeStore.durum === 'hata'}<span class="text-destructive">{guncellemeStore.hata}</span>
+				{/if}
+			</span>
+		</div>
+	</section>
+
 	<section>
 		<h3 class="mb-2 text-sm font-medium">
 			<label for="huggingFaceToken">HuggingFace Token</label>

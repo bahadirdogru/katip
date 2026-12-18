@@ -44,6 +44,7 @@ Yeni komut eklerken: Rust'ta `#[tauri::command]` + `katip_commands![]` listesi, 
 - Svelte 5 runes; `$state` içeren store'lar `.svelte.ts`. `any` yok.
 - Komutlar `Result<T, String>` döner; hata metinleri kullanıcıya gösterilen Türkçe cümlelerdir.
 - Sözlük kayıtları kaynak bit maskesiyle etiketlidir; yeni veri kaynağı eklerken lisansı `docs/kaynaklar.md` ve `crates/katip-sozluk/src/sema.rs` kaynak tablosuna işle.
+- Güncelleme: `tauri-plugin-updater` (açılışta, `src/lib/stores/guncellemeStore.svelte.ts`); `tauri.conf.json` › `plugins.updater.pubkey` açık anahtar, gizli anahtar GitHub sırrı `TAURI_SIGNING_PRIVATE_KEY(_PASSWORD)`. Anahtar değişirse eski kurulumlar güncellenemez.
 - Veri dizini Go sürümüyle aynıdır (`<config>/Katip/`): eski kurulumların ayar ve modelleri çalışmaya devam eder.
 
 ## Bilinen sınırlamalar

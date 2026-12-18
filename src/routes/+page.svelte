@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { guncellemeStore } from '$lib/stores/guncellemeStore.svelte';
 	import type { Editor as TipTapEditor } from '@tiptap/core';
 	import { ModeWatcher } from 'mode-watcher';
 	import {
@@ -105,6 +106,7 @@
 			if (setupInfo?.status === 'ready') tryAutoStartLLM();
 		})();
 
+		guncellemeStore.acilistaDenetle();
 		pollLLMStatus();
 		pollSystemMonitor();
 		const statusTimer = setInterval(pollLLMStatus, 5000);
