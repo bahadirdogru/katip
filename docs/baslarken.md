@@ -82,7 +82,7 @@ Dil paneli ve yazım denetimi kurulum gerektirmez. Yapay zekâ düzeltme için k
 
 Dil bilgisi denetimi için **Ayarlar › Model Merkezi**'nden ayrı bir model indirilir (420 MB). Bu modelin `llama-server` ile ilgisi yoktur; yapay zekâ kurulumu yapmadan da kullanılır. Ayrıntı: [Dil bilgisi denetimi](kullanim.md#dil-bilgisi-denetimi). Eş anlamlıları cümleye göre sıralayan BERTurk modeli de aynı yerden indirilir (424 MB). Anlamsal arama modeli Bilge-embedding-1B de oradadır (793 MB); o `llama-server` ile çalışır. Ayrıntı: [Anlamsal arama](kullanim.md#anlamsal-arama).
 
-Denemek için hazır bir metin isterseniz **Dosya › Örnek metin**, Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinden bir bölüm açar.
+Katip ilk açılışta Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinden bir bölümle gelir *(sonraki sürümden itibaren)*; sonraki açılışlar boş sayfayla başlar. Aynı metni **Dosya › Örnek metin** ile istediğiniz zaman açabilirsiniz.
 
 ## İnternet ve gizlilik
 

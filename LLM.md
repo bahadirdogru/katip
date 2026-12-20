@@ -21,7 +21,7 @@ src-tauri/src/llm/{client,manager,downloader,models,model_manage,fit}.rs
 src-tauri/src/dil/{mod,cozumle,cekim,sayim,istatistik,uslup,etiket}.rs   # akana-core üzerine biçimbilim
 crates/katip-sozluk/                                # sozluk.db şeması + okuma API'si
 crates/katip-dilbilgisi/                            # GECTurk etiketleyicisi + BERTurk bağlam sıralayıcısı (candle, saf Rust) + düzeltme kuralları
-ornekler/                                           # örnek metin (Pembe İncili Kaftan, kamu malı); Dosya › Örnek metin
+ornekler/                                           # örnek metin (Pembe İncili Kaftan, kamu malı); ilk açılışta gelir, sonra Dosya › Örnek metin
 tools/sozluk-derle/                                 # veri hattı (indir, ayrıştır, birleştir)
 veri/{sozluk.db,KAYNAKLAR.json,yerel/}              # derlenmiş veri ve yerel listeler
 ```

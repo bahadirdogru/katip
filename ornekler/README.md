@@ -1,6 +1,6 @@
 # Örnek metinler
 
-Katip'i denemek için uygulamayla gelen metinler. Uygulamada **Dosya › Örnek metin** ile açılır.
+Katip'i denemek için uygulamayla gelen metinler. İlk açılışta kendiliğinden gelir, sonra **Dosya › Örnek metin** ile açılır.
 
 ## Pembe İncili Kaftan
 

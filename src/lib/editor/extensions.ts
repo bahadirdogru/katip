@@ -69,10 +69,3 @@ export function createExtensions(): Extensions {
 		KatipExtension
 	];
 }
-
-export const WELCOME_CONTENT = `
-<h2>Katip'e Hoş Geldiniz</h2>
-<p>Bu bir profesyonel Türkçe metin düzenleyicisidir. Paragraflarınızı AI ile iyileştirebilirsiniz.</p>
-<p>Herhangi bir paragrafın üzerine gelin ve "İyileştir" butonuna tıklayın. AI, paragrafınızı analiz edecek ve düzeltme önerilerini sağ panelde gösterecektir.</p>
-<p>Önerileri onaylayabilir veya reddedebilirsiniz. Verileriniz cihazınızdan çıkmaz.</p>
-`;

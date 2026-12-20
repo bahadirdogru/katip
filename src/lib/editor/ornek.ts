@@ -1,6 +1,7 @@
 // Uygulamayla gelen örnek metin: Ömer Seyfettin, "Pembe İncili Kaftan" (kamu malı).
 // Kaynak ve yapılan değişiklikler: ornekler/README.md
 import ham from '../../../ornekler/pembe-incili-kaftan.md?raw';
+import { readStored, writeStored } from '$lib/stores/storage';
 
 export const ORNEK_ADI = 'Pembe İncili Kaftan';
 
@@ -21,4 +22,13 @@ export function ornekHtml(): string {
 			return `<p>${kacir(p)}</p>`;
 		})
 		.join('');
+}
+
+const GOSTERILDI_ANAHTARI = 'katip-ornek-gosterildi';
+
+/** Uygulama ilk kez açılıyorsa true döner ve bunu kaydeder; sonraki açılışlar boş sayfayla başlar. */
+export function ilkAcilisMi(): boolean {
+	if (readStored(GOSTERILDI_ANAHTARI)) return false;
+	writeStored(GOSTERILDI_ANAHTARI, '1');
+	return true;
 }

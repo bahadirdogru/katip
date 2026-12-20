@@ -3,8 +3,9 @@
 	import { Editor } from '@tiptap/core';
 	import { Button } from '$lib/components/ui/button';
 	import { requestImprovement, requestImprovementAt } from '$lib/editor/aiReviewService';
-	import { createExtensions, WELCOME_CONTENT } from '$lib/editor/extensions';
+	import { createExtensions } from '$lib/editor/extensions';
 	import { imlecHedefi, kelimeKonumda } from '$lib/editor/kelime';
+	import { ilkAcilisMi, ORNEK_ADI, ornekHtml } from '$lib/editor/ornek';
 	import { initSpellChecker, TURKISH_WORD_SOURCE } from '$lib/editor/spellChecker';
 	import { refreshSpellcheck } from '$lib/editor/spellcheckPlugin';
 	import { aiStore, type LLMState } from '$lib/stores/aiStore.svelte';
@@ -204,10 +205,14 @@
 	onMount(() => {
 		if (!element) return;
 
+		// İlk açılışta örnek metin (Pembe İncili Kaftan) gelir.
+		const ilkAcilis = ilkAcilisMi();
+		if (ilkAcilis) fileStore.yeniTaslak(ORNEK_ADI);
+
 		const instance = new Editor({
 			element,
 			extensions: createExtensions(),
-			content: WELCOME_CONTENT,
+			content: ilkAcilis ? ornekHtml() : '',
 			editorProps: {
 				attributes: {
 					class: 'focus:outline-none',

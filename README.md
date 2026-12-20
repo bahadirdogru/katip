@@ -161,7 +161,7 @@ Dil paneli ve yazım denetimi kurulum gerektirmez. AI düzeltme için kurulum si
 
 Katip açılışta GitHub'daki son sürüme bakar ve yeni sürüm varsa güncellemeyi önerir; onaylarsanız imzası doğrulanmış paketi kurup yeniden açılır. Bu denetim Ayarlar › Gelişmiş'ten kapatılabilir. Metniniz hiçbir zaman gönderilmez.
 
-Denemek için **Dosya › Örnek metin**, Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinden kamu malı bir bölüm açar ([`ornekler/`](ornekler/README.md)).
+Katip ilk açılışta (sonraki sürümden itibaren) örnek bir metinle gelir; aynı metin **Dosya › Örnek metin** ile yeniden açılır: Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinden kamu malı bir bölüm ([`ornekler/`](ornekler/README.md)).
 
 ## Mimari (kısa)
 
