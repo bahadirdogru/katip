@@ -103,3 +103,26 @@ export interface IceAktarilan {
 
 /** Word (.docx), PDF ya da düz metin (.txt, .md) dosyasını içe aktarır. */
 export const belgeIceAktar = (yol: string) => invoke<IceAktarilan>('belge_ice_aktar', { yol });
+
+/** Dışa aktarılan metin parçası (aynı biçimde). Satır sonu, metin içinde "\n" ile gösterilir. */
+export interface DisaAktarmaParcasi {
+	metin: string;
+	kalin?: boolean;
+	italik?: boolean;
+	altiCizili?: boolean;
+	ustuCizili?: boolean;
+}
+
+/** Dışa aktarılan blok: başlık (h1, h2) ya da paragraf. */
+export interface DisaAktarmaBlogu {
+	tur: 'h1' | 'h2' | 'p';
+	ortali?: boolean;
+	parcalar: DisaAktarmaParcasi[];
+}
+
+/**
+ * Belgeyi Word (.docx) ya da düz metin (.txt) olarak yazar; biçim uzantıdan seçilir.
+ * `hecele` açıksa hece sınırlarına yumuşak tire konur (baskıda satır sonu bölmesi).
+ */
+export const belgeDisaAktar = (yol: string, bloklar: DisaAktarmaBlogu[], hecele: boolean) =>
+	invoke<void>('belge_disa_aktar', { yol, bloklar, hecele });

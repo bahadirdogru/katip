@@ -7,6 +7,7 @@
 	import BookOpenIcon from '@lucide/svelte/icons/book-open';
 	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
 	import FileInputIcon from '@lucide/svelte/icons/file-input';
+	import FileOutputIcon from '@lucide/svelte/icons/file-output';
 	import FileTextIcon from '@lucide/svelte/icons/file-text';
 	import FolderOpenIcon from '@lucide/svelte/icons/folder-open';
 	import MoonIcon from '@lucide/svelte/icons/moon';
@@ -20,6 +21,9 @@
 	import * as Tabs from '$lib/components/ui/tabs';
 	import * as Tooltip from '$lib/components/ui/tooltip';
 	import {
+		disaAktarmaHecelemesi,
+		disaAktarmaHecelemesiniAyarla,
+		exportDocument,
 		importDocument,
 		openKitapFile,
 		openSample,
@@ -45,6 +49,8 @@
 
 	let { editor, llmState, wizardSkipped, activePanel, onClosePanel, onOpenSettings }: Props =
 		$props();
+
+	let hecele = $state(disaAktarmaHecelemesi());
 
 	let dark = $derived(mode.current === 'dark');
 	let reviewCount = $derived(reviewStore.reviews.length);
@@ -123,6 +129,17 @@
 					<SaveAllIcon /> Farklı kaydet...
 					<DropdownMenu.Shortcut>Ctrl+Shift+S</DropdownMenu.Shortcut>
 				</DropdownMenu.Item>
+				<DropdownMenu.Separator />
+				<DropdownMenu.Item disabled={!editor} onSelect={() => editor && exportDocument(editor)}>
+					<FileOutputIcon /> Dışa aktar (Word, metin)...
+				</DropdownMenu.Item>
+				<DropdownMenu.CheckboxItem
+					bind:checked={hecele}
+					onCheckedChange={disaAktarmaHecelemesiniAyarla}
+					title="Baskıda satır sonunda kelimelerin hece sınırından bölünebilmesi için yumuşak tire koyar"
+				>
+					Dışa aktarırken hecele
+				</DropdownMenu.CheckboxItem>
 			</DropdownMenu.Content>
 		</DropdownMenu.Root>
 

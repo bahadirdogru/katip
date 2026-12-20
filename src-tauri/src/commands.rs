@@ -920,13 +920,25 @@ pub async fn baglam_sirala(
 }
 
 // ---------------------------------------------------------------------------
-// İçe aktarma: Word, PDF, düz metin (sözleşme: src/lib/api/commands.ts)
+// İçe ve dışa aktarma: Word, PDF, düz metin (sözleşme: src/lib/api/commands.ts)
 // ---------------------------------------------------------------------------
 
 /// Word (.docx), PDF ya da düz metin dosyasını düzenleyicinin HTML'ine çevirir.
 #[tauri::command]
 pub async fn belge_ice_aktar(yol: String) -> CmdResult<crate::ice_aktar::IceAktarilan> {
     blocking(move || crate::ice_aktar::ice_aktar(std::path::Path::new(&yol))).await?
+}
+
+/// Belgeyi Word (.docx) ya da düz metin (.txt) olarak yazar; biçim uzantıdan seçilir.
+/// `hecele` açıksa kelimelerin hece sınırlarına yumuşak tire konur (baskıda satır sonu bölmesi).
+#[tauri::command]
+pub async fn belge_disa_aktar(
+    yol: String,
+    bloklar: Vec<crate::disa_aktar::Blok>,
+    hecele: bool,
+) -> CmdResult<()> {
+    blocking(move || crate::disa_aktar::disa_aktar(std::path::Path::new(&yol), &bloklar, hecele))
+        .await?
 }
 
 // ---------------------------------------------------------------------------
@@ -1233,6 +1245,7 @@ katip_commands![
     baglam_sil,
     baglam_sirala,
     belge_ice_aktar,
+    belge_disa_aktar,
     anlam_durumu,
     anlam_indir,
     anlam_indirme_durumu,
@@ -1323,6 +1336,7 @@ mod tests {
             "baglam_sirala" => &["once", "sonra", "kelime", "kok", "adaylar"],
             "anlam_dizinle" => &["paragraflar"],
             "belge_ice_aktar" => &["yol"],
+            "belge_disa_aktar" => &["yol", "bloklar", "hecele"],
             "anlam_ara" => &["sorgu", "paragraflar", "enCok"],
             "sozluk_ara"
             | "sozluk_es_anlamlilar"
@@ -1340,7 +1354,7 @@ mod tests {
     /// Arayüzün `invoke` çağırdığı sözleşme dosyaları ve her birinde beklenen
     /// en az komut sayısı (ayrıştırıcının sessizce boş dönmesine karşı).
     const CONTRACT_FILES: &[(&str, usize)] = &[
-        ("commands.ts", 31),
+        ("commands.ts", 36),
         ("dil.ts", 7),
         ("dilbilgisi.ts", 16),
         ("sozluk.ts", 14),
