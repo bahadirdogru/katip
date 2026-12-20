@@ -112,7 +112,7 @@
 		<div class="px-6 py-12 text-center">
 			<p class="text-muted-foreground text-sm">Henüz düzeltme yok.</p>
 			<p class="text-muted-foreground/70 mt-2 text-xs leading-relaxed">
-				Metnin tamamını "Dil bilgisini denetle" ile tarayın ya da bir paragrafı seçip "AI İyileştir"
+				Metnin tamamını yukarıdaki denetim düğmeleriyle tarayın ya da bir paragrafı seçip "AI İyileştir"
 				butonuna tıklayın.
 			</p>
 		</div>
