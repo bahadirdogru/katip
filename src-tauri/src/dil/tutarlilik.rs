@@ -79,7 +79,8 @@ struct Soz<'a> {
     metin: &'a str,
     bas: usize,
     son: usize,
-    /// Önceki sözcükle arasındaki metin (ilk sözcükte satır başından beri).
+    /// Önceki sözcükle arasındaki metin; satır sonlarını da içerir, böylece
+    /// ayrı satırlardaki sözcükler ayrı yazılış sayılmaz.
     once: &'a str,
     /// Cümle ortasında mı? Satır, cümle ya da alıntı başı ve başlık satırı değil.
     orta: bool,
@@ -113,13 +114,12 @@ fn bas_harfi_buyuk(s: &str) -> bool {
 
 fn sozcukler(metin: &str) -> Vec<Soz<'_>> {
     let mut sonuc: Vec<Soz> = Vec::new();
-    let mut satir_basi = 0;
+    let mut onceki = 0;
     for satir in metin.split('\n') {
         let parcalar: Vec<&str> = kelimeler(satir).collect();
         // Başlık satırında ("# Pembe İncili Kaftan") büyük harf cümle ortası sayılmaz.
         let baslik =
             satir.trim_start().starts_with('#') || super::uslup::baslik_gibi(satir, parcalar.len());
-        let mut onceki = satir_basi;
         for (i, p) in parcalar.into_iter().enumerate() {
             let bas = p.as_ptr() as usize - metin.as_ptr() as usize;
             let once = &metin[onceki..bas];
@@ -137,7 +137,6 @@ fn sozcukler(metin: &str) -> Vec<Soz<'_>> {
                 orta,
             });
         }
-        satir_basi += satir.len() + 1;
     }
     sonuc
 }
@@ -595,6 +594,11 @@ fn buyuk_harf(s: &[Soz], k: &Konumlar) -> Vec<YazimGrubu> {
         if bilinen_ozel_ad(s[buyukler[0]].metin) {
             continue;
         }
+        // Addan sonra gelen unvan adın parçasıdır: "Ali Bey", "Enver Paşa".
+        let buyukler: Vec<usize> = buyukler.into_iter().filter(|&i| !unvan_mi(s, i)).collect();
+        if buyukler.len() < EN_AZ_HARF {
+            continue;
+        }
         let gecisler = buyukler
             .iter()
             .map(|&i| ("büyük", i))
@@ -604,6 +608,17 @@ fn buyuk_harf(s: &[Soz], k: &Konumlar) -> Vec<YazimGrubu> {
         sonuc.extend(grup(TutarlilikTuru::BuyukHarf, None, gecisler, k));
     }
     sonuc
+}
+
+/// Sözcük, kendinden önce boşlukla gelen bir adın unvanı mı ("Ali Bey")?
+/// Önceki sözcük cümle ortasında büyük harfle yazılmış ya da bilinen bir özel
+/// addır; cümle başındaki sıradan kelime ("Sonra Paşa geldi") sayılmaz.
+fn unvan_mi(s: &[Soz], i: usize) -> bool {
+    let Some(onceki) = i.checked_sub(1).map(|j| &s[j]) else {
+        return false;
+    };
+    let bosluk = !s[i].once.is_empty() && s[i].once.chars().all(|c| c.is_whitespace() && c != '\n');
+    bosluk && bas_harfi_buyuk(onceki.metin) && (onceki.orta || bilinen_ozel_ad(onceki.metin))
 }
 
 /// Metindeki yazım tutarsızlıkları: türe göre (şapka, bitişik, kesme, büyük
@@ -724,6 +739,14 @@ mod tests {
         assert!(calis("Ben de geldim. Kitap bende kaldı. O da oda da.").is_empty());
         // Birleşim metinde tek sözcük olarak geçmiyorsa grup yok.
         assert!(calis("Bir şey demedi. Her şey yolunda.").is_empty());
+        // Ayrı satırlardaki sözcükler ayrı yazılış değildir.
+        for m in [
+            "Bu iş hiç.\n  biri geldi. Hiçbiri gelmedi.",
+            "Ne dedi her\n-biri geldi. Herbiri gelmedi.",
+            "Kubbe\r\naltı Kubbealtı",
+        ] {
+            assert!(calis(m).is_empty(), "{m:?}: {:?}", ozet(&calis(m)));
+        }
         let g = calis("Bugün geldi. Bu gün başka.");
         assert!(tur(&g, TutarlilikTuru::Bitisik)[0].not.is_some());
     }
@@ -766,6 +789,23 @@ mod tests {
         assert!(calis("Dün Paşa geldi. Yarın paşa döner. Sonra paşa uyur.").is_empty());
         assert!(calis("Paşa geldi. Paşa gitti. Yarın paşa döner. Sonra paşa uyur.").is_empty());
         assert!(calis("Kırmızı Paşa\nKırmızı Paşa\nYarın paşa döner. Sonra paşa uyur.").is_empty());
+        // Addan sonra gelen unvan büyük harfle yazılır.
+        assert!(calis(
+            "Dün Enver Paşa geldi. Sonra Talat Paşa gitti. Yarın paşa döner. O paşa güldü."
+        )
+        .is_empty());
+        assert!(
+            calis("Ali Bey geldi. Sonra Hasan Bey gitti. Yarın bey dedi ki gel. O bey güldü.")
+                .is_empty()
+        );
+        // Cümle başındaki sıradan kelimeden sonra unvan sayılmaz.
+        let g = calis("Sonra Paşa geldi. Dün Paşa gitti. Yarın paşa döner. O paşa güldü.");
+        assert_eq!(
+            tur(&g, TutarlilikTuru::BuyukHarf).len(),
+            1,
+            "{:?}",
+            ozet(&g)
+        );
         // Kesmeyle ek alan biçim özel addır.
         assert!(calis(
             "Dün Gül geldi. Bugün Gül'ün evi. Yine Gül. Kırmızı gül açtı. Beyaz gül soldu."
