@@ -11,6 +11,7 @@ mod cozumle;
 mod etiket;
 mod istatistik;
 mod sayim;
+mod tutarlilik;
 mod uslup;
 
 use std::sync::OnceLock;

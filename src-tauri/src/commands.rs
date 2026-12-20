@@ -1523,6 +1523,15 @@ mod tests {
         assert_shape("MetinIstatistigi", &v);
         assert_shape("BulunanSoz", &v["sozler"][0]);
         assert_shape("Uslup", &v["uslup"]);
+        let metin = format!(
+            "Dîvan toplandı. Divan dağıldı. {}",
+            "Sanki kuş uçtu. ".repeat(100)
+        );
+        let v = serde_json::to_value(dil::metin_istatistigi(&s, &metin).unwrap()).unwrap();
+        assert_shape("YazimGrubu", &v["tutarlilik"][0]);
+        assert_shape("YazimBicimi", &v["tutarlilik"][0]["bicimler"][0]);
+        assert_shape("AyniBaslangic", &v["uslup"]["ayniBaslangiclar"][0]);
+        assert_shape("DolguKelime", &v["uslup"]["dolguKelimeler"][0]);
 
         // Kaynaklar ve istatistik.
         let v = serde_json::to_value(s.kaynaklar()).unwrap();
