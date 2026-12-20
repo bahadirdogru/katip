@@ -7,15 +7,30 @@
 //!
 //! [`Siralayici`] aynı BERT gövdesinin maskeli dil modeli başlığıyla (BERTurk,
 //! MIT) eş anlamlıları cümleye uygunluğuna göre sıralar; o da ayrı indirilir.
+//!
+//! Aynı gövdeyle çalışan, ayrı indirilen öteki modeller:
+//! - [`Varlikci`]: kişi, yer ve kurum adları; [`dizin`] kitap boyunca ad dizini.
+//! - [`Noktalayici`]: eksik virgül, nokta ve soru işareti önerileri.
+//! - [`Duygucu`]: paragrafın olumlu–olumsuz tonu (sıfır-atış çıkarım).
 
 mod baglam;
+mod duygu;
 mod kurallar;
 mod model;
+mod noktalama;
 mod parcala;
+mod siniflama;
+mod varlik;
 
 use std::path::Path;
 
 pub use baglam::{cumle_sinirla, Siralayici, BAGLAM_MODELI};
+pub use duygu::{Duygucu, DUYGU_MODELI};
+pub use noktalama::{
+    NoktalamaOnerisi, NoktalamaTuru, Noktalayici, CUMLE_SONU_ESIGI, NOKTALAMA_MODELI, SORU_ESIGI,
+    VIRGUL_ESIGI,
+};
+pub use varlik::{dizin, DizinKaydi, Varlik, VarlikTuru, Varlikci, VARLIK_MODELI};
 
 use akana_core::TurkishMorphology;
 use kurallar::Bilinen;
@@ -63,7 +78,7 @@ pub struct Bulgu {
 
 pub struct Denetleyici {
     parcalayici: parcala::Parcalayici,
-    model: model::Model,
+    model: model::Etiketleyici,
 }
 
 /// Boşlukla ayrılmış kelime: modele giden biçimi ve noktalamasız çekirdeği.
@@ -162,7 +177,7 @@ impl Denetleyici {
     pub fn yukle(dosya: &Path) -> Result<Self, String> {
         Ok(Self {
             parcalayici: parcala::Parcalayici::new(),
-            model: model::Model::yukle(dosya)
+            model: model::Etiketleyici::yukle(dosya, model::SINIF)
                 .map_err(|e| format!("dil bilgisi modeli açılamadı: {e}"))?,
         })
     }

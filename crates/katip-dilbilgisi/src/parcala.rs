@@ -9,16 +9,28 @@ const BILINMEYEN: u32 = 1;
 const EN_UZUN: usize = 100;
 
 pub struct Parcalayici {
-    dagarcik: HashMap<&'static str, u32>,
+    dagarcik: HashMap<Box<str>, u32>,
+}
+
+impl Default for Parcalayici {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl Parcalayici {
+    /// BERTurk (cased) dağarcığıyla.
     pub fn new() -> Self {
-        let dagarcik = DAGARCIK
+        Self::dagarciktan(DAGARCIK)
+    }
+
+    /// Başka bir dağarcıkla (`vocab.txt` içeriği; her satır bir parça).
+    pub fn dagarciktan(metin: &str) -> Self {
+        let dagarcik = metin
             .lines()
             .enumerate()
             .filter(|(_, s)| !s.is_empty())
-            .map(|(i, s)| (s, i as u32))
+            .map(|(i, s)| (Box::from(s), i as u32))
             .collect();
         Self { dagarcik }
     }

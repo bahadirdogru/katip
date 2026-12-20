@@ -1,8 +1,9 @@
-//! BERT gövdesi ve iki başlığı: GECTurk dizi etiketleyicisi (kelime başına 26
-//! sınıf) ve BERTurk maskeli dil modeli (boşluğa gelecek parçanın olasılığı).
-//! Yalnızca çıkarım yapılır. GECTurk ağırlıkları özgün PyTorch dosyasından,
-//! BERTurk'ünkiler safetensors dosyasından okunur; iki okuyucu da yalnızca
-//! tensörleri alır, dosyadaki kodu çalıştırmaz.
+//! BERT gövdesi ve başlıkları: parça başına sınıflandırma (GECTurk, varlık
+//! tanıma, noktalama), dizi sınıflandırma (duygu) ve BERTurk maskeli dil modeli
+//! (boşluğa gelecek parçanın olasılığı). Yalnızca çıkarım yapılır. Ağırlıklar
+//! özgün PyTorch (.bin) ya da safetensors dosyasından okunur; iki okuyucu da
+//! yalnızca tensörleri alır, dosyadaki kodu çalıştırmaz. Bütün modeller
+//! BERT-base boyutundadır (32 bin parçalık dağarcık, 768 genişlik, 12 katman).
 
 use std::path::Path;
 
@@ -90,12 +91,20 @@ impl Govde {
 
     /// Parça başına son katman gizli durumları (n, GENISLIK).
     fn ileri(&self, parcalar: &[u32]) -> Result<Tensor> {
+        self.ileri_cift(parcalar, parcalar.len())
+    }
+
+    /// İki parçalı girdi (cümle çifti): `ikinci`den sonraki parçalar ikinci
+    /// bölümdür (token_type 1).
+    fn ileri_cift(&self, parcalar: &[u32], ikinci: usize) -> Result<Tensor> {
         let n = parcalar.len();
         let kimlik = Tensor::from_slice(parcalar, (1, n), &Device::Cpu)?;
         let konum = Tensor::arange(0u32, n as u32, &Device::Cpu)?.unsqueeze(0)?;
+        let turler: Vec<u32> = (0..n).map(|i| u32::from(i >= ikinci)).collect();
+        let tur = Tensor::from_vec(turler, (1, n), &Device::Cpu)?;
         let mut x = (self.kelime.forward(&kimlik)?
             + self.konum.forward(&konum)?
-            + self.tur.forward(&kimlik.zeros_like()?)?)?;
+            + self.tur.forward(&tur)?)?;
         x = self.norm.forward(&x)?;
         for k in &self.katmanlar {
             x = k.ileri(&x)?;
@@ -104,18 +113,33 @@ impl Govde {
     }
 }
 
-/// GECTurk dizi etiketleyicisi.
-pub struct Model {
+/// Ağırlık dosyasını açar: `.bin` özgün PyTorch dosyası, ötekiler safetensors.
+fn agirliklar(dosya: &Path) -> Result<VarBuilder<'static>> {
+    if dosya.extension().is_some_and(|e| e == "bin") {
+        VarBuilder::from_pth(dosya, DType::F32, &Device::Cpu)
+    } else {
+        let tensorler = candle_core::safetensors::load(dosya, &Device::Cpu)?;
+        Ok(VarBuilder::from_tensors(
+            tensorler,
+            DType::F32,
+            &Device::Cpu,
+        ))
+    }
+}
+
+/// Parça başına sınıflandırma (BertForTokenClassification): GECTurk, varlık
+/// tanıma, noktalama.
+pub struct Etiketleyici {
     govde: Govde,
     cikis: Linear,
 }
 
-impl Model {
-    pub fn yukle(dosya: &Path) -> Result<Self> {
-        let vb = VarBuilder::from_pth(dosya, DType::F32, &Device::Cpu)?;
+impl Etiketleyici {
+    pub fn yukle(dosya: &Path, sinif: usize) -> Result<Self> {
+        let vb = agirliklar(dosya)?;
         Ok(Self {
             govde: Govde::yukle(vb.pp("bert"))?,
-            cikis: linear(GENISLIK, SINIF, vb.pp("classifier"))?,
+            cikis: linear(GENISLIK, sinif, vb.pp("classifier"))?,
         })
     }
 
@@ -123,6 +147,35 @@ impl Model {
     pub fn olasiliklar(&self, parcalar: &[u32]) -> Result<Vec<Vec<f32>>> {
         let x = self.govde.ileri(parcalar)?;
         candle_nn::ops::softmax(&self.cikis.forward(&x)?, D::Minus1)?.to_vec2()
+    }
+}
+
+/// Bütün dizinin sınıflandırılması (BertForSequenceClassification): `[CLS]`
+/// parçasının gizli durumu havuzlanır (dense + tanh) ve sınıflandırılır.
+/// Girdi tek cümle ya da cümle çifti olabilir (`[CLS] a [SEP] b [SEP]`).
+pub struct DiziSiniflayici {
+    govde: Govde,
+    havuz: Linear,
+    cikis: Linear,
+}
+
+impl DiziSiniflayici {
+    pub fn yukle(dosya: &Path, sinif: usize) -> Result<Self> {
+        let vb = agirliklar(dosya)?;
+        Ok(Self {
+            govde: Govde::yukle(vb.pp("bert"))?,
+            havuz: linear(GENISLIK, GENISLIK, vb.pp("bert.pooler.dense"))?,
+            cikis: linear(GENISLIK, sinif, vb.pp("classifier"))?,
+        })
+    }
+
+    /// Cümle çiftinin sınıf olasılıkları; ikinci cümle `ikinci` konumunda başlar.
+    pub fn cift_olasiliklar(&self, parcalar: &[u32], ikinci: usize) -> Result<Vec<f32>> {
+        let x = self.govde.ileri_cift(parcalar, ikinci)?.narrow(0, 0, 1)?;
+        let h = self.havuz.forward(&x)?.tanh()?;
+        candle_nn::ops::softmax(&self.cikis.forward(&h)?, D::Minus1)?
+            .squeeze(0)?
+            .to_vec1()
     }
 }
 
@@ -138,8 +191,7 @@ pub struct Mlm {
 
 impl Mlm {
     pub fn yukle(dosya: &Path) -> Result<Self> {
-        let tensorler = candle_core::safetensors::load(dosya, &Device::Cpu)?;
-        let vb = VarBuilder::from_tensors(tensorler, DType::F32, &Device::Cpu);
+        let vb = agirliklar(dosya)?;
         let govde = Govde::yukle(vb.pp("bert"))?;
         let t = vb.pp("cls.predictions.transform");
         Ok(Self {
