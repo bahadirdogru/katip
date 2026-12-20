@@ -586,7 +586,7 @@ fn tekrarlari_bul(
         veri.extend_from_slice(m.satir(i).unwrap_or_default());
     }
     let u = Tensor::from_vec(veri, (k, m.boyut), &Device::Cpu).map_err(hata)?;
-    let mut yigin: BinaryHeap<Aday> = BinaryHeap::with_capacity(en_cok + 1);
+    let mut yigin: BinaryHeap<Aday> = BinaryHeap::with_capacity(en_cok.min(4096) + 1);
     let mut alt = esik;
     for bas in (0..k).step_by(DILIM) {
         let uzunluk = DILIM.min(k - bas);
@@ -884,6 +884,39 @@ mod tests {
         assert_eq!(tekrar_bul(&matris(&dort), &[true; 4], 0.5, 10).len(), 1);
         assert!(tekrar_bul(&matris(&dort), &[true; 4], 0.5, 0).is_empty());
         assert!(tekrar_bul(&matris(&dort), &[], 0.5, 10).is_empty());
+    }
+
+    /// Dilim sınırları (son dilimde tek satır, tam dilim) ve çok büyük `en_cok`.
+    #[test]
+    fn tekrarlar_dilim_sinirlari_ve_buyuk_en_cok() {
+        let d = 8;
+        for n in [256usize, 257, 258, 512, 513] {
+            let mut v: Vec<Vec<f32>> = (0..n).map(|i| yon(d, i % 4, 4 + i % 4, 1.2)).collect();
+            // Her satır öncekilerden farklı olsun diye küçük kaydırma; son satır ilkinin tekrarı.
+            for (i, x) in v.iter_mut().enumerate() {
+                x[(i / 4) % d] += 0.01 * (i as f32 / n as f32);
+                *x = normalle(x.clone());
+            }
+            v[n - 1] = v[0].clone();
+            let m = Matris::yeni(v.iter().map(|v| Some(v.as_slice())));
+            let uygun = vec![true; n];
+            let s = tekrar_bul(&m, &uygun, 0.9999, usize::MAX);
+            assert!(s.iter().any(|c| (c.a, c.b) == (0, n - 1)), "{n}");
+            let mut kaba = 0;
+            for i in 0..n {
+                for j in i + 3..n {
+                    if nokta(&v[i], &v[j]) >= 0.9999 {
+                        kaba += 1;
+                    }
+                }
+            }
+            // gemm ile toplama sırası farklı; eşiğe çok yakın çiftler oynayabilir.
+            assert!(
+                s.len().abs_diff(kaba) <= kaba / 100 + 2,
+                "{n}: {} / {kaba}",
+                s.len()
+            );
+        }
     }
 
     #[test]

@@ -46,7 +46,8 @@
 
 	async function ara() {
 		const q = sorgu.trim();
-		if (!q || calisiyor) return;
+		// Benzerlik araçları çalışırken başlama: ortak "meşgul" bayrağını erken indirirdi.
+		if (!q || calisiyor || anlamStore.mesgul) return;
 		const belge = editor.state.doc;
 		const liste = anlamParagraflari(belge);
 		hata = null;
@@ -119,7 +120,7 @@
 						Durdur
 					</Button>
 				{:else}
-					<Button type="submit" variant="outline" size="xs" class="text-[11px]" disabled={!sorgu.trim()}>
+					<Button type="submit" variant="outline" size="xs" class="text-[11px]" disabled={!sorgu.trim() || anlamStore.mesgul}>
 						<SearchIcon /> Ara
 					</Button>
 				{/if}
