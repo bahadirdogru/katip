@@ -98,3 +98,35 @@ export const anlamDizinle = (paragraflar: string[]) =>
 /** Paragrafları sorguya anlamca yakınlığına göre sıralar (eksik olanları önce dizinler). */
 export const anlamAra = (sorgu: string, paragraflar: string[], enCok: number) =>
 	invoke<AnlamSonucu[]>('anlam_ara', { sorgu, paragraflar, enCok });
+
+/** Metnin uzak yerlerinde anlamca çok benzeyen iki paragraf (tekrarlanan sahne). */
+export interface TekrarCifti {
+	/** Öndeki paragrafın listedeki sırası */
+	a: number;
+	/** Arkadaki paragrafın sırası (b - a ≥ 3) */
+	b: number;
+	puan: number;
+}
+
+export interface BolumBenzerligi {
+	/** Gönderilen bölüm listesindeki sıra */
+	bolum: number;
+	/** En çok benzeyen öteki bölüm */
+	benzer: number;
+	puan: number;
+}
+
+/** `hedef` paragrafa anlamca en yakın paragraflar (kendisi ve hemen komşuları hariç). */
+export const anlamBenzerler = (paragraflar: string[], hedef: number, enCok: number) =>
+	invoke<AnlamSonucu[]>('anlam_benzerler', { paragraflar, hedef, enCok });
+
+/** Birbirinden uzak (en az 3 paragraf arayla), anlamca çok benzeyen paragraf çiftleri. */
+export const anlamTekrarlar = (paragraflar: string[], enCok: number) =>
+	invoke<TekrarCifti[]>('anlam_tekrarlar', { paragraflar, enCok });
+
+/**
+ * Her bölüm için anlamca en çok benzeyen öteki bölüm. `bolumler`: paragraf dizinleriyle
+ * [bas, son) aralıkları; bölüm vektörü paragrafların uzunluk ağırlıklı ortalamasıdır.
+ */
+export const anlamBolumBenzerligi = (paragraflar: string[], bolumler: [number, number][]) =>
+	invoke<BolumBenzerligi[]>('anlam_bolum_benzerligi', { paragraflar, bolumler });

@@ -4,12 +4,20 @@
 	import type { Editor } from '@tiptap/core';
 	import type { Node as PMNode } from '@tiptap/pm/model';
 	import SearchIcon from '@lucide/svelte/icons/search';
-	import { anlamAra, anlamDizinle } from '$lib/api';
+	import { anlamAra } from '$lib/api';
 	import { Button } from '$lib/components/ui/button';
 	import { araligiSec } from '$lib/editor/kelime';
 	import { anlamStore } from '$lib/stores/anlamStore.svelte';
 	import { errorText } from '$lib/stores/toastStore.svelte';
 	import Bolum from './Bolum.svelte';
+	import {
+		anlamParagraflari,
+		ozet,
+		paragrafiBul,
+		parcaParcaDizinle,
+		type Ilerleme,
+		type Paragraf
+	} from './anlamParagraflari';
 
 	interface Props {
 		editor: Editor;
@@ -17,17 +25,7 @@
 
 	let { editor }: Props = $props();
 
-	/** Bundan kısa paragraflar ("— Evet.") aranmaz: her sorguya yakın çıkarlar. */
-	const EN_AZ_KELIME = 4;
-	const PARTI = 16;
 	const EN_COK = 8;
-	const OZET = 180;
-
-	interface Paragraf {
-		metin: string;
-		from: number;
-		to: number;
-	}
 
 	interface Sonuc extends Paragraf {
 		puan: number;
@@ -36,7 +34,7 @@
 	let acik = $state(true);
 	let sorgu = $state('');
 	let calisiyor = $state(false);
-	let ilerleme = $state<{ yapilan: number; toplam: number; yeni: number } | null>(null);
+	let ilerleme = $state<Ilerleme | null>(null);
 	let sonuclar = $state.raw<Sonuc[] | null>(null);
 	let hata = $state<string | null>(null);
 	let arananBelge: PMNode | null = null;
@@ -46,24 +44,12 @@
 		if (anlamStore.kurulu === null) void anlamStore.yenile();
 	});
 
-	function paragraflar(doc: PMNode): Paragraf[] {
-		const liste: Paragraf[] = [];
-		doc.descendants((node, pos) => {
-			if (!node.isTextblock) return true;
-			const metin = node.textContent.trim();
-			if (metin.split(/\s+/).filter((k) => /\p{L}/u.test(k)).length >= EN_AZ_KELIME) {
-				liste.push({ metin, from: pos + 1, to: pos + 1 + node.content.size });
-			}
-			return false;
-		});
-		return liste;
-	}
-
 	async function ara() {
 		const q = sorgu.trim();
-		if (!q || calisiyor) return;
+		// Benzerlik araçları çalışırken başlama: ortak "meşgul" bayrağını erken indirirdi.
+		if (!q || calisiyor || anlamStore.mesgul) return;
 		const belge = editor.state.doc;
-		const liste = paragraflar(belge);
+		const liste = anlamParagraflari(belge);
 		hata = null;
 		sonuclar = null;
 		if (liste.length === 0) {
@@ -76,17 +62,12 @@
 		const metinler = liste.map((p) => p.metin);
 		try {
 			// Önce parça parça dizinle (ilerleme gösterilsin); önbellekteki paragraflar anında geçer.
-			ilerleme = { yapilan: 0, toplam: metinler.length, yeni: 0 };
-			for (let i = 0; i < metinler.length; i += PARTI) {
-				if (iptal) return;
-				const yeni = await anlamDizinle(metinler.slice(i, i + PARTI));
-				ilerleme = {
-					yapilan: Math.min(i + PARTI, metinler.length),
-					toplam: metinler.length,
-					yeni: ilerleme.yeni + yeni
-				};
-			}
-			if (iptal) return;
+			const tamam = await parcaParcaDizinle(
+				metinler,
+				(i) => (ilerleme = i),
+				() => iptal
+			);
+			if (!tamam) return;
 			const bulunan = await anlamAra(q, metinler, EN_COK);
 			arananBelge = belge;
 			sonuclar = bulunan.map((s) => ({ ...liste[s.indeks], puan: s.puan }));
@@ -101,18 +82,11 @@
 	}
 
 	function git(s: Sonuc) {
-		let hedef: Paragraf | undefined = s;
-		if (!arananBelge || !editor.state.doc.eq(arananBelge)) {
-			// Metin değişti: paragrafı metninden yeniden bul.
-			hedef = paragraflar(editor.state.doc).find((p) => p.metin === s.metin);
-		}
+		const hedef = paragrafiBul(editor.state.doc, arananBelge, s);
 		if (hedef) araligiSec(editor, hedef);
 		else hata = 'Bu paragraf metinde artık yok (değiştirilmiş olabilir).';
 	}
 
-	function ozet(metin: string): string {
-		return metin.length > OZET ? metin.slice(0, OZET) + '…' : metin;
-	}
 </script>
 
 <Bolum baslik="Anlamsal arama" sayi={sonuclar?.length} bind:acik>
@@ -146,7 +120,7 @@
 						Durdur
 					</Button>
 				{:else}
-					<Button type="submit" variant="outline" size="xs" class="text-[11px]" disabled={!sorgu.trim()}>
+					<Button type="submit" variant="outline" size="xs" class="text-[11px]" disabled={!sorgu.trim() || anlamStore.mesgul}>
 						<SearchIcon /> Ara
 					</Button>
 				{/if}

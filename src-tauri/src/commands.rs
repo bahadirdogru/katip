@@ -1170,6 +1170,51 @@ pub async fn anlam_ara(
     sonuc
 }
 
+/// `hedef` paragrafa anlamca en yakın paragraflar (kendisi ve hemen komşuları hariç).
+#[tauri::command]
+pub async fn anlam_benzerler(
+    state: State<'_, AppState>,
+    paragraflar: Vec<String>,
+    hedef: usize,
+    en_cok: usize,
+) -> CmdResult<Vec<crate::anlam::AnlamSonucu>> {
+    let anlam = state.anlam.clone();
+    let ikili = state.config().server_binary;
+    let sonuc = anlam.benzerler(&ikili, &paragraflar, hedef, en_cok).await;
+    anlam_bosta_birak(anlam);
+    sonuc
+}
+
+/// Metnin uzak yerlerinde anlamca çok benzeyen paragraf çiftleri (tekrarlanan sahneler).
+#[tauri::command]
+pub async fn anlam_tekrarlar(
+    state: State<'_, AppState>,
+    paragraflar: Vec<String>,
+    en_cok: usize,
+) -> CmdResult<Vec<crate::anlam::TekrarCifti>> {
+    let anlam = state.anlam.clone();
+    let ikili = state.config().server_binary;
+    let sonuc = anlam.tekrarlar(&ikili, &paragraflar, en_cok).await;
+    anlam_bosta_birak(anlam);
+    sonuc
+}
+
+/// Her bölüm için en çok benzeyen öteki bölüm; `bolumler` paragraf dizinleriyle [bas, son).
+#[tauri::command]
+pub async fn anlam_bolum_benzerligi(
+    state: State<'_, AppState>,
+    paragraflar: Vec<String>,
+    bolumler: Vec<(usize, usize)>,
+) -> CmdResult<Vec<crate::anlam::BolumBenzerligi>> {
+    let anlam = state.anlam.clone();
+    let ikili = state.config().server_binary;
+    let sonuc = anlam
+        .bolum_benzerligi(&ikili, &paragraflar, &bolumler)
+        .await;
+    anlam_bosta_birak(anlam);
+    sonuc
+}
+
 // ---------------------------------------------------------------------------
 // Sözlük: çevrimdışı sözlük veritabanı (sözleşme: src/lib/api/sozluk.ts)
 // ---------------------------------------------------------------------------
@@ -1418,6 +1463,9 @@ katip_commands![
     adlar_dizini,
     noktalama_denetle,
     duygu_tara,
+    anlam_benzerler,
+    anlam_tekrarlar,
+    anlam_bolum_benzerligi,
     sozluk_ara,
     sozluk_onerile,
     sozluk_es_anlamlilar,
@@ -1510,6 +1558,9 @@ mod tests {
             | "kucuk_model_sil" => &["tur"],
             "adlar_tara" | "adlar_dizini" | "duygu_tara" => &["paragraflar"],
             "noktalama_denetle" => &["metinler"],
+            "anlam_benzerler" => &["paragraflar", "hedef", "enCok"],
+            "anlam_tekrarlar" => &["paragraflar", "enCok"],
+            "anlam_bolum_benzerligi" => &["paragraflar", "bolumler"],
             "sozluk_ara"
             | "sozluk_es_anlamlilar"
             | "sozluk_zit_anlamlilar"
@@ -1528,7 +1579,7 @@ mod tests {
     const CONTRACT_FILES: &[(&str, usize)] = &[
         ("commands.ts", 36),
         ("dil.ts", 7),
-        ("dilbilgisi.ts", 16),
+        ("dilbilgisi.ts", 19),
         ("sozluk.ts", 14),
         ("cozumleme.ts", 8),
     ];
