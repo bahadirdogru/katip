@@ -48,6 +48,21 @@ pub fn baglam_dir() -> PathBuf {
     data_dir().join("baglam")
 }
 
+/// Kişi ve yer tanıma modeli dizini.
+pub fn varlik_dir() -> PathBuf {
+    data_dir().join("varlik")
+}
+
+/// Noktalama modeli dizini.
+pub fn noktalama_dir() -> PathBuf {
+    data_dir().join("noktalama")
+}
+
+/// Duygu tonu modeli dizini.
+pub fn duygu_dir() -> PathBuf {
+    data_dir().join("duygu")
+}
+
 pub fn profiles_dir() -> PathBuf {
     data_dir().join("profiles")
 }

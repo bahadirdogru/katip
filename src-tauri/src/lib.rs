@@ -10,6 +10,7 @@
 pub mod anlam;
 pub mod commands;
 pub mod config;
+pub mod cozumleme;
 pub mod diff;
 pub mod dil;
 pub mod dilbilgisi;

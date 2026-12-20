@@ -1,5 +1,6 @@
 //! İndirilebilir küçük modellerin yaşam döngüsü: GECTurk (dil bilgisi denetimi)
-//! ve BERTurk (eş anlamlıları cümleye göre sıralama). Çıkarım `katip-dilbilgisi`
+//! ve BERTurk (eş anlamlıları cümleye göre sıralama); öteki modeller
+//! `cozumleme` modülündedir. Çıkarım `katip-dilbilgisi`
 //! kitaplığındadır. Model ilk kullanımda yüklenir (~½ sn), bir süre
 //! kullanılmayınca bellekten bırakılır.
 
@@ -103,7 +104,7 @@ impl<T: YerelModelTuru> YerelModel<T> {
     }
 
     /// Modeli (gerekirse yükleyerek) kullanır.
-    fn kullan<R>(&self, f: impl FnOnce(&T) -> Result<R, String>) -> Result<R, String> {
+    pub(crate) fn kullan<R>(&self, f: impl FnOnce(&T) -> Result<R, String>) -> Result<R, String> {
         let mut model = self.kilit();
         self.sira.fetch_add(1, Ordering::AcqRel);
         if model.is_none() {

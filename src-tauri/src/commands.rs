@@ -808,6 +808,164 @@ pub async fn dil_uyarla(
 }
 
 // ---------------------------------------------------------------------------
+// Kitap çözümlemesi modelleri: ad dizini, noktalama, duygu tonu
+// (sözleşme: src/lib/api/cozumleme.ts)
+// ---------------------------------------------------------------------------
+
+/// Son kullanımdan bu kadar sonra model bellekten (~450 MB) bırakılır.
+const COZUMLEME_BOSTA: std::time::Duration = std::time::Duration::from_secs(300);
+
+/// `tur`: "varlik" | "noktalama" | "duygu".
+fn kucuk_model(
+    state: &AppState,
+    tur: &str,
+) -> CmdResult<(
+    std::path::PathBuf,
+    Arc<DownloadSlot>,
+    &'static katip_dilbilgisi::ModelDosyasi,
+)> {
+    Ok(match tur {
+        "varlik" => (
+            state.adlar.model.dosya(),
+            state.varlik_download.clone(),
+            &katip_dilbilgisi::VARLIK_MODELI,
+        ),
+        "noktalama" => (
+            state.noktalama.dosya(),
+            state.noktalama_download.clone(),
+            &katip_dilbilgisi::NOKTALAMA_MODELI,
+        ),
+        "duygu" => (
+            state.duygu.model.dosya(),
+            state.duygu_download.clone(),
+            &katip_dilbilgisi::DUYGU_MODELI,
+        ),
+        _ => return Err(format!("bilinmeyen model türü: {tur}")),
+    })
+}
+
+#[tauri::command]
+pub async fn kucuk_model_durumu(
+    state: State<'_, AppState>,
+    tur: String,
+) -> CmdResult<DilBilgisiDurumu> {
+    kucuk_model(&state, &tur)?;
+    let (adlar, noktalama, duygu) = (
+        state.adlar.clone(),
+        state.noktalama.clone(),
+        state.duygu.clone(),
+    );
+    blocking(move || match tur.as_str() {
+        "varlik" => adlar.model.durum(),
+        "noktalama" => noktalama.durum(),
+        _ => duygu.model.durum(),
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn kucuk_model_indir(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    tur: String,
+) -> CmdResult<()> {
+    let (hedef, slot, dosya) = kucuk_model(&state, &tur)?;
+    start_download(&app, slot, MODEL_BUSY, move |report| async move {
+        dilbilgisi::indir(hedef, dosya, &*report).await
+    })
+}
+
+#[tauri::command]
+pub async fn kucuk_model_indirme_durumu(
+    state: State<'_, AppState>,
+    tur: String,
+) -> CmdResult<DownloadProgress> {
+    Ok(kucuk_model(&state, &tur)?.1.progress())
+}
+
+#[tauri::command]
+pub async fn kucuk_model_sil(state: State<'_, AppState>, tur: String) -> CmdResult<()> {
+    if kucuk_model(&state, &tur)?.1.is_active() {
+        return Err(MODEL_BUSY.to_owned());
+    }
+    let (adlar, noktalama, duygu) = (
+        state.adlar.clone(),
+        state.noktalama.clone(),
+        state.duygu.clone(),
+    );
+    blocking(move || match tur.as_str() {
+        "varlik" => adlar.sil(),
+        "noktalama" => noktalama.sil(),
+        _ => duygu.sil(),
+    })
+    .await?
+}
+
+/// `model` son kullanımdan `COZUMLEME_BOSTA` sonra hâlâ kullanılmadıysa bırakılır.
+fn cozumleme_bosta_birak<T: dilbilgisi::YerelModelTuru + Send + 'static>(
+    sahip: Arc<impl AsRef<dilbilgisi::YerelModel<T>> + Send + Sync + 'static>,
+) {
+    let sira = (*sahip).as_ref().sira();
+    tauri::async_runtime::spawn(async move {
+        tokio::time::sleep(COZUMLEME_BOSTA).await;
+        let _ = blocking(move || (*sahip).as_ref().bosta_birak(sira)).await;
+    });
+}
+
+/// Önbellekte olmayan paragraflardaki adları bulur; işlenen paragraf sayısını döner.
+#[tauri::command]
+pub async fn adlar_tara(state: State<'_, AppState>, paragraflar: Vec<String>) -> CmdResult<usize> {
+    let adlar = state.adlar.clone();
+    let kasa = adlar.clone();
+    let sonuc = blocking(move || kasa.tara(&paragraflar)).await?;
+    cozumleme_bosta_birak(adlar);
+    sonuc
+}
+
+/// Kitap boyunca kişi, yer ve kurum adları; kişilerin konuşmalarıyla.
+#[tauri::command]
+pub async fn adlar_dizini(
+    state: State<'_, AppState>,
+    paragraflar: Vec<String>,
+) -> CmdResult<crate::cozumleme::AdDizini> {
+    let adlar = state.adlar.clone();
+    let kasa = adlar.clone();
+    let sonuc = blocking(move || kasa.dizin(&paragraflar)).await?;
+    cozumleme_bosta_birak(adlar);
+    sonuc
+}
+
+/// Her metnin (paragrafın) noktalama önerilerini verilen sırayla döner.
+#[tauri::command]
+pub async fn noktalama_denetle(
+    state: State<'_, AppState>,
+    metinler: Vec<String>,
+) -> CmdResult<Vec<Vec<DilBilgisiBulgusu>>> {
+    let noktalama = state.noktalama.clone();
+    let kasa = noktalama.clone();
+    let sonuc = blocking(move || kasa.denetle(&metinler)).await?;
+    let sira = noktalama.sira();
+    tauri::async_runtime::spawn(async move {
+        tokio::time::sleep(COZUMLEME_BOSTA).await;
+        let _ = blocking(move || noktalama.bosta_birak(sira)).await;
+    });
+    sonuc
+}
+
+/// Paragrafların duygu tonu (-1 olumsuz … +1 olumlu).
+#[tauri::command]
+pub async fn duygu_tara(
+    state: State<'_, AppState>,
+    paragraflar: Vec<String>,
+) -> CmdResult<Vec<Option<f32>>> {
+    let duygu = state.duygu.clone();
+    let kasa = duygu.clone();
+    let sonuc = blocking(move || kasa.tara(&paragraflar)).await?;
+    cozumleme_bosta_birak(duygu);
+    sonuc
+}
+
+// ---------------------------------------------------------------------------
 // Dil bilgisi denetimi (sözleşme: src/lib/api/dilbilgisi.ts)
 // ---------------------------------------------------------------------------
 
@@ -1239,6 +1397,14 @@ katip_commands![
     anlam_sil,
     anlam_dizinle,
     anlam_ara,
+    kucuk_model_durumu,
+    kucuk_model_indir,
+    kucuk_model_indirme_durumu,
+    kucuk_model_sil,
+    adlar_tara,
+    adlar_dizini,
+    noktalama_denetle,
+    duygu_tara,
     sozluk_ara,
     sozluk_onerile,
     sozluk_es_anlamlilar,
@@ -1324,6 +1490,12 @@ mod tests {
             "anlam_dizinle" => &["paragraflar"],
             "belge_ice_aktar" => &["yol"],
             "anlam_ara" => &["sorgu", "paragraflar", "enCok"],
+            "kucuk_model_durumu"
+            | "kucuk_model_indir"
+            | "kucuk_model_indirme_durumu"
+            | "kucuk_model_sil" => &["tur"],
+            "adlar_tara" | "adlar_dizini" | "duygu_tara" => &["paragraflar"],
+            "noktalama_denetle" => &["metinler"],
             "sozluk_ara"
             | "sozluk_es_anlamlilar"
             | "sozluk_zit_anlamlilar"
@@ -1344,6 +1516,7 @@ mod tests {
         ("dil.ts", 7),
         ("dilbilgisi.ts", 16),
         ("sozluk.ts", 14),
+        ("cozumleme.ts", 8),
     ];
 
     fn read_contract(file: &str) -> Vec<(String, Vec<String>)> {

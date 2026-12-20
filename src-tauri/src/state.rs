@@ -7,6 +7,7 @@ use std::time::{Duration, Instant};
 
 use crate::anlam::Anlam;
 use crate::config::AppConfig;
+use crate::cozumleme::{Adlar, Duygu, Noktalama};
 use crate::dilbilgisi::{BaglamSiralama, DilBilgisi};
 use crate::llm::client::Client;
 use crate::llm::downloader::DownloadProgress;
@@ -25,7 +26,8 @@ struct EmitState {
 
 /// Tek bir indirme türünün (llama-server ya da model) durumu.
 pub struct DownloadSlot {
-    /// Olay yükündeki tür: `"llama"` | `"model"` | `"dilbilgisi"` | `"baglam"` | `"anlam"`.
+    /// Olay yükündeki tür: `"llama"` | `"model"` | `"dilbilgisi"` | `"baglam"` | `"anlam"`
+    /// | `"varlik"` | `"noktalama"` | `"duygu"`.
     pub kind: &'static str,
     active: AtomicBool,
     progress: Mutex<DownloadProgress>,
@@ -105,6 +107,15 @@ pub struct AppState {
     /// Anlamsal arama (Bilge-embedding-1B, llama-server ile); sunucu ilk aramada açılır.
     pub anlam: Arc<Anlam>,
     pub anlam_download: Arc<DownloadSlot>,
+    /// Kişi ve yer adları dizini; modeli ilk taramada yüklenir.
+    pub adlar: Arc<Adlar>,
+    pub varlik_download: Arc<DownloadSlot>,
+    /// Noktalama önerileri; modeli ilk denetimde yüklenir.
+    pub noktalama: Arc<Noktalama>,
+    pub noktalama_download: Arc<DownloadSlot>,
+    /// Paragraf duygu tonu; modeli ilk taramada yüklenir.
+    pub duygu: Arc<Duygu>,
+    pub duygu_download: Arc<DownloadSlot>,
 }
 
 impl AppState {
@@ -129,6 +140,12 @@ impl AppState {
             baglam_download: Arc::new(DownloadSlot::new("baglam")),
             anlam: Arc::new(Anlam::new(paths::anlam_dir())),
             anlam_download: Arc::new(DownloadSlot::new("anlam")),
+            adlar: Arc::new(Adlar::new(paths::varlik_dir())),
+            varlik_download: Arc::new(DownloadSlot::new("varlik")),
+            noktalama: Arc::new(Noktalama::new(paths::noktalama_dir())),
+            noktalama_download: Arc::new(DownloadSlot::new("noktalama")),
+            duygu: Arc::new(Duygu::new(paths::duygu_dir())),
+            duygu_download: Arc::new(DownloadSlot::new("duygu")),
         }
     }
 

@@ -186,7 +186,8 @@ pub struct DizinKaydi {
     pub gecisler: Vec<(usize, usize)>,
     /// Modelin bu ad için ortalama güveni.
     pub guven: f32,
-    /// Aynı ad olabilecek başka yazımlar ("Muhsin Celebi" / "Muhsin Çelebi").
+    /// Aynı ad olabilecek başka yazımlar ("Muhsin Celebi" / "Muhsin Çelebi") ve
+    /// adın parçası ya da bütünü olan adlar ("İsmail" / "Şah İsmail").
     pub benzer_yazimlar: Vec<String>,
 }
 
@@ -268,7 +269,9 @@ pub fn dizin(metin: &str, varliklar: &[Varlik]) -> Vec<DizinKaydi> {
             }
             let (a, b) = (&anahtarlar[i], &anahtarlar[j]);
             let yakin = a == b
-                || (a.chars().count() >= 5 && b.chars().count() >= 5 && bir_harf_farkli(a, b));
+                || (a.chars().count() >= 5 && b.chars().count() >= 5 && bir_harf_farkli(a, b))
+                || parcasi(a, b)
+                || parcasi(b, a);
             if yakin {
                 benzer.push(out[j].ad.clone());
             }
@@ -283,6 +286,11 @@ pub fn dizin(metin: &str, varliklar: &[Varlik]) -> Vec<DizinKaydi> {
             .then_with(|| a.ad.cmp(&b.ad))
     });
     out
+}
+
+/// `kisa` adı `uzun` adın bütün bir kelimesi mi? ("ismail" ⊂ "sah ismail")
+fn parcasi(kisa: &str, uzun: &str) -> bool {
+    kisa.chars().count() >= 3 && uzun.contains(' ') && uzun.split(' ').any(|k| k == kisa)
 }
 
 /// Tam olarak bir harf eklenmiş, silinmiş ya da değiştirilmiş mi?
@@ -322,6 +330,9 @@ mod tests {
         assert!(bir_harf_farkli("ahmet", "ahmett"));
         assert!(!bir_harf_farkli("ahmet", "ahmet"));
         assert!(!bir_harf_farkli("ahmet", "mehmet"));
+        assert!(parcasi("ismail", "sah ismail"));
+        assert!(!parcasi("ismail", "ismail"));
+        assert!(!parcasi("ali", "aliye hanim"));
     }
 
     /// `yuzey` metinde geçtiği biçimdir ("Ali'ye"), `ad` eksiz hâli.
