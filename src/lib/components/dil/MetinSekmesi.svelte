@@ -20,6 +20,7 @@
 	import { dilStore } from '$lib/stores/dilStore.svelte';
 	import { errorText, toastStore } from '$lib/stores/toastStore.svelte';
 	import AnlamsalArama from './AnlamsalArama.svelte';
+	import AnlamsalBenzerlik from './AnlamsalBenzerlik.svelte';
 	import Bolum from './Bolum.svelte';
 	import MetinIstatistikleri from './MetinIstatistikleri.svelte';
 
@@ -212,6 +213,7 @@
 <ScrollArea class="h-full min-h-0">
 	<div class="w-full min-w-0">
 		<AnlamsalArama {editor} />
+		<AnlamsalBenzerlik {editor} />
 		<MetinIstatistikleri {editor} />
 
 		<Bolum baslik="Tekrarlanan kökler" sayi={sayimlar ? suzulmus.length : undefined} bind:acik={koklerAcik}>
