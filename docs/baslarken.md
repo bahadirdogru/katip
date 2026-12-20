@@ -38,10 +38,15 @@ Sözlük, yazım denetimi ve metin çözümlemesi ek gereksinim istemez. İsteğ
 
 | Özellik | İndirme | Çalışırken bellek |
 |---------|---------|-------------------|
-| Dil bilgisi denetimi | 420 MB | Yaklaşık 450 MB ek; iki dakika kullanılmayınca bırakılır |
-| Cümleye göre eş anlamlı | 424 MB | Yaklaşık 450 MB ek; beş dakika kullanılmayınca bırakılır |
-| Anlamsal arama | 793 MB, ayrıca `llama-server` | Yaklaşık 1 GB ek; on dakika kullanılmayınca bırakılır |
+| Dil bilgisi denetimi (GECTurk) | 420 MB | Yaklaşık 450 MB ek; iki dakika kullanılmayınca bırakılır |
+| Noktalama önerisi | 420 MB | Yaklaşık 450 MB ek; beş dakika kullanılmayınca bırakılır |
+| Cümleye göre eş anlamlı (BERTurk) | 424 MB | Yaklaşık 450 MB ek; beş dakika kullanılmayınca bırakılır |
+| Kişi ve yer adları | 420 MB | Yaklaşık 450 MB ek; beş dakika kullanılmayınca bırakılır |
+| Duygu akışı | 422 MB | Yaklaşık 450 MB ek; beş dakika kullanılmayınca bırakılır |
+| Anlamsal arama ve anlam benzerliği (Bilge-embedding-1B) | 793 MB, ayrıca `llama-server` (yaklaşık 40 MB) | Yaklaşık 1 GB ek; on dakika kullanılmayınca bırakılır |
 | Yapay zekâ düzeltme | Yaklaşık 1 ile 4,5 GB model, ayrıca `llama-server` | Modele göre değişir; katalogdaki modeller için en az 2 ile 8 GB RAM belirtilir |
+
+Yapay zekâ düzeltme dışındaki satırlar sohbet modeli (LLM) gerektirmez ve işlemcide çalışır; ilk açılışta hepsi birlikte indirilebilir (toplam yaklaşık 2,9 GB).
 
 **macOS:** en az **macOS 13.3 (Ventura)**; Intel ve Apple Silicon. Daha eski sürümler (macOS 10.15 Catalina, 11 Big Sur, 12 Monterey) desteklenmez: arayüz, sistemle gelen WebKit'in Safari 16.4 düzeyinde olmasını gerektirir.
 
@@ -76,11 +81,30 @@ cd src-tauri && cargo test    # Rust backend testleri
 cd crates/katip-dilbilgisi && cargo test --release    # dil bilgisi denetimi
 ```
 
-## İlk kullanım
+## İlk açılış
 
-Dil paneli ve yazım denetimi kurulum gerektirmez. Yapay zekâ düzeltme için kurulum sihirbazı `llama-server` ve bir GGUF modeli indirir (model yaklaşık 1 ile 4,5 GB). Bu adım atlanabilir, sonradan Ayarlar'dan yapılabilir.
+Dil paneli, yazım denetimi ve metin çözümlemesi kurulum gerektirmez. Katip ilk açılışta **Akıllı özellikleri indir** penceresini gösterir *(sonraki sürümden itibaren)*. Pencerede sohbet modeli (LLM) gerektirmeyen ve henüz kurulu olmayan özellikler boyutlarıyla listelenir; hepsi seçili gelir:
 
-Dil bilgisi denetimi için **Ayarlar › Model Merkezi**'nden ayrı bir model indirilir (420 MB). Bu modelin `llama-server` ile ilgisi yoktur; yapay zekâ kurulumu yapmadan da kullanılır. Ayrıntı: [Dil bilgisi denetimi](kullanim.md#dil-bilgisi-denetimi). Eş anlamlıları cümleye göre sıralayan BERTurk modeli de aynı yerden indirilir (424 MB). Anlamsal arama modeli Bilge-embedding-1B de oradadır (793 MB); o `llama-server` ile çalışır. Ayrıntı: [Anlamsal arama](kullanim.md#anlamsal-arama).
+| Öge | Ne işe yarar | İndirme |
+|-----|--------------|---------|
+| Dil bilgisi denetimi (GECTurk) | *de/da*, *ki*, *mi* ve birleşik kelimelerin yazımı | 420 MB |
+| Noktalama önerisi | Eksik virgül, nokta ve soru işareti | 420 MB |
+| Cümleye göre eş anlamlı (BERTurk) | Eş anlamlıları cümleye en iyi oturandan başlayarak sıralar | 424 MB |
+| Kişi ve yer adları | Ad dizini, benzer yazılan adlar, konuşmacılar | 420 MB |
+| Duygu akışı | Kitap boyunca olumlu/olumsuz ton | 422 MB |
+| `llama-server` | Bilge'yi çalıştıran yardımcı program (sohbet modeli değildir) | yaklaşık 40 MB |
+| Anlamsal arama (Bilge-embedding-1B) | Anlama göre arama, benzeyen paragraflar ve sahneler | 793 MB |
+
+- **Seçilenleri indir** düğmesi seçilenlerin toplam boyutunu gösterir. Modeller arka planda, sırayla iner; bu sırada yazmaya devam edebilirsiniz.
+- Sol altta küçük bir kart hangi modelin indiğini ve yüzdesini gösterir. **Gizle** kartı kapatır; **Bundan sonrakileri indirme** sıradaki modelleri bırakır (inmekte olan tamamlanır).
+- Uygulama indirmeler bitmeden kapanırsa kalan modeller sonraki açılışta inmeye devam eder.
+- Bilge `llama-server` olmadan çalışmaz: Bilge seçilince `llama-server` da seçilir, `llama-server`'ın seçimi kaldırılınca Bilge de kalkar.
+- Bir model inemezse bir bildirim çıkar; o modeli **Ayarlar › Model Merkezi**'nden yeniden deneyebilirsiniz.
+- **Şimdi değil** derseniz ya da pencereyi kapatırsanız pencere bir daha çıkmaz. Modelleri istediğiniz zaman **Ayarlar › Model Merkezi › Küçük modeller**'den tek tek indirebilir ya da silebilirsiniz. Hepsi zaten kuruluysa pencere hiç görünmez.
+
+Bu modellerin hiçbiri sohbet modeli gerektirmez; dil bilgisi, noktalama, eş anlamlı, kişi/yer ve duygu modelleri `llama-server` ile de ilgili değildir. Yalnızca Bilge, sohbet sunucusundan ayrı çalışan bir `llama-server` süreci kullanır. Ayrıntı: [Kullanım](kullanim.md).
+
+**Yapay zekâ düzeltme isteğe bağlıdır** ve ilk açılışta indirilmez. Kullanmak isterseniz **Ayarlar › Model Merkezi**'nden bir GGUF sohbet modeli (yaklaşık 1 ile 4,5 GB) kurun; `llama-server` yukarıda inmediyse **Ayarlar › Motor & Sunucu**'dan indirilir. Sohbet modeli kurulu değilken başlıktaki **AI Kapalı** göstergesinin ipucu, modelin Model Merkezi'nden kurulabileceğini söyler. 0.4.0 ve öncesinde bu pencere yerine açılışta yapay zekâ kurulum sihirbazı çıkar; artık kaldırılmıştır.
 
 Katip ilk açılışta Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinden bir bölümle gelir *(sonraki sürümden itibaren)*; sonraki açılışlar boş sayfayla başlar. Aynı metni **Dosya › Örnek metin** ile istediğiniz zaman açabilirsiniz.
 
@@ -90,7 +114,7 @@ Yazdığınız metin cihazdan çıkmaz. Katip internete yalnızca şu durumlarda
 
 - açılışta güncelleme denetlerken GitHub'a (Ayarlar › Gelişmiş'ten kapatılabilir). Bu istekte yalnızca uygulamanın sürüm listesi indirilir; metin, ayar ya da kimlik bilgisi gönderilmez
 - siz istediğinizde: `llama-server` indirirken GitHub'a
-- siz istediğinizde: yapay zekâ, dil bilgisi, bağlam ya da anlamsal arama modeli indirirken ve Ayarlar'da model ararken Hugging Face'e, güncellemeyi onayladığınızda GitHub'a
+- siz istediğinizde: yapay zekâ modeli ya da LLM'siz modellerden birini (dil bilgisi, noktalama, bağlam, kişi/yer, duygu, anlamsal arama) indirirken ve Ayarlar'da model ararken Hugging Face'e, güncellemeyi onayladığınızda GitHub'a. İlk açılış penceresinde **Seçilenleri indir** dediğinizde de yalnızca seçtiğiniz modeller indirilir
 
 Dil panelindeki TDK bağlantısı, `sozluk.gov.tr` sayfasını kendi tarayıcınızda açar.
 

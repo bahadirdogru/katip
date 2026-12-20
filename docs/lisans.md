@@ -18,11 +18,19 @@ Sözlük veritabanı bir derlemedir ve tek bir lisansı yoktur. Her kayıt geldi
 - Kaynak bazında lisanslar, kararlar ve notlar: [Veri kaynakları](kaynaklar.md)
 - Derlenmiş veritabanının dökümü ve atıflar: [veri/README.md]({{ site.repo }}/blob/main/veri/README.md)
 
-## Dil bilgisi modeli
+## LLM'siz dil modelleri
 
-Dil bilgisi denetiminin modeli, GECTurk'ün [`gec-tr-seq-tagger`](https://huggingface.co/GGLab/gec-tr-seq-tagger) etiketleyicisidir ve **Apache-2.0** ile lisanslıdır. Uygulamayla dağıtılmaz; Ayarlar'dan siz indirirsiniz. Uygulamaya gömülü kelime dağarcığı [BERTurk](https://huggingface.co/dbmdz/bert-base-turkish-cased)'ündür (MIT).
+Aşağıdaki modellerin hiçbiri uygulamayla dağıtılmaz; ilk açılıştaki **Akıllı özellikleri indir** penceresinden ya da **Ayarlar › Model Merkezi**'nden siz indirirsiniz. Her biri kendi lisansına tabidir.
+
+Dil bilgisi denetiminin modeli, GECTurk'ün [`gec-tr-seq-tagger`](https://huggingface.co/GGLab/gec-tr-seq-tagger) etiketleyicisidir ve **Apache-2.0** ile lisanslıdır. Uygulamayla dağıtılmaz; Ayarlar'dan siz indirirsiniz. Uygulamaya gömülü kelime dağarcığı [BERTurk](https://huggingface.co/dbmdz/bert-base-turkish-cased)'ündür (MIT); aşağıdaki BERTurk tabanlı modeller de aynı dağarcığı kullanır.
 
 Eş anlamlıları cümleye göre sıralayan bağlam modeli BERTurk'ün kendisidir (`dbmdz/bert-base-turkish-cased`, **MIT**). O da uygulamayla dağıtılmaz; Ayarlar'dan siz indirirsiniz.
+
+Kişi ve yer adlarını tanıyan model [`akdeniz27/bert-base-turkish-cased-ner`](https://huggingface.co/akdeniz27/bert-base-turkish-cased-ner)'dır (**MIT**). BERTurk (`dbmdz/bert-base-turkish-cased`, MIT) üzerine haber metniyle eğitilmiştir.
+
+Noktalama önerisinin modeli [`uygarkurt/bert-restore-punctuation-turkish`](https://huggingface.co/uygarkurt/bert-restore-punctuation-turkish)'tir (**MIT**). O da BERTurk tabanlıdır.
+
+Duygu akışının modeli [`emrecan/bert-base-turkish-cased-allnli_tr`](https://huggingface.co/emrecan/bert-base-turkish-cased-allnli_tr)'dir (**MIT**). BERTurk üzerine Türkçe NLI veri kümeleriyle (nli_tr) eğitilmiş bir doğal dil çıkarımı modelidir; Katip onu sıfır atışla duygu tonu için kullanır.
 
 Anlamsal arama modeli TÜBİTAK BİLGEM'in [Bilge-embedding-1B](https://huggingface.co/BILGEM-AI/Bilge-embedding-1B)'sidir; Katip, aynı ağırlıkların [topluluk GGUF dönüşümünü](https://huggingface.co/risorc/risorc-Bilge-embedding-1B-GGUF) indirir. Lisansı **TÜBİTAK Bilge Topluluk Lisansı 1.0**'dır (`bilge-community-1.0`: Apache-2.0 ve ek koşullar). Uygulamayla dağıtılmaz; Ayarlar'dan siz indirirsiniz. Lisansın istediği bildirim: **Bilge ile geliştirilmiştir** — <https://bilge.gov.tr/license>. Katip TÜBİTAK ya da TÜBİTAK BİLGEM tarafından onaylanmış, sınanmış ya da desteklenmiş değildir.
 

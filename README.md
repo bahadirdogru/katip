@@ -6,7 +6,7 @@
 
 Çevrimdışı çalışan Türkçe masaüstü metin düzenleyici. İki katmanlı dil desteği sunar:
 
-- **1. nesil, LLM'siz dil araçları** (sözlükler ve NLP; her zaman hazır): sözlük, eş/zıt anlamlılar, deyimler, atasözleri, kök ve ek çözümleme, çekim tabloları, yazım kılavuzu, yazım denetimi, metin çözümlemesi; isteğe bağlı küçük bir modelle dil bilgisi denetimi.
+- **1. nesil, LLM'siz dil araçları** (sözlükler ve NLP; her zaman hazır): sözlük, eş/zıt anlamlılar, deyimler, atasözleri, kök ve ek çözümleme, çekim tabloları, yazım kılavuzu, yazım denetimi, yazım tutarlılığı, metin çözümlemesi; isteğe bağlı, işlemcide çalışan küçük modellerle dil bilgisi ve noktalama denetimi, cümleye göre eş anlamlı, kişiler ve yerler, duygu akışı, anlamsal arama ve anlam benzerliği. Bu modeller ilk açılışta birlikte indirilebilir.
 - **2. nesil, yerel AI düzeltme** (LLM desteği; isteğe bağlı): cihazda çalışan `llama-server` + GGUF modelle paragraf iyileştirme, kelime bazlı fark gösterimi ve onay/red akışı.
 
 Veriler cihazdan çıkmaz. Windows, macOS ve Linux için [paket sunulur](https://github.com/bahadirdogru/katip/releases/latest); şu an yalnızca Windows x64'te çalıştırılıp denenmiştir.
@@ -51,9 +51,13 @@ Adlar için hâl ve iyelik ekleri; fiiller için şimdiki, geniş, görülen ge�
 - **İstatistikler:** toplam kelime ve harf, farklı kavram, deyim ve atasözü sayısı. Deyimler çekimli hâlleriyle de bulunur (*göz attılar* → **göz atmak**); bulunanlar anlamlarıyla listelenir. Kavram, sözlükte tanımı olan farklı kelimedir; etkisiz kelimeler (ve, bir, bu…) sayılmaz.
 - **Okunabilirlik:** Ateşman puanı (kolay / orta / zor), en zor cümleler ve tahminî okuma süresi.
 - **Anlamsal arama** (isteğe bağlı): metni anlama göre arar; aranan kelimeler geçmese de o konudaki paragraflar bulunur. TÜBİTAK BİLGEM'in Bilge-embedding-1B modeli (793 MB) `llama-server` ile çalışır. Bilge ile geliştirilmiştir ([lisans](https://bilge.gov.tr/license)).
+- **Anlam benzerliği** (isteğe bağlı, aynı model): imlecin bulunduğu paragrafa benzeyen paragraflar, metnin uzak yerlerinde tekrarlanan sahneler ve her bölüme en çok benzeyen öteki bölüm.
+- **Kişiler ve yerler** (isteğe bağlı, LLM'siz): kişi, yer ve kurum adları geçiş sayılarıyla; tıklayınca geçişler arasında gezinilir. Benzer yazılmış adlar uyarılır (*Boz dağı* ≈ *Bozdağı*), tireyle ya da tırnakla başlayan konuşmalar adıyla anılan konuşmacıya kurallarla atanır ve kaçının atanabildiği gösterilir. Model: `akdeniz27/bert-base-turkish-cased-ner` (420 MB, MIT).
+- **Duygu akışı** (isteğe bağlı, LLM'siz): kitap boyunca paragrafların olumlu/olumsuz tonunu kayan ortalamalı bir grafikle, bölüm sınırlarıyla çizer; en olumlu ve en olumsuz paragrafları listeler. Tahminî bir eğilimdir, tek paragrafa güvenilmemelidir. Model: `emrecan/bert-base-turkish-cased-allnli_tr` (422 MB, MIT; sıfır atışlı doğal dil çıkarımı).
 - **Yakın tekrarlar:** birkaç cümle içinde yinelenen kelimeler; eş anlamlıları metindeki ekleriyle önerilir (*bahçenin* → *bostanın*) ve tek tıkla değiştirilir.
 - **Az bilinen kelimeler:** sıklık listesine göre okurun bilmeyebileceği kelimeler, tanımlarıyla.
-- **Üslup:** kelime çeşitliliği, edilgen cümle oranı, cümle ritmi, art arda aynı zamanla biten cümleler, köken dağılımı ve başlıklara göre bölüm karşılaştırması. Yalnızca seçili bölüm de incelenebilir.
+- **Yazım tutarlılığı:** aynı kelimenin farklı yazılışları: şapkalı/şapkasız (*hâlâ* / *hala*), bitişik/ayrı/kısa çizgili (*birşey* / *bir şey*), özel adın kesmesiz eki (*Ali'nin* varken *Alinin*), cümle ortasında büyük/küçük harf (*Paşa* / *paşa*). En sık biçim kalın gösterilir.
+- **Üslup:** kelime çeşitliliği, edilgen cümle oranı, cümle ritmi, art arda aynı zamanla biten ya da aynı kelimeyle başlayan cümleler, sık kullanılan bağlaç ve dolgu kelimeleri, köken dağılımı ve başlıklara göre bölüm karşılaştırması. Yalnızca seçili bölüm de incelenebilir.
 - **Tekrarlanan kökler:** belgedeki kelimeler köklerine indirgenip sayılır; *ev, evden, evin, evi* tek kök olarak görünür. Bir köke tıklayınca metindeki sıradaki geçişi seçilir. Etkisiz kelimeler (ve, bir, bu…) gizlenebilir.
 - **ASCII → Türkçe:** Türkçe karakter olmadan yazılmış seçimi düzeltir (*cok guzel* → *çok güzel*); uygulamadan önce önizleme gösterir.
 
@@ -73,9 +77,13 @@ Yazım hataları dalgalı çizgiyle işaretlenir. Sağ tık menüsünde önerile
 
 **Düzeltmeler** panelindeki **Dil bilgisini denetle** düğmesi belgenin tamamını tarar: ayrı/bitişik yazılan *de*, *ki*, *mi*, birleşik fiiller ve kelimeler, ünlü düşmesi, ünsüz yumuşaması (*geliyormusun* → *geliyor musun*, *red etti* → *reddetti*). Her bulgu tek tek onaylanır, kendiliğinden uygulanmaz.
 
-Model (GECTurk, 420 MB) **Ayarlar › Model Merkezi**'nden bir kez indirilir; `llama-server` gerektirmez, yalnızca işlemcide çalışır. "sen de kalmış → sende" türü düzeltmeler doğru yazılmış *de/da*'yı da işaretleyebildiği için ayrı bir anahtarla açılır. Ölçümler: `crates/katip-dilbilgisi/README.md`.
+Model (GECTurk, 420 MB) ilk açılışta ya da **Ayarlar › Model Merkezi**'nden bir kez indirilir; `llama-server` gerektirmez, yalnızca işlemcide çalışır. "sen de kalmış → sende" türü düzeltmeler doğru yazılmış *de/da*'yı da işaretleyebildiği için ayrı bir anahtarla açılır. Ölçümler: `crates/katip-dilbilgisi/README.md`.
 
 ![Dil bilgisi denetimi](docs/ekran/12-dilbilgisi.png)
+
+#### Noktalama önerisi (isteğe bağlı, LLM'siz)
+
+Aynı paneldeki **Noktalamayı denetle** düğmesi eksik virgülü, eksik noktayı (yalnızca sonraki kelime büyük harfle başlıyorsa) ve soru işareti olması gereken noktayı önerir; yazarın virgülünü silmeyi önermez. Eşikler yüksektir (virgül 0,85, nokta ve soru 0,95): 8 Ömer Seyfettin hikâyesi ve Pembe İncili Kaftan'da yazarın virgüllerinin %62'sini %75 kesinlikle buldu. Model: `uygarkurt/bert-restore-punctuation-turkish` (420 MB, MIT).
 
 ### 7. Yerel AI ile metin iyileştirme
 
@@ -97,11 +105,9 @@ Cihazda çalışan bir dil modeli paragrafı ya da seçimi düzeltir; öneri, ke
 
 ![Ayarlar: model merkezi](docs/ekran/10-ayarlar.png)
 
-### 9. Kurulum sihirbazı
+### 9. İlk açılış: akıllı özellikleri indir
 
-İlk açılışta donanımı tanır, uygun modeli önerir ve AI bileşenlerini indirir. Bu adım atlanabilir: dil paneli ve yazım denetimi kurulum gerektirmez.
-
-![Kurulum sihirbazı](docs/ekran/09-kurulum.png)
+İlk açılışta LLM gerektirmeyen modeller boyutlarıyla listelenir ve hepsi seçili gelir (toplam yaklaşık 2,9 GB; hepsi işlemcide çalışır). **Seçilenleri indir** ile arka planda sırayla inerler, bu sırada editör kullanılabilir; sol altta ilerleme kartı görünür. Uygulama kapanırsa kalan modeller sonraki açılışta iner. Bilge seçilince `llama-server` da seçilir. **Şimdi değil** denirse pencere bir daha çıkmaz; modeller Ayarlar › Model Merkezi'nden tek tek indirilir. Sohbet modeli (LLM) bu pencerede yoktur, Ayarlar'dan kurulur.
 
 ### 10. Kaynaklar ve atıflar
 
@@ -119,6 +125,7 @@ Bütün arayüz açık ve koyu temada çalışır; tercih hatırlanır.
 
 - **`.kitap` paketleri:** metin, yorumlar, hikâye özeti ve geçmişi tek dosyada aç/kaydet (`Ctrl+O`, `Ctrl+S`); kaydedilmemiş değişiklikle çıkarken onay.
 - **İçe aktarma:** Word (.docx), PDF ve düz metin dosyaları **Dosya › İçe aktar** ile ya da pencereye sürüklenerek açılır. Word'den başlık ve biçimler gelir; PDF'ten yalnızca metin (paragraflar tahminî).
+- **Dışa aktarma:** **Dosya › Dışa aktar (Word, metin)...** belgeyi .docx ya da .txt olarak kaydeder; başlıklar ve biçimler korunur. **Dışa aktarırken hecele** (varsayılan açık) Türkçe hece kurallarıyla yumuşak tire koyar; altı harften kısa kelimeler, kısaltmalar, sayılar ve adresler hecelenmez.
 - **Yorumlar:** metne bağlı, çıktıya yansımayan notlar (`Ctrl+Alt+C`).
 - **Hikâye özeti, tutarlılık taraması ve `.tarz` profilleri:** yayınevi yazım kurallarına göre denetim.
 
@@ -157,7 +164,9 @@ cd crates/katip-dilbilgisi && cargo test --release    # dil bilgisi denetimi
 
 ## İlk kullanım
 
-Dil paneli ve yazım denetimi kurulum gerektirmez. AI düzeltme için kurulum sihirbazı `llama-server` ve bir GGUF modeli indirir (model ~1–4,5 GB); bu adım atlanabilir ve sonradan Ayarlar'dan yapılabilir. Dil bilgisi denetiminin modeli (420 MB) eş anlamlıları cümleye göre sıralayan BERTurk modeli (424 MB) ve anlamsal arama modeli Bilge-embedding-1B (793 MB; `llama-server` ister) ayrıdır ve Ayarlar › Model Merkezi'nden indirilir.
+Dil paneli ve yazım denetimi kurulum gerektirmez. İlk açılışta **Akıllı özellikleri indir** penceresi LLM'siz modelleri önerir: GECTurk dil bilgisi (420 MB), noktalama (420 MB), BERTurk cümleye göre eş anlamlı (424 MB), kişi ve yer adları (420 MB), duygu akışı (422 MB), `llama-server` (~40 MB) ve Bilge-embedding-1B anlamsal arama (793 MB). Hepsi seçili gelir, arka planda sırayla iner; istenirse atlanır ve sonradan Ayarlar › Model Merkezi'nden tek tek indirilir.
+
+AI düzeltme isteğe bağlıdır ve ilk açılışta indirilmez: GGUF sohbet modeli (~1–4,5 GB) Ayarlar › Model Merkezi'nden, `llama-server` gerekiyorsa Motor & Sunucu'dan kurulur.
 
 Katip açılışta GitHub'daki son sürüme bakar ve yeni sürüm varsa güncellemeyi önerir; onaylarsanız imzası doğrulanmış paketi kurup yeniden açılır. Bu denetim Ayarlar › Gelişmiş'ten kapatılabilir. Metniniz hiçbir zaman gönderilmez.
 
@@ -172,6 +181,9 @@ Tauri 2
 │   ├── dil/      biçimbilim (akana-core)
 │   ├── sozluk    veri/sozluk.db okuyucu (crates/katip-sozluk)
 │   ├── dilbilgisi  LLM'siz dil bilgisi denetimi (crates/katip-dilbilgisi)
+│   ├── cozumleme   kişi/yer, noktalama, duygu (crates/katip-dilbilgisi)
+│   ├── anlam       Bilge-embedding-1B, ayrı llama-server (gömme)
+│   ├── ice_aktar, disa_aktar   docx/pdf/txt içe, docx/txt dışa
 │   └── kitap, tarz, diff, hardware, config
 └── SvelteKit SPA (src/)   Svelte 5 + TypeScript + shadcn-svelte + TipTap
          ↕ HTTP (OpenAI uyumlu)
@@ -191,7 +203,7 @@ katip/
 │       └── stores/           # durum (*.svelte.ts)
 ├── src-tauri/                # Rust backend (Tauri komutları)
 ├── crates/katip-sozluk/      # sözlük veritabanı şeması ve okuma kitaplığı
-├── crates/katip-dilbilgisi/  # dil bilgisi denetimi: model çıkarımı (candle) ve düzeltme kuralları
+├── crates/katip-dilbilgisi/  # LLM'siz modeller: dil bilgisi, eş anlamlı sıralama, kişi/yer, noktalama, duygu (candle) ve düzeltme kuralları
 ├── tools/sozluk-derle/       # kaynakları indirip birleştiren veri hattı
 ├── veri/                     # sozluk.db, KAYNAKLAR.json, yerel listeler
 └── static/dictionaries/      # hunspell tr_TR

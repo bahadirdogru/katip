@@ -8,7 +8,7 @@ description: "Katip'in teknik mimarisi, teknoloji kararları, veri akışları v
 
 ## 1. Vizyon
 
-Katip, bireysel yazar ve editörün metne odaklanmasını hedefleyen, tamamen çevrimdışı bir Türkçe metin düzenleyicidir. Dil desteği iki katmandır: her zaman hazır olan **LLM'siz dil araçları** (dil bilgisi denetimi isteğe bağlı küçük bir model indirir) ve isteğe bağlı **yerel LLM düzeltme**. İşbirliği, her şeyi tek dosyada taşıyan `.kitap` paketleriyle e-posta üzerinden yürür; takım/yetki yönetimi ve eşzamanlı düzenleme kapsam dışıdır.
+Katip, bireysel yazar ve editörün metne odaklanmasını hedefleyen, tamamen çevrimdışı bir Türkçe metin düzenleyicidir. Dil desteği iki katmandır: her zaman hazır olan **LLM'siz dil araçları** (dil bilgisi, noktalama, eş anlamlı sıralama, kişi/yer, duygu ve anlamsal araçlar isteğe bağlı küçük modeller indirir; ilk açılışta hepsi birlikte önerilir) ve isteğe bağlı **yerel LLM düzeltme**. İşbirliği, her şeyi tek dosyada taşıyan `.kitap` paketleriyle e-posta üzerinden yürür; takım/yetki yönetimi ve eşzamanlı düzenleme kapsam dışıdır.
 
 ## 2. Teknoloji kararları
 
@@ -20,7 +20,7 @@ Katip, bireysel yazar ve editörün metne odaklanmasını hedefleyen, tamamen ç
 | **TipTap 2 / ProseMirror** | Zengin metin; fark, yazım ve yorum gösterimleri dekorasyon eklentileriyle |
 | **llama-server alt süreci** | OpenAI uyumlu HTTP; modelden bağımsız (herhangi bir GGUF); C bağlaması yok |
 | **akana-core** (biçimbilim) | Saf Rust, Zemberek kök sözlüğü üzerine çözümleyici + üretici; JVM/Python gerektirmez |
-| **candle** (dil bilgisi denetimi, bağlama göre sıralama) | BERT modellerini saf Rust'ta, işlemcide çalıştırır; ONNX Runtime, Python ya da ek DLL gerektirmez. GECTurk etiketleyicisi ile BERTurk dil modeli aynı gövde kodunu paylaşır |
+| **candle** (dil bilgisi denetimi, bağlama göre sıralama, noktalama, kişi/yer tanıma, duygu tonu) | BERT modellerini saf Rust'ta, işlemcide çalıştırır; ONNX Runtime, Python ya da ek DLL gerektirmez. GECTurk etiketleyicisi, BERTurk dil modeli ve BERTurk tabanlı üç sınıflandırıcı (kelime etiketleyici ve dizi sınıflandırıcı) aynı gövde kodunu paylaşır |
 | **SQLite** (`veri/sozluk.db`) | Tek dosya, salt okunur, indeksli ve tam metin aramalı; bellek yüklemez |
 | **hunspell-wasm + hunspell-tr** | Yazım denetimi web görünümünde, backend'e gidip gelmeden |
 
@@ -34,7 +34,9 @@ Katip, bireysel yazar ve editörün metne odaklanmasını hedefleyen, tamamen ç
 │  ├ dil/   kök, ek, çekim, hece          components/ (paneller)   │
 │  ├ sozluk veri/sozluk.db okuyucu        editor/ (TipTap)         │
 │  ├ dilbilgisi  GECTurk ve BERTurk modelleri (candle)             │
+│  ├ cozumleme  kişi/yer, noktalama, duygu (candle, önbellekli)   │
 │  ├ anlam  Bilge-embedding-1B, ayrı llama-server (gömme kipi)    │
+│  ├ ice_aktar, disa_aktar  docx/pdf/txt ↔ HTML / docx/txt        │
 │  └ kitap, tarz, diff, hardware, config  stores/                  │
 │        │ HTTP /v1/chat/completions (SSE)                         │
 │        ▼                                                         │
@@ -43,7 +45,7 @@ Katip, bireysel yazar ve editörün metne odaklanmasını hedefleyen, tamamen ç
         veri hattı (derleme zamanı): tools/sozluk-derle → veri/sozluk.db
 ```
 
-**Sözleşme:** `src/lib/api/{types,commands,events,dil,dilbilgisi,sozluk}.ts`. Her sarmalayıcı aynı adlı bir `#[tauri::command]` ile eşleşir; `cargo test` komut ve argüman adlarını bu dosyalardan okuyup karşılaştırır. Komutlar `Result<T, String>` döner; hata metinleri kullanıcıya gösterilen Türkçe cümlelerdir.
+**Sözleşme:** `src/lib/api/{types,commands,events,dil,dilbilgisi,cozumleme,sozluk}.ts`. Her sarmalayıcı aynı adlı bir `#[tauri::command]` ile eşleşir; `cargo test` komut ve argüman adlarını bu dosyalardan okuyup karşılaştırır. Komutlar `Result<T, String>` döner; hata metinleri kullanıcıya gösterilen Türkçe cümlelerdir.
 
 ## 4. Veri akışları
 
@@ -66,7 +68,9 @@ Başlatma → sağlık yoklaması → `get_llm_status`. Çıktılar halka tampon
 
 ### 4.3 İndirme
 
-`llama-server`: GitHub sürümlerinden işletim sistemi/mimari/backend'e göre arşiv seçilir (CUDA için çalışma zamanı arşivi de), açılır, yol ayarlara yazılır. Model: HuggingFace'ten `.part` dosyasına, `Range` ile kaldığı yerden. Dil bilgisi ve bağlam modelleri: HuggingFace'teki sabit bir sürümden, aynı `.part` düzeniyle; kurulmadan önce SHA-256 ile doğrulanır. İlerleme `download-progress` olayıyla bildirilir.
+`llama-server`: GitHub sürümlerinden işletim sistemi/mimari/backend'e göre arşiv seçilir (CUDA için çalışma zamanı arşivi de), açılır, yol ayarlara yazılır. Model: HuggingFace'ten `.part` dosyasına, `Range` ile kaldığı yerden. Dil bilgisi, bağlam, noktalama, kişi/yer, duygu ve anlamsal arama modelleri: HuggingFace'teki sabit bir sürümden (`ModelDosyasi`: ad, URL, bayt boyutu, SHA-256), aynı `.part` düzeniyle; kurulmadan önce SHA-256 ile doğrulanır. Model, dosyası beklenen boyuttaysa kurulu sayılır. İlerleme `download-progress` olayıyla bildirilir.
+
+**İlk açılış indirmesi** (`src/lib/stores/ilkKurulumStore.svelte.ts`, `src/lib/components/IlkKurulum.svelte`): açılışta, masaüstünde ve daha önce sorulmadıysa, LLM'siz modellerin ve `llama-server`'ın kurulu olup olmadığına bakılır; eksikler hepsi seçili bir pencerede boyutlarıyla listelenir. Sıra sabittir: GECTurk (440.256.301 bayt), noktalama (440.191.469), BERTurk (444.996.256), kişi/yer (440.156.076), duygu (442.562.733), `llama-server` (≈ 40 MB), Bilge-embedding-1B (831.922.496); `llama-server` Bilge'den önce iner ve Bilge seçilince birlikte seçilir. Seçilenler var olan indirme komutlarıyla (`dilbilgisi_indir`, `kucuk_model_indir`, `baglam_indir`, `download_llama_server`, `anlam_indir`) arka planda tek tek indirilir; her biri `DownloadTracker` ile izlenir, aynı model Ayarlar'dan zaten iniyorsa o beklenir. Kalan sıra yerel depoya (`katip-ilk-kurulum-sira`) yazılır, uygulama kapanırsa sonraki açılışta sürer; pencere bir kez sorulur (`katip-ilk-kurulum-soruldu`). Sohbet modeli bu akışta yoktur; Ayarlar › Model Merkezi'nden kurulur. Eski kurulum sihirbazı (`SetupWizard`) kaldırılmıştır.
 
 Uygulama güncellemesi (`tauri-plugin-updater`): açılıştan 5 sn sonra (kapatılmadıysa) `releases/latest/download/latest.json` okunur. Yeni sürüm varsa kullanıcıya sorulur; onaylanırsa paket indirilir, `tauri.conf.json`'daki açık anahtarla imzası doğrulanır, kurulur ve uygulama yeniden başlatılır (`tauri-plugin-process`). `latest.json` ve `.sig` dosyalarını sürüm iş akışı (`tauri-action`) üretir; gizli imza anahtarı GitHub depo sırrıdır (`TAURI_SIGNING_PRIVATE_KEY`).
 
@@ -110,7 +114,40 @@ Dil paneli (Eş anlamlılar) ya da Metin › Yakın tekrarlar → baglamStore
 
 Model ilk sıralamada yüklenir (~0,6 sn), beş dakika kullanılmayınca bellekten bırakılır. Sonuçlar arayüzde önbelleğe alınır; model kurulu değilse ya da sıralama yapılamazsa sözlük sırası korunur.
 
-### 4.7 Anlamsal arama
+### 4.7 Kitap çözümlemesi modelleri: kişi/yer, noktalama, duygu (LLM'siz)
+
+Çıkarım `crates/katip-dilbilgisi` içindedir (`varlik.rs`, `noktalama.rs`, `duygu.rs`; kelime düzeyi pencereleme `siniflama.rs`); model yaşam döngüsü, paragraf önbelleği ve kitap geneli birleştirme `src-tauri/src/cozumleme.rs`'tedir. Üç model de BERTurk tabanlıdır, MIT lisanslıdır ve sabit sürümden indirilir.
+
+| Tür (`tur`) | Model | Yöntem |
+|-------------|-------|--------|
+| `varlik` | `akdeniz27/bert-base-turkish-cased-ner` | Kelime etiketleyici (kişi/kurum/yer, B/I), ilk parça; 96 kelimelik örtüşen pencereler |
+| `noktalama` | `uygarkurt/bert-restore-punctuation-turkish` | Kelime etiketleyici (yok/nokta/virgül/soru), son parça; noktalaması arındırılmış kelimelerle 60 kelimelik pencereler |
+| `duygu` | `emrecan/bert-base-turkish-cased-allnli_tr` | Dizi sınıflandırıcı (NLI), sıfır atış; paragrafın ilk 256 parçası |
+
+```
+Metin › Kişiler ve yerler → adlar_tara (16'şar paragraf, ilerleme için) → adlar_dizini (bütün paragraflar)
+  → önbellekte olmayan paragraflar: Varlikci → kelime olasılıkları → ad geçişleri
+  → kitap geneli dizin: tür oylaması, kaçırılan büyük harfli geçişler, tek geçişli düşük güvenli adlar atılır,
+    benzer yazımlar (katlanmış anahtar aynı, tek harf farklı ya da biri ötekinin parçası)
+  → konuşma atfı (kural tabanlı): söyleme fiilinin ardındaki kişi adı; iki noktayla biten önceki anlatı;
+    art arda konuşmada sıra değişimi (tahmin) → AdDizini { adlar, konusmalar, atanan }
+
+Düzeltmeler › Noktalamayı denetle → dilBilgisiStore (tur: noktalama) → noktalama_denetle (paragraflar)
+  → eşikler: virgül 0,85 (ardında işaret yoksa), nokta 0,95 (sonraki kelime büyük harfliyse), soru 0,95 (noktanın yerine)
+  → DilBilgisiBulgusu → reviewStore → tek tek onay-red
+
+Metin › Duygu akışı → duygu_tara (8'er paragraf, ≥ 4 kelime)
+  → P(gerektirir) / (P(gerektirir) + P(çelişir)) iki önerme için: "Bu metin olumlu/olumsuz bir duygu içerir."
+  → ton = olumlu − olumsuz (-1 … +1) → ön yüzde kelime ağırlıklı kayan ortalama (pencere ≈ %5) ve SVG grafik
+```
+
+İndirme, durum ve silme tek komut ailesiyle yapılır: `kucuk_model_durumu`, `kucuk_model_indir`, `kucuk_model_indirme_durumu`, `kucuk_model_sil` (argüman `tur`: `varlik` | `noktalama` | `duygu`); her türün kendi indirme yuvası vardır.
+
+**Önbellek:** ad ve duygu sonuçları paragraf metninin özetiyle (`DefaultHasher`) bellekte tutulur; kitap yeniden tarandığında yalnızca değişen paragraflar modele gider. Önbellek 100.000 paragrafı aşınca boşaltılır, model silinince temizlenir; diske yazılmaz. Noktalama önerileri önbelleğe alınmaz.
+
+**Yaşam döngüsü:** model ilk kullanımda yüklenir (`YerelModel`, dil bilgisi ve bağlam modelleriyle aynı yapı). Her komuttan sonra bir zamanlayıcı kurulur; beş dakika (`COZUMLEME_BOSTA`) içinde yeniden kullanılmadıysa model bellekten (~450 MB) bırakılır. Ölçümler ve seçim gerekçeleri modüllerin belgelerindedir.
+
+### 4.8 Anlamsal arama ve anlam benzerliği
 
 ```
 Metin › Anlamsal arama → paragraflar (≥ 4 kelime) 16'şar 16'şar anlam_dizinle → anlam_ara
@@ -124,9 +161,11 @@ Metin › Anlamsal arama → paragraflar (≥ 4 kelime) 16'şar 16'şar anlam_di
 
 Model çift yönlü dikkatli bir Llama'dır (1,27 milyar parametre, 2048 boyutlu vektör). Gömme sunucusu sohbet sunucusundan bağımsızdır; ilk aramada açılır, on dakika kullanılmayınca ve uygulama kapanırken kapatılır. Resmî llama.cpp Bilge'nin kesme işaretinden sonraki ekleri bölme kuralını (`bilge`) henüz tanımadığı için en yakın kural (`llama-bpe`) zorlanır; yalnızca kesme işaretli satırlarda vektör çok az değişir.
 
+**Anlam benzerliği** (`src/lib/components/dil/AnlamsalBenzerlik.svelte`) aynı vektörleri kullanır: `anlam_benzerler` (hedef paragrafa en yakınlar; kendisi ve komşuları hariç, kosinüs ≥ 0,55, en çok 8), `anlam_tekrarlar` (en az 3 paragraf arayla, ≥ 8 kelimelik paragraflarda kosinüs ≥ 0,75 olan çiftler, en çok 30), `anlam_bolum_benzerligi` (bölüm vektörü: paragraf vektörlerinin uzunluk ağırlıklı, normalleştirilmiş ortalaması; her bölüm için en benzer öteki bölüm). Eşikler 8 Ömer Seyfettin hikâyesi ve Pembe İncili Kaftan'daki 382 paragrafla ölçüldü (`anlam.rs`). Ön yüz eksik vektörleri önce `anlam_dizinle` ile tamamlar; anlamsal arama ile benzerlik araçları aynı anda çalışmaz.
+
 Aynı model saf Rust'ta (candle) da denendi: vektörler llama.cpp ile 0,99995 benzerlikte çıktı, ama candle'ın nicemlenmiş çarpımı ağırlıkları her token için yeniden okuduğundan 3 ile 10 kat yavaştı (i7-6700'de saniyede 10–37 token; llama.cpp ~98). Bu yüzden `llama-server` seçildi.
 
-### 4.8 Sözlük veri hattı
+### 4.9 Sözlük veri hattı
 
 `tools/sozluk-derle` kaynakları `veri/.onbellek/` altına indirir (sha256 kaydıyla), `veri/yerel/` altındaki yerel dosyaları okur, ayrıştırır ve birleştirir:
 
@@ -137,9 +176,22 @@ Aynı model saf Rust'ta (candle) da denendi: vektörler llama.cpp ile 0,99995 be
 
 Şema ve kaynak tablosu: `crates/katip-sozluk/src/sema.rs`. Kaynak dökümü: `veri/KAYNAKLAR.json`.
 
-### 4.9 `.kitap` paketi
+### 4.10 `.kitap` paketi
 
 ZIP içinde meta veri (başlık, yazar, özet, yazı tipi), içerik (HTML), yorumlar ve geçmiş. Kaydetme geçici dosya + yeniden adlandırma ile yapılır. Go sürümünün dosyalarıyla uyumludur.
+
+### 4.11 Dışa aktarma
+
+```
+Dosya › Dışa aktar (Word, metin)... → kitapFile.exportDocument → TipTap JSON → bloklar (h1 | h2 | p, ortalı, parçalar)
+  → belge_disa_aktar (yol, bloklar, hecele) → uzantıya göre: .docx (word/document.xml, A4, 2,5 cm) | .txt
+```
+
+Parçalar kalın, italik, altı ve üstü çizili bilgisini taşır; satır sonu `\n`, Word'de `w:br` olur. **Hecele** açıksa (`disa_aktar.rs`, varsayılan açık, tercih web görünümü deposunda) 6+ harfli kelimelerin hece sınırlarına yumuşak tire (U+00AD; Word'de `w:softHyphen`) konur. Hece sınırları `dil` modülündeki hece kurallarından gelir; kesme işareti kelimeyi böler, rakam içeren kelimeler, tümü büyük harfli kısaltmalar ve web/e-posta adresleri atlanır, tek harf kalacak ilk ve son sınır konmaz.
+
+### 4.12 Yazım tutarlılığı ve üslup uyarıları
+
+`sozluk_metin_istatistigi` sonucundaki `tutarlilik` alanı `src-tauri/src/dil/tutarlilik.rs`'ten gelir: metin tek geçişte sözcüklere ayrılır, biçimbilim motoru yalnızca aday sözcüklerde çalışır. Dört grup türü: `sapka` (şapkalı/şapkasız; aynı şapkasız yazılış ya da aynı kök), `bitisik` (ayrı ya da tek kısa çizgiyle yazılmış iki sözcüğün birleşimi metinde tek sözcük olarak da geçiyorsa; 5 harfe kadar ek farkı hoş görülür), `kesme` (metinde kesmeyle görülen ad + ek birleşiminin kesmesiz yazılışı; bilinen özel ad ya da sıradan kelime okunabilenler atlanır), `buyuk-harf` (cümle ortasında iki biçim de en az ikişer kez). Anlamı farklı olabilen yaygın kelimeler sabit listelerle not alır ya da dışarıda kalır; en çok 60 grup döner. `dil/uslup.rs` ayrıca art arda en az üç aynı kelimeyle başlayan cümleleri ve bağlaç/dolgu kelimelerinin binde sıklığını (sabit eşikler, ≥ 300 kelimelik metin, ≥ 5 geçiş) verir. Konumlar UTF-16 birimiyledir.
 
 ## 5. Veri depolama
 
@@ -150,6 +202,8 @@ ZIP içinde meta veri (başlık, yazar, özet, yazı tipi), içerik (HTML), yoru
 | Dil bilgisi modeli | `<yapılandırma dizini>/Katip/dilbilgisi/` |
 | Bağlam modeli (BERTurk) | `<yapılandırma dizini>/Katip/baglam/` |
 | Anlamsal arama modeli ve paragraf vektörleri | `<yapılandırma dizini>/Katip/anlam/` (`vektorler.bin`, 256 MB'ı aşınca sıfırlanır) |
+| Kişi/yer, noktalama ve duygu modelleri | `<yapılandırma dizini>/Katip/varlik/`, `noktalama/`, `duygu/` |
+| İlk açılış indirme sırası, dışa aktarma heceleme tercihi | Web görünümü yerel deposu |
 | Örnek metin | `ornekler/pembe-incili-kaftan.md`, derlemede arayüze gömülür |
 | `.tarz` profilleri | `<yapılandırma dizini>/Katip/profiles/` |
 | Sözlük veritabanı | Uygulama kaynak dizini (`sozluk.db`); geliştirmede `veri/sozluk.db` |
@@ -158,7 +212,7 @@ ZIP içinde meta veri (başlık, yazar, özet, yazı tipi), içerik (HTML), yoru
 ## 6. Sınama
 
 - `src-tauri`: birim testleri + sahte HTTP sunucusuyla akış, iptal, `Range` ile sürdürme; sözleşme testi; gerçek `sozluk.db` üzerinde biçim testi.
-- `crates/katip-dilbilgisi`: kelime parçalama, kural ve eşik testleri; gerçek modelle çalışan testler `KATIP_GEC_MODEL` ve `KATIP_BERTURK` ortam değişkenleri verilince koşar (`src-tauri` için `KATIP_GEC_DIZIN`, `KATIP_BERTURK_DIZIN`; anlamsal arama için `KATIP_ANLAM_MODEL` ve `KATIP_LLAMA_SERVER`).
+- `crates/katip-dilbilgisi`: kelime parçalama, kural ve eşik testleri; gerçek modelle çalışan testler `KATIP_GEC_MODEL`, `KATIP_BERTURK`, `KATIP_VARLIK_MODEL`, `KATIP_NOKTALAMA_MODEL` ve `KATIP_DUYGU_MODEL` ortam değişkenleri verilince koşar (`src-tauri` için `KATIP_GEC_DIZIN`, `KATIP_BERTURK_DIZIN`, `KATIP_VARLIK_DIZINI` ve `KATIP_DIZIN_METNI`; anlamsal arama için `KATIP_ANLAM_MODEL` ve `KATIP_LLAMA_SERVER`; dışa aktarma örnek dosyaları için `KATIP_DISA_AKTAR`).
 - `crates/katip-sozluk`, `tools/sozluk-derle`: normalleştirme, birleştirme ve ayrıştırıcı testleri.
 - Ön yüz: `npm run check` (svelte-check). Arayüz için otomatik test yoktur.
 
@@ -168,6 +222,7 @@ ZIP içinde meta veri (başlık, yazar, özet, yazı tipi), içerik (HTML), yoru
 - Gerçek `llama-server` ve modelle uçtan uca çalışma bu sürümde denenmedi (testler sahte sunucu kullanır).
 - Uygulama yalnızca Windows x64'te çalıştırılıp denenmiştir; Windows arm64, macOS ve Linux paketleri derlenmiş, henüz doğrulanmamıştır.
 - Dil bilgisi denetimi bazı yanlışları kaçırır (ör. *farkettim*); "sen de kalmış → sende" kuralı yanlış alarmı artırdığı için varsayılan olarak kapalıdır.
+- Kişi/yer, noktalama ve duygu modelleri edebî metinle eğitilmedi (kişi/yer modeli haber metniyle, duygu modeli Türkçe NLI veri kümeleriyle). Noktalama eşikleri kesinlik için yüksek tutuldu, virgüllerin çoğu kaçar; duygu tonu tahminî bir eğilimdir; konuşma atfı yalnızca adıyla anılan konuşmacıyı bulur.
 - AI onayında zengin biçimlendirme düz metne döner; `.kitap` geçmişi yapısal değil, metin olarak saklanır.
 - Biçimbilim: cümle bağlamına göre belirsizlik giderme yok; birleşik adların iyelikli çekimi ve kısa çizgili/şapkalı kelimelerin üretimi hatalı olabilir.
 - Sözlük verisinde eş/zıt anlam gürültüsü ve sezgisel deyim/atasözü ayrımı vardır ([Veri kaynakları](kaynaklar.md)).
@@ -175,4 +230,4 @@ ZIP içinde meta veri (başlık, yazar, özet, yazı tipi), içerik (HTML), yoru
 
 ## 8. Kapsam dışı
 
-DOCX/IDML/EPUB çıktı, eşzamanlı takım düzenlemesi ve birleştirme çatışması yönetimi.
+IDML/EPUB çıktı (DOCX ve düz metin dışa aktarma vardır), eşzamanlı takım düzenlemesi ve birleştirme çatışması yönetimi.

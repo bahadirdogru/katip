@@ -1,13 +1,13 @@
 ---
 title: Kullanım
-description: Katip'in dil paneli, metin çözümlemesi, yazım ve dil bilgisi denetimi, yerel yapay zekâ düzeltme, .kitap paketleri ve klavye kısayolları.
+description: Katip'in dil paneli, metin çözümlemesi, yazım, dil bilgisi ve noktalama denetimi, kişiler ve yerler, duygu akışı, anlam benzerliği, yerel yapay zekâ düzeltme, .kitap paketleri, dışa aktarma ve klavye kısayolları.
 ---
 
 # Kullanım
 
 ## Dil araçları: 1. nesil, LLM'siz
 
-Sözlükler ve NLP ile çalışan bu araçlar internet ve model olmadan her zaman hazırdır. İstisnalar, küçük bir model indirmeyi gerektiren [dil bilgisi denetimi](#dil-bilgisi-denetimi) ve [eş anlamlıların cümleye göre sıralanmasıdır](#cümleye-göre-eş-anlamlı).
+Sözlükler ve NLP ile çalışan bu araçlar internet ve model olmadan her zaman hazırdır. İstisnalar, küçük bir model indirmeyi gerektiren [dil bilgisi denetimi](#dil-bilgisi-denetimi), [noktalama önerisi](#noktalama-önerisi), [eş anlamlıların cümleye göre sıralanması](#cümleye-göre-eş-anlamlı), [kişiler ve yerler](#kişiler-ve-yerler), [duygu akışı](#duygu-akışı), [anlamsal arama](#anlamsal-arama) ve [anlam benzerliğidir](#anlam-benzerliği). Bu modellerin hiçbiri sohbet modeli (LLM) gerektirmez; hepsi ilk açılıştaki **Akıllı özellikleri indir** penceresinden birlikte ya da **Ayarlar › Model Merkezi › Küçük modeller**'den tek tek indirilir ([Kurulum](baslarken.md#sistem-gereksinimleri)).
 
 - **Dil paneli (`F7`):** İmlecin üzerindeki kelime için tanımlar, eş ve zıt anlamlılar (tek tıkla metinde değiştirme), kök ve ekler, çekim tabloları, kelimeyi içeren deyim ve atasözleri, yazım kılavuzu notu.
 - **Deyim ve atasözü araması:** Tam metin arama. Türkçe karakter yazmadan da bulur.
@@ -22,7 +22,8 @@ Sözlükler ve NLP ile çalışan bu araçlar internet ve model olmadan her zama
 - **Okunabilirlik:** Ateşman puanı ve en zor cümleler.
 - **Yakın tekrarlar:** birkaç cümle içinde yinelenen kelimeler. Eş anlamlıları metindeki ekleriyle önerilir (*bahçenin* → *bostanın*) ve tek tıkla değiştirilir.
 - **Az bilinen kelimeler:** okurun bilmeyebileceği kelimeler, tanımlarıyla.
-- **Üslup:** kelime çeşitliliği, edilgen cümle oranı, cümle ritmi, art arda aynı zamanla biten cümleler, köken dağılımı ve başlıklara göre bölüm karşılaştırması.
+- **Yazım tutarlılığı:** aynı kelimenin metinde farklı yazılışları. Dört tür aranır: şapkalı ve şapkasız yazılış (*hâlâ* / *hala*), bitişik, ayrı ya da kısa çizgili yazılış (*birşey* / *bir şey*, *Kubbealtı* / *Kubbe altı*), özel adın kesmeli ve kesmesiz ekli yazılışı (*Ali'nin* varken *Alinin*) ve cümle ortasında hem büyük hem küçük harfle yazılış (*Paşa* / *paşa*; her iki biçim de en az iki kez geçmelidir). En sık biçim kalın gösterilir; bir biçime tıkladıkça geçişleri arasında gezinilir. Şapkasız yazılışı ayrı bir kelime olan (*hala*, *kar*, *adet*…) ya da ayrı yazılışı da doğru olan (*bugün* / *bu gün*) gruplarda "anlam farkı olabilir" notu çıkar; *de/da*, *ki*, *mi* gibi ayrı yazılınca başka kelime olanlar hiç karşılaştırılmaz. Bunlar yazım hatası değil tutarlılık uyarısıdır; hangisinin doğru olduğuna siz karar verirsiniz.
+- **Üslup:** kelime çeşitliliği, edilgen cümle oranı, cümle ritmi, art arda aynı zamanla biten cümleler, art arda (en az üç) aynı kelimeyle başlayan cümleler, sık kullanılan bağlaç ve dolgu kelimeleri, köken dağılımı ve başlıklara göre bölüm karşılaştırması. Dolgu kelimeleri (*ve, ki, bir, gibi, çok, artık, sonra, şey, sanki, hemen*) binde sıklıkları genel kullanımın iki üç katını aştığında listelenir; 300 kelimeden kısa metinde ve beşten az geçişte uyarı verilmez.
 - **Tekrarlanan kökler:** *ev, evden, evin* tek kök olarak sayılır.
 - **ASCII → Türkçe:** Türkçe karakter olmadan yazılmış seçimi düzeltir (*cok guzel* → *çok güzel*); uygulamadan önce önizleme gösterir.
 
@@ -30,7 +31,7 @@ Sözlükler ve NLP ile çalışan bu araçlar internet ve model olmadan her zama
 
 Sözlükteki eş anlamlılar kelimenin bütün anlamlarını kapsar: *ağır* için *ciddi*, *kilolu* ve *yavaş* aynı listededir. Bağlam modeli kuruluysa Dil paneli bu listeyi imlecin bulunduğu cümleye göre sıralar: *Yaşlı adam ağır adımlarla yürüyordu* cümlesinde *yavaş* başa gelir, *Hastanın durumu çok ağır* cümlesinde *ciddi*.
 
-1. **Ayarlar › Model Merkezi**'nden **BERTurk** modelini indirin (424 MB, bir kez). LLM ve `llama-server` gerekmez.
+1. **Ayarlar › Model Merkezi**'nden **BERTurk** modelini indirin (424 MB, bir kez; ilk açılış penceresinde seçtiyseniz kuruludur). LLM ve `llama-server` gerekmez.
 2. Metinde bir kelimenin üzerine gelin. Dil panelindeki **Eş anlamlılar** cümleye en iyi oturandan başlayarak sıralanır.
 3. Kelime çekimliyse öneriler de aynı eklerle gelir (*fakirler* → *yoksullar*); değiştir simgesi bu biçimi koyar.
 
@@ -46,11 +47,25 @@ Model sözlüğe yeni kelime eklemez, yalnızca sözlüğün önerilerini sıral
 2. **Ayarlar › Model Merkezi**'nden **Bilge-embedding-1B** modelini indirin (793 MB, bir kez).
 3. Metin sekmesinde ne aradığınızı bir cümleyle yazıp **Ara**'ya basın.
 
+Model ilk açılış penceresinde seçildiyse 1. ve 2. adımlar tamamdır.
+
 İlk aramada her paragraf bir kez işlenir; bu, kitabın uzunluğuna ve bilgisayara göre uzun sürebilir (4 çekirdekli bir işlemcide saniyede ~100 token, 100 bin kelimelik bir kitap için yarım saat kadar). İşlenen paragraflar diske kaydedilir; sonraki aramalarda yalnızca değişen paragraflar işlenir ve arama bir saniyenin altında sonuç verir. Dört kelimeden kısa paragraflar (*— Evet.*) aranmaz.
 
 Model, `llama-server`'la ayrı bir süreçte çalışır ve on dakika kullanılmayınca kapatılır (~1 GB bellek). Pembe İncili Kaftan üzerinde, metindeki kelimeleri kullanmadan yazılmış 8 sorgunun 6'sında aranan paragraf ilk sırada, 8'inde ilk üçteydi; kelime eşleşmesiyle bu sayılar 4 ve 6'ydı. Küçük bir deneme olduğu için yön gösterir, kesin bir ölçüm değildir.
 
 Bilge ile geliştirilmiştir: model TÜBİTAK BİLGEM'in [Bilge-embedding-1B](https://huggingface.co/BILGEM-AI/Bilge-embedding-1B)'sidir ([lisans](https://bilge.gov.tr/license)).
+
+### Anlam benzerliği
+
+**Dil paneli › Metin** sekmesindeki **Anlam benzerliği** bölümü, anlamsal aramayla aynı modeli (Bilge-embedding-1B) ve aynı paragraf önbelleğini kullanır; ayrıca bir şey indirmek gerekmez. Üç düğmesi vardır:
+
+- **Bu paragrafa benzeyenler:** imlecin bulunduğu paragrafa anlamca en yakın 8 paragraf. Paragrafın kendisi ve hemen komşuları sayılmaz; belirgin biçimde benzemeyenler listeye girmez.
+- **Tekrarlanan sahneleri bul:** metnin birbirinden uzak yerlerinde anlamca çok benzeyen paragraf çiftleri (en çok 30). Farklı kelimelerle yeniden anlatılmış bir sahneyi ya da unutulmuş bir tekrarı yakalamaya yarar. Sekiz kelimeden kısa paragraflar (*— Evet, efendim.*) ve birbirine üç paragraftan yakın olanlar sayılmaz.
+- **Bölüm benzerliği:** her bölüm için anlamca en çok benzeyen öteki bölüm. En az iki başlık gerekir; bölüm, paragraflarının uzunluğa göre ağırlıklı ortalamasıyla temsil edilir.
+
+Sonuca tıklayınca paragraf ya da bölüm metinde seçilir; yanındaki sayı 100 üzerinden anlam yakınlığıdır. İlk çalıştırmada henüz işlenmemiş paragraflar işlenir (bkz. anlamsal arama); sonra sonuç hemen gelir. Anlamsal arama ile bu araçlar aynı anda çalışmaz.
+
+Eşikler 8 Ömer Seyfettin hikâyesi ve Pembe İncili Kaftan (382 paragraf) üzerinde seçildi: aynı hikâyenin birbirine en çok benzeyen uzak paragrafları 0,71'e, başka kelimelerle yeniden anlatılmış sahneler 0,79–0,84'e çıktı; tekrar sayılmak için 0,75 aranır. Aynı konuyu işleyen ama ayrı sahneler de birbirine benzeyebilir; listeyi bir tekrar adayı listesi olarak okuyun.
 
 ### Dil bilgisi denetimi
 
@@ -62,7 +77,56 @@ Yazım denetimi tek tek kelimelere bakar. Dil bilgisi denetimi ise cümlenin bü
 
 **Ayrı yazılmış "-de/-da" ekini de ara** anahtarı, *Kitabım sen de kalmış* → *sende* türü hataları da arar. Doğru yazılmış *de/da*'yı da işaretleyebildiği için varsayılan olarak kapalıdır.
 
+Model ilk açılış penceresinde seçildiyse 1. adım tamamdır.
+
 Denetim her hatayı bulmaz. Elle yazılmış 36 hatalı cümlenin 27'sini düzeltti, 24 doğru cümlede yanlış alarm vermedi; 1.000 edebî cümlenin 2'sini yersiz işaretledi (anahtar kapalıyken). Denendiği bilgisayarda 150 paragraf yaklaşık 25 saniye sürdü. Bütün ölçümler: [katip-dilbilgisi]({{ site.repo }}/blob/main/crates/katip-dilbilgisi/README.md).
+
+### Noktalama önerisi
+
+**Düzeltmeler** panelindeki **Noktalamayı denetle** düğmesi, eksik olabilecek noktalama işaretlerini öneri kartı olarak gösterir. Model: [uygarkurt/bert-restore-punctuation-turkish](https://huggingface.co/uygarkurt/bert-restore-punctuation-turkish) (420 MB, BERTurk tabanlı); **Ayarlar › Model Merkezi › Küçük modeller**'den ya da ilk açılış penceresinden indirilir. LLM ve `llama-server` gerekmez.
+
+Üç tür öneri yapar:
+
+- **Eksik virgül:** model virgül gerektiğinden çok eminse (0,85 eşiği).
+- **Eksik nokta:** cümle orada bitiyor gibiyse ve sonraki kelime büyük harfle başlıyorsa (0,95 eşiği). Küçük harfle süren bir kelimeden önce nokta önerilmez.
+- **Nokta yerine soru işareti:** cümle soru gibi görünüyorsa (0,95 eşiği).
+
+Yazarın koyduğu virgülü silmeyi önermez: bu bir üslup tercihidir. Paragrafın son kelimesinde de öneri yapılmaz. Dil bilgisi bulguları gibi her öneri tek tek onaylanır ya da reddedilir; siz onaylamadan metin değişmez.
+
+Eşikler bilerek yüksek tutuldu: model çok sayıda virgülü kaçırır, buna karşılık önerdikleri çoğunlukla yerindedir. 8 Ömer Seyfettin hikâyesi ve Pembe İncili Kaftan'da (8.175 kelime) yazarın noktalaması doğru sayıldığında model virgüllerin %62'sini %75 kesinlikle buldu. Seçilen eşikte yazarın virgül koymadığı yere 6 kez virgül önerdi (çoğu yerindeydi: *anam, babam, efendim, …*); virgülleri silinmiş üç hikâyedeki 279 virgülün 86'sını geri buldu. Model edebî metinle eğitilmediği için yazarın bilinçli tercihlerini de işaretleyebilir; her öneriyi kendiniz değerlendirin.
+
+### Kişiler ve yerler
+
+**Dil paneli › Metin** sekmesindeki **Kişiler ve yerler** bölümü, metindeki kişi, yer ve kurum adlarını çıkarır. Model: [akdeniz27/bert-base-turkish-cased-ner](https://huggingface.co/akdeniz27/bert-base-turkish-cased-ner) (420 MB, BERTurk tabanlı, haber metniyle eğitilmiş); Model Merkezi'nden ya da ilk açılış penceresinden indirilir.
+
+1. **Adları çıkar** düğmesine basın. Belge paragraf paragraf taranır; **Durdur** ile kesebilirsiniz.
+2. Adlar **Kişiler**, **Yerler** ve **Kurumlar** olarak gruplanır, en sık geçen başta. Yanındaki sayı geçiş sayısıdır; bir ada tıkladıkça metindeki geçişleri arasında gezinilir.
+3. Kişilerin yanında kaç replikleri olduğu yazar; tıkladıkça o kişinin konuşmaları arasında gezinilir.
+4. Birbirine çok benzeyen adlar **≈ … — aynı ad olabilir** notuyla gösterilir: tek harf farkla ya da bitişik/ayrı yazılmış adlar (*Boz dağı* ≈ *Bozdağı*) ve birinin parçası olan adlar (*İsmail* ≈ *Şah İsmail*). Hangisinin doğru olduğuna siz karar verirsiniz.
+
+Model tek tek kelimelerde şaşabildiği için dizin kitabın geneline bakılarak derlenir: aynı adın türü bütün geçişlerinden oylanır, modelin kaçırdığı geçişler (aynı adın başka yerde büyük harfle geçmesi) eklenir, bir kez geçen ve modelin emin olmadığı adlar dizine girmez.
+
+**Konuşma atfı:** tireyle ya da tırnakla başlayan paragraflar konuşma sayılır ve konuşmacısı kurallarla bulunur:
+
+- konuşmada bir söyleme fiilinin hemen ardından gelen kişi adı (*— Gel, dedi Ahmet.*); fiilden önceki adlar çoğu zaman seslenme olduğu için sayılmaz (*— Ahmet, gel! dedi.*);
+- önceki paragraf iki noktayla biten bir anlatıysa orada son geçen kişi (*Ahmet sordu:*);
+- art arda konuşmalarda, önceki iki konuşmanın konuşmacıları farklıysa sıranın değiştiği varsayılır: konuşmacı iki konuşma öncekidir. Bu bir tahmindir ve replik sayısında "tahmin" olarak ayrıca gösterilir.
+
+Konuşmacı yalnızca adıyla anıldığında bulunur; *ihtiyar*, *hâkim* gibi rollerle anılanlar atanmaz. Bölümün altında kaç konuşmadan kaçında konuşmacı belirlenebildiği yazar. Model haber metniyle eğitildiği için küçük harfle yazılan adları kaçırabilir.
+
+### Duygu akışı
+
+**Dil paneli › Metin** sekmesindeki **Duygu akışı**, paragrafların olumlu/olumsuz tonunu tahmin eder ve kitap boyunca nasıl değiştiğini çizer. Model: [emrecan/bert-base-turkish-cased-allnli_tr](https://huggingface.co/emrecan/bert-base-turkish-cased-allnli_tr) (422 MB, BERTurk tabanlı bir doğal dil çıkarımı modeli); Model Merkezi'nden ya da ilk açılış penceresinden indirilir.
+
+1. **Duygu akışını çıkar** düğmesine basın.
+2. Grafik, paragraf tonlarının (-1 olumsuz … +1 olumlu) kelime sayısına göre ağırlıklı kayan ortalamasını gösterir; pencere paragrafların yaklaşık %5'idir (en az 5 paragraf). Kesikli çizgiler bölüm başlarıdır. Grafiğe tıklayınca o noktadaki paragraf seçilir.
+3. Altında en olumlu ve en olumsuz üç paragraf listelenir.
+
+Ton, sıfır atışla hesaplanır: model her paragrafın *Bu metin olumlu bir duygu içerir.* ve *Bu metin olumsuz bir duygu içerir.* önermelerini ne ölçüde doğruladığını söyler; ton ikisinin farkıdır. Ürün yorumuyla eğitilmiş duygu modelleri anlatı cümlelerinin hemen hepsini "nötr" saydığı için bu yol seçildi. Dört kelimeden kısa paragraflar (*— Evet.*) atlanır; uzun paragrafların yalnızca başı değerlendirilir. Sevinç, üzüntü, korku, öfke ayrımı yapılmaz.
+
+Sonuç tahminî bir eğilimdir; model edebî metin için eğitilmedi. Tek tek paragraflara güvenmeyin, genel akışa bakın.
+
+Kişiler ve yerler ile duygu akışında ilk çalıştırma kitabın uzunluğuna göre uzun sürebilir. Paragraf sonuçları önbelleğe alınır; sonraki çalıştırmalarda yalnızca değişen paragraflar işlenir. Metin değişince bölüm, sonuçların eskimiş olabileceğini söyler ve **Yenile** önerir.
 
 ## Yapay zekâ düzeltme: 2. nesil, yerel LLM
 
@@ -76,8 +140,10 @@ Değişiklikler kelime bazlı fark olarak gösterilir. Her öneriyi onaylar ya d
 - **İçe aktarma:** **Dosya › İçe aktar** ya da dosyayı pencereye sürükleyip bırakmak, Word (.docx), PDF ve düz metin (.txt, .md) dosyasını yeni bir belge olarak açar; özgün dosyaya dokunulmaz, kaydederken .kitap olur. Word'den başlıklar, kalın, italik, altı ve üstü çizili yazı, ortalanmış paragraflar ve satır sonları gelir; izlenen değişikliklerde silinenler alınmaz. PDF'ten yalnızca metin gelir: paragraf ve satır bölmeleri tahminîdir (satır sonunda bölünen kelimeler birleştirilir, sayfa numaraları atılır), taranmış PDF'ler okunamaz. Eski .doc biçimi desteklenmez; Word'de .docx olarak kaydedin. Görüntüler, tablolar, dipnotlar ve sayfa düzeni alınmaz.
 - **`.tarz` dosyaları:** Yayınevi kural profilleri.
 - **`.kitap` paketleri:** Metin, yorumlar, özet ve geçmiş tek dosyada açılır ve kaydedilir.
+- **Dışa aktarma:** **Dosya › Dışa aktar (Word, metin)...** belgeyi Word (.docx) ya da düz metin (.txt) olarak kaydeder; tür, seçtiğiniz dosya uzantısından anlaşılır. Başlıklar, paragraflar, ortalanmış paragraflar, kalın, italik, altı ve üstü çizili yazı ve satır sonları aktarılır; Word dosyası A4, 2,5 cm kenar boşluklu sayfayla açılır. Düz metinde paragraflar boş satırla ayrılır. Yorumlar ve geçmiş aktarılmaz; .kitap dosyanız değişmez.
+- **Dışa aktarırken hecele:** aynı menüdeki bu seçenek (varsayılan olarak açık, tercih hatırlanır), Türkçe hece kurallarına göre kelimelerin hece sınırlarına yumuşak tire koyar. Yumuşak tire yalnızca kelime satır sonunda bölünürse görünür; böylece baskıda kelimeler hece sınırından bölünebilir. Altı harften kısa kelimeler, rakam içeren kelimeler, tamamı büyük harfli kısaltmalar, web ve e-posta adresleri hecelenmez; kesme işareti kelimeyi böler (*Ali'nin* → *Ali* ve *nin* ayrı ayrı), satır başında ya da sonunda tek harf kalacak sınır atlanır.
 - **Örnek metin:** **Dosya › Örnek metin**, Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinin ilk iki bölümünü (kamu malı) yeni bir belge olarak açar. Araçları denemek için hazır bir metindir.
-- **Yorumlar**, gece ve gündüz modu, kurulum sihirbazı ve model kataloğu.
+- **Yorumlar**, gece ve gündüz modu, ilk açılışta akıllı özellikleri indirme penceresi ve model kataloğu.
 
 ## Klavye kısayolları
 
@@ -100,6 +166,11 @@ Onay ve red kısayolları, bir pencere, menü ya da form alanı odaktayken çal�
 - Uygulama yalnızca Windows x64'te çalıştırılıp denenmiştir; Windows arm64, macOS ve Linux paketleri derlenmiş, henüz doğrulanmamıştır.
 - Yapay zekâ önerisi onaylanınca zengin biçimlendirme düz metne döner (dil bilgisi önerilerinde korunur); `.kitap` geçmişi yapısal değil, metin olarak saklanır.
 - Dil bilgisi denetimi bazı yanlışları kaçırır (ör. *farkettim*, *herşey*); bunların bir bölümünü yazım denetimi yakalar.
+- Noktalama önerisi virgüllerin çoğunu kaçırır ve yazarın bilinçli tercihlerini de işaretleyebilir; virgül silmeyi hiç önermez.
+- Kişi ve yer tanıma haber metniyle eğitilmiş bir modeldir: küçük harfle yazılan adları kaçırabilir, edebî metinde türü şaşırabilir. Konuşmacı yalnızca adıyla anıldığında bulunur; rollerle anılanlar (*ihtiyar*, *hâkim*) atanmaz, sıra değişimine göre atananlar tahmindir.
+- Duygu akışı tahminî bir eğilimdir; tek paragrafın tonuna güvenilmemelidir. Sevinç, korku, öfke gibi duygular ayrılmaz.
+- Anlam benzerliği, aynı konuyu işleyen ama ayrı sahneleri de benzer bulabilir; tekrar listesi aday listesidir.
+- Yazım tutarlılığı yalnızca dört türü arar ve en çok 60 grup gösterir; hangi biçimin doğru olduğunu söylemez.
 - Eş anlamlılar, bağlam modeli kurulu değilse sözlük sırasıyla gelir ve her zaman cümleye uymaz; model kuruluyken de ilk öneri her cümlede doğru değildir. Az bilinen kelimeler film alt yazısı sıklığına dayandığından bildik kelimeler de listeye girebilir.
 - Biçimbilimde cümle bağlamına göre belirsizlik giderme yoktur. Birleşik adların iyelikli çekimi ile kısa çizgili ve şapkalı kelimelerin üretimi hatalı olabilir.
 - Sözlük verisinde eş ve zıt anlam gürültüsü ve sezgisel deyim ile atasözü ayrımı vardır; ayrıntı [Veri kaynakları](kaynaklar.md) sayfasında.
