@@ -1,13 +1,22 @@
 // .kitap paketlerini açma / kaydetme (Tauri dialog eklentisi + load_kitap / save_kitap).
-import type { Editor } from '@tiptap/core';
+import type { Editor, JSONContent } from '@tiptap/core';
 import { EditorState } from '@tiptap/pm/state';
 import { confirm, open, save } from '@tauri-apps/plugin-dialog';
-import { belgeIceAktar, loadKitap, saveKitap, type KitapDocument } from '$lib/api';
+import {
+	belgeDisaAktar,
+	belgeIceAktar,
+	loadKitap,
+	saveKitap,
+	type DisaAktarmaBlogu,
+	type DisaAktarmaParcasi,
+	type KitapDocument
+} from '$lib/api';
 import { commentStore } from '$lib/stores/commentStore.svelte';
 import { documentStore } from '$lib/stores/documentStore.svelte';
-import { fileStore, titleOf } from '$lib/stores/fileStore.svelte';
+import { fileNameOf, fileStore, titleOf } from '$lib/stores/fileStore.svelte';
 import { reviewStore } from '$lib/stores/reviewStore.svelte';
 import { settingsStore } from '$lib/stores/settingsStore.svelte';
+import { readStored, writeStored } from '$lib/stores/storage';
 import { errorText, toastStore } from '$lib/stores/toastStore.svelte';
 import { versionHistoryStore } from '$lib/stores/versionHistoryStore.svelte';
 import { clearReviewDecorations } from './diffDecorations';
@@ -20,6 +29,11 @@ const ICE_AKTARMA_FILTRELERI = [
 	{ name: 'PDF', extensions: ['pdf'] },
 	{ name: 'Düz metin', extensions: ['txt', 'md'] }
 ];
+const DISA_AKTARMA_FILTRELERI = [
+	{ name: 'Word belgesi', extensions: ['docx'] },
+	{ name: 'Düz metin', extensions: ['txt'] }
+];
+const HECELEME_ANAHTARI = 'katip-disaAktarHecele';
 
 function isTauri(): boolean {
 	return typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
@@ -182,4 +196,122 @@ export async function saveKitapFileAs(editor: Editor): Promise<boolean> {
 export async function saveKitapFile(editor: Editor): Promise<boolean> {
 	if (!requireDesktop()) return false;
 	return fileStore.path ? writeTo(editor, fileStore.path) : saveKitapFileAs(editor);
+}
+
+/** Dışa aktarırken heceleme (yumuşak tire) tercihi; varsayılan açık. */
+export function disaAktarmaHecelemesi(): boolean {
+	return readStored(HECELEME_ANAHTARI) !== '0';
+}
+
+export function disaAktarmaHecelemesiniAyarla(acik: boolean): void {
+	writeStored(HECELEME_ANAHTARI, acik ? '1' : '0');
+}
+
+type Bicim = Omit<DisaAktarmaParcasi, 'metin'>;
+
+function ayniBicim(a: Bicim, b: Bicim): boolean {
+	return (
+		!!a.kalin === !!b.kalin &&
+		!!a.italik === !!b.italik &&
+		!!a.altiCizili === !!b.altiCizili &&
+		!!a.ustuCizili === !!b.ustuCizili
+	);
+}
+
+function parcaEkle(parcalar: DisaAktarmaParcasi[], metin: string, bicim: Bicim = {}): void {
+	if (!metin) return;
+	const son = parcalar.at(-1);
+	if (son && ayniBicim(son, bicim)) son.metin += metin;
+	else parcalar.push({ ...bicim, metin });
+}
+
+function satirIciParcalar(dugum: JSONContent, onek: string): DisaAktarmaParcasi[] {
+	const parcalar: DisaAktarmaParcasi[] = [];
+	parcaEkle(parcalar, onek);
+	for (const c of dugum.content ?? []) {
+		if (c.type === 'hardBreak') {
+			parcaEkle(parcalar, '\n', parcalar.at(-1));
+			continue;
+		}
+		const isaretler = new Set((c.marks ?? []).map((m) => m.type));
+		parcaEkle(parcalar, c.text ?? '', {
+			kalin: isaretler.has('bold'),
+			italik: isaretler.has('italic'),
+			altiCizili: isaretler.has('underline'),
+			ustuCizili: isaretler.has('strike')
+		});
+	}
+	return parcalar;
+}
+
+/**
+ * Düzenleyici belgesini dışa aktarma bloklarına çevirir: başlık düzeyi 1 → h1, 2+ → h2;
+ * liste öğeleri "• " / "1. " önekli paragraflar olur; alıntı, tablo gibi kapsayıcıların
+ * içindeki paragraflar düzleştirilir; görüntüler atlanır.
+ */
+export function disaAktarmaBloklari(belge: JSONContent): DisaAktarmaBlogu[] {
+	const bloklar: DisaAktarmaBlogu[] = [];
+	const gez = (dugum: JSONContent, onek: string, girinti: string): string => {
+		const ortali = dugum.attrs?.textAlign === 'center';
+		switch (dugum.type) {
+			case 'heading':
+				bloklar.push({
+					tur: (dugum.attrs?.level ?? 1) <= 1 ? 'h1' : 'h2',
+					ortali,
+					parcalar: satirIciParcalar(dugum, onek)
+				});
+				return '';
+			case 'paragraph':
+			case 'codeBlock':
+				bloklar.push({ tur: 'p', ortali, parcalar: satirIciParcalar(dugum, onek) });
+				return '';
+			case 'horizontalRule':
+				bloklar.push({ tur: 'p', ortali: true, parcalar: [{ metin: '* * *' }] });
+				return onek;
+			case 'image':
+				return onek;
+			case 'bulletList':
+			case 'orderedList':
+			case 'taskList': {
+				const baslangic = Number(dugum.attrs?.start ?? 1);
+				(dugum.content ?? []).forEach((oge, i) => {
+					const isaret =
+						dugum.type === 'orderedList'
+							? `${baslangic + i}. `
+							: dugum.type === 'taskList'
+								? oge.attrs?.checked
+									? '☑ '
+									: '☐ '
+								: '• ';
+					// Öğenin yalnızca ilk paragrafı önek alır; iç içe listeler girintilenir.
+					let kalan = girinti + isaret;
+					for (const c of oge.content ?? []) kalan = gez(c, kalan, girinti + '    ');
+				});
+				return onek;
+			}
+			default: {
+				let kalan = onek;
+				for (const c of dugum.content ?? []) kalan = gez(c, kalan, girinti);
+				return kalan;
+			}
+		}
+	};
+	gez(belge, '', '');
+	return bloklar;
+}
+
+/** Word (.docx) ya da düz metin (.txt) olarak dışa aktarır; açık belgeye dokunulmaz. */
+export async function exportDocument(editor: Editor): Promise<void> {
+	if (!requireDesktop()) return;
+	try {
+		const ad = fileStore.path ? titleOf(fileStore.path) : (fileStore.taslakAdi ?? 'Adsız belge');
+		const onerilen = fileStore.path ? fileStore.path.replace(/\.kitap$/i, '') : ad;
+		let yol = await save({ filters: DISA_AKTARMA_FILTRELERI, defaultPath: `${onerilen}.docx` });
+		if (!yol) return;
+		if (!/\.[^.\\/]+$/.test(yol)) yol += '.docx';
+		await belgeDisaAktar(yol, disaAktarmaBloklari(editor.getJSON()), disaAktarmaHecelemesi());
+		toastStore.success(`“${fileNameOf(yol)}” dışa aktarıldı.`);
+	} catch (err) {
+		toastStore.error('Dışa aktarılamadı: ' + errorText(err));
+	}
 }
