@@ -1,6 +1,6 @@
 <script lang="ts">
 	// "Metin" sekmesi: belgenin tamamı üzerinde çalışan araçlar —
-	// anlamsal arama, istatistikler, tekrarlanan kökler ve seçimi ASCII'den Türkçe karakterlere çevirme.
+	// anlamsal arama, kişiler ve yerler, duygu akışı, istatistikler, tekrarlanan kökler ve seçimi ASCII'den Türkçe karakterlere çevirme.
 	import type { Editor } from '@tiptap/core';
 	import type { Node as PMNode } from '@tiptap/pm/model';
 	import RefreshCwIcon from '@lucide/svelte/icons/refresh-cw';
@@ -19,9 +19,11 @@
 	import { aiStore } from '$lib/stores/aiStore.svelte';
 	import { dilStore } from '$lib/stores/dilStore.svelte';
 	import { errorText, toastStore } from '$lib/stores/toastStore.svelte';
+	import AdDizini from './AdDizini.svelte';
 	import AnlamsalArama from './AnlamsalArama.svelte';
 	import AnlamsalBenzerlik from './AnlamsalBenzerlik.svelte';
 	import Bolum from './Bolum.svelte';
+	import DuyguAkisi from './DuyguAkisi.svelte';
 	import MetinIstatistikleri from './MetinIstatistikleri.svelte';
 
 	interface Props {
@@ -214,6 +216,10 @@
 	<div class="w-full min-w-0">
 		<AnlamsalArama {editor} />
 		<AnlamsalBenzerlik {editor} />
+		{#if dilStore.masaustu}
+			<AdDizini {editor} />
+			<DuyguAkisi {editor} />
+		{/if}
 		<MetinIstatistikleri {editor} />
 
 		<Bolum baslik="Tekrarlanan kökler" sayi={sayimlar ? suzulmus.length : undefined} bind:acik={koklerAcik}>

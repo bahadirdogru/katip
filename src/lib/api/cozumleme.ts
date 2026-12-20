@@ -7,6 +7,9 @@ import type { DownloadProgress } from './types';
 
 export type KucukModelTuru = 'varlik' | 'noktalama' | 'duygu';
 
+/** -1 olumsuz … +1 olumlu; kelimesiz paragrafta null */
+export type DuyguTonu = number | null;
+
 export interface AdGecisi {
 	/** Gönderilen paragraflar dizisindeki sıra */
 	paragraf: number;
@@ -61,4 +64,4 @@ export const noktalamaDenetle = (metinler: string[]) =>
 
 /** Paragrafların duygu tonu: -1 olumsuz … +1 olumlu; kelimesiz paragrafta null. */
 export const duyguTara = (paragraflar: string[]) =>
-	invoke<(number | null)[]>('duygu_tara', { paragraflar });
+	invoke<DuyguTonu[]>('duygu_tara', { paragraflar });
