@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Model Merkezi'ndeki LLM'siz küçük modeller: dil bilgisi denetimi (GECTurk)
-	// eş anlamlıları cümleye göre sıralama (BERTurk) ve anlamsal arama (Bilge-embedding-1B).
+	// eş anlamlıları cümleye göre sıralama (BERTurk), anlamsal arama (Bilge-embedding-1B),
+	// kişi/yer tanıma, noktalama önerisi ve duygu tonu.
 	import { openUrl } from '@tauri-apps/plugin-opener';
 	import {
 		anlamIndir,
@@ -8,19 +9,22 @@
 		baglamIndir,
 		baglamSil,
 		dilbilgisiIndir,
-		dilbilgisiSil
+		dilbilgisiSil,
+		kucukModelIndir,
+		kucukModelSil
 	} from '$lib/api';
 	import { anlamStore } from '$lib/stores/anlamStore.svelte';
 	import { baglamStore } from '$lib/stores/baglamStore.svelte';
 	import { dilBilgisiStore } from '$lib/stores/dilBilgisiStore.svelte';
+	import { duyguModeli, varlikModeli } from '$lib/stores/kucukModelStore.svelte';
 	import KucukModel from './KucukModel.svelte';
 </script>
 
 <section>
 	<h3 class="mb-1 text-sm font-medium">Küçük modeller</h3>
 	<p class="text-muted-foreground mb-2 text-xs">
-		İşlemcide çalışır; ilk ikisi AI sunucusu gerektirmez. Her biri isteğe bağlıdır ve bir kez
-		indirilir.
+		İşlemcide çalışır; yalnızca Bilge yardımcı bir sunucu (llama-server) kullanır, hiçbiri sohbet
+		modeli gerektirmez. Her biri isteğe bağlıdır ve bir kez indirilir.
 	</p>
 	<div class="space-y-2">
 		<KucukModel
@@ -69,6 +73,79 @@
 						bilge.gov.tr/license
 					</button>
 					· TÜBİTAK BİLGEM, bilge-community-1.0
+				</p>
+			{/snippet}
+		</KucukModel>
+		<KucukModel
+			tur="varlik"
+			ad="Kişi ve yer adları"
+			aciklama="Metin sekmesinde kitaptaki kişi, yer ve kurum adlarını çıkarır; farklı yazılmış olabilecek adları gösterir ve konuşmaları adıyla anılan kişilere atar."
+			kurulu={varlikModeli.kurulu}
+			boyut={varlikModeli.boyut}
+			masaustu={varlikModeli.masaustu}
+			indir={() => kucukModelIndir('varlik')}
+			sil={() => kucukModelSil('varlik')}
+			yenile={() => varlikModeli.yenile()}
+		>
+			{#snippet ek()}
+				<p class="text-muted-foreground mt-1 text-[11px]">
+					MIT lisansı ·
+					<button
+						type="button"
+						class="underline underline-offset-2"
+						onclick={() => void openUrl('https://huggingface.co/akdeniz27/bert-base-turkish-cased-ner').catch(() => {})}
+					>
+						akdeniz27/bert-base-turkish-cased-ner
+					</button>
+				</p>
+			{/snippet}
+		</KucukModel>
+		<KucukModel
+			tur="noktalama"
+			ad="Noktalama önerisi"
+			aciklama="Düzeltmeler panelinden çalıştırılır: eksik olabilecek virgül, nokta ve soru işaretlerini öneri kartı olarak gösterir. Yalnızca emin olduğu yerlerde öneri yapar."
+			kurulu={dilBilgisiStore.noktalamaKurulu}
+			boyut={dilBilgisiStore.noktalamaBoyut}
+			masaustu={dilBilgisiStore.masaustu}
+			mesgul={dilBilgisiStore.denetleniyor}
+			indir={() => kucukModelIndir('noktalama')}
+			sil={() => kucukModelSil('noktalama')}
+			yenile={() => dilBilgisiStore.noktalamaYenile()}
+		>
+			{#snippet ek()}
+				<p class="text-muted-foreground mt-1 text-[11px]">
+					MIT lisansı ·
+					<button
+						type="button"
+						class="underline underline-offset-2"
+						onclick={() => void openUrl('https://huggingface.co/uygarkurt/bert-restore-punctuation-turkish').catch(() => {})}
+					>
+						uygarkurt/bert-restore-punctuation-turkish
+					</button>
+				</p>
+			{/snippet}
+		</KucukModel>
+		<KucukModel
+			tur="duygu"
+			ad="Duygu akışı"
+			aciklama="Metin sekmesinde kitap boyunca paragrafların olumlu/olumsuz tonunu çizer; bölümlerin duygusal eğilimini görmeye yarar."
+			kurulu={duyguModeli.kurulu}
+			boyut={duyguModeli.boyut}
+			masaustu={duyguModeli.masaustu}
+			indir={() => kucukModelIndir('duygu')}
+			sil={() => kucukModelSil('duygu')}
+			yenile={() => duyguModeli.yenile()}
+		>
+			{#snippet ek()}
+				<p class="text-muted-foreground mt-1 text-[11px]">
+					MIT lisansı ·
+					<button
+						type="button"
+						class="underline underline-offset-2"
+						onclick={() => void openUrl('https://huggingface.co/emrecan/bert-base-turkish-cased-allnli_tr').catch(() => {})}
+					>
+						emrecan/bert-base-turkish-cased-allnli_tr
+					</button>
 				</p>
 			{/snippet}
 		</KucukModel>

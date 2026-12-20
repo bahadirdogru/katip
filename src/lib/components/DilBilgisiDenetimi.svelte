@@ -1,8 +1,9 @@
 <script lang="ts">
-	// Düzeltmeler panelinin başındaki LLM'siz dil bilgisi denetimi.
+	// Düzeltmeler panelinin başındaki LLM'siz dil bilgisi ve noktalama denetimi.
 	import { onMount } from 'svelte';
 	import type { Editor } from '@tiptap/core';
 	import SpellCheckIcon from '@lucide/svelte/icons/spell-check';
+	import PilcrowIcon from '@lucide/svelte/icons/pilcrow';
 	import { Button } from '$lib/components/ui/button';
 	import { Progress } from '$lib/components/ui/progress';
 	import { Switch } from '$lib/components/ui/switch';
@@ -22,22 +23,42 @@
 
 {#if dilBilgisiStore.denetleniyor}
 	<div class="flex items-center gap-2">
-		<Progress value={dilBilgisiStore.ilerleme} class="flex-1" aria-label="Dil bilgisi denetimi" />
+		<Progress
+			value={dilBilgisiStore.ilerleme}
+			class="flex-1"
+			aria-label={dilBilgisiStore.tur === 'noktalama' ? 'Noktalama denetimi' : 'Dil bilgisi denetimi'}
+		/>
 		<span class="text-muted-foreground text-[11px] tabular-nums">%{dilBilgisiStore.ilerleme}</span>
 		<Button variant="ghost" size="xs" class="text-[11px]" onclick={() => dilBilgisiStore.iptal()}>
 			Durdur
 		</Button>
 	</div>
-{:else if dilBilgisiStore.kurulu}
+{:else if dilBilgisiStore.kurulu || dilBilgisiStore.noktalamaKurulu}
 	<div class="flex flex-col gap-1.5">
-		<Button
-			variant="outline"
-			size="xs"
-			class="self-start text-[11px]"
-			onclick={() => dilBilgisiStore.denetle(editor)}
-		>
-			<SpellCheckIcon /> Dil bilgisini denetle
-		</Button>
+		<div class="flex flex-wrap gap-1.5">
+			{#if dilBilgisiStore.kurulu}
+				<Button
+					variant="outline"
+					size="xs"
+					class="text-[11px]"
+					onclick={() => dilBilgisiStore.denetle(editor)}
+				>
+					<SpellCheckIcon /> Dil bilgisini denetle
+				</Button>
+			{/if}
+			{#if dilBilgisiStore.noktalamaKurulu}
+				<Button
+					variant="outline"
+					size="xs"
+					class="text-[11px]"
+					title="Eksik virgül, nokta ve soru işaretlerini önerir. Yazarın bilinçli tercihlerini de işaretleyebilir; her öneriyi kendiniz değerlendirin."
+					onclick={() => dilBilgisiStore.denetle(editor, 'noktalama')}
+				>
+					<PilcrowIcon /> Noktalamayı denetle
+				</Button>
+			{/if}
+		</div>
+		{#if dilBilgisiStore.kurulu}
 		<div class="flex items-center gap-1.5">
 			<Switch
 				id="{kimlik}-ayri-de"
@@ -52,10 +73,11 @@
 				ayrı yazılmış “-de/-da” ekini de ara
 			</label>
 		</div>
+		{/if}
 	</div>
-{:else if dilBilgisiStore.kurulu === false}
+{:else if dilBilgisiStore.kurulu === false && dilBilgisiStore.noktalamaKurulu === false}
 	<p class="text-muted-foreground text-[11px] leading-snug">
-		Dil bilgisi denetimi için küçük bir model gerekir.
+		Dil bilgisi ve noktalama denetimi için küçük modeller gerekir.
 		<button
 			type="button"
 			class="text-foreground underline underline-offset-2"
