@@ -6,6 +6,7 @@
 	import type { Node as PMNode } from '@tiptap/pm/model';
 	import ActivityIcon from '@lucide/svelte/icons/activity';
 	import RefreshCwIcon from '@lucide/svelte/icons/refresh-cw';
+	import { duyguModeli } from '$lib/stores/kucukModelStore.svelte';
 	import { duyguTara, kucukModelDurumu } from '$lib/api';
 	import { Button } from '$lib/components/ui/button';
 	import { araligiSec } from '$lib/editor/kelime';
@@ -54,7 +55,8 @@
 	}
 
 	let acik = $state(false);
-	let kurulu = $state<boolean | null>(null);
+	// Model Merkezi ya da ilk açılış indirmesi kurunca bölüm kendiliğinden güncellenir.
+	const kurulu = $derived(duyguModeli.kurulu);
 	let calisiyor = $state(false);
 	let ilerleme = $state<{ yapilan: number; toplam: number } | null>(null);
 	let akis = $state.raw<Akis | null>(null);
@@ -65,10 +67,7 @@
 	let iptal = false;
 
 	$effect(() => {
-		if (!acik || kurulu !== null) return;
-		kucukModelDurumu('duygu')
-			.then((d) => (kurulu = d.kurulu))
-			.catch(() => (kurulu = false));
+		if (acik) void duyguModeli.yenile();
 	});
 
 	let bayat = $derived.by(() => {

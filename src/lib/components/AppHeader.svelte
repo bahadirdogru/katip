@@ -40,14 +40,15 @@
 	interface Props {
 		editor: Editor | null;
 		llmState: LLMState;
-		wizardSkipped: boolean;
+		/** Sohbet modeli ve llama-server kurulu mu */
+		llmKurulu: boolean;
 		/** Tabs.Root üst bileşendedir; burada yalnızca "etkin sekmeye tıkla = kapat" ele alınır. */
 		activePanel: RightPanelTab;
 		onClosePanel: () => void;
 		onOpenSettings: () => void;
 	}
 
-	let { editor, llmState, wizardSkipped, activePanel, onClosePanel, onOpenSettings }: Props =
+	let { editor, llmState, llmKurulu, activePanel, onClosePanel, onOpenSettings }: Props =
 		$props();
 
 	let hecele = $state(disaAktarmaHecelemesi());
@@ -64,8 +65,8 @@
 			? 'AI Sunucusu hazır'
 			: llmState === 'loading'
 				? 'AI Sunucusu yükleniyor...'
-				: wizardSkipped
-					? 'Kurulum tamamlanmadı — Ayarlardan kuruluma devam edebilirsiniz'
+				: !llmKurulu
+					? 'Sohbet modeli kurulu değil — Ayarlar › Model Merkezi’nden kurabilirsiniz'
 					: 'AI Sunucusu kapalı — Ayarlardan başlatın'
 	);
 	let statusDot = $derived(

@@ -6,7 +6,8 @@
 	import type { Node as PMNode } from '@tiptap/pm/model';
 	import RefreshCwIcon from '@lucide/svelte/icons/refresh-cw';
 	import UsersIcon from '@lucide/svelte/icons/users';
-	import { adlarDizini, adlarTara, kucukModelDurumu, type AdDizini, type AdKaydi } from '$lib/api';
+	import { varlikModeli } from '$lib/stores/kucukModelStore.svelte';
+	import { adlarDizini, adlarTara, type AdDizini, type AdKaydi } from '$lib/api';
 	import { Button } from '$lib/components/ui/button';
 	import { araligiSec } from '$lib/editor/kelime';
 	import {
@@ -35,7 +36,8 @@
 	] as const;
 
 	let acik = $state(false);
-	let kurulu = $state<boolean | null>(null);
+	// Model Merkezi ya da ilk açılış indirmesi kurunca bölüm kendiliğinden güncellenir.
+	const kurulu = $derived(varlikModeli.kurulu);
 	let calisiyor = $state(false);
 	let ilerleme = $state<{ yapilan: number; toplam: number } | null>(null);
 	let dizin = $state.raw<AdDizini | null>(null);
@@ -50,10 +52,7 @@
 	let gezinme: Gezinme | null = null;
 
 	$effect(() => {
-		if (!acik || kurulu !== null) return;
-		kucukModelDurumu('varlik')
-			.then((d) => (kurulu = d.kurulu))
-			.catch(() => (kurulu = false));
+		if (acik) void varlikModeli.yenile();
 	});
 
 	let bayat = $derived.by(() => {

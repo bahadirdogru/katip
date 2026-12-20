@@ -20,7 +20,7 @@
 	import Editor from '$lib/components/Editor.svelte';
 	import ReviewPanel from '$lib/components/ReviewPanel.svelte';
 	import SettingsDialog from '$lib/components/SettingsDialog.svelte';
-	import SetupWizard from '$lib/components/SetupWizard.svelte';
+	import IlkKurulum from '$lib/components/IlkKurulum.svelte';
 	import StreamPreview from '$lib/components/StreamPreview.svelte';
 	import SummaryPanel from '$lib/components/SummaryPanel.svelte';
 	import Toolbar from '$lib/components/Toolbar.svelte';
@@ -39,6 +39,7 @@
 	import type { LLMState } from '$lib/stores/aiStore.svelte';
 	import { dilStore } from '$lib/stores/dilStore.svelte';
 	import { fileStore } from '$lib/stores/fileStore.svelte';
+	import { ilkKurulumStore } from '$lib/stores/ilkKurulumStore.svelte';
 	import { reviewStore } from '$lib/stores/reviewStore.svelte';
 	import { settingsStore } from '$lib/stores/settingsStore.svelte';
 
@@ -50,13 +51,13 @@
 	/** null: henüz bilinmiyor ya da arka uç erişilemez (ör. tarayıcıda çalışırken). */
 	let setupInfo = $state<SetupStatus | null>(null);
 	let loading = $state(true);
-	let wizardSkipped = $state(false);
 
 	let llmState = $state<LLMState>('off');
 	let systemMonitor = $state<SystemMonitor | null>(null);
 	let autoStartAttempted = false;
 
-	let needsSetup = $derived(setupInfo !== null && setupInfo.status !== 'ready' && !wizardSkipped);
+	// Sohbet modeli (LLM) ilk açılışta kurulmaz; kurulu değilse başlıkta not gösterilir.
+	let llmKurulu = $derived(setupInfo === null || setupInfo.status === 'ready');
 
 	async function pollSystemMonitor() {
 		try {
@@ -107,6 +108,7 @@
 		})();
 
 		guncellemeStore.acilistaDenetle();
+		void ilkKurulumStore.acilis();
 		pollLLMStatus();
 		pollSystemMonitor();
 		const statusTimer = setInterval(pollLLMStatus, 5000);
@@ -158,20 +160,6 @@
 			clearInterval(monitorTimer);
 		};
 	});
-
-	async function handleSetupComplete() {
-		wizardSkipped = false;
-		try {
-			setupInfo = await checkSetupStatus();
-		} catch {
-			setupInfo = null;
-		}
-		tryAutoStartLLM();
-	}
-
-	function handleSetupSkip() {
-		wizardSkipped = true;
-	}
 
 	function handleAccept(reviewId: string) {
 		if (editor) acceptReview(editor, reviewId);
@@ -278,14 +266,13 @@
 
 <ModeWatcher modeStorageKey="katip-theme" defaultMode="light" track={false} />
 <Toaster position="bottom-center" richColors closeButton />
+<IlkKurulum />
 
 <Tooltip.Provider delayDuration={400}>
 	{#if loading}
 		<div class="bg-background flex h-screen w-screen items-center justify-center">
 			<div class="text-muted-foreground text-sm">Yükleniyor...</div>
 		</div>
-	{:else if needsSetup && setupInfo}
-		<SetupWizard {setupInfo} onComplete={handleSetupComplete} onSkip={handleSetupSkip} />
 	{:else}
 		<Tabs.Root
 			bind:value={() => activePanel, (v) => (activePanel = v as RightPanelTab)}
@@ -294,7 +281,7 @@
 			<AppHeader
 				{editor}
 				{llmState}
-				{wizardSkipped}
+				{llmKurulu}
 				{activePanel}
 				onClosePanel={() => (activePanel = "closed")}
 				onOpenSettings={() => (showSettings = true)}
