@@ -1,5 +1,6 @@
 //! Üslup çözümlemesi: cümleler, okunabilirlik, kelime çeşitliliği, edilgen
-//! yüklemler, cümle ritmi, art arda aynı zamanla biten cümleler ve yakın
+//! yüklemler, cümle ritmi, art arda aynı zamanla biten ya da aynı kelimeyle
+//! başlayan cümleler, sık kullanılan bağlaç/dolgu kelimeleri ve yakın
 //! tekrarlar. Konumlar arayüz için UTF-16 birimiyle verilir.
 
 use std::collections::{HashMap, HashSet};
@@ -22,6 +23,30 @@ const EN_COK_ZOR: usize = 10;
 const EN_COK_AYNI_EK: usize = 5;
 const EN_COK_UZUNLUK: usize = 300;
 const EN_UZUN_ALINTI: usize = 160;
+/// Art arda aynı kelimeyle başlayan en az cümle sayısı.
+const EN_AZ_AYNI_BASLANGIC: usize = 3;
+const EN_COK_AYNI_BASLANGIC: usize = 10;
+/// Dolgu kelimesi sıklığı bundan kısa metinde ölçülmez.
+const DOLGU_EN_AZ_KELIME: usize = 300;
+/// Uyarı için en az geçiş; kısa metinde iki üç geçiş sıklığı şişirir.
+const DOLGU_EN_AZ_GECIS: usize = 5;
+/// Bağlaç ve dolgu kelimeleri ile binde sıklık eşikleri. Eşikler genel
+/// kullanımın (sözlükteki yazılı derlem ve alt yazı sıklıkları: ve ≈ 31 / 13,
+/// bir ≈ 36 / 30, gibi ≈ 5, ki ≈ 3, çok ≈ 6 / 8, artık ≈ 1,5, sonra ≈ 4,5 / 2,5,
+/// şey ≈ 2 / 6, sanki ≈ 0,5, hemen ≈ 1) iki üç katıdır; Pembe İncili Kaftan ve
+/// sekiz Ömer Seyfettin hikâyesinde yalnızca belirgin aşırılıklarda uyarır.
+const DOLGU_KELIMELERI: &[(&str, f64)] = &[
+    ("ve", 40.0),
+    ("ki", 9.0),
+    ("bir", 50.0),
+    ("gibi", 15.0),
+    ("çok", 15.0),
+    ("artık", 5.0),
+    ("sonra", 12.0),
+    ("şey", 12.0),
+    ("sanki", 3.0),
+    ("hemen", 5.0),
+];
 /// Tekrarı rahatsız etmeyen, her metinde sık geçen fiiller.
 const SIK_FIILLER: &[&str] = &["olmak", "etmek", "demek", "yapmak"];
 
@@ -78,6 +103,29 @@ pub struct AyniEk {
     pub aralik: Aralik,
 }
 
+/// Art arda aynı kelimeyle başlayan cümleler.
+#[derive(Debug, Clone, Serialize)]
+pub struct AyniBaslangic {
+    /// Küçük harfle.
+    pub kelime: String,
+    pub adet: usize,
+    /// İlk cümlenin başından son cümlenin sonuna.
+    pub aralik: Aralik,
+    /// Her cümlenin ilk kelimesi.
+    pub gecisler: Vec<Aralik>,
+}
+
+/// Eşiği aşan sıklıkta kullanılan bağlaç ya da dolgu kelimesi.
+#[derive(Debug, Clone, Serialize)]
+pub struct DolguKelime {
+    pub kelime: String,
+    pub adet: usize,
+    /// 1000 kelimede geçiş.
+    pub binde: f64,
+    pub esik: f64,
+    pub gecisler: Vec<Aralik>,
+}
+
 #[derive(Debug, Clone, Serialize)]
 pub struct TekrarGecisi {
     pub aralik: Aralik,
@@ -119,6 +167,10 @@ pub struct Uslup {
     /// "tekdüze" | "dengeli" | "değişken"; beş cümleden az metinde yok.
     pub ritim: Option<&'static str>,
     pub ayni_ekler: Vec<AyniEk>,
+    /// Art arda en az üç cümle aynı kelimeyle başlıyorsa.
+    pub ayni_baslangiclar: Vec<AyniBaslangic>,
+    /// Eşiği aşan bağlaç ve dolgu kelimeleri; 300 kelimeden kısa metinde boş.
+    pub dolgu_kelimeler: Vec<DolguKelime>,
     pub tekrarlar: Vec<YakinTekrar>,
 }
 
@@ -213,7 +265,7 @@ fn unlu_mu(c: char) -> bool {
 }
 
 /// Cümle sonu noktalaması olmayan kısa satır: başlık ya da liste ögesi.
-fn baslik_gibi(satir: &str, kelime: usize) -> bool {
+pub(super) fn baslik_gibi(satir: &str, kelime: usize) -> bool {
     kelime <= 8
         && !satir
             .trim_end()
@@ -444,6 +496,73 @@ impl Belge<'_> {
         sonuc
     }
 
+    fn sozcuk_araligi(&self, i: usize, k: &Konumlar) -> Aralik {
+        let s = &self.sozcukler[i];
+        k.aralik(s.bas, s.bas + s.metin.len())
+    }
+
+    /// Art arda en az üç cümlenin aynı kelimeyle başladığı diziler.
+    fn ayni_baslangiclar(&self, k: &Konumlar) -> Vec<AyniBaslangic> {
+        let ilkler: Vec<String> = self
+            .cumleler
+            .iter()
+            .map(|c| kucuk(self.sozcukler[c.ilk].metin))
+            .collect();
+        let mut sonuc = Vec::new();
+        let mut i = 0;
+        while i < ilkler.len() {
+            let j = i + ilkler[i..].iter().take_while(|k| **k == ilkler[i]).count();
+            if j - i >= EN_AZ_AYNI_BASLANGIC {
+                let dizi = &self.cumleler[i..j];
+                sonuc.push(AyniBaslangic {
+                    kelime: ilkler[i].clone(),
+                    adet: j - i,
+                    aralik: k.aralik(dizi[0].bas, dizi[dizi.len() - 1].son),
+                    gecisler: dizi.iter().map(|c| self.sozcuk_araligi(c.ilk, k)).collect(),
+                });
+            }
+            i = j;
+        }
+        sonuc.sort_by_key(|a| std::cmp::Reverse(a.adet));
+        sonuc.truncate(EN_COK_AYNI_BASLANGIC);
+        sonuc
+    }
+
+    /// Sıklığı eşiğini aşan bağlaç ve dolgu kelimeleri, sıklık/eşik oranına göre.
+    fn dolgu_kelimeler(&self, k: &Konumlar) -> Vec<DolguKelime> {
+        let n = self.sozcukler.len();
+        if n < DOLGU_EN_AZ_KELIME {
+            return Vec::new();
+        }
+        let mut yerler: Vec<Vec<usize>> = vec![Vec::new(); DOLGU_KELIMELERI.len()];
+        for (i, s) in self.sozcukler.iter().enumerate() {
+            // Dolgu kelimelerinin hepsi kısa; uzun sözcükte küçültme gereksiz.
+            if s.metin.len() > 10 {
+                continue;
+            }
+            let duz = kucuk(s.metin);
+            if let Some(d) = DOLGU_KELIMELERI.iter().position(|(w, _)| *w == duz) {
+                yerler[d].push(i);
+            }
+        }
+        let mut sonuc: Vec<DolguKelime> = DOLGU_KELIMELERI
+            .iter()
+            .zip(yerler)
+            .filter_map(|(&(kelime, esik), yer)| {
+                let binde = yer.len() as f64 * 1000.0 / n as f64;
+                (yer.len() >= DOLGU_EN_AZ_GECIS && binde >= esik).then(|| DolguKelime {
+                    kelime: kelime.to_owned(),
+                    adet: yer.len(),
+                    binde: yuvarla(binde),
+                    esik,
+                    gecisler: yer.into_iter().map(|i| self.sozcuk_araligi(i, k)).collect(),
+                })
+            })
+            .collect();
+        sonuc.sort_by(|a, b| (b.binde / b.esik).total_cmp(&(a.binde / a.esik)));
+        sonuc
+    }
+
     /// Birkaç cümle içinde yinelenen kökler. İkilemeler (yavaş yavaş) tek geçiş sayılır.
     fn tekrarlar(&self, etkisiz: &HashSet<String>, k: &Konumlar) -> Vec<YakinTekrar> {
         let mut yerler: HashMap<&str, Vec<usize>> = HashMap::new();
@@ -522,6 +641,8 @@ pub(crate) fn uslup(metin: &str, etkisiz: &HashSet<String>, k: &Konumlar) -> Usl
             .collect(),
         ritim: b.ritim(),
         ayni_ekler: b.ayni_ekler(k),
+        ayni_baslangiclar: b.ayni_baslangiclar(k),
+        dolgu_kelimeler: b.dolgu_kelimeler(k),
         tekrarlar: b.tekrarlar(etkisiz, k),
     }
 }
@@ -632,6 +753,43 @@ mod tests {
         let u = calis("Ali koşuyordu. Can bakıyordu. Ece gülüyordu. Köpek havlıyordu. Kuş uçtu.");
         assert_eq!(u.ritim, Some("tekdüze"));
         assert_eq!((u.ayni_ekler.len(), u.ayni_ekler[0].adet), (1, 4));
+    }
+
+    #[test]
+    fn ayni_kelimeyle_baslayan_cumleler() {
+        let m = "Şimdi gel. Ömer koştu. Ömer düştü. Ömer kalktı! Ömer'in eli kanadı. Can güldü.";
+        let u = calis(m);
+        assert_eq!(u.ayni_baslangiclar.len(), 1, "{:?}", u.ayni_baslangiclar);
+        let a = &u.ayni_baslangiclar[0];
+        assert_eq!((a.kelime.as_str(), a.adet), ("ömer", 3));
+        assert_eq!(kes(m, a.aralik), "Ömer koştu. Ömer düştü. Ömer kalktı!");
+        let g: Vec<String> = a.gecisler.iter().map(|g| kes(m, *g)).collect();
+        assert_eq!(g, ["Ömer", "Ömer", "Ömer"]);
+        // İki cümle ya da araya giren cümle dizi değildir.
+        assert!(calis("Ali geldi. Ali gitti. Can kaldı. Ali döndü.")
+            .ayni_baslangiclar
+            .is_empty());
+    }
+
+    #[test]
+    fn dolgu_kelimeleri() {
+        // 300 kelime: 20 "sanki" (binde 66), 10 "ve" (binde 33 < 40).
+        let mut m = "Sanki kuş uçtu ve gitti. ".repeat(10);
+        m += &"Sanki ağaç büyüdü. ".repeat(10);
+        m += &"Çocuk bahçede top oynadı durmadan. ".repeat(44);
+        let u = calis(&m);
+        assert_eq!(u.olcum.kelime, 300);
+        let d: Vec<(&str, usize, f64)> = u
+            .dolgu_kelimeler
+            .iter()
+            .map(|d| (d.kelime.as_str(), d.adet, d.binde))
+            .collect();
+        assert_eq!(d, [("sanki", 20, 66.7)]);
+        assert_eq!(kes(&m, u.dolgu_kelimeler[0].gecisler[0]), "Sanki");
+        // Kısa metinde ölçülmez.
+        assert!(calis(&"Sanki kuş uçtu. ".repeat(50))
+            .dolgu_kelimeler
+            .is_empty());
     }
 
     #[test]

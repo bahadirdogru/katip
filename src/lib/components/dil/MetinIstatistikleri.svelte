@@ -1,6 +1,6 @@
 <script lang="ts">
 	// "Metin" sekmesinin istatistik bölümleri: sayılar, okunabilirlik, yakın tekrarlar,
-	// deyimler, az bilinen kelimeler, üslup, köken ve bölüm karşılaştırması.
+	// yazım tutarlılığı, deyimler, az bilinen kelimeler, üslup, köken ve bölüm karşılaştırması.
 	import type { Editor } from '@tiptap/core';
 	import type { Node as PMNode } from '@tiptap/pm/model';
 	import {
@@ -13,6 +13,7 @@
 		type BulunanSoz,
 		type CumleAlintisi,
 		type MetinIstatistigi,
+		type TutarlilikTuru,
 		type YakinTekrar
 	} from '$lib/api';
 	import { Button } from '$lib/components/ui/button';
@@ -36,6 +37,12 @@
 	const GORUNEN = 6;
 	const EN_COK_ONERI = 6;
 	const TUR_ADLARI = { deyim: 'deyim', 'birlesik-fiil': 'birleşik fiil', atasozu: 'atasözü' } as const;
+	const TUTARLILIK_ADLARI: Record<TutarlilikTuru, string> = {
+		sapka: 'şapkalı / şapkasız',
+		bitisik: 'bitişik / ayrı',
+		kesme: 'özel ad kesmesi',
+		'buyuk-harf': 'büyük / küçük harf'
+	};
 
 	let sonuc = $state.raw<MetinIstatistigi | null>(null);
 	let karsilastirma = $state.raw<{ bolum: Bolum; olcum: BolumOlcumu }[]>([]);
@@ -352,6 +359,41 @@
 		</BolumKutusu>
 	{/if}
 
+	{#if sonuc.tutarlilik.length > 0}
+		<BolumKutusu baslik="Yazım tutarlılığı" sayi={sonuc.tutarlilik.length}>
+			<p class="text-muted-foreground mb-1 text-[11px] leading-snug">
+				Aynı kelimenin metinde farklı yazılışları. Bir biçime tıkladıkça geçişleri arasında gezinilir; en sık biçim
+				kalın gösterilir.
+			</p>
+			<ul aria-label="Yazım tutarlılığı">
+				{#each gorunen(sonuc.tutarlilik, 'tutarlilik') as g (`${g.tur}-${g.bicimler[0].gecisler[0].bas}`)}
+					{@const anahtar = `yazim-${g.tur}-${g.bicimler[0].gecisler[0].bas}`}
+					<li class="py-1">
+						<span class="text-muted-foreground text-[11px]">{TUTARLILIK_ADLARI[g.tur]}</span>
+						<span class="mt-0.5 flex flex-wrap gap-1">
+							{#each g.bicimler as b, i (i)}
+								<button
+									type="button"
+									class="hover:bg-muted focus-visible:ring-ring/50 rounded border px-1.5 text-xs outline-none focus-visible:ring-2 {b.baskin
+										? 'font-semibold'
+										: ''}"
+									title={b.baskin ? 'En sık biçim · metinde sıradaki geçişe git' : 'Metinde sıradaki geçişe git'}
+									onclick={() => sonraki(`${anahtar}-${i}`, b.gecisler)}
+								>
+									{b.yazilis} <span class="text-muted-foreground font-normal tabular-nums">{b.adet}</span>
+								</button>
+							{/each}
+						</span>
+						{#if g.not}
+							<span class="text-muted-foreground block text-[11px] leading-snug">{g.not}</span>
+						{/if}
+					</li>
+				{/each}
+			</ul>
+			{@render dahaFazla('tutarlilik', sonuc.tutarlilik.length)}
+		</BolumKutusu>
+	{/if}
+
 	{#if sonuc.sozler.length > 0}
 		<BolumKutusu baslik="Deyim ve atasözleri" sayi={sonuc.sozler.length}>
 			<ul aria-label="Metinde geçen deyim ve atasözleri">
@@ -434,6 +476,38 @@
 					<li>
 						<button type="button" class="{satir} text-xs" title="Metinde göster" onclick={() => git(a.aralik)}>
 							{a.adet} cümle <span class="text-muted-foreground text-[11px]">{a.zaman}</span>
+						</button>
+					</li>
+				{/each}
+			</ul>
+		{/if}
+		{#if u.ayniBaslangiclar.length > 0}
+			<p class="mt-2 text-[11px] font-medium">Art arda aynı kelimeyle başlayan cümleler</p>
+			<ul>
+				{#each u.ayniBaslangiclar as a (a.aralik.bas)}
+					<li>
+						<button type="button" class="{satir} text-xs" title="Metinde göster" onclick={() => git(a.aralik)}>
+							{a.adet} cümle <span class="text-muted-foreground text-[11px]">«{a.kelime}» ile</span>
+						</button>
+					</li>
+				{/each}
+			</ul>
+		{/if}
+		{#if u.dolguKelimeler.length > 0}
+			<p class="mt-2 text-[11px] font-medium">Sık kullanılan bağlaç ve dolgu kelimeleri</p>
+			<ul>
+				{#each u.dolguKelimeler as d (d.kelime)}
+					<li>
+						<button
+							type="button"
+							class="{satir} text-xs"
+							title="1000 kelimede {d.binde.toLocaleString('tr-TR')} kez (uyarı eşiği {d.esik.toLocaleString(
+								'tr-TR'
+							)}) · metinde sıradaki geçişe git"
+							onclick={() => sonraki(`dolgu-${d.kelime}`, d.gecisler)}
+						>
+							«{d.kelime}» {d.adet} kez
+							<span class="text-muted-foreground text-[11px]">binde {d.binde.toLocaleString('tr-TR')}</span>
 						</button>
 					</li>
 				{/each}

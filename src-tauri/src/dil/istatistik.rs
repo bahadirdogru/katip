@@ -12,6 +12,7 @@ use katip_sozluk::{metin, Hata, Soz, SozTipi, Sozluk};
 use serde::Serialize;
 
 use super::sayim::kelimeler;
+use super::tutarlilik::{yazim_tutarliligi, YazimGrubu};
 use super::uslup::{uslup, Aralik, Konumlar, Uslup};
 use super::{cok_uzun, kesme_mi, kucuk, motor};
 
@@ -78,6 +79,8 @@ pub struct MetinIstatistigi {
     /// Kavramların köken dağılımı, çoktan aza; kökeni kayıtlı olmayanlar hariç.
     pub kokenler: Vec<KokenPayi>,
     pub uslup: Uslup,
+    /// Aynı kelimenin farklı yazılışları (şapka, bitişik/ayrı, kesme, büyük harf).
+    pub tutarlilik: Vec<YazimGrubu>,
 }
 
 // ---------------------------------------------------------------------------
@@ -819,6 +822,7 @@ pub fn metin_istatistigi(sozluk: &Sozluk, metin: &str) -> Result<MetinIstatistig
         nadir: kavramlar.nadir,
         kokenler: kavramlar.kokenler,
         uslup: uslup(metin, &etkisiz, &konumlar),
+        tutarlilik: yazim_tutarliligi(metin, &konumlar),
     })
 }
 

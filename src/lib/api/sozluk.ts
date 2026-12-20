@@ -244,6 +244,27 @@ export interface YakinTekrar {
 	gecisler: { aralik: Aralik; metin: string }[];
 }
 
+/** Art arda aynı kelimeyle başlayan cümleler */
+export interface AyniBaslangic {
+	/** Küçük harfle */
+	kelime: string;
+	adet: number;
+	/** İlk cümlenin başından son cümlenin sonuna */
+	aralik: Aralik;
+	/** Her cümlenin ilk kelimesi */
+	gecisler: Aralik[];
+}
+
+/** Eşiği aşan sıklıkta kullanılan bağlaç ya da dolgu kelimesi */
+export interface DolguKelime {
+	kelime: string;
+	adet: number;
+	/** 1000 kelimede geçiş */
+	binde: number;
+	esik: number;
+	gecisler: Aralik[];
+}
+
 export interface Uslup {
 	olcum: BolumOlcumu;
 	/** Tahminî okuma süresi (saniye) */
@@ -256,8 +277,33 @@ export interface Uslup {
 	ritim: 'tekdüze' | 'dengeli' | 'değişken' | null;
 	/** Art arda aynı zamanla biten cümleler */
 	ayniEkler: { zaman: string; adet: number; aralik: Aralik }[];
+	/** Art arda en az üç cümle aynı kelimeyle başlıyorsa */
+	ayniBaslangiclar: AyniBaslangic[];
+	/** Eşiği aşan bağlaç/dolgu kelimeleri (ve, ki, bir, gibi…); 300 kelimeden kısa metinde boş */
+	dolguKelimeler: DolguKelime[];
 	/** 25 kelimeden yakın aralıkla yinelenen kökler */
 	tekrarlar: YakinTekrar[];
+}
+
+/** Yazım tutarsızlığının türü */
+export type TutarlilikTuru = 'sapka' | 'bitisik' | 'kesme' | 'buyuk-harf';
+
+export interface YazimBicimi {
+	/** Bu biçimin metinde en sık geçen yazılışı */
+	yazilis: string;
+	adet: number;
+	/** Grubun en sık biçimi */
+	baskin: boolean;
+	gecisler: Aralik[];
+}
+
+/** Aynı kelimenin metindeki farklı yazılışları */
+export interface YazimGrubu {
+	tur: TutarlilikTuru;
+	/** Biçimler ayrı kelimeler de olabilecekse açıklama */
+	not: string | null;
+	/** Çoktan aza */
+	bicimler: YazimBicimi[];
 }
 
 export interface NadirKelime {
@@ -295,6 +341,8 @@ export interface MetinIstatistigi {
 	/** Kavramların köken dağılımı; kökeni kayıtlı olmayanlar (çoğu Türkçe) hariç */
 	kokenler: { dil: string; adet: number }[];
 	uslup: Uslup;
+	/** Yazım tutarsızlıkları: türe göre (şapka, bitişik, kesme, büyük harf), çoktan aza (en çok 60) */
+	tutarlilik: YazimGrubu[];
 }
 
 /** Metnin kelime, harf, kavram, deyim ve atasözü sayıları (sözlük veritabanına göre). */
