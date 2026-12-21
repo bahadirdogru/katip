@@ -7,6 +7,20 @@ description: Katip sürümlerinde neler değişti; 0.1.0'dan bugüne yenilikler.
 
 Kurulum dosyaları ve her sürümün tam notları [GitHub sürümler sayfasındadır]({{ site.repo }}/releases).
 
+## 0.6.0
+
+21 Aralık 2026
+
+- **Editör okuması:** bir editörün beş aşaması tek sekmede; devrik cümleler, kip tutarsızlığı, yarım kalan yerler, kişi özelliklerinde çelişki, hedef okura yabancı kelimeler, bölümler arası üslup farkı. Ayrıntı: [Editör okuması](kullanim.md#editör-okuması).
+- **Noktalama kuralları:** yanlış yerdeki noktalı virgül, `..` ve bozuk üç nokta gibi hatalar modelsiz bulunur. Ayrıntı: [Noktalama kuralları](kullanim.md#noktalama-kuralları).
+- **Bul ve değiştir:** düz metin, düzenli ifade ve kelimenin bütün çekimleriyle arama. Ayrıntı: [Metin ve proje araçları](kullanim.md#metin-ve-proje-araçları).
+- **Dipnot** ve **yabancı dildeki söz** işareti.
+- **InDesign'a aktarma:** adlı stiller ve gerçek dipnotlarla .icml; Word'e dipnotlar da aktarılır.
+- **Yazım önerileri** BERTurk kuruluysa cümleye göre sıralanır.
+- `.kitap` dosyalarında içerik artık `content.html` adıyla durur; eski dosyalar açılır.
+
+[Tam notlar]({{ site.repo }}/releases/tag/v0.6.0)
+
 ## 0.5.0
 
 21 Aralık 2026
