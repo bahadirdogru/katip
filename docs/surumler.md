@@ -7,6 +7,21 @@ description: Katip sürümlerinde neler değişti; 0.1.0'dan bugüne yenilikler.
 
 Kurulum dosyaları ve her sürümün tam notları [GitHub sürümler sayfasındadır]({{ site.repo }}/releases).
 
+## 0.5.0
+
+21 Aralık 2026
+
+- **Metin tanıma (OCR):** taranmış PDF'ler ve görüntüler düzenlenebilir metne çevrilir. Nasıl kullanılır: [Metin tanıma](kullanim.md#metin-tanıma-ocr).
+- **Kişiler ve yerler:** ad dizini, benzer yazılmış adlar ve konuşmacılar. Ayrıntı: [Kişiler ve yerler](kullanim.md#kişiler-ve-yerler).
+- **Noktalama önerisi:** eksik virgül, nokta ve soru işareti. Nasıl kullanılır: [Noktalama önerisi](kullanim.md#noktalama-önerisi).
+- **Duygu akışı:** metin boyunca olumlu ve olumsuz ton. Ayrıntı: [Duygu akışı](kullanim.md#duygu-akışı).
+- **Anlam benzerliği:** benzeyen paragraflar, tekrarlanan sahneler, bölüm benzerliği. Ayrıntı: [Anlam benzerliği](kullanim.md#anlam-benzerliği).
+- **Dışa aktarma:** Word (.docx) ve düz metin; isteğe bağlı heceleme. Ayrıntı: [Metin ve proje araçları](kullanim.md#metin-ve-proje-araçları).
+- **Yazım tutarlılığı** ve yeni üslup uyarıları.
+- **İlk açılış:** LLM gerektirmeyen modeller tek pencereden indirilir.
+
+[Tam notlar]({{ site.repo }}/releases/tag/v0.5.0)
+
 ## 0.4.0
 
 18 Aralık 2026
