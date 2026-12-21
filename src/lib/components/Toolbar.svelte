@@ -367,7 +367,11 @@
 			<DropdownMenu.Group>
 				<DropdownMenu.Label>Seçili söz hangi dilde?</DropdownMenu.Label>
 				{#each YABANCI_DILLER as d (d.kod)}
-					<DropdownMenu.CheckboxItem checked={yabanciDil === d.kod} onSelect={() => yabanciSec(d.kod)}>
+					<DropdownMenu.CheckboxItem
+						checked={yabanciDil === d.kod}
+						closeOnSelect
+						onSelect={() => yabanciSec(d.kod)}
+					>
 						{d.ad}
 					</DropdownMenu.CheckboxItem>
 				{/each}

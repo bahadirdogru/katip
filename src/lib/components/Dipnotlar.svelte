@@ -2,6 +2,7 @@
 	// Sayfanın altındaki dipnot listesi: her dipnotun metni burada yazılır. Numaraya
 	// tıklamak metindeki yerine götürür; metindeki numaraya tıklamak buraya getirir.
 	import type { Editor } from '@tiptap/core';
+	import { tick } from 'svelte';
 	import Trash2Icon from '@lucide/svelte/icons/trash-2';
 	import { Button } from '$lib/components/ui/button';
 	import { dipnotlar, dipnotuGuncelle, dipnotuSil } from '$lib/editor/dipnot';
@@ -25,7 +26,8 @@
 		void dipnotStore.istek;
 		const sira = dipnotStore.odak;
 		if (sira === null) return;
-		queueMicrotask(() => {
+		// Yeni dipnotun kutusu liste yeniden çizildikten sonra vardır.
+		void tick().then(() => {
 			const kutu = kutular[sira];
 			if (!kutu) return;
 			kutu.focus();

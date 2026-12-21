@@ -132,10 +132,15 @@
 		} else {
 			gonderilenKapsam = a?.kapsam ?? null;
 		}
-		const yakin = ilk ? undefined : (aramaDurumu(editor.state).eslesmeler[aramaDurumu(editor.state).sira]?.from ?? undefined);
-		ilk = false;
-		aramayiAyarla(editor, a, yakin);
-		if (a) gecerliyiGoster(editor);
+		// İşlem göndermek editörün sayacını artırır; bu etki ona bağlanıp kendini yeniden
+		// tetiklemesin diye izlenmeden yapılır.
+		untrack(() => {
+			const d = aramaDurumu(editor.state);
+			const yakin = ilk ? undefined : d.eslesmeler[d.sira]?.from;
+			ilk = false;
+			aramayiAyarla(editor, a, yakin);
+			if (a) gecerliyiGoster(editor);
+		});
 	});
 
 	// Çekimli değiştirme: yeni kelime her biçimin ekleriyle çekimlenir.
