@@ -1,0 +1,437 @@
+Yanlış örnek: 93/152 yakalandı (virgül kuralı açıkken 96/152). Doğru örnek: 229/248 temiz.
+
+## Yanlış örnekler
+
+Eve geldi.. Kapıyı açtı.
+    [4–11] «geldi..» → «geldi...»  Türkçede yan yana iki ya da üçten çok nokta kullanılmaz; üç nokta (ya da tek nokta) konur.
+    ⇒ Eve geldi... Kapıyı açtı.
+Eve geldi..sonra çıktı.
+    [4–16] «geldi..sonra» → «geldi... sonra»  Türkçede yan yana iki ya da üçten çok nokta kullanılmaz; üç nokta (ya da tek nokta) konur.
+    ⇒ Eve geldi... sonra çıktı.
+Bilmiyorum.... Belki gelir.
+    [0–14] «Bilmiyorum....» → «Bilmiyorum...»  Türkçede yan yana iki ya da üçten çok nokta kullanılmaz; üç nokta (ya da tek nokta) konur.
+    ⇒ Bilmiyorum... Belki gelir.
+Kalem, defter vb.. Hepsi buradaydı.
+    [14–18] «vb..» → «vb.»  Kısaltmanın noktası cümleyi de bitirir; ikinci nokta konmaz.
+    ⇒ Kalem, defter vb. Hepsi buradaydı.
+Eve geldi , oturdu.
+    [4–11] «geldi ,» → «geldi,»  Noktalama işareti kelimeye bitişik yazılır.
+    ⇒ Eve geldi, oturdu.
+Eve geldi ,oturdu .
+    [4–17] «geldi ,oturdu» → «geldi, oturdu»  Noktalama işareti kelimeye bitişik yazılır.
+    ⇒ Eve geldi, oturdu .
+Elma,armut ve kiraz aldı.
+    [0–10] «Elma,armut» → «Elma, armut»  Noktalama işaretinden sonra boşluk bırakılır.
+    ⇒ Elma, armut ve kiraz aldı.
+Geldi,, oturdu;.
+    [0–7] «Geldi,,» → «Geldi,»  Bu iki işaret yan yana gelmez; biri yeterlidir.
+    [8–16] «oturdu;.» → «oturdu.»  Bu iki işaret yan yana gelmez; biri yeterlidir.
+    ⇒ Geldi, oturdu.
+Bugün gelecek misin.
+    [14–20] «misin.» → «misin?»  Soru ekiyle biten cümlenin sonuna soru işareti konur.
+    ⇒ Bugün gelecek misin?
+Bunu sen mi aldın.
+Elma; armut; kiraz aldı.
+    [0–5] «Elma;» → «Elma,»  Tek tek sıralanan ögeler virgülle ayrılır; noktalı virgül, virgüllü kümeleri ayırır.
+    [6–12] «armut;» → «armut,»  Tek tek sıralanan ögeler virgülle ayrılır; noktalı virgül, virgüllü kümeleri ayırır.
+    ⇒ Elma, armut, kiraz aldı.
+Yazarımız; romanlarını burada yazdı.
+    [0–10] «Yazarımız;» → «Yazarımız,»  Burada virgül yeterlidir; noktalı virgül, ardından virgüllü bir sıralama gelirse konabilir.
+    ⇒ Yazarımız, romanlarını burada yazdı.
+Kitabını; masaya koydu.
+    [0–9] «Kitabını;» → «Kitabını»  Tümleç, yükleminden noktalı virgülle ayrılmaz.
+    ⇒ Kitabını masaya koydu.
+Sabahleyin erkenden okula; gitti.
+    [20–26] «okula;» → «okula»  Tümleç, yükleminden noktalı virgülle ayrılmaz.
+    ⇒ Sabahleyin erkenden okula gitti.
+Eve gelince; üstünü değişti.
+    [4–12] «gelince;» → «gelince»  Zarf-fiilden ve yan cümleden (-ince, -ip, -ken, -diğinde…) sonra noktalı virgül konmaz.
+    ⇒ Eve gelince üstünü değişti.
+Hava güzel olursa; pikniğe gideriz.
+    [11–18] «olursa;» → «olursa»  Şart ekinden (-se/-sa) sonra noktalı virgül konmaz.
+    ⇒ Hava güzel olursa pikniğe gideriz.
+Çantasını toplayıp; evden çıktı.
+    [10–19] «toplayıp;» → «toplayıp»  Zarf-fiilden ve yan cümleden (-ince, -ip, -ken, -diğinde…) sonra noktalı virgül konmaz.
+    ⇒ Çantasını toplayıp evden çıktı.
+Ama; kimse gelmedi.
+    [0–4] «Ama;» → «Ama,»  Bu sözden sonra noktalı virgül değil virgül konur.
+    ⇒ Ama, kimse gelmedi.
+Kapıyı açtı ve; içeri girdi.
+    [12–15] «ve;» → «ve»  Bağlaçtan sonra noktalı virgül konmaz.
+    ⇒ Kapıyı açtı ve içeri girdi.
+Kapıyı açtı; ve içeri girdi.
+    [7–15] «açtı; ve» → «açtı ve»  “ve, veya, yahut, ya da” bağlaçlarından önce noktalı virgül konmaz.
+    ⇒ Kapıyı açtı ve içeri girdi.
+Kalemi; veya defteri getir.
+    [0–12] «Kalemi; veya» → «Kalemi veya»  “ve, veya, yahut, ya da” bağlaçlarından önce noktalı virgül konmaz.
+    ⇒ Kalemi veya defteri getir.
+Annesi seslendi; “Çabuk eve gel!”
+    [7–16] «seslendi;» → «seslendi:»  Alıntıdan önce noktalı virgül değil iki nokta konur.
+    ⇒ Annesi seslendi: “Çabuk eve gel!”
+Annesi seslendi; "Çabuk eve gel!"
+    [7–16] «seslendi;» → «seslendi:»  Alıntıdan önce noktalı virgül değil iki nokta konur.
+    ⇒ Annesi seslendi: "Çabuk eve gel!"
+Aldıkları şunlardır; elma, armut, kiraz.
+    [10–20] «şunlardır;» → «şunlardır:»  Ardından konuşma, örnek ya da açıklama geliyor; iki nokta konur.
+    ⇒ Aldıkları şunlardır: elma, armut, kiraz.
+Pazardan şunları aldı; elma, armut, kiraz.
+    [17–22] «aldı;» → «aldı:»  Ardından konuşma, örnek ya da açıklama geliyor; iki nokta konur.
+    ⇒ Pazardan şunları aldı: elma, armut, kiraz.
+Bana döndü ve şöyle dedi;
+Uzun yolu sessizce yürüdü;
+Yağmura rağmen; yola çıktılar.
+    [8–15] «rağmen;» → «rağmen,»  Bu sözden sonra noktalı virgül değil virgül konur.
+    ⇒ Yağmura rağmen, yola çıktılar.
+Evet; ben geldim.
+    [0–5] «Evet;» → «Evet,»  Bu sözden sonra noktalı virgül değil virgül konur.
+    ⇒ Evet, ben geldim.
+Ali ile; Veli geldi.
+    [4–8] «ile;» → «ile»  Bağlaçtan sonra noktalı virgül konmaz.
+    ⇒ Ali ile Veli geldi.
+Biliyorum ki; bir gün dönecek.
+    [10–13] «ki;» → «ki»  Bağlaçtan sonra noktalı virgül konmaz.
+    ⇒ Biliyorum ki bir gün dönecek.
+Kapıyı açtı, ve içeri girdi.
+    [7–15] «açtı, ve» → «açtı ve»  “ve, veya, yahut, ya da” bağlaçlarından önce ve sonra virgül konmaz.
+    ⇒ Kapıyı açtı ve içeri girdi.
+Elma, armut, ve kiraz aldı.
+Ben de, seninle gelirim.
+    [4–7] «de,» → «de»  “da/de” bağlacından sonra virgül konmaz.
+    ⇒ Ben de seninle gelirim.
+Yazar; bu romanında aşkı anlatır.
+Kardeşimin; arabası bozuldu.
+    [0–11] «Kardeşimin;» → «Kardeşimin»  Tümleç, yükleminden noktalı virgülle ayrılmaz.
+    ⇒ Kardeşimin arabası bozuldu.
+Akşam yemeğinden sonra; dışarı çıktık.
+    [17–23] «sonra;» → «sonra,»  Bu sözden sonra noktalı virgül değil virgül konur.
+    ⇒ Akşam yemeğinden sonra, dışarı çıktık.
+Güzel ve büyük; bir evde oturuyordu.
+Bu konuda; kimse konuşmadı.
+Ahmet Bey; kapıyı yavaşça kapattı.
+    [6–10] «Bey;» → «Bey,»  Burada virgül yeterlidir; noktalı virgül, ardından virgüllü bir sıralama gelirse konabilir.
+    ⇒ Ahmet Bey, kapıyı yavaşça kapattı.
+Gelecek misin.
+    [8–14] «misin.» → «misin?»  Soru ekiyle biten cümlenin sonuna soru işareti konur.
+    ⇒ Gelecek misin?
+Yarın bize gelecek misin acaba.
+Ne yapıyorsun.
+Nereye gidiyorsun.
+Neden gelmedin.
+Onu gördün mü?.
+    [11–15] «mü?.» → «mü?»  Soru ve ünlem işaretinden sonra tek nokta konmaz.
+    ⇒ Onu gördün mü?
+Onu gördün mü??
+Defol!!!
+Çok güzeldi!!!!!
+Ne diyorsun????
+Sen ne diyorsun!?
+Sen ne diyorsun ?!
+    [7–18] «diyorsun ?!» → «diyorsun?!»  Noktalama işareti kelimeye bitişik yazılır.
+    ⇒ Sen ne diyorsun?!
+Geldi...Sonra gitti.
+    [0–13] «Geldi...Sonra» → «Geldi... Sonra»  Noktalama işaretinden sonra boşluk bırakılır.
+    ⇒ Geldi... Sonra gitti.
+Geldi…Sonra gitti.
+    [0–11] «Geldi…Sonra» → «Geldi… Sonra»  Noktalama işaretinden sonra boşluk bırakılır.
+    ⇒ Geldi… Sonra gitti.
+Geldi...sonra gitti.
+Geldi ...sonra gitti.
+Geldi ...
+Geldi ... sonra gitti.
+Geldi,sonra gitti.
+    [0–11] «Geldi,sonra» → «Geldi, sonra»  Noktalama işaretinden sonra boşluk bırakılır.
+    ⇒ Geldi, sonra gitti.
+Geldi ,sonra gitti.
+    [0–12] «Geldi ,sonra» → «Geldi, sonra»  Noktalama işareti kelimeye bitişik yazılır.
+    ⇒ Geldi, sonra gitti.
+Geldi , sonra gitti.
+    [0–7] «Geldi ,» → «Geldi,»  Noktalama işareti kelimeye bitişik yazılır.
+    ⇒ Geldi, sonra gitti.
+Geldi.sonra gitti.
+Geldi .Sonra gitti.
+Geldi . Sonra gitti.
+    [0–7] «Geldi .» → «Geldi.»  Noktalama işareti kelimeye bitişik yazılır.
+    ⇒ Geldi. Sonra gitti.
+Geldi!Sonra gitti.
+    [0–11] «Geldi!Sonra» → «Geldi! Sonra»  Noktalama işaretinden sonra boşluk bırakılır.
+    ⇒ Geldi! Sonra gitti.
+Geldi:sonra gitti.
+Şöyle dedi:"Gel buraya."
+    [6–15] «dedi:"Gel» → «dedi: "Gel»  Noktalama işaretinden sonra boşluk bırakılır.
+    ⇒ Şöyle dedi: "Gel buraya."
+Annesi dedi ki;gel buraya.
+    [12–18] «ki;gel» → «ki; gel»  Noktalama işaretinden sonra boşluk bırakılır.
+    ⇒ Annesi dedi ki; gel buraya.
+Annesi dedi ki; gel buraya.
+    [12–15] «ki;» → «ki»  Bağlaçtan sonra noktalı virgül konmaz.
+    ⇒ Annesi dedi ki gel buraya.
+Annesi şöyle dedi; gel buraya.
+Annesi seslendi ; "Gel buraya."
+    [7–17] «seslendi ;» → «seslendi;»  Noktalama işareti kelimeye bitişik yazılır.
+    ⇒ Annesi seslendi; "Gel buraya."
+"Gel buraya." , dedi annesi.
+    [5–15] «buraya." ,» → «buraya.",»  Noktalama işareti kelimeye bitişik yazılır.
+    ⇒ "Gel buraya.", dedi annesi.
+"Gel buraya".
+“ Gel buraya ” dedi.
+"Gel buraya"dedi annesi.
+    [5–16] «buraya"dedi» → «buraya" dedi»  Noktalama işaretinden sonra boşluk bırakılır.
+    ⇒ "Gel buraya" dedi annesi.
+“Gel buraya.”dedi annesi.
+    [5–17] «buraya.”dedi» → «buraya.” dedi»  Noktalama işaretinden sonra boşluk bırakılır.
+    ⇒ “Gel buraya.” dedi annesi.
+“Gel buraya,”dedi annesi.
+    [5–17] «buraya,”dedi» → «buraya,” dedi»  Noktalama işaretinden sonra boşluk bırakılır.
+    ⇒ “Gel buraya,” dedi annesi.
+Otobüs ( mavi olan ) gelmedi.
+Otobüs(mavi olan) gelmedi.
+Otobüs (mavi olan)gelmedi.
+Annesi ,babası, kardeşi geldi.
+    [0–15] «Annesi ,babası,» → «Annesi, babası,»  Noktalama işareti kelimeye bitişik yazılır.
+    ⇒ Annesi, babası, kardeşi geldi.
+Elma,armut ,kiraz aldı.
+    [0–10] «Elma,armut» → «Elma, armut»  Noktalama işaretinden sonra boşluk bırakılır.
+    ⇒ Elma, armut ,kiraz aldı.
+Saat 08.30.da geldi.
+Kalem, defter vs... aldı.
+    [14–19] «vs...» → «vs.»  Kısaltmanın noktası cümleyi de bitirir; ikinci nokta konmaz.
+    ⇒ Kalem, defter vs. aldı.
+Kalem, defter vb... aldı.
+    [14–19] «vb...» → «vb.»  Kısaltmanın noktası cümleyi de bitirir; ikinci nokta konmaz.
+    ⇒ Kalem, defter vb. aldı.
+Kalem, defter, vb. aldı.
+Ayşe,Fatma ve Ali geldi.
+    [0–10] «Ayşe,Fatma» → «Ayşe, Fatma»  Noktalama işaretinden sonra boşluk bırakılır.
+    ⇒ Ayşe, Fatma ve Ali geldi.
+Çünkü; onu seviyordu.
+    [0–6] «Çünkü;» → «Çünkü»  Bağlaçtan sonra noktalı virgül konmaz.
+    ⇒ Çünkü onu seviyordu.
+Ancak; bu yeterli değildi.
+    [0–6] «Ancak;» → «Ancak,»  Bu sözden sonra noktalı virgül değil virgül konur.
+    ⇒ Ancak, bu yeterli değildi.
+Fakat; bu yeterli değildi.
+    [0–6] «Fakat;» → «Fakat,»  Bu sözden sonra noktalı virgül değil virgül konur.
+    ⇒ Fakat, bu yeterli değildi.
+Bu yüzden; gelmedi.
+    [3–10] «yüzden;» → «yüzden,»  Bu sözden sonra noktalı virgül değil virgül konur.
+    ⇒ Bu yüzden, gelmedi.
+Bu nedenle; gelmedi.
+    [3–11] «nedenle;» → «nedenle,»  Bu sözden sonra noktalı virgül değil virgül konur.
+    ⇒ Bu nedenle, gelmedi.
+Böylece; her şey bitti.
+Sonuç olarak; hepimiz kaybettik.
+    [6–13] «olarak;» → «olarak»  Zarf-fiilden ve yan cümleden (-ince, -ip, -ken, -diğinde…) sonra noktalı virgül konmaz.
+    ⇒ Sonuç olarak hepimiz kaybettik.
+Bir gün; eve erken döndü.
+O sabah; erkenden uyandı.
+Kısacası; işler kötüydü.
+    [0–9] «Kısacası;» → «Kısacası,»  Bu sözden sonra noktalı virgül değil virgül konur.
+    ⇒ Kısacası, işler kötüydü.
+Akşam olunca; herkes evine döndü.
+    [6–13] «olunca;» → «olunca»  Zarf-fiilden ve yan cümleden (-ince, -ip, -ken, -diğinde…) sonra noktalı virgül konmaz.
+    ⇒ Akşam olunca herkes evine döndü.
+Eve gittiğinde; annesi uyuyordu.
+    [4–15] «gittiğinde;» → «gittiğinde»  Zarf-fiilden ve yan cümleden (-ince, -ip, -ken, -diğinde…) sonra noktalı virgül konmaz.
+    ⇒ Eve gittiğinde annesi uyuyordu.
+Eve gittiğimde; annem uyuyordu.
+    [4–15] «gittiğimde;» → «gittiğimde»  Zarf-fiilden ve yan cümleden (-ince, -ip, -ken, -diğinde…) sonra noktalı virgül konmaz.
+    ⇒ Eve gittiğimde annem uyuyordu.
+Kapıyı açtığı zaman; donup kaldı.
+    [14–20] «zaman;» → «zaman»  Zarf-fiilden ve yan cümleden (-ince, -ip, -ken, -diğinde…) sonra noktalı virgül konmaz.
+    ⇒ Kapıyı açtığı zaman donup kaldı.
+Onu görmek için; yola çıktı.
+    [11–16] «için;» → «için»  Zarf-fiilden ve yan cümleden (-ince, -ip, -ken, -diğinde…) sonra noktalı virgül konmaz.
+    ⇒ Onu görmek için yola çıktı.
+Çok yorgun olduğu için; uyudu.
+    [18–23] «için;» → «için»  Zarf-fiilden ve yan cümleden (-ince, -ip, -ken, -diğinde…) sonra noktalı virgül konmaz.
+    ⇒ Çok yorgun olduğu için uyudu.
+Bunun üzerine; ayağa kalktı.
+    [6–14] «üzerine;» → «üzerine,»  Bu sözden sonra noktalı virgül değil virgül konur.
+    ⇒ Bunun üzerine, ayağa kalktı.
+Geldi,, oturdu.
+    [0–7] «Geldi,,» → «Geldi,»  Bu iki işaret yan yana gelmez; biri yeterlidir.
+    ⇒ Geldi, oturdu.
+Geldi, , oturdu.
+Geldi.. .
+    [0–9] «Geldi.. .» → «Geldi...»  Türkçede yan yana iki ya da üçten çok nokta kullanılmaz; üç nokta (ya da tek nokta) konur.
+    ⇒ Geldi...
+Geldi. .. Sonra gitti.
+    [0–9] «Geldi. ..» → «Geldi...»  Türkçede yan yana iki ya da üçten çok nokta kullanılmaz; üç nokta (ya da tek nokta) konur.
+    ⇒ Geldi... Sonra gitti.
+Geldi . . . sonra gitti.
+    [0–11] «Geldi . . .» → «Geldi...»  Türkçede yan yana iki ya da üçten çok nokta kullanılmaz; üç nokta (ya da tek nokta) konur.
+    ⇒ Geldi... sonra gitti.
+Geldi,... sonra gitti.
+    [0–9] «Geldi,...» → «Geldi...»  Bu iki işaret yan yana gelmez; biri yeterlidir.
+    ⇒ Geldi... sonra gitti.
+Geldi...,sonra gitti.
+Geldi..., sonra gitti.
+Merhaba…! dedi.
+Ne…? dedi.
+Ne...? dedi.
+Hayır..! dedi.
+    [0–8] «Hayır..!» → «Hayır!..»  Türkçede yan yana iki ya da üçten çok nokta kullanılmaz; üç nokta (ya da tek nokta) konur.
+    ⇒ Hayır!.. dedi.
+Hayır..!
+    [0–8] «Hayır..!» → «Hayır!..»  Türkçede yan yana iki ya da üçten çok nokta kullanılmaz; üç nokta (ya da tek nokta) konur.
+    ⇒ Hayır!..
+Hayır..! Gitme.
+    [0–8] «Hayır..!» → «Hayır!..»  Türkçede yan yana iki ya da üçten çok nokta kullanılmaz; üç nokta (ya da tek nokta) konur.
+    ⇒ Hayır!.. Gitme.
+Hayır..?
+    [0–8] «Hayır..?» → «Hayır?..»  Türkçede yan yana iki ya da üçten çok nokta kullanılmaz; üç nokta (ya da tek nokta) konur.
+    ⇒ Hayır?..
+Ali' nin evi.
+Ali 'nin evi.
+Ali;Veli ve Ayşe geldi.
+    [0–8] «Ali;Veli» → «Ali; Veli»  Noktalama işaretinden sonra boşluk bırakılır.
+    ⇒ Ali; Veli ve Ayşe geldi.
+Neden böyle yaptın , söyle .
+    [12–20] «yaptın ,» → «yaptın,»  Noktalama işareti kelimeye bitişik yazılır.
+    [21–28] «söyle .» → «söyle.»  Noktalama işareti kelimeye bitişik yazılır.
+    ⇒ Neden böyle yaptın, söyle.
+Oturdu ,ve ağladı.
+    [0–10] «Oturdu ,ve» → «Oturdu, ve»  Noktalama işareti kelimeye bitişik yazılır.
+    ⇒ Oturdu, ve ağladı.
+Oturdu ve, ağladı.
+    [7–10] «ve,» → «ve»  “ve, veya, yahut, ya da” bağlaçlarından önce ve sonra virgül konmaz.
+    ⇒ Oturdu ve ağladı.
+Kitabı aldı ; ve çıktı.
+    [7–13] «aldı ;» → «aldı;»  Noktalama işareti kelimeye bitişik yazılır.
+    ⇒ Kitabı aldı; ve çıktı.
+Ama, gelmedi.
+Hem annem, hem de babam geldi.
+Ne annem, ne babam geldi.
+Çok güzel, bir evdi.
+Biz hep birlikte yola çıktık
+Sen de mi geldin.
+Haberin var mı yok mu.
+    [19–22] «mu.» → «mu?»  Soru ekiyle biten cümlenin sonuna soru işareti konur.
+    ⇒ Haberin var mı yok mu?
+Bu mu yani.
+Kim o.
+Acaba gelir mi diye düşündü?
+Neden geldiğini sordu?
+Evet.Geldi.
+    [0–11] «Evet.Geldi.» → «Evet. Geldi.»  Noktalama işaretinden sonra boşluk bırakılır.
+    ⇒ Evet. Geldi.
+Ev.Sonra bahçe.
+O geldi.O gitti.
+    [2–9] «geldi.O» → «geldi. O»  Noktalama işaretinden sonra boşluk bırakılır.
+    ⇒ O geldi. O gitti.
+İşte bu.Bitti.
+Bitti.Ali gitti.
+    [0–9] «Bitti.Ali» → «Bitti. Ali»  Noktalama işaretinden sonra boşluk bırakılır.
+    ⇒ Bitti. Ali gitti.
+Ankara'ya gitti.İstanbul'a döndü.
+    [10–26] «gitti.İstanbul'a» → «gitti. İstanbul'a»  Noktalama işaretinden sonra boşluk bırakılır.
+    ⇒ Ankara'ya gitti. İstanbul'a döndü.
+Saat 5.Ali geldi.
+Geldi....Gitti.
+    [0–15] «Geldi....Gitti.» → «Geldi... Gitti.»  Türkçede yan yana iki ya da üçten çok nokta kullanılmaz; üç nokta (ya da tek nokta) konur.
+    ⇒ Geldi... Gitti.
+Geldi……
+    [0–7] «Geldi……» → «Geldi...»  Türkçede yan yana iki ya da üçten çok nokta kullanılmaz; üç nokta (ya da tek nokta) konur.
+    ⇒ Geldi...
+Geldi….
+    [0–7] «Geldi….» → «Geldi...»  Türkçede yan yana iki ya da üçten çok nokta kullanılmaz; üç nokta (ya da tek nokta) konur.
+    ⇒ Geldi...
+Geldi…. Gitti.
+    [0–7] «Geldi….» → «Geldi...»  Türkçede yan yana iki ya da üçten çok nokta kullanılmaz; üç nokta (ya da tek nokta) konur.
+    ⇒ Geldi... Gitti.
+Geldi ! Gitti ?
+    [0–7] «Geldi !» → «Geldi!»  Noktalama işareti kelimeye bitişik yazılır.
+    [8–15] «Gitti ?» → «Gitti?»  Noktalama işareti kelimeye bitişik yazılır.
+    ⇒ Geldi! Gitti?
+Geldi !! Gitti.
+    [0–8] «Geldi !!» → «Geldi!!»  Noktalama işareti kelimeye bitişik yazılır.
+    ⇒ Geldi!! Gitti.
+Geldi !!! Gitti.
+    [0–9] «Geldi !!!» → «Geldi!!!»  Noktalama işareti kelimeye bitişik yazılır.
+    ⇒ Geldi!!! Gitti.
+Durdu.-Kim o?
+
+## Doğru örnekler (yalnızca öneri çıkanlar)
+
+Hayır; gitmeyeceğim.
+    [0–6] «Hayır;» → «Hayır,»  Bu sözden sonra noktalı virgül değil virgül konur.
+    ⇒ Hayır, gitmeyeceğim.
+Evet; biliyorum.
+    [0–5] «Evet;» → «Evet,»  Bu sözden sonra noktalı virgül değil virgül konur.
+    ⇒ Evet, biliyorum.
+Kapı; pencere; masa: hepsi toz içindeydi.
+    [0–5] «Kapı;» → «Kapı,»  Tek tek sıralanan ögeler virgülle ayrılır; noktalı virgül, virgüllü kümeleri ayırır.
+    [6–14] «pencere;» → «pencere,»  Tek tek sıralanan ögeler virgülle ayrılır; noktalı virgül, virgüllü kümeleri ayırır.
+    ⇒ Kapı, pencere, masa: hepsi toz içindeydi.
+Onu sevmiştim; ve bunu kimseye söylememiştim.
+    [4–17] «sevmiştim; ve» → «sevmiştim ve»  “ve, veya, yahut, ya da” bağlaçlarından önce noktalı virgül konmaz.
+    ⇒ Onu sevmiştim ve bunu kimseye söylememiştim.
+Nereye gitse o ses peşindeydi; ve o ses hiç susmadı.
+    [19–33] «peşindeydi; ve» → «peşindeydi ve»  “ve, veya, yahut, ya da” bağlaçlarından önce noktalı virgül konmaz.
+    ⇒ Nereye gitse o ses peşindeydi ve o ses hiç susmadı.
+Başını kaldırdı; "Neden geldin?"
+    [7–16] «kaldırdı;» → «kaldırdı:»  Alıntıdan önce noktalı virgül değil iki nokta konur.
+    ⇒ Başını kaldırdı: "Neden geldin?"
+Ne kadar bağırsa, duyan olmayacaktı.
+    [9–17] «bağırsa,» → «bağırsa»  Şart ekinden (-se/-sa) sonra virgül konmaz.
+    ⇒ Ne kadar bağırsa duyan olmayacaktı.
+Bilmem ki söylesem mi.
+    [19–22] «mi.» → «mi?»  Soru ekiyle biten cümlenin sonuna soru işareti konur.
+    ⇒ Bilmem ki söylesem mi?
+Yazarken, sigara üstüne sigara içerdi.
+    [0–9] «Yazarken,» → «Yazarken»  Zarf-fiilden (-ince, -ip, -erek, -ken…) sonra virgül konmaz.
+    ⇒ Yazarken sigara üstüne sigara içerdi.
+İsterse, istediği kadar kalsın.
+    [0–8] «İsterse,» → «İsterse»  Şart ekinden (-se/-sa) sonra virgül konmaz.
+    ⇒ İsterse istediği kadar kalsın.
+Olsa olsa, otuzundaydı.
+    [5–10] «olsa,» → «olsa»  Şart ekinden (-se/-sa) sonra virgül konmaz.
+    ⇒ Olsa olsa otuzundaydı.
+Nasıl olsa, dönecekti.
+    [6–11] «olsa,» → «olsa»  Şart ekinden (-se/-sa) sonra virgül konmaz.
+    ⇒ Nasıl olsa dönecekti.
+Keşke o da, bizimle gelseydi.
+    [8–11] «da,» → «da»  “da/de” bağlacından sonra virgül konmaz.
+    ⇒ Keşke o da bizimle gelseydi.
+Giderek, daha da sessizleşti.
+    [0–8] «Giderek,» → «Giderek»  Zarf-fiilden (-ince, -ip, -erek, -ken…) sonra virgül konmaz.
+    ⇒ Giderek daha da sessizleşti.
+Bana gelince, ben kalıyorum.
+    [5–13] «gelince,» → «gelince»  Zarf-fiilden (-ince, -ip, -erek, -ken…) sonra virgül konmaz.
+    ⇒ Bana gelince ben kalıyorum.
+Tamam; anladık.
+    [0–6] «Tamam;» → «Tamam,»  Bu sözden sonra noktalı virgül değil virgül konur.
+    ⇒ Tamam, anladık.
+Peki; ne yapacağız şimdi?
+    [0–5] «Peki;» → «Peki,»  Bu sözden sonra noktalı virgül değil virgül konur.
+    ⇒ Peki, ne yapacağız şimdi?
+Buna rağmen; o akşam, o yağmurda, yola çıktık.
+    [5–12] «rağmen;» → «rağmen,»  Bu sözden sonra noktalı virgül değil virgül konur.
+    ⇒ Buna rağmen, o akşam, o yağmurda, yola çıktık.
+Bin liraya; ne eksik ne fazla.
+    [4–11] «liraya;» → «liraya»  Tümleç, yükleminden noktalı virgülle ayrılmaz.
+    ⇒ Bin liraya ne eksik ne fazla.
+Ona baktı ve; hayır, bunu söyleyemezdi.
+    [10–13] «ve;» → «ve»  Bağlaçtan sonra noktalı virgül konmaz.
+    ⇒ Ona baktı ve hayır, bunu söyleyemezdi.
+Ne yazık ki; geç kalmıştık.
+    [9–12] «ki;» → «ki»  Bağlaçtan sonra noktalı virgül konmaz.
+    ⇒ Ne yazık ki geç kalmıştık.
+Hangi kapıyı çalsam; duvar.
+    [13–20] «çalsam;» → «çalsam»  Şart ekinden (-se/-sa) sonra noktalı virgül konmaz.
+    ⇒ Hangi kapıyı çalsam duvar.
+Durup dururken; olacak şey değil!
+    [6–15] «dururken;» → «dururken»  Zarf-fiilden ve yan cümleden (-ince, -ip, -ken, -diğinde…) sonra noktalı virgül konmaz.
+    ⇒ Durup dururken olacak şey değil!
+Kaçarak; başka nasıl kurtulabilirdi?
+    [0–8] «Kaçarak;» → «Kaçarak»  Zarf-fiilden ve yan cümleden (-ince, -ip, -ken, -diğinde…) sonra noktalı virgül konmaz.
+    ⇒ Kaçarak başka nasıl kurtulabilirdi?
+Yaşlandıkça; daha az konuşur, daha çok dinler oldu.
+    [0–12] «Yaşlandıkça;» → «Yaşlandıkça»  Zarf-fiilden ve yan cümleden (-ince, -ip, -ken, -diğinde…) sonra noktalı virgül konmaz.
+    ⇒ Yaşlandıkça daha az konuşur, daha çok dinler oldu.
+Seni sevdim diye; başka suçum yok.
+    [12–17] «diye;» → «diye,»  Bu sözden sonra noktalı virgül değil virgül konur.
+    ⇒ Seni sevdim diye, başka suçum yok.
+Selim Bey; eski bir subaydı.
+    [6–10] «Bey;» → «Bey,»  Burada virgül yeterlidir; noktalı virgül, ardından virgüllü bir sıralama gelirse konabilir.
+    ⇒ Selim Bey, eski bir subaydı.

@@ -1,7 +1,7 @@
 // .kitap paketlerini açma / kaydetme (Tauri dialog eklentisi + load_kitap / save_kitap).
 import type { Editor, JSONContent } from '@tiptap/core';
 import { EditorState } from '@tiptap/pm/state';
-import { confirm, message, open, save } from '@tauri-apps/plugin-dialog';
+import { confirm, message, open, save } from '$lib/api/kopru';
 import {
 	belgeDisaAktar,
 	belgeIceAktar,

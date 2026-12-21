@@ -1,0 +1,128 @@
+{
+  "bolumler": [
+    {
+      "baslik": "Masal",
+      "olcum": {
+        "kelime": 74,
+        "cumle": 9,
+        "ortalamaCumle": 8.2,
+        "okunabilirlik": {
+          "puan": 73.0,
+          "duzey": "kolay"
+        },
+        "cesitlilik": null,
+        "edilgen": 0.0
+      },
+      "anlatiCumlesi": 9,
+      "diyalog": 0.0,
+      "devrikOrani": null,
+      "devrikSayisi": 1,
+      "devrik": [
+        {
+          "aralik": {
+            "bas": 63,
+            "son": 120
+          },
+          "metin": "Köyde herkes sulhperver bir adam olarak tanırdı dedesini."
+        }
+      ],
+      "zaman": "geçmiş (-di)",
+      "zamanOrani": 100.0,
+      "anlatici": "üçüncü",
+      "kip": [],
+      "yarim": [],
+      "zamanIfadeleri": [],
+      "uzunCumleSayisi": 1,
+      "uzunCumleler": [
+        {
+          "aralik": {
+            "bas": 262,
+            "son": 529
+          },
+          "metin": "Çocuklar o gün okuldan çıkınca hep birlikte derenin kenarına indiler, taşların üzerinden atlayarak karşıya geçtiler, orada buldukları eski d…"
+        }
+      ]
+    }
+  ],
+  "ozellikler": [],
+  "kelimeler": [
+    {
+      "kelime": "menkıbe",
+      "neden": "az kullanılan",
+      "tanim": "Din büyüklerinin veya tarihe geçmiş ünlü kimselerin yaşamları ve olağanüstü davranışlarıyla ilgili hikâye",
+      "yerine": [],
+      "gecisler": [
+        [
+          0,
+          {
+            "bas": 46,
+            "son": 53
+          }
+        ]
+      ]
+    },
+    {
+      "kelime": "sulhperver",
+      "neden": "eskimiş",
+      "tanim": "Barışsever",
+      "yerine": [],
+      "gecisler": [
+        [
+          0,
+          {
+            "bas": 76,
+            "son": 86
+          }
+        ]
+      ]
+    },
+    {
+      "kelime": "ülfet",
+      "neden": "eskimiş",
+      "tanim": "Alışma",
+      "yerine": [],
+      "gecisler": [
+        [
+          0,
+          {
+            "bas": 142,
+            "son": 147
+          }
+        ]
+      ]
+    },
+    {
+      "kelime": "esvap",
+      "neden": "eskimiş",
+      "tanim": "Giysi",
+      "yerine": [
+        "giysi"
+      ],
+      "gecisler": [
+        [
+          0,
+          {
+            "bas": 10,
+            "son": 18
+          }
+        ]
+      ]
+    },
+    {
+      "kelime": "ezan",
+      "neden": "az kullanılan",
+      "tanim": "Müslümanlıkta namaz vaktini bildirmek için müezzinin yüksek sesle yaptığı çağrı",
+      "yerine": [],
+      "gecisler": [
+        [
+          0,
+          {
+            "bas": 463,
+            "son": 468
+          }
+        ]
+      ]
+    }
+  ],
+  "sapmalar": []
+}

@@ -1,0 +1,259 @@
+{
+  "bolumler": [
+    {
+      "baslik": "Dönüş",
+      "olcum": {
+        "kelime": 53,
+        "cumle": 12,
+        "ortalamaCumle": 4.4,
+        "okunabilirlik": {
+          "puan": 84.0,
+          "duzey": "kolay"
+        },
+        "cesitlilik": null,
+        "edilgen": 8.3
+      },
+      "anlatiCumlesi": 12,
+      "diyalog": 0.0,
+      "devrikOrani": 0.0,
+      "devrikSayisi": 0,
+      "devrik": [],
+      "zaman": "geçmiş (-di)",
+      "zamanOrani": 100.0,
+      "anlatici": "üçüncü",
+      "kip": [],
+      "yarim": [],
+      "zamanIfadeleri": [],
+      "uzunCumleSayisi": 0,
+      "uzunCumleler": []
+    },
+    {
+      "baslik": "Devrik cümleler",
+      "olcum": {
+        "kelime": 52,
+        "cumle": 18,
+        "ortalamaCumle": 2.9,
+        "okunabilirlik": {
+          "puan": 82.0,
+          "duzey": "kolay"
+        },
+        "cesitlilik": null,
+        "edilgen": 0.0
+      },
+      "anlatiCumlesi": 18,
+      "diyalog": 0.0,
+      "devrikOrani": 61.1,
+      "devrikSayisi": 11,
+      "devrik": [
+        {
+          "aralik": {
+            "bas": 0,
+            "son": 14
+          },
+          "metin": "Geldi Ali eve."
+        },
+        {
+          "aralik": {
+            "bas": 15,
+            "son": 39
+          },
+          "metin": "Bir daha dönmedi köyüne."
+        },
+        {
+          "aralik": {
+            "bas": 40,
+            "son": 54
+          },
+          "metin": "Güzeldi bahçe."
+        },
+        {
+          "aralik": {
+            "bas": 55,
+            "son": 71
+          },
+          "metin": "Uyumuştu herkes."
+        },
+        {
+          "aralik": {
+            "bas": 72,
+            "son": 95
+          },
+          "metin": "Çok seviyordu annesini."
+        },
+        {
+          "aralik": {
+            "bas": 96,
+            "son": 115
+          },
+          "metin": "Kapıyı açtı usulca."
+        },
+        {
+          "aralik": {
+            "bas": 116,
+            "son": 141
+          },
+          "metin": "Bekliyordu onu yıllardır."
+        },
+        {
+          "aralik": {
+            "bas": 142,
+            "son": 165
+          },
+          "metin": "Yürüdü karanlığa doğru."
+        },
+        {
+          "aralik": {
+            "bas": 166,
+            "son": 186
+          },
+          "metin": "Ağlıyordum sessizce."
+        },
+        {
+          "aralik": {
+            "bas": 222,
+            "son": 248
+          },
+          "metin": "Ayrılmışlardı yıllar önce."
+        },
+        {
+          "aralik": {
+            "bas": 249,
+            "son": 272
+          },
+          "metin": "Sevinçliydi Ayşe o gün."
+        }
+      ],
+      "zaman": "geçmiş (-di)",
+      "zamanOrani": 100.0,
+      "anlatici": "üçüncü",
+      "kip": [],
+      "yarim": [],
+      "zamanIfadeleri": [],
+      "uzunCumleSayisi": 0,
+      "uzunCumleler": []
+    },
+    {
+      "baslik": "Kip geçişleri",
+      "olcum": {
+        "kelime": 38,
+        "cumle": 14,
+        "ortalamaCumle": 2.7,
+        "okunabilirlik": {
+          "puan": 86.0,
+          "duzey": "kolay"
+        },
+        "cesitlilik": null,
+        "edilgen": 0.0
+      },
+      "anlatiCumlesi": 14,
+      "diyalog": 0.0,
+      "devrikOrani": 0.0,
+      "devrikSayisi": 0,
+      "devrik": [],
+      "zaman": "geçmiş (-di)",
+      "zamanOrani": 78.6,
+      "anlatici": "üçüncü",
+      "kip": [
+        {
+          "aralik": {
+            "bas": 0,
+            "son": 33
+          },
+          "metin": "Ali kapıyı açtı ve içeri giriyor.",
+          "neden": "Bir cümlede hem geçmiş hem şimdiki zaman"
+        },
+        {
+          "aralik": {
+            "bas": 34,
+            "son": 68
+          },
+          "metin": "Ayşe masaya oturdu, çayını içiyor.",
+          "neden": "Bir cümlede hem geçmiş hem şimdiki zaman"
+        },
+        {
+          "aralik": {
+            "bas": 130,
+            "son": 145
+          },
+          "metin": "Camdan bakıyor.",
+          "neden": "Geçmiş zamanlı anlatıda şimdiki zaman"
+        }
+      ],
+      "yarim": [],
+      "zamanIfadeleri": [],
+      "uzunCumleSayisi": 0,
+      "uzunCumleler": []
+    },
+    {
+      "baslik": "Yarım kalanlar",
+      "olcum": {
+        "kelime": 37,
+        "cumle": 7,
+        "ortalamaCumle": 5.3,
+        "okunabilirlik": {
+          "puan": 100.0,
+          "duzey": "çok kolay"
+        },
+        "cesitlilik": null,
+        "edilgen": 0.0
+      },
+      "anlatiCumlesi": 5,
+      "diyalog": 16.2,
+      "devrikOrani": null,
+      "devrikSayisi": 0,
+      "devrik": [],
+      "zaman": null,
+      "zamanOrani": null,
+      "anlatici": null,
+      "kip": [],
+      "yarim": [
+        {
+          "aralik": {
+            "bas": 0,
+            "son": 37
+          },
+          "metin": "“Gel buraya, dedi annesi. Ayşe koştu.",
+          "neden": "Tırnak kapanmamış"
+        },
+        {
+          "aralik": {
+            "bas": 65,
+            "son": 91
+          },
+          "metin": "(kimse yoktu. Sonra çıktı.",
+          "neden": "Ayraç kapanmamış"
+        },
+        {
+          "aralik": {
+            "bas": 130,
+            "son": 154
+          },
+          "metin": "toplandı ve hep birlikte",
+          "neden": "Cümle bitmeden kesilmiş"
+        },
+        {
+          "aralik": {
+            "bas": 155,
+            "son": 174
+          },
+          "metin": "Çocuk eve geldi ve.",
+          "neden": "Bağlaçtan sonrası yok"
+        },
+        {
+          "aralik": {
+            "bas": 195,
+            "son": 199
+          },
+          "metin": "TODO",
+          "neden": "Yazara not kalmış"
+        }
+      ],
+      "zamanIfadeleri": [],
+      "uzunCumleSayisi": 0,
+      "uzunCumleler": []
+    }
+  ],
+  "ozellikler": [],
+  "kelimeler": [],
+  "sapmalar": []
+}

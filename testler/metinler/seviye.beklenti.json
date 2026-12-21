@@ -1,0 +1,28 @@
+{
+  "aciklama": "Editör okumasının 4. aşaması: 9–11 yaş okuru için yabancı kalabilecek kelimeler ve uzun cümleler.",
+  "okur": "cocuk",
+  "kelimeler": {
+    "bulunmali": [
+      "esvap",
+      "menkıbe",
+      "sulhperver",
+      "ülfet"
+    ],
+    "bulunmamali": [
+      "kedi",
+      "soba",
+      "pencere",
+      "kardan",
+      "okul",
+      "dede"
+    ]
+  },
+  "uzunCumleler": {
+    "bulunmali": [
+      "Çocuklar o gün okuldan çıkınca"
+    ],
+    "bulunmamali": [
+      "Kar yağıyordu."
+    ]
+  }
+}

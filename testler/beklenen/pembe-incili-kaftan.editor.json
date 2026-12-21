@@ -1,0 +1,334 @@
+{
+  "bolumler": [
+    {
+      "baslik": "Pembe İncili Kaftan",
+      "olcum": {
+        "kelime": 758,
+        "cumle": 94,
+        "ortalamaCumle": 8.1,
+        "okunabilirlik": {
+          "puan": 68.0,
+          "duzey": "orta"
+        },
+        "cesitlilik": 84.4,
+        "edilgen": 3.2
+      },
+      "anlatiCumlesi": 44,
+      "diyalog": 26.1,
+      "devrikOrani": 0.0,
+      "devrikSayisi": 0,
+      "devrik": [],
+      "zaman": "geçmiş (-di)",
+      "zamanOrani": 100.0,
+      "anlatici": "üçüncü",
+      "kip": [],
+      "yarim": [
+        {
+          "aralik": {
+            "bas": 56,
+            "son": 80
+          },
+          "metin": "Hikâyenin ilk iki bölümü",
+          "neden": "Cümle bitmeden kesilmiş"
+        }
+      ],
+      "zamanIfadeleri": [
+        {
+          "aralik": {
+            "bas": 1557,
+            "son": 1572
+          },
+          "metin": "yedi sene sonra"
+        },
+        {
+          "aralik": {
+            "bas": 5753,
+            "son": 5760
+          },
+          "metin": "o akşam"
+        }
+      ],
+      "uzunCumleSayisi": 1,
+      "uzunCumleler": [
+        {
+          "aralik": {
+            "bas": 4365,
+            "son": 4764
+          },
+          "metin": "İşte Dîvan'da bu kurnaz, bu zalim, gaddar türediye gönderilecek münasip bir elçi bulunamıyordu; çünkü kendini Osmanlı hakanıyla bir tutan, h…"
+        }
+      ]
+    }
+  ],
+  "ozellikler": [],
+  "kelimeler": [
+    {
+      "kelime": "sulhperver",
+      "neden": "eskimiş",
+      "tanim": "Barışsever",
+      "yerine": [],
+      "gecisler": [
+        [
+          0,
+          {
+            "bas": 1447,
+            "son": 1457
+          }
+        ]
+      ]
+    },
+    {
+      "kelime": "zevalî",
+      "neden": "eskimiş",
+      "tanim": "Zeval ile ilgili",
+      "yerine": [],
+      "gecisler": [
+        [
+          0,
+          {
+            "bas": 5264,
+            "son": 5270
+          }
+        ]
+      ]
+    },
+    {
+      "kelime": "ülfet",
+      "neden": "eskimiş",
+      "tanim": "Alışma",
+      "yerine": [
+        "alışma"
+      ],
+      "gecisler": [
+        [
+          0,
+          {
+            "bas": 5207,
+            "son": 5212
+          }
+        ]
+      ]
+    },
+    {
+      "kelime": "kethüda",
+      "neden": "az kullanılan",
+      "tanim": "Zengin kimselerin ve devlet büyüklerinin buyruğunda çalışan, onların birtakım işlerini gören kimse, kâhya",
+      "yerine": [
+        "kâhya"
+      ],
+      "gecisler": [
+        [
+          0,
+          {
+            "bas": 5761,
+            "son": 5772
+          }
+        ]
+      ]
+    },
+    {
+      "kelime": "geda",
+      "neden": "eskimiş",
+      "tanim": "Dilenci",
+      "yerine": [
+        "dilenci"
+      ],
+      "gecisler": [
+        [
+          0,
+          {
+            "bas": 5576,
+            "son": 5580
+          }
+        ]
+      ]
+    },
+    {
+      "kelime": "zahit",
+      "neden": "az kullanılan",
+      "tanim": "Dinin yasakladığı şeylerden uzak durup buyurduklarını yerine getiren, züht sahibi kimse",
+      "yerine": [],
+      "gecisler": [
+        [
+          0,
+          {
+            "bas": 2363,
+            "son": 2368
+          }
+        ]
+      ]
+    },
+    {
+      "kelime": "maslahat",
+      "neden": "eskimiş",
+      "tanim": "İş, önemli iş, mesele",
+      "yerine": [
+        "iş",
+        "mesele"
+      ],
+      "gecisler": [
+        [
+          0,
+          {
+            "bas": 5846,
+            "son": 5854
+          }
+        ]
+      ]
+    },
+    {
+      "kelime": "gaile",
+      "neden": "eskimiş",
+      "tanim": "Sıkıntı, dert, keder, üzüntü",
+      "yerine": [
+        "dert",
+        "sıkıntı",
+        "üzüntü"
+      ],
+      "gecisler": [
+        [
+          0,
+          {
+            "bas": 2467,
+            "son": 2472
+          }
+        ],
+        [
+          0,
+          {
+            "bas": 2473,
+            "son": 2478
+          }
+        ]
+      ]
+    },
+    {
+      "kelime": "tuğ",
+      "neden": "az kullanılan",
+      "tanim": "Sorguç",
+      "yerine": [],
+      "gecisler": [
+        [
+          0,
+          {
+            "bas": 1212,
+            "son": 1219
+          }
+        ]
+      ]
+    },
+    {
+      "kelime": "tuğlu",
+      "neden": "az kullanılan",
+      "tanim": "Tuğu olan",
+      "yerine": [],
+      "gecisler": [
+        [
+          0,
+          {
+            "bas": 4848,
+            "son": 4853
+          }
+        ]
+      ]
+    },
+    {
+      "kelime": "kavuk",
+      "neden": "eskimiş",
+      "tanim": "Pamuktan yapılmış, üzerine sarık sarılan erkek başlığı",
+      "yerine": [],
+      "gecisler": [
+        [
+          0,
+          {
+            "bas": 4854,
+            "son": 4859
+          }
+        ]
+      ]
+    },
+    {
+      "kelime": "cihangirlik",
+      "neden": "az kullanılan",
+      "tanim": "Cihangir olma durumu",
+      "yerine": [],
+      "gecisler": [
+        [
+          0,
+          {
+            "bas": 4523,
+            "son": 4534
+          }
+        ]
+      ]
+    },
+    {
+      "kelime": "mukabele",
+      "neden": "az kullanılan",
+      "tanim": "Karşılık verme, karşılama, karşılık",
+      "yerine": [
+        "karşılık",
+        "karşılama"
+      ],
+      "gecisler": [
+        [
+          0,
+          {
+            "bas": 714,
+            "son": 722
+          }
+        ]
+      ]
+    },
+    {
+      "kelime": "dimağ",
+      "neden": "eskimiş",
+      "tanim": "Beyin",
+      "yerine": [
+        "beyin"
+      ],
+      "gecisler": [
+        [
+          0,
+          {
+            "bas": 1508,
+            "son": 1513
+          }
+        ]
+      ]
+    },
+    {
+      "kelime": "sükûn",
+      "neden": "az kullanılan",
+      "tanim": "Sükûnet",
+      "yerine": [
+        "sükûnet"
+      ],
+      "gecisler": [
+        [
+          0,
+          {
+            "bas": 1958,
+            "son": 1966
+          }
+        ]
+      ]
+    },
+    {
+      "kelime": "söğüş",
+      "neden": "az kullanılan",
+      "tanim": "Soğuk olarak yenen haşlanmış et",
+      "yerine": [],
+      "gecisler": [
+        [
+          0,
+          {
+            "bas": 2951,
+            "son": 2956
+          }
+        ]
+      ]
+    }
+  ],
+  "sapmalar": []
+}

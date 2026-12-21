@@ -9,6 +9,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "test:arka": "cargo test --release --manifest-path src-tauri/Cargo.toml",
+    "test:derle": "node tools/arayuz-derle.mjs",
+    "test:arayuz": "playwright test -c testler/arayuz",
+    "surum-denetimi": "node tools/surum-denetimi.mjs",
     "tauri": "tauri"
   },
   "dependencies": {
@@ -43,6 +47,7 @@
     "@fontsource-variable/inter": "^5.3.0",
     "@internationalized/date": "^3.12.4",
     "@lucide/svelte": "^1.85.0",
+    "@playwright/test": "^1.66.1",
     "@sveltejs/adapter-static": "^3",
     "@sveltejs/kit": "^2",
     "@sveltejs/vite-plugin-svelte": "^5",

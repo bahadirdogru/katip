@@ -1,6 +1,6 @@
 // LLM'siz dil bilgisi denetimi — indirilebilir küçük model (GECTurk).
 // Rust tarafı: src-tauri/src/dilbilgisi.rs ve crates/katip-dilbilgisi
-import { invoke } from '@tauri-apps/api/core';
+import { invoke } from './kopru';
 import type { DownloadProgress } from './types';
 
 export interface DilBilgisiDurumu {

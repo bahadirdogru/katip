@@ -256,7 +256,9 @@ Sayfalar sentetiktir; gerçek taramalarla ölçüm yapılmadı, sonuç genel do�
 - `src-tauri`: birim testleri + sahte HTTP sunucusuyla akış, iptal, `Range` ile sürdürme; sözleşme testi; gerçek `sozluk.db` üzerinde biçim testi.
 - `crates/katip-dilbilgisi`: kelime parçalama, kural ve eşik testleri; gerçek modelle çalışan testler `KATIP_GEC_MODEL`, `KATIP_BERTURK`, `KATIP_VARLIK_MODEL`, `KATIP_NOKTALAMA_MODEL` ve `KATIP_DUYGU_MODEL` ortam değişkenleri verilince koşar (`src-tauri` için `KATIP_GEC_DIZIN`, `KATIP_BERTURK_DIZIN`, `KATIP_VARLIK_DIZINI` ve `KATIP_DIZIN_METNI`; anlamsal arama için `KATIP_ANLAM_MODEL` ve `KATIP_LLAMA_SERVER`; dışa aktarma örnek dosyaları için `KATIP_DISA_AKTAR`; metin tanıma için `KATIP_OCR_MODEL`, ölçüm için ayrıca `KATIP_OCR_DIZINI` ve `KATIP_OCR_METIN`).
 - `crates/katip-sozluk`, `tools/sozluk-derle`: normalleştirme, birleştirme ve ayrıştırıcı testleri.
-- Ön yüz: `npm run check` (svelte-check). Arayüz için otomatik test yoktur.
+- Ön yüz: `npm run check` (svelte-check).
+- Uçtan uca: `testler/` klasörü. Örnek metinler arka uçtan geçirilir (`src-tauri/tests/ornek_metinler.rs`), derlenmiş uygulama Windows'ta gerçek pencere üzerinden denenir (`testler/arayuz`, Playwright). Hepsi `npm run surum-denetimi` ile çalışır; CI'da `denetim.yml` aynı işi yapar ve sürüm paketleri bu denetim geçmeden derlenmez. Ayrıntı: `testler/README.md`.
+- Arayüzden Rust'a giden çağrılar ve dosya/onay pencereleri `src/lib/api/kopru.ts` üzerinden geçer (arayüz testlerinin kancası oradadır).
 
 ## 7. Bilinen sınırlamalar
 

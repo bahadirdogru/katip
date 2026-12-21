@@ -1,0 +1,253 @@
+# Noktalama: DOĞRU örnekler. Her satır ayrı bir paragraftır ve kurallar hiçbir yerine takılmamalıdır.
+# "#" ile başlayan satırlar açıklamadır.
+# "? " ile başlayan satır bilinen yanlış alarmdır: kurallar bugün takılıyor. Düzelince test bunu
+# bildirir; o zaman "? " işaretini silin.
+# Katip'in doğru bir cümleye yanlış öneri verdiğini görürseniz cümleyi buraya ekleyin.
+At ölür, meydan kalır; yiğit ölür, şan kalır.
+Hava güzel; dışarı çıkalım.
+Hava soğuk; yol uzun; gece karanlık.
+Ali evde; Ayşe okulda.
+Geldim; gördüm; yendim.
+Param yok; gelemem.
+Çok yoruldum; ama bitirdim.
+Şah hiddetlendi; intikam için toprağımızdan geçti.
+Bu azat etmek değil; sokağa atmaktı.
+Kapıyı açtı; “Kör” lakaplı adam oradaydı.
+Kapıyı çaldı; “Gel!” dedi içerideki.
+Benim adım Ali; seninki ne?
+Tren 09.15'te kalktı, 1.000 kişi vardı; T.C. kimliği istendi.
+http://tdk.gov.tr/a;b adresine bakın.
+Bu, bizim evimiz; şu, onların evi.
+Bugün bayram; herkes sokakta.
+O bir öğretmen; ben bir öğrenciyim.
+Kitap masada; defter çantada.
+Yaptığı büyük hata; bunu herkes biliyor.
+Akşam oldu mu sürüler döner.
+Gelecek mi bilmiyorum.
+Dr. Ahmet Bey, Prof. Dr. Ayşe Hanım'ı aradı.
+Evin rengi mavi; kapısı beyaz.
+Gözleri güzel; bakışı da.
+Gülümsedi :) ve gitti ;)
+Bu akşam bizdesiniz; yarın onlarda.
+Sen annene; ben babama gideceğim.
+— Gelecek misin?
+— Bilmem. Belki.
+— Sen ne dersin, Kâmil?
+— Ne diyeyim abi, dedi Kâmil, senin bileceğin iş.
+"Gel buraya," dedi annesi, "ellerini yıka."
+“Seninle konuşmam lazım,” dedi; sesi titriyordu.
+Kapıyı açtı; içeride kimse yoktu.
+Gece uzun; uyku yok.
+Gökyüzü kurşuni; deniz ondan da koyu.
+Babam öğretmendi; annem ev hanımı.
+Annem ev hanımıydı; babam öğretmen.
+Bir yanda dağlar; bir yanda deniz.
+Sağda bir çeşme; solda yıkık bir duvar.
+Yıllar geçti; ne mektup ne haber.
+O gün anladım; her şey bitmişti.
+Ben susuyordum; o ise durmadan anlatıyordu.
+Haklıydı; hem de sonuna kadar.
+Hiçbir şey söylemedi; yalnızca baktı.
+Çocuklar bahçede; büyükler sofrada.
+Dışarıda kar; içeride soba.
+Yok; olmayacak bu iş.
+? Hayır; gitmeyeceğim.
+? Evet; biliyorum.
+Tuhaf; kimse sormadı.
+Güzel; o hâlde başlayalım.
+? Kapı; pencere; masa: hepsi toz içindeydi.
+Önce ayak sesleri; sonra bir öksürük; ardından sessizlik.
+Bir masa; iki sandalye; duvarda soluk bir takvim.
+Kahvesini içti, sigarasını söndürdü; sonra kalktı.
+Ne zaman yağmur yağsa; o eski evi, o ıslak avluyu, annemi hatırlarım.
+Bir şey diyecekti; vazgeçti.
+Sevmek; beklemekti belki de.
+Yorgundu; çünkü bütün gece uyumamıştı.
+Gitmek istiyordu; ama nereye?
+? Onu sevmiştim; ve bunu kimseye söylememiştim.
+? Nereye gitse o ses peşindeydi; ve o ses hiç susmadı.
+Kitapları, defterleri topladı; ve evden çıktı.
+Kimi ağlıyor; kimi gülüyordu.
+Kimi İzmir'e; kimi Ankara'ya gitti.
+Ne sen; ne ben; ne de başkası.
+Ali İstanbul'a; Veli Bursa'ya taşındı.
+Seninki kolay; benimki zor.
+Bütün gün onu düşündüm; gözlerini, ellerini, yürüyüşünü.
+Aklımda tek bir şey vardı; kaçmak.
+Tek dostu vardı; köpeği.
+Bir tek onu istiyordu; Zeynep'i.
+Herkes oradaydı; Ayşe, Fatma, Hüseyin.
+İnsan böyledir; unutur.
+O; sessiz, içine kapanık, tuhaf bir adamdı.
+Selim; uzun boylu, esmer, yakışıklı bir gençti.
+Belki gelir; belki gelmez.
+Artık çok geç; tren kalktı.
+Sokak bomboş; dükkânlar kapalı.
+Kim o; kim bu saatte?
+Yaşlı kadın sustu; elindeki örgüye döndü.
+Bazen günlerce konuşmaz; bazen susmak bilmezdi.
+Ne garip; insan en çok sevdiğini incitiyor.
+İşte böyle; hayat devam ediyor.
+Olmadı; olmayacak da.
+Ona göre hava hoş; bana göre değil.
+Birden durdu; “Duydun mu?” dedi.
+? Başını kaldırdı; "Neden geldin?"
+Saat 08.30'da buluştuk; 09.15'te ayrıldık.
+Saat 23:45'ti ve sokakta kimse yoktu.
+1987'de, Bursa'da, küçük bir evde doğdum.
+Fatura 1.250,75 TL tutmuştu.
+Kitabın 12. sayfasında bir not vardı.
+II. Abdülhamid döneminden kalma bir konaktı.
+M.Ö. 300 yıllarında kurulmuş bir kent.
+Dr. Selim Bey, 3. katta oturuyordu.
+J. K. Rowling'in kitaplarını okurdu.
+St. Petersburg'da kar yağıyordu.
+Mr. Darcy içeri girdi.
+Mrs. Dalloway çiçekleri kendisi alacağını söyledi.
+John's Bar'da oturuyorduk.
+O'Brien kapıyı çaldı.
+THY'nin uçağı rötar yaptı.
+Peynir, ekmek, zeytin vb. şeyler aldık.
+Geldi, oturdu, sustu.
+Güldü kız, başını eğdi.
+Bitti artık o günler, bitti.
+Nerede o eski bayramlar, nerede?
+Ne sorarsan sor, cevap vermem.
+Ne kadar bağırsa, duyan olmayacaktı.
+Bir de baktım ki, ortalık boş.
+Ya da, belki de, hiç gelmeyecekti.
+Ve, tuhaftır, kimse şaşırmadı.
+“Peki,” dedi, “öyle olsun.”
+“Neden?” diye sordu.
+“Defol!” diye bağırdı adam.
+“Bilmiyorum...” dedi kısık sesle.
+“Gelme…” dedi. “Gelme artık…”
+Sen... sen misin?
+Sen…sen misin?
+N'apıyorsun orada?
+Hişşt! Sessiz ol!
+Aman Allah'ım!.. Yine mi?..
+Nasıl yani?! Şaka mı bu?!
+Ne?.. Sen de mi?
+Kim bilir?.. Belki de haklıydı.
+Yoksa korkuyor musun, dedi, gülerek.
+Geldi mi gelmedi mi, bilmiyorum.
+Gelip gelmeyeceğini bilmiyorum.
+Güzel mi güzel bir kızdı.
+? Bilmem ki söylesem mi.
+Uyudu mu uyanmaz.
+Adam mı adam.
+Gitsem mi, kalsam mı, bilemedim.
+Söylesem mi söylemesem mi diye düşündüm.
+Onu gördüm mü içim titrer.
+Kapıyı çalan kimdi, postacı mı; komşu mu?
+Eve varınca, her zamanki gibi, radyoyu açtı.
+Gülerek, ağlayarak, bağırarak anlattı.
+Yazarken, sigara üstüne sigara içerdi.
+Koşa koşa, nefes nefese geldi.
+İsterse, istediği kadar kalsın.
+Olsa olsa, otuzundaydı.
+Her nedense, kimse sesini çıkarmadı.
+Nedense, içim rahat değildi.
+Kim olursa olsun, açma kapıyı.
+Hiç değilse, bir telefon etseydin.
+Oysa, her şey ne güzel başlamıştı.
+Öyleyse, gidelim.
+Yoksa, gelmeyecek miydi?
+Neyse, geçelim bunu.
+Nasıl olsa, dönecekti.
+Keşke o da, bizimle gelseydi.
+Derken, kapı çalındı.
+Giderek, daha da sessizleşti.
+Bana gelince, ben kalıyorum.
+Hâl böyleyken, susmak en iyisiydi.
+Ahmet, ve yalnızca Ahmet, gerçeği biliyordu.
+Üç şey isterdi: ekmek, su, huzur.
+Karar verilmişti: Yarın yola çıkılacaktı.
+Not: Bu mektubu yak.
+Adı neydi: Leyla mı, Leman mı?
+Otobüs (hani şu mavi olan) gelmedi.
+Annesi (Nermin Hanım), kapıda bekliyordu.
+Ev –bizim ev– artık yoktu.
+Bir gün — çok sonra — anladım.
+Bir gün -çok sonra- anladım.
+Hüznün, yalnızlığın... Ve gecenin.
+...ve sonra gitti.
+… ve sonra gitti.
+Bir varmış, bir yokmuş...
+"Bir gün..." diye başladı. "Bir gün döneceğim."
+Kadın "Dur!" diye bağırdı; adam durmadı.
+? Tamam; anladık.
+? Peki; ne yapacağız şimdi?
+? Buna rağmen; o akşam, o yağmurda, yola çıktık.
+İstanbul; bin yıllık yorgun kadın.
+Aşk; en eski yalan.
+Aşk; bir yanılgı, bir düş, bir masaldı.
+Yalnızlık; işte asıl mesele bu.
+Leyla; o güzel, o deli kız.
+Bir ses; ince, titrek, uzak bir ses.
+Susan bir adam; konuşan bir kadın.
+Beni değil; onu seçti.
+Bana değil; ona kız.
+Ağlamıyordu; gözlerine toz kaçmıştı sadece.
+Kadın ağlıyordu; sessizce, içini çeke çeke.
+Bekledi; sabırla.
+Döndü; yavaşça.
+Çabuk; geliyorlar!
+Sessizlik; sonra bir çığlık.
+Akşam; şehrin ışıkları yanıyor.
+Sabah; sis kalkmamış daha.
+? Bin liraya; ne eksik ne fazla.
+Bu şarkıyı sana; bu geceyi de.
+Annesi eve; babası işe.
+Gözleri yeşil; saçları kızıldı.
+Annemi gördüm rüyamda; babamı da.
+Rüyamda annemi; yanında da seni gördüm.
+Sen, ben, Ali; hepimiz suçluyuz.
+Çay mı; kahve mi içersin?
+? Ona baktı ve; hayır, bunu söyleyemezdi.
+Yıl 1999; ben on yaşındayım.
+Gelen Murat'tı; elinde bir bavul vardı.
+Hava, su, toprak; işte vatan.
+? Ne yazık ki; geç kalmıştık.
+? Hangi kapıyı çalsam; duvar.
+Şunları söyledi: “Gidin, gelmeyin.”
+Söyledikleri şunlardı; anlaşılmaz, kopuk, saçma sözler.
+? Durup dururken; olacak şey değil!
+? Kaçarak; başka nasıl kurtulabilirdi?
+? Yaşlandıkça; daha az konuşur, daha çok dinler oldu.
+? Seni sevdim diye; başka suçum yok.
+Emekli Yzb. Kemal Bey geldi.
+Okul No. 125'ti.
+Orada mıydı; bilmiyorum.
+Sonra; sonra hiçbir şey olmadı.
+“Ama...” dedi; “ama sen ölmüştün.”
+— Yarın mı? — Yarın.
+“Ne var?” “Hiç.”
+Ah, ah!..
+Yaa, demek öyle...
+Hıı... Anladım.
+Sus!.. Biri geliyor.
+Saat üçe beş var; tren üçte.
+Kardeşim Ankara'da; ben hâlâ buradayım.
+www.ornek.com adresine yazdı.
+bilgi@ornek.com'a mektup attı.
+Sayfa 12-15 arası eksikti.
+Kiminin parası, kiminin duası.
+Oğlum, kızım, torunum; hepsi gitti.
+Paris; ışıklar şehri.
+? Selim Bey; eski bir subaydı.
+Bozkırın ortasında; kimsesiz bir istasyon.
+Karşımda Zeynep; elinde o eski fotoğraf.
+Hafta sonları denize; kışın kayağa giderdik.
+“Demek öyle.” dedi.
+Hava kararmadan, yağmur bastırmadan eve döndüler.
+Çantayı bırakıp, ceketini asıp mutfağa geçti.
+Kapıyı açar açmaz, köpek üstüne atladı.
+O da geldi, bu da.
+Annem de, babam da oradaydı.
+Bence de, dedi Selim.
+Ben de, diye mırıldandı.
+“Biliyorsam, söylerim,” dedi.
+Eğer isterse, dedi, gelsin.
+Bir gün gelir de, ararsa, ona selam söyle.

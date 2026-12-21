@@ -1,0 +1,22 @@
+Biçim Denemesi
+
+Kitaplarımızdan biri kalın, biri italik, biri de altı çizili yazıldı[1]. Yazar status quo sözünü severdi.
+
+Alt Başlık
+
+Söz uçar, yazı kalır.
+
+Sağa yaslı satır: H2O ve m2.
+
+İlk satır
+ikinci satır; silinmiş söz ve deadline.
+
+• Birinci madde
+
+• İkinci madde
+
+* * *
+
+Son paragraf iki yana yaslıdır.
+
+[1] Bkz. “Divan”, s. 5 & 6

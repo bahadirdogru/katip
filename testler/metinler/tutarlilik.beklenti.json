@@ -1,0 +1,50 @@
+{
+  "aciklama": "Editör okumasının 3. aşaması: kişilerin söylenen özellikleri bölümler arasında tutuyor mu. Kişi adları normalde ad modelinden gelir; burada elle verilir.",
+  "okur": "yetiskin",
+  "kisiler": [
+    "Ayşe",
+    "Ali",
+    "Selim",
+    "Zeynep",
+    "Murat"
+  ],
+  "ozellikler": [
+    {
+      "kisi": "Ayşe",
+      "ozellik": "göz rengi",
+      "celiski": true
+    },
+    {
+      "kisi": "Ali",
+      "ozellik": "yaş",
+      "celiski": true
+    },
+    {
+      "kisi": "Ali",
+      "ozellik": "boy",
+      "celiski": true
+    },
+    {
+      "kisi": "Selim",
+      "ozellik": "saç rengi",
+      "celiski": false
+    },
+    {
+      "kisi": "Zeynep",
+      "ozellik": "yaş",
+      "celiski": false
+    },
+    {
+      "kisi": "Murat",
+      "ozellik": "yaş",
+      "celiski": false
+    }
+  ],
+  "zamanIfadeleri": {
+    "bulunmali": [
+      "Üç yıl sonra",
+      "Ertesi gün",
+      "O akşam"
+    ]
+  }
+}

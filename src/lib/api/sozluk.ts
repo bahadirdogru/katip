@@ -3,7 +3,7 @@
 // birebirdir (camelCase JSON). Arayüz alanları bir arka uç sınamasıyla gerçek JSON'a
 // karşı doğrulanır; burada alan eklerken/çıkarırken Rust yapısını da güncelleyin.
 // Veritabanı bulunamazsa her komut "Sözlük veritabanı bulunamadı …" metniyle reddedilir.
-import { invoke } from '@tauri-apps/api/core';
+import { invoke } from './kopru';
 import type { BolumOlcumu } from './dil';
 
 /** Kaynak kodu (ör. "kenet", "vikisozluk"); ayrıntıları `sozlukKaynaklar()` verir. */

@@ -1,0 +1,298 @@
+[
+  {
+    "tur": "h1",
+    "duzey": 1,
+    "ortali": false,
+    "parcalar": [
+      {
+        "kalin": false,
+        "italik": false,
+        "altiCizili": false,
+        "ustuCizili": false,
+        "ustSimge": false,
+        "altSimge": false,
+        "metin": "Biçim Denemesi"
+      }
+    ]
+  },
+  {
+    "tur": "p",
+    "ortali": false,
+    "parcalar": [
+      {
+        "kalin": false,
+        "italik": false,
+        "altiCizili": false,
+        "ustuCizili": false,
+        "ustSimge": false,
+        "altSimge": false,
+        "metin": "Kitaplarımızdan biri "
+      },
+      {
+        "kalin": true,
+        "italik": false,
+        "altiCizili": false,
+        "ustuCizili": false,
+        "ustSimge": false,
+        "altSimge": false,
+        "metin": "kalın"
+      },
+      {
+        "kalin": false,
+        "italik": false,
+        "altiCizili": false,
+        "ustuCizili": false,
+        "ustSimge": false,
+        "altSimge": false,
+        "metin": ", biri "
+      },
+      {
+        "kalin": false,
+        "italik": true,
+        "altiCizili": false,
+        "ustuCizili": false,
+        "ustSimge": false,
+        "altSimge": false,
+        "metin": "italik"
+      },
+      {
+        "kalin": false,
+        "italik": false,
+        "altiCizili": false,
+        "ustuCizili": false,
+        "ustSimge": false,
+        "altSimge": false,
+        "metin": ", biri de "
+      },
+      {
+        "kalin": false,
+        "italik": false,
+        "altiCizili": true,
+        "ustuCizili": false,
+        "ustSimge": false,
+        "altSimge": false,
+        "metin": "altı çizili"
+      },
+      {
+        "kalin": false,
+        "italik": false,
+        "altiCizili": false,
+        "ustuCizili": false,
+        "ustSimge": false,
+        "altSimge": false,
+        "metin": " yazıldı"
+      },
+      {
+        "metin": "",
+        "dipnot": "Bkz. “Divan”, s. 5 & 6"
+      },
+      {
+        "kalin": false,
+        "italik": false,
+        "altiCizili": false,
+        "ustuCizili": false,
+        "ustSimge": false,
+        "altSimge": false,
+        "metin": ". Yazar "
+      },
+      {
+        "kalin": false,
+        "italik": false,
+        "altiCizili": false,
+        "ustuCizili": false,
+        "ustSimge": false,
+        "altSimge": false,
+        "dil": "la",
+        "metin": "status quo"
+      },
+      {
+        "kalin": false,
+        "italik": false,
+        "altiCizili": false,
+        "ustuCizili": false,
+        "ustSimge": false,
+        "altSimge": false,
+        "metin": " sözünü severdi."
+      }
+    ]
+  },
+  {
+    "tur": "h2",
+    "duzey": 2,
+    "ortali": true,
+    "parcalar": [
+      {
+        "kalin": false,
+        "italik": false,
+        "altiCizili": false,
+        "ustuCizili": false,
+        "ustSimge": false,
+        "altSimge": false,
+        "metin": "Alt Başlık"
+      }
+    ]
+  },
+  {
+    "tur": "p",
+    "ortali": false,
+    "alinti": true,
+    "parcalar": [
+      {
+        "kalin": false,
+        "italik": false,
+        "altiCizili": false,
+        "ustuCizili": false,
+        "ustSimge": false,
+        "altSimge": false,
+        "metin": "Söz uçar, yazı kalır."
+      }
+    ]
+  },
+  {
+    "tur": "p",
+    "ortali": false,
+    "hiza": "right",
+    "parcalar": [
+      {
+        "kalin": false,
+        "italik": false,
+        "altiCizili": false,
+        "ustuCizili": false,
+        "ustSimge": false,
+        "altSimge": false,
+        "metin": "Sağa yaslı satır: H"
+      },
+      {
+        "kalin": false,
+        "italik": false,
+        "altiCizili": false,
+        "ustuCizili": false,
+        "ustSimge": false,
+        "altSimge": true,
+        "metin": "2"
+      },
+      {
+        "kalin": false,
+        "italik": false,
+        "altiCizili": false,
+        "ustuCizili": false,
+        "ustSimge": false,
+        "altSimge": false,
+        "metin": "O ve m"
+      },
+      {
+        "kalin": false,
+        "italik": false,
+        "altiCizili": false,
+        "ustuCizili": false,
+        "ustSimge": true,
+        "altSimge": false,
+        "metin": "2"
+      },
+      {
+        "kalin": false,
+        "italik": false,
+        "altiCizili": false,
+        "ustuCizili": false,
+        "ustSimge": false,
+        "altSimge": false,
+        "metin": "."
+      }
+    ]
+  },
+  {
+    "tur": "p",
+    "ortali": false,
+    "parcalar": [
+      {
+        "kalin": false,
+        "italik": false,
+        "altiCizili": false,
+        "ustuCizili": false,
+        "ustSimge": false,
+        "altSimge": false,
+        "metin": "İlk satır\nikinci satır; "
+      },
+      {
+        "kalin": false,
+        "italik": false,
+        "altiCizili": false,
+        "ustuCizili": true,
+        "ustSimge": false,
+        "altSimge": false,
+        "metin": "silinmiş"
+      },
+      {
+        "kalin": false,
+        "italik": false,
+        "altiCizili": false,
+        "ustuCizili": false,
+        "ustSimge": false,
+        "altSimge": false,
+        "metin": " söz ve "
+      },
+      {
+        "kalin": true,
+        "italik": false,
+        "altiCizili": false,
+        "ustuCizili": false,
+        "ustSimge": false,
+        "altSimge": false,
+        "dil": "en",
+        "metin": "deadline"
+      },
+      {
+        "kalin": false,
+        "italik": false,
+        "altiCizili": false,
+        "ustuCizili": false,
+        "ustSimge": false,
+        "altSimge": false,
+        "metin": "."
+      }
+    ]
+  },
+  {
+    "tur": "p",
+    "ortali": false,
+    "parcalar": [
+      {
+        "metin": "• Birinci madde"
+      }
+    ]
+  },
+  {
+    "tur": "p",
+    "ortali": false,
+    "parcalar": [
+      {
+        "metin": "• İkinci madde"
+      }
+    ]
+  },
+  {
+    "tur": "p",
+    "ortali": true,
+    "parcalar": [
+      {
+        "metin": "* * *"
+      }
+    ]
+  },
+  {
+    "tur": "p",
+    "ortali": false,
+    "hiza": "justify",
+    "parcalar": [
+      {
+        "kalin": false,
+        "italik": false,
+        "altiCizili": false,
+        "ustuCizili": false,
+        "ustSimge": false,
+        "altSimge": false,
+        "metin": "Son paragraf iki yana yaslıdır."
+      }
+    ]
+  }
+]

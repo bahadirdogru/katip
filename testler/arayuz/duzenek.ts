@@ -1,0 +1,359 @@
+// Uçtan uca arayüz testlerinin düzeneği: derlenmiş Katip'i boş bir veri diziniyle açar ve
+// penceresine (WebView2) hata ayıklama kapısından bağlanır. Gerçek uygulama, gerçek Rust
+// komutları çalışır; yalnızca işletim sisteminin dosya seçme pencereleri yerine testin
+// verdiği yol döner.
+//
+// Yalnızca Windows'ta çalışır: WebView2 Chromium tabanlıdır ve bu kapıyı açar. Linux ve
+// macOS'teki WebKit açmaz; orada arka uç testleri (`npm run test:arka`) çalışır.
+import { test as temel, expect, chromium, type Browser, type Page } from '@playwright/test';
+import { spawn, type ChildProcess } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:net';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const BURASI = dirname(fileURLToPath(import.meta.url));
+export const DEPO = resolve(BURASI, '..', '..');
+export const METINLER = join(DEPO, 'testler', 'metinler');
+export const BEKLENEN = join(DEPO, 'testler', 'beklenen');
+/** Anlık görüntüler yeniden yazılsın mı (arka uç testiyle aynı değişken) */
+export const YAZ = !!process.env.KATIP_BEKLENEN_YAZ && process.env.KATIP_BEKLENEN_YAZ !== '0';
+
+export function metinOku(ad: string): string {
+	return readFileSync(join(METINLER, ad), 'utf8').replace(/\r\n/g, '\n');
+}
+
+export function beklenenOku(ad: string): string {
+	return readFileSync(join(BEKLENEN, ad), 'utf8').replace(/\r\n/g, '\n');
+}
+
+/** `# Başlık` ve boş satırla ayrılmış paragraflardan oluşan örnek metni HTML'e çevirir. */
+export function mdHtml(md: string): string {
+	const kacir = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+	return md
+		.split('\n')
+		.map((s) => s.trim())
+		.filter((s) => s !== '')
+		.map((s) => (s.startsWith('# ') ? `<h1>${kacir(s.slice(2))}</h1>` : `<p>${kacir(s)}</p>`))
+		.join('');
+}
+
+function uygulamaYolu(): string {
+	const verilen = process.env.KATIP_E2E_EXE;
+	if (verilen) return resolve(verilen);
+	// `npm run test:derle` derlemeyi bu adla kopyalar (cargo test katip.exe'yi değiştirir).
+	return join(DEPO, 'src-tauri', 'target', 'release', 'katip-e2e.exe');
+}
+
+function bosKapi(): Promise<number> {
+	return new Promise((tamam, hata) => {
+		const s = createServer();
+		s.once('error', hata);
+		s.listen(0, '127.0.0.1', () => {
+			const adres = s.address();
+			const kapi = typeof adres === 'object' && adres ? adres.port : 0;
+			s.close(() => tamam(kapi));
+		});
+	});
+}
+
+async function kapiyiBekle(kapi: number, surec: ChildProcess, sureMs: number): Promise<void> {
+	const son = Date.now() + sureMs;
+	for (;;) {
+		if (surec.exitCode !== null) {
+			throw new Error(`Katip açılmadan kapandı (çıkış kodu ${surec.exitCode}).`);
+		}
+		try {
+			const y = await fetch(`http://127.0.0.1:${kapi}/json/version`);
+			if (y.ok) return;
+		} catch {
+			// henüz açılmadı
+		}
+		if (Date.now() > son) throw new Error('Katip penceresine bağlanılamadı (süre doldu).');
+		await new Promise((r) => setTimeout(r, 250));
+	}
+}
+
+/**
+ * Sayfada çalışır: uygulamanın test kancasını (src/lib/api/kopru.ts) kurar. Rust çağrıları
+ * kaydedilir; dosya ve onay pencereleri açılmaz, yanıtlarını test verir.
+ */
+function araciKur() {
+	const w = window as unknown as { __katipTest?: unknown; __e2e?: unknown };
+	if (w.__katipTest) return;
+	const d = { yollar: [] as (string | null)[], onay: true, cagrilar: [] as unknown[] };
+	w.__e2e = d;
+	const kaydet = (cmd: string, args: unknown) => {
+		let kopya: unknown = null;
+		try {
+			kopya = JSON.parse(JSON.stringify(args ?? null));
+		} catch {
+			// aktarılamayan değer (kanal vb.)
+		}
+		d.cagrilar.push({ cmd, args: kopya });
+		if (d.cagrilar.length > 400) d.cagrilar.splice(0, 100);
+	};
+	w.__katipTest = {
+		cagri: kaydet,
+		dosya: (tur: 'ac' | 'kaydet', secenekler: unknown) => {
+			kaydet(tur === 'ac' ? 'pencere:ac' : 'pencere:kaydet', secenekler);
+			return d.yollar.length > 0 ? (d.yollar.shift() ?? null) : null;
+		},
+		onay: (soru: string) => {
+			kaydet('pencere:onay', { soru });
+			return d.onay;
+		},
+		bilgi: (ileti: string) => kaydet('pencere:bilgi', { ileti })
+	};
+}
+
+export type Cagri = { cmd: string; args: Record<string, unknown> | null };
+
+export class Uygulama {
+	/** Yakalanmamış sayfa hataları; her testin sonunda boş olmalıdır. */
+	hatalar: string[] = [];
+
+	constructor(
+		readonly sayfa: Page,
+		/** Testlerin dosya yazdığı geçici dizin */
+		readonly cikti: string,
+		/** Uygulamanın veri dizini (boş başlar) */
+		readonly veri: string
+	) {
+		sayfa.on('pageerror', (e) => this.hatalar.push(String(e?.stack ?? e)));
+	}
+
+	async aracKur(): Promise<void> {
+		await this.sayfa.waitForFunction(
+			() => !!(window as unknown as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__
+		);
+		await this.sayfa.evaluate(araciKur);
+	}
+
+	get editor() {
+		return this.sayfa.locator('.ProseMirror').first();
+	}
+
+	/** Editörü verilen HTML ile doldurur; açık öneri, arama ve seçim kalmaz. */
+	async icerik(html: string): Promise<void> {
+		await this.aracKur();
+		await this.kapat();
+		await this.sayfa.evaluate((h) => {
+			const ed = (document.querySelector('.ProseMirror') as unknown as { editor: any }).editor;
+			ed.commands.setContent(h, true);
+			ed.commands.focus('start');
+		}, html);
+		// Tiptap odağı bir sonraki çizimde verir; beklenmezse sonraki adımın odağını geri alır.
+		await expect(this.editor).toBeFocused();
+	}
+
+	/** Açık pencere, menü ve arama çubuğunu kapatır; ilk kurulum sorusunu geçer. */
+	async kapat(): Promise<void> {
+		const simdiDegil = this.sayfa.getByRole('button', { name: 'Şimdi değil' });
+		if (await simdiDegil.isVisible()) await simdiDegil.click();
+		const arama = this.sayfa.getByRole('search', { name: 'Bul ve değiştir' });
+		if (await arama.isVisible()) await arama.getByRole('button', { name: 'Kapat' }).click();
+		for (let i = 0; i < 3; i++) {
+			if ((await this.sayfa.locator('[role="dialog"], [role="menu"]').count()) === 0) break;
+			await this.sayfa.keyboard.press('Escape');
+			await this.sayfa.waitForTimeout(150);
+		}
+	}
+
+	metin(): Promise<string> {
+		return this.sayfa.evaluate(() =>
+			(document.querySelector('.ProseMirror') as unknown as { editor: any }).editor.getText({
+				blockSeparator: '\n'
+			})
+		);
+	}
+
+	html(): Promise<string> {
+		return this.sayfa.evaluate(() =>
+			(document.querySelector('.ProseMirror') as unknown as { editor: any }).editor.getHTML()
+		);
+	}
+
+	/** Seçili metin */
+	secim(): Promise<string> {
+		return this.sayfa.evaluate(() => {
+			const ed = (document.querySelector('.ProseMirror') as unknown as { editor: any }).editor;
+			const s = ed.state.selection;
+			return ed.state.doc.textBetween(s.from, s.to, '\n');
+		});
+	}
+
+	/** Metinde ilk geçen `aranan` parçasını seçer. */
+	async sec(aranan: string): Promise<void> {
+		const bulundu = await this.sayfa.evaluate((a) => {
+			const ed = (document.querySelector('.ProseMirror') as unknown as { editor: any }).editor;
+			let yer: { from: number; to: number } | null = null;
+			ed.state.doc.descendants((dugum: any, pos: number) => {
+				if (yer || !dugum.isText) return;
+				const i = (dugum.text as string).indexOf(a);
+				if (i >= 0) yer = { from: pos + i, to: pos + i + a.length };
+			});
+			if (!yer) return false;
+			ed.chain().focus().setTextSelection(yer).run();
+			return true;
+		}, aranan);
+		expect(bulundu, `metinde «${aranan}» bulunamadı`).toBe(true);
+		await expect(this.editor).toBeFocused();
+	}
+
+	/** Uygulamanın bir Rust komutunu doğrudan çağırır. */
+	komut<T>(cmd: string, args: Record<string, unknown> = {}): Promise<T> {
+		return this.sayfa.evaluate(
+			([c, a]) =>
+				(
+					window as unknown as { __TAURI_INTERNALS__: { invoke: Function } }
+				).__TAURI_INTERNALS__.invoke(c, a),
+			[cmd, args] as const
+		) as Promise<T>;
+	}
+
+	/** Sıradaki dosya pencerelerinin döndüreceği yollar (null: kullanıcı vazgeçti). */
+	async dosyaYollari(...yollar: (string | null)[]): Promise<void> {
+		await this.aracKur();
+		await this.sayfa.evaluate((y) => {
+			(window as unknown as { __e2e: { yollar: (string | null)[] } }).__e2e.yollar = y;
+		}, yollar);
+	}
+
+	/** Onay pencerelerine verilecek yanıt (varsayılan: evet). */
+	async onay(yanit: boolean): Promise<void> {
+		await this.aracKur();
+		await this.sayfa.evaluate((y) => {
+			(window as unknown as { __e2e: { onay: boolean } }).__e2e.onay = y;
+		}, yanit);
+	}
+
+	async cagrilar(cmd?: string): Promise<Cagri[]> {
+		const hepsi = await this.sayfa.evaluate(
+			() => (window as unknown as { __e2e?: { cagrilar: unknown[] } }).__e2e?.cagrilar ?? []
+		);
+		return (hepsi as Cagri[]).filter((c) => !cmd || c.cmd === cmd);
+	}
+
+	async cagrilariSil(): Promise<void> {
+		await this.aracKur();
+		await this.sayfa.evaluate(() => {
+			(window as unknown as { __e2e: { cagrilar: unknown[] } }).__e2e.cagrilar = [];
+		});
+	}
+
+	/** Dosya menüsünden bir komut seçer. */
+	async dosyaMenusu(ad: string | RegExp): Promise<void> {
+		await this.sayfa.getByRole('button', { name: 'Dosya', exact: true }).click();
+		await this.sayfa.getByRole('menuitem', { name: ad }).click();
+	}
+
+	/** Sağ paneldeki sekmeyi açar (ör. "Dil", sonra "Editör"). */
+	async sekme(...adlar: string[]): Promise<void> {
+		for (const ad of adlar) {
+			// Sekme adının yanında sayı olabilir ("Düzeltmeler 2"). Etkin sekmeye tıklamak paneli
+			// kapatır; bu yüzden zaten açık olan sekmeye dokunulmaz.
+			const sekme = this.sayfa.getByRole('tab', { name: new RegExp(`^\\s*${ad}(\\s|\\d|$)`) });
+			if ((await sekme.getAttribute('aria-selected')) !== 'true') await sekme.click();
+		}
+	}
+
+	ciktiYolu(ad: string): string {
+		return join(this.cikti, ad);
+	}
+}
+
+/** Anlık görüntü: `testler/beklenen/<ad>`. `KATIP_BEKLENEN_YAZ=1` ise dosya yeniden yazılır. */
+export function anlik(ad: string, cikti: string): void {
+	const yol = join(BEKLENEN, ad);
+	const duz = cikti.replace(/\r\n/g, '\n');
+	if (YAZ) {
+		mkdirSync(dirname(yol), { recursive: true });
+		writeFileSync(yol, duz, 'utf8');
+		return;
+	}
+	expect(existsSync(yol), `${yol} yok; KATIP_BEKLENEN_YAZ=1 ile üretin`).toBe(true);
+	expect(
+		duz,
+		`testler/beklenen/${ad} değişti (isteniyorsa KATIP_BEKLENEN_YAZ=1 ile yeniden yazın)`
+	).toBe(beklenenOku(ad));
+}
+
+type Calisan = { tarayici: Browser; surec: ChildProcess; uygulama: Uygulama; kok: string };
+
+export const test = temel.extend<{ uyg: Uygulama }, { calisan: Calisan }>({
+	// Uygulama bütün testler için bir kez açılır.
+	calisan: [
+		async ({}, kullan) => {
+			if (process.platform !== 'win32') {
+				throw new Error('Arayüz testleri yalnızca Windows’ta (WebView2) çalışır.');
+			}
+			const exe = uygulamaYolu();
+			if (!existsSync(exe)) {
+				throw new Error(`${exe} yok. Önce "npm run test:derle" ile uygulamayı derleyin.`);
+			}
+			const kok = mkdtempSync(join(tmpdir(), 'katip-e2e-'));
+			// Varsayılan: boş veri dizini (model yok, her çalıştırma aynı). KATIP_E2E_VERI verilirse
+			// o dizin kullanılır; içinde modeller varsa modele bağlı testler de çalışır.
+			const veri = process.env.KATIP_E2E_VERI
+				? resolve(process.env.KATIP_E2E_VERI)
+				: join(kok, 'veri');
+			const cikti = join(kok, 'cikti');
+			mkdirSync(veri, { recursive: true });
+			mkdirSync(cikti);
+			const kapi = await bosKapi();
+			const surec = spawn(exe, [], {
+				env: {
+					...process.env,
+					KATIP_VERI_DIZINI: veri,
+					WEBVIEW2_USER_DATA_FOLDER: join(kok, 'webview'),
+					WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${kapi}`
+				},
+				stdio: 'ignore'
+			});
+			let tarayici: Browser | undefined;
+			try {
+				await kapiyiBekle(kapi, surec, 60_000);
+				tarayici = await chromium.connectOverCDP(`http://127.0.0.1:${kapi}`);
+				const sayfa = tarayici.contexts()[0].pages()[0];
+				await sayfa.locator('.ProseMirror').first().waitFor({ timeout: 60_000 });
+				const uygulama = new Uygulama(sayfa, cikti, veri);
+				await uygulama.aracKur();
+				// İlk açılış sorusu açılış işleri bitince gelir; testler onun durumunu bilerek başlasın.
+				await sayfa
+					.getByRole('dialog', { name: 'Akıllı özellikleri indir' })
+					.waitFor({ timeout: 20_000 })
+					.catch(() => {});
+				await kullan({ tarayici, surec, uygulama, kok });
+			} finally {
+				await tarayici?.close().catch(() => {});
+				// Yalnızca bu testin açtığı süreç kapatılır.
+				if (surec.exitCode === null) {
+					surec.kill();
+					await new Promise((r) => setTimeout(r, 1500));
+				}
+				try {
+					rmSync(kok, { recursive: true, force: true, maxRetries: 5, retryDelay: 500 });
+				} catch {
+					// WebView2 dosyaları bir süre kilitli kalabilir; geçici dizin sonra silinir.
+				}
+			}
+		},
+		{ scope: 'worker', timeout: 180_000 }
+	],
+
+	uyg: async ({ calisan }, kullan, bilgi) => {
+		const u = calisan.uygulama;
+		u.hatalar = [];
+		await u.aracKur();
+		await kullan(u);
+		if (bilgi.status !== bilgi.expectedStatus) {
+			const resim = await u.sayfa.screenshot().catch(() => null);
+			if (resim) await bilgi.attach('ekran', { body: resim, contentType: 'image/png' });
+		}
+		expect(u.hatalar, 'Sayfada yakalanmamış hata oluştu').toEqual([]);
+	}
+});
+
+export { expect };

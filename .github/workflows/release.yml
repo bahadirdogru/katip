@@ -23,8 +23,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Paketler, denetim (testler/README.md) geçmeden derlenmez.
+  denetim:
+    uses: ./.github/workflows/denetim.yml
+
   paket:
     name: ${{ matrix.ad }}
+    needs: denetim
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false

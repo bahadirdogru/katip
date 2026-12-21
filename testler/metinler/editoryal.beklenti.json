@@ -1,0 +1,55 @@
+{
+  "aciklama": "Editör okumasının 2. aşaması: devrik cümle, kip geçişi, yarım kalan yer. İlk bölüm temizdir; orada hiçbir şey çıkmamalı.",
+  "okur": "yetiskin",
+  "devrik": {
+    "bulunmali": [
+      "Geldi Ali eve.",
+      "Bir daha dönmedi köyüne.",
+      "Güzeldi bahçe.",
+      "Uyumuştu herkes.",
+      "Çok seviyordu annesini.",
+      "Kapıyı açtı usulca.",
+      "Bekliyordu onu yıllardır.",
+      "Yürüdü karanlığa doğru.",
+      "Ağlıyordum sessizce.",
+      "Ayrılmışlardı yıllar önce.",
+      "Sevinçliydi Ayşe o gün."
+    ],
+    "bilinenKacak": [
+      "Koşarak indi merdivenlerden aşağı."
+    ],
+    "bulunmamali": [
+      "Ali sabah erkenden köye vardı.",
+      "Meydanda kimse yoktu.",
+      "Annesi onu pencereden gördü.",
+      "Ali kapıyı kapattı.",
+      "Sobayı yaktı.",
+      "Annesi çay demledi."
+    ]
+  },
+  "kip": {
+    "bulunmali": [
+      "Ali kapıyı açtı ve içeri giriyor.",
+      "Ayşe masaya oturdu, çayını içiyor.",
+      "Camdan bakıyor."
+    ],
+    "bulunmamali": [
+      "Hava soğuktu.",
+      "Uyudu.",
+      "Kahvaltısını yaptı.",
+      "Güneş yavaş yavaş yükseldi."
+    ]
+  },
+  "yarim": {
+    "bulunmali": [
+      "Tırnak kapanmamış | “Gel buraya",
+      "Ayraç kapanmamış | (kimse yoktu",
+      "Cümle bitmeden kesilmiş | toplandı ve hep birlikte",
+      "Bağlaçtan sonrası yok | Çocuk eve geldi ve.",
+      "Yazara not kalmış | TODO"
+    ],
+    "bulunmamali": [
+      "Kadın sevinçle kapıya koştu."
+    ]
+  }
+}

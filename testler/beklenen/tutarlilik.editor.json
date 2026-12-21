@@ -1,0 +1,253 @@
+{
+  "bolumler": [
+    {
+      "baslik": "Birinci bölüm",
+      "olcum": {
+        "kelime": 29,
+        "cumle": 8,
+        "ortalamaCumle": 3.6,
+        "okunabilirlik": {
+          "puan": 92.0,
+          "duzey": "çok kolay"
+        },
+        "cesitlilik": null,
+        "edilgen": 0.0
+      },
+      "anlatiCumlesi": 8,
+      "diyalog": 0.0,
+      "devrikOrani": null,
+      "devrikSayisi": 0,
+      "devrik": [],
+      "zaman": "geçmiş (-di)",
+      "zamanOrani": 100.0,
+      "anlatici": "üçüncü",
+      "kip": [],
+      "yarim": [],
+      "zamanIfadeleri": [],
+      "uzunCumleSayisi": 0,
+      "uzunCumleler": []
+    },
+    {
+      "baslik": "İkinci bölüm",
+      "olcum": {
+        "kelime": 35,
+        "cumle": 8,
+        "ortalamaCumle": 4.4,
+        "okunabilirlik": {
+          "puan": 99.0,
+          "duzey": "çok kolay"
+        },
+        "cesitlilik": null,
+        "edilgen": 0.0
+      },
+      "anlatiCumlesi": 8,
+      "diyalog": 0.0,
+      "devrikOrani": null,
+      "devrikSayisi": 0,
+      "devrik": [],
+      "zaman": "geçmiş (-di)",
+      "zamanOrani": 100.0,
+      "anlatici": "üçüncü",
+      "kip": [],
+      "yarim": [],
+      "zamanIfadeleri": [
+        {
+          "aralik": {
+            "bas": 0,
+            "son": 12
+          },
+          "metin": "Üç yıl sonra"
+        },
+        {
+          "aralik": {
+            "bas": 173,
+            "son": 183
+          },
+          "metin": "Ertesi gün"
+        }
+      ],
+      "uzunCumleSayisi": 0,
+      "uzunCumleler": []
+    },
+    {
+      "baslik": "Üçüncü bölüm",
+      "olcum": {
+        "kelime": 15,
+        "cumle": 5,
+        "ortalamaCumle": 3.0,
+        "okunabilirlik": {
+          "puan": 92.0,
+          "duzey": "çok kolay"
+        },
+        "cesitlilik": null,
+        "edilgen": 20.0
+      },
+      "anlatiCumlesi": 5,
+      "diyalog": 0.0,
+      "devrikOrani": null,
+      "devrikSayisi": 0,
+      "devrik": [],
+      "zaman": null,
+      "zamanOrani": null,
+      "anlatici": null,
+      "kip": [],
+      "yarim": [],
+      "zamanIfadeleri": [
+        {
+          "aralik": {
+            "bas": 23,
+            "son": 30
+          },
+          "metin": "O akşam"
+        }
+      ],
+      "uzunCumleSayisi": 0,
+      "uzunCumleler": []
+    }
+  ],
+  "ozellikler": [
+    {
+      "kisi": "Ali",
+      "ozellik": "boy",
+      "celiski": true,
+      "gecisler": [
+        {
+          "bolum": 0,
+          "deger": "uzun",
+          "aralik": {
+            "bas": 54,
+            "son": 64
+          },
+          "metin": "Uzun boylu Ali güldü."
+        },
+        {
+          "bolum": 1,
+          "deger": "kısa",
+          "aralik": {
+            "bas": 84,
+            "son": 94
+          },
+          "metin": "Kısa boylu Ali koştu."
+        }
+      ]
+    },
+    {
+      "kisi": "Ali",
+      "ozellik": "yaş",
+      "celiski": true,
+      "gecisler": [
+        {
+          "bolum": 0,
+          "deger": "12",
+          "aralik": {
+            "bas": 35,
+            "son": 52
+          },
+          "metin": "Ali on iki yaşındaydı."
+        },
+        {
+          "bolum": 1,
+          "deger": "10",
+          "aralik": {
+            "bas": 69,
+            "son": 82
+          },
+          "metin": "Ali on yaşındaydı."
+        }
+      ]
+    },
+    {
+      "kisi": "Ayşe",
+      "ozellik": "göz rengi",
+      "celiski": true,
+      "gecisler": [
+        {
+          "bolum": 0,
+          "deger": "mavi",
+          "aralik": {
+            "bas": 9,
+            "son": 21
+          },
+          "metin": "Ayşe'nin mavi gözleri parladı."
+        },
+        {
+          "bolum": 1,
+          "deger": "yeşil",
+          "aralik": {
+            "bas": 30,
+            "son": 41
+          },
+          "metin": "Yeşil gözlü Ayşe hiç değişmemişti."
+        }
+      ]
+    },
+    {
+      "kisi": "Murat",
+      "ozellik": "yaş",
+      "celiski": false,
+      "gecisler": [
+        {
+          "bolum": 2,
+          "deger": "4",
+          "aralik": {
+            "bas": 6,
+            "son": 21
+          },
+          "metin": "Murat dört yaşındaydı."
+        }
+      ]
+    },
+    {
+      "kisi": "Selim",
+      "ozellik": "saç rengi",
+      "celiski": false,
+      "gecisler": [
+        {
+          "bolum": 0,
+          "deger": "siyah",
+          "aralik": {
+            "bas": 85,
+            "son": 98
+          },
+          "metin": "Selim'in siyah saçları rüzgârda dağıldı."
+        },
+        {
+          "bolum": 1,
+          "deger": "siyah",
+          "aralik": {
+            "bas": 115,
+            "son": 128
+          },
+          "metin": "Selim'in siyah saçları yine dağınıktı."
+        }
+      ]
+    },
+    {
+      "kisi": "Zeynep",
+      "ozellik": "yaş",
+      "celiski": false,
+      "gecisler": [
+        {
+          "bolum": 0,
+          "deger": "45",
+          "aralik": {
+            "bas": 124,
+            "son": 143
+          },
+          "metin": "Zeynep kırk beş yaşındaydı."
+        },
+        {
+          "bolum": 1,
+          "deger": "45",
+          "aralik": {
+            "bas": 152,
+            "son": 171
+          },
+          "metin": "Zeynep kırk beş yaşındaydı."
+        }
+      ]
+    }
+  ],
+  "kelimeler": [],
+  "sapmalar": []
+}

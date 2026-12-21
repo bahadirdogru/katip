@@ -1,7 +1,7 @@
 // Kitap çözümlemesi için indirilebilir küçük modeller: kişi/yer adları (ad
 // dizini, konuşma atfı), noktalama önerisi, duygu tonu.
 // Rust tarafı: src-tauri/src/cozumleme.rs ve crates/katip-dilbilgisi
-import { invoke } from '@tauri-apps/api/core';
+import { invoke } from './kopru';
 import type { DilBilgisiBulgusu, DilBilgisiDurumu } from './dilbilgisi';
 import type { DownloadProgress } from './types';
 

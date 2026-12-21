@@ -2,7 +2,7 @@
 // tırnak içindeki adla (snake_case) tanımlı #[tauri::command] ile birebir eşleşir.
 // Argüman anahtarları camelCase'dir (Tauri, Rust tarafında snake_case'e çevirir).
 // Hata durumunda Promise, Türkçe bir hata metni (string) ile reddedilir.
-import { invoke } from '@tauri-apps/api/core';
+import { invoke } from './kopru';
 import type {
 	AppConfig,
 	DiffResult,

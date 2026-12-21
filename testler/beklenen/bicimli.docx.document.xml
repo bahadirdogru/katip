@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+<w:body>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Heading1"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Biçim De</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">ne</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">me</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">si</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Ki</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">tap</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">la</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">rı</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">mız</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">dan biri </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:b/>
+<w:bCs/>
+</w:rPr>
+<w:t xml:space="preserve">kalın</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">, biri </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:i/>
+<w:iCs/>
+</w:rPr>
+<w:t xml:space="preserve">ita</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">lik</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">, biri de </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:u w:val="single"/>
+</w:rPr>
+<w:t xml:space="preserve">altı çi</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">zi</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">li</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> ya</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">zıl</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">dı</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rStyle w:val="FootnoteReference"/>
+</w:rPr>
+<w:footnoteReference w:id="1"/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">. Yazar </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:i/>
+<w:iCs/>
+<w:noProof/>
+<w:lang w:val="la-Latn"/>
+</w:rPr>
+<w:t xml:space="preserve">status quo</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> sö</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">zü</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">nü se</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">ver</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">di.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Heading2"/>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Alt Baş</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">lık</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Quote"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Söz uçar, yazı kalır.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:jc w:val="right"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Sağa yaslı satır: H</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:vertAlign w:val="subscript"/>
+</w:rPr>
+<w:t xml:space="preserve">2</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">O ve m</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:vertAlign w:val="superscript"/>
+</w:rPr>
+<w:t xml:space="preserve">2</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">İlk satır</w:t>
+<w:br/>
+<w:t xml:space="preserve">ikin</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">ci satır; </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:strike/>
+</w:rPr>
+<w:t xml:space="preserve">si</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">lin</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">miş</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> söz ve </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:b/>
+<w:bCs/>
+<w:i/>
+<w:iCs/>
+<w:noProof/>
+<w:lang w:val="en-US"/>
+</w:rPr>
+<w:t xml:space="preserve">deadline</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">• Bi</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">rin</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">ci madde</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">• İkin</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">ci madde</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">* * *</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:jc w:val="both"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Son pa</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">rag</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">raf iki yana yas</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">lı</w:t>
+<w:softHyphen/>
+<w:t xml:space="preserve">dır.</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1417" w:bottom="1417" w:left="1417" w:header="708" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>

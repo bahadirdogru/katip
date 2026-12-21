@@ -1,6 +1,6 @@
 // LLM'siz dil özellikleri — biçimbilim (kök, ek, çekim, hece, deasciify).
 // Rust tarafı: src-tauri/src/dil/ (akana-core üzerine). Sözlük komutları ayrı dosyada: sozluk.ts
-import { invoke } from '@tauri-apps/api/core';
+import { invoke } from './kopru';
 
 /** Sözcük türü, Türkçe etiketle: "Ad", "Fiil", "Sıfat", "Zarf", "Zamir", "Sayı", "Edat", "Bağlaç", "Ünlem", "Özel ad" ... */
 export type SozcukTuru = string;

@@ -4,8 +4,15 @@
 
 use std::path::{Path, PathBuf};
 
+/// Veri dizinini başka yere çeviren ortam değişkeni. Uçtan uca testler uygulamayı boş bir
+/// dizinle açar; böylece kullanıcının ayarlarına ve indirdiği modellere dokunulmaz.
+pub const VERI_DIZINI_DEGISKENI: &str = "KATIP_VERI_DIZINI";
+
 pub fn data_dir() -> PathBuf {
-    dirs::config_dir().unwrap_or_default().join("Katip")
+    match std::env::var_os(VERI_DIZINI_DEGISKENI) {
+        Some(d) if !d.is_empty() => PathBuf::from(d),
+        _ => dirs::config_dir().unwrap_or_default().join("Katip"),
+    }
 }
 
 pub fn config_path() -> PathBuf {

@@ -1,0 +1,102 @@
+name: Denetim
+
+# Katip'in kendini sınadığı iş akışı (ayrıntı: testler/README.md).
+# - Arka uç: birim testleri ve örnek metinler (testler/metinler) Linux ve Windows'ta.
+# - Arayüz: derlenmiş uygulama Windows'ta açılır, gerçek pencere üzerinden denenir.
+# main'e her gönderimde ve çekme isteklerinde çalışır; sürüm paketleri (release.yml) bu
+# denetim geçmeden derlenmez.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', '*.md', 'ornekler/README.md']
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: denetim-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Metin tanıma (tesseract-rs): Türkçe model derlemede indirilmez.
+  TESSERACT_RS_SKIP_TESSDATA: '1'
+
+jobs:
+  arka-uc:
+    name: Arka uç (Linux)
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Linux bağımlılıkları
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libssl-dev build-essential cmake curl wget file xdg-utils
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+          key: denetim-linux
+
+      - run: npm ci
+
+      # Arayüz derlenir: Tauri derlemesi ön yüz dosyalarını (build/) arar.
+      - run: npm run build
+
+      - name: Sürüm numaraları, tür denetimi, biçim, uyarılar, testler
+        run: node tools/surum-denetimi.mjs --hizli
+
+  arayuz:
+    name: Arayüz (Windows, gerçek uygulama)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+          key: denetim-windows
+
+      - run: npm ci
+
+      - name: Arka uç testleri
+        working-directory: src-tauri
+        run: cargo test --release
+
+      # Derleme testlerden sonra gelir; testler ayrı bir kopyayı (katip-e2e.exe) açar.
+      - name: Uygulamayı derle
+        run: npm run test:derle
+
+      - name: Arayüz testleri
+        run: npm run test:arayuz
+
+      - name: Raporu sakla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arayuz-raporu
+          retention-days: 14
+          if-no-files-found: ignore
+          path: |
+            src-tauri/target/e2e/rapor
+            src-tauri/target/e2e/sonuc

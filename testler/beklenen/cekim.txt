@@ -1,0 +1,24 @@
+ev → konut
+    evler → konutlar
+    evimizin → konutumuzun
+    eve → konuta
+    evde → konutta
+    evlerden → konutlardan
+    ev → konut
+kitap → defter
+    kitabı → defteri
+    kitaplarımızdan → defterlerimizden
+    kitapta → defterde
+    kitabın → defterin
+    kitapçıya → defterciye
+gelmek → dönmek
+    geldi → döndü
+    gelmeyecek → dönmeyecek
+    gelirken → dönerken
+    geliyorum → dönüyorum
+    gelenler → dönenler
+güzel → hoş
+    güzeldi → hoştu
+    güzel → hoş
+    güzeli → hoşu
+    güzelce → hoşça

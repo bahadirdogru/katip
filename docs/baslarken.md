@@ -78,6 +78,7 @@ npm run tauri build
 Denetimler:
 
 ```bash
+npm run surum-denetimi        # sürümden önce: hepsi birden (bkz. testler/README.md)
 npm run check                 # Svelte + TypeScript
 cd src-tauri && cargo test    # Rust backend testleri
 cd crates/katip-dilbilgisi && cargo test --release    # dil bilgisi denetimi

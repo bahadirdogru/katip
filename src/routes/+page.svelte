@@ -146,7 +146,7 @@
 		(async () => {
 			try {
 				const { getCurrentWindow } = await import('@tauri-apps/api/window');
-				const { confirm } = await import('@tauri-apps/plugin-dialog');
+				const { confirm } = await import('$lib/api/kopru');
 				const off = await getCurrentWindow().onCloseRequested(async (event) => {
 					if (!fileStore.dirty) return;
 					const leave = await confirm(

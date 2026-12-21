@@ -1,0 +1,88 @@
+[
+  {
+    "metin": "Evler eskiydi. Evimizin kapısı açıktı, eve girdik. Bu evde kimse yoktu. Evlerden biri yanmıştı. Evet, dedi. Evli bir adamdı. Sonra ev sustu.",
+    "kelime": "ev",
+    "kok": "ev",
+    "bicimler": [
+      "ev",
+      "evler",
+      "evimizin",
+      "eve",
+      "evde",
+      "evlerden"
+    ],
+    "bicimDegil": [
+      "evet",
+      "evli"
+    ],
+    "yeni": "konut",
+    "uyarlanan": {
+      "evler": "konutlar",
+      "evimizin": "konutumuzun",
+      "eve": "konuta",
+      "evde": "konutta",
+      "evlerden": "konutlardan",
+      "ev": "konut"
+    }
+  },
+  {
+    "metin": "Kitabı aldı. Kitaplarımızdan biri kayıptı. Kitapta bir not vardı. Kitabın kapağı yırtıktı. Kitapçıya gitti.",
+    "kelime": "kitap",
+    "kok": "kitap",
+    "bicimler": [
+      "kitabı",
+      "kitaplarımızdan",
+      "kitapta",
+      "kitabın"
+    ],
+    "bicimDegil": [],
+    "yeni": "defter",
+    "uyarlanan": {
+      "kitabı": "defteri",
+      "kitaplarımızdan": "defterlerimizden",
+      "kitapta": "defterde",
+      "kitabın": "defterin"
+    },
+    "bilinenYanlisBicim": [
+      "kitapçıya"
+    ]
+  },
+  {
+    "metin": "Ali geldi. Gelmeyecek sanmıştık. Gelirken ekmek almış. Geliyorum, dedi. Gelenler oturdu. Gelin de geldi.",
+    "kelime": "gelmek",
+    "kok": "gelmek",
+    "bicimler": [
+      "geldi",
+      "gelmeyecek",
+      "gelirken",
+      "geliyorum"
+    ],
+    "bicimDegil": [
+      "gelin"
+    ],
+    "yeni": "dönmek",
+    "uyarlanan": {
+      "geldi": "döndü",
+      "gelmeyecek": "dönmeyecek",
+      "gelirken": "dönerken",
+      "geliyorum": "dönüyorum"
+    }
+  },
+  {
+    "metin": "Güzeldi bahçe. Güzel bir gündü. En güzeli buydu. Güzelce yıkadı.",
+    "kelime": "güzel",
+    "kok": "güzel",
+    "bicimler": [
+      "güzeldi",
+      "güzel",
+      "güzeli"
+    ],
+    "bicimDegil": [],
+    "yeni": "hoş",
+    "uyarlanan": {
+      "güzeldi": "hoştu",
+      "güzel": "hoş",
+      "güzeli": "hoşu"
+    }
+  }
+]

@@ -67,6 +67,7 @@ En düşük macOS sürümü 13.3 (Tailwind 4 → Safari 16.4 WebKit). AI onayın
 ```bash
 npm run tauri dev
 npm run check
+npm run surum-denetimi            # sürümden önce hepsi: örnek metinler + gerçek uygulamayla arayüz testleri (testler/README.md)
 cd src-tauri && cargo test && cargo clippy --all-targets
 cd tools/sozluk-derle && cargo run --release -- derle --offline
 ```

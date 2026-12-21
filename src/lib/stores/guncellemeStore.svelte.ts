@@ -2,7 +2,7 @@
 // denetlenir. Paket imzası Rust tarafında açık anahtarla doğrulanır; kurulum onaysız başlamaz.
 import { isTauri } from '@tauri-apps/api/core';
 import { getVersion } from '@tauri-apps/api/app';
-import { confirm } from '@tauri-apps/plugin-dialog';
+import { confirm, testKancasi } from '$lib/api/kopru';
 import { relaunch } from '@tauri-apps/plugin-process';
 import { check, type Update } from '@tauri-apps/plugin-updater';
 import { toast } from 'svelte-sonner';

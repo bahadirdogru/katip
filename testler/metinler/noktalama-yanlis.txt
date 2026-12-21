@@ -1,0 +1,157 @@
+# Noktalama: YANLIŞ örnekler. Her satır ayrı bir paragraftır ve kurallar en az bir yerini yakalamalıdır.
+# "#" ile başlayan satırlar açıklamadır.
+# "? " ile başlayan satır bilinen kaçaktır: kurallar bugün yakalamıyor. Yakalanmaya başlarsa test
+# bunu bildirir; o zaman "? " işaretini silin.
+# Metinde gördüğünüz, Katip'in kaçırdığı bir hatayı buraya bir satır olarak ekleyin.
+Eve geldi.. Kapıyı açtı.
+Eve geldi..sonra çıktı.
+Bilmiyorum.... Belki gelir.
+Kalem, defter vb.. Hepsi buradaydı.
+Eve geldi , oturdu.
+Eve geldi ,oturdu .
+Elma,armut ve kiraz aldı.
+Geldi,, oturdu;.
+Bugün gelecek misin.
+? Bunu sen mi aldın.
+Elma; armut; kiraz aldı.
+Yazarımız; romanlarını burada yazdı.
+Kitabını; masaya koydu.
+Sabahleyin erkenden okula; gitti.
+Eve gelince; üstünü değişti.
+Hava güzel olursa; pikniğe gideriz.
+Çantasını toplayıp; evden çıktı.
+Ama; kimse gelmedi.
+Kapıyı açtı ve; içeri girdi.
+Kapıyı açtı; ve içeri girdi.
+Kalemi; veya defteri getir.
+Annesi seslendi; “Çabuk eve gel!”
+Annesi seslendi; "Çabuk eve gel!"
+Aldıkları şunlardır; elma, armut, kiraz.
+Pazardan şunları aldı; elma, armut, kiraz.
+? Bana döndü ve şöyle dedi;
+? Uzun yolu sessizce yürüdü;
+Yağmura rağmen; yola çıktılar.
+Evet; ben geldim.
+Ali ile; Veli geldi.
+Biliyorum ki; bir gün dönecek.
+v Kapıyı açtı, ve içeri girdi.
+? Elma, armut, ve kiraz aldı.
+v Ben de, seninle gelirim.
+? Yazar; bu romanında aşkı anlatır.
+Kardeşimin; arabası bozuldu.
+Akşam yemeğinden sonra; dışarı çıktık.
+? Güzel ve büyük; bir evde oturuyordu.
+? Bu konuda; kimse konuşmadı.
+Ahmet Bey; kapıyı yavaşça kapattı.
+Gelecek misin.
+? Yarın bize gelecek misin acaba.
+? Ne yapıyorsun.
+? Nereye gidiyorsun.
+? Neden gelmedin.
+Onu gördün mü?.
+? Onu gördün mü??
+? Defol!!!
+? Çok güzeldi!!!!!
+? Ne diyorsun????
+? Sen ne diyorsun!?
+Sen ne diyorsun ?!
+Geldi...Sonra gitti.
+Geldi…Sonra gitti.
+? Geldi...sonra gitti.
+? Geldi ...sonra gitti.
+? Geldi ...
+? Geldi ... sonra gitti.
+Geldi,sonra gitti.
+Geldi ,sonra gitti.
+Geldi , sonra gitti.
+? Geldi.sonra gitti.
+? Geldi .Sonra gitti.
+Geldi . Sonra gitti.
+Geldi!Sonra gitti.
+? Geldi:sonra gitti.
+Şöyle dedi:"Gel buraya."
+Annesi dedi ki;gel buraya.
+Annesi dedi ki; gel buraya.
+? Annesi şöyle dedi; gel buraya.
+Annesi seslendi ; "Gel buraya."
+"Gel buraya." , dedi annesi.
+? "Gel buraya".
+? “ Gel buraya ” dedi.
+"Gel buraya"dedi annesi.
+“Gel buraya.”dedi annesi.
+“Gel buraya,”dedi annesi.
+? Otobüs ( mavi olan ) gelmedi.
+? Otobüs(mavi olan) gelmedi.
+? Otobüs (mavi olan)gelmedi.
+Annesi ,babası, kardeşi geldi.
+Elma,armut ,kiraz aldı.
+? Saat 08.30.da geldi.
+Kalem, defter vs... aldı.
+Kalem, defter vb... aldı.
+? Kalem, defter, vb. aldı.
+Ayşe,Fatma ve Ali geldi.
+Çünkü; onu seviyordu.
+Ancak; bu yeterli değildi.
+Fakat; bu yeterli değildi.
+Bu yüzden; gelmedi.
+Bu nedenle; gelmedi.
+? Böylece; her şey bitti.
+Sonuç olarak; hepimiz kaybettik.
+? Bir gün; eve erken döndü.
+? O sabah; erkenden uyandı.
+Kısacası; işler kötüydü.
+Akşam olunca; herkes evine döndü.
+Eve gittiğinde; annesi uyuyordu.
+Eve gittiğimde; annem uyuyordu.
+Kapıyı açtığı zaman; donup kaldı.
+Onu görmek için; yola çıktı.
+Çok yorgun olduğu için; uyudu.
+Bunun üzerine; ayağa kalktı.
+Geldi,, oturdu.
+? Geldi, , oturdu.
+Geldi.. .
+Geldi. .. Sonra gitti.
+Geldi . . . sonra gitti.
+Geldi,... sonra gitti.
+? Geldi...,sonra gitti.
+? Geldi..., sonra gitti.
+? Merhaba…! dedi.
+? Ne…? dedi.
+? Ne...? dedi.
+Hayır..! dedi.
+Hayır..!
+Hayır..! Gitme.
+Hayır..?
+? Ali' nin evi.
+? Ali 'nin evi.
+Ali;Veli ve Ayşe geldi.
+Neden böyle yaptın , söyle .
+Oturdu ,ve ağladı.
+v Oturdu ve, ağladı.
+Kitabı aldı ; ve çıktı.
+? Ama, gelmedi.
+? Hem annem, hem de babam geldi.
+? Ne annem, ne babam geldi.
+? Çok güzel, bir evdi.
+? Biz hep birlikte yola çıktık
+? Sen de mi geldin.
+Haberin var mı yok mu.
+? Bu mu yani.
+? Kim o.
+? Acaba gelir mi diye düşündü?
+? Neden geldiğini sordu?
+Evet.Geldi.
+? Ev.Sonra bahçe.
+O geldi.O gitti.
+? İşte bu.Bitti.
+Bitti.Ali gitti.
+Ankara'ya gitti.İstanbul'a döndü.
+? Saat 5.Ali geldi.
+Geldi....Gitti.
+Geldi……
+Geldi….
+Geldi…. Gitti.
+Geldi ! Gitti ?
+Geldi !! Gitti.
+Geldi !!! Gitti.
+? Durdu.-Kim o?
