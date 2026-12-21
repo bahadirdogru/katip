@@ -126,7 +126,12 @@ Bütün arayüz açık ve koyu temada çalışır; tercih hatırlanır.
 - **`.kitap` paketleri:** metin, yorumlar, hikâye özeti ve geçmişi tek dosyada aç/kaydet (`Ctrl+O`, `Ctrl+S`); kaydedilmemiş değişiklikle çıkarken onay.
 - **İçe aktarma:** Word (.docx), PDF ve düz metin dosyaları **Dosya › İçe aktar** ile ya da pencereye sürüklenerek açılır. Word'den başlık ve biçimler gelir; PDF'ten yalnızca metin (paragraflar tahminî).
 - **Metin tanıma (OCR)** (isteğe bağlı, LLM'siz): taranmış PDF'ler ve görüntüler (PNG, JPEG, TIFF, BMP, WebP) aynı menüden metne çevrilir; metni olan PDF sayfaları olduğu gibi alınır. Tesseract 5 uygulamanın içindedir, Türkçe modeli (4,3 MB) bir kez indirilir; sayfalar cihazdan çıkmaz. Sentetik sekiz sayfa görüntüsünde (gerçek tarama değil) karakter hatası %0,94, süre sayfa başına yaklaşık bir saniyeydi (i7-6700). Okunan metin gözden geçirilmelidir.
-- **Dışa aktarma:** **Dosya › Dışa aktar (Word, metin)...** belgeyi .docx ya da .txt olarak kaydeder; başlıklar ve biçimler korunur. **Dışa aktarırken hecele** (varsayılan açık) Türkçe hece kurallarıyla yumuşak tire koyar; altı harften kısa kelimeler, kısaltmalar, sayılar ve adresler hecelenmez.
+- **Bul ve değiştir** (`Ctrl+F`, `Ctrl+H`): düz metin, düzenli ifade ya da bir kelimenin bütün çekimleriyle arama (*ev* → *evler, evimizin*); çekimli değiştirmede yeni kelime eşleşmenin ekleriyle çekimlenir. Türkçe büyük/küçük harf, tam kelime, yalnızca seçimde; hepsini tek adımda değiştirme.
+- **Editör okuması** (LLM'siz): Dil panelinin **Editör** sekmesi bir editörün beş aşamasını toplar: noktalama ve dil bilgisi, devrik cümle / kip tutarsızlığı / yarım kalan yerler, kişi özelliklerinde çelişki ve zaman ifadeleri, hedef okura yabancı kelimeler, bölümler arası üslup farkı.
+- **Noktalama kuralları** (modelsiz): yanlış yerdeki noktalı virgül, `..`, bozuk üç nokta, işaret çevresindeki boşluklar.
+- **Dipnot** (`Ctrl+Alt+F`) ve **yabancı dildeki söz** işareti; ikisi de Word'e ve InDesign'a aktarılır.
+- **InDesign'a aktarma:** .icml dosyası adlı paragraf ve karakter stilleriyle (Gövde, Başlık 1…6, Alıntı, Dipnot, Kalın, İtalik, Yabancı) ve gerçek dipnotlarla gelir; InDesign'da **Yerleştir** ile alınır.
+- **Dışa aktarma:** **Dosya › Dışa aktar (Word, InDesign, metin)...** belgeyi .docx, .icml ya da .txt olarak kaydeder; başlıklar ve biçimler korunur. **Dışa aktarırken hecele** (varsayılan açık) Türkçe hece kurallarıyla yumuşak tire koyar; altı harften kısa kelimeler, kısaltmalar, sayılar ve adresler hecelenmez.
 - **Yorumlar:** metne bağlı, çıktıya yansımayan notlar (`Ctrl+Alt+C`).
 - **Hikâye özeti, tutarlılık taraması ve `.tarz` profilleri:** yayınevi yazım kurallarına göre denetim.
 
@@ -185,7 +190,7 @@ Tauri 2
 │   ├── dilbilgisi  LLM'siz dil bilgisi denetimi (crates/katip-dilbilgisi)
 │   ├── cozumleme   kişi/yer, noktalama, duygu (crates/katip-dilbilgisi)
 │   ├── anlam       Bilge-embedding-1B, ayrı llama-server (gömme)
-│   ├── ice_aktar, disa_aktar   docx/pdf/txt içe, docx/txt dışa
+│   ├── ice_aktar, disa_aktar, icml   docx/pdf/txt içe; docx/icml/txt dışa
 │   ├── ocr/        metin tanıma: taranmış PDF ve görüntü (Tesseract, hayro)
 │   └── kitap, tarz, diff, hardware, config
 └── SvelteKit SPA (src/)   Svelte 5 + TypeScript + shadcn-svelte + TipTap

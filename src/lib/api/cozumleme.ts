@@ -59,7 +59,14 @@ export const adlarTara = (paragraflar: string[]) => invoke<number>('adlar_tara',
 export const adlarDizini = (paragraflar: string[]) =>
 	invoke<AdDizini>('adlar_dizini', { paragraflar });
 
-/** Her metnin noktalama önerileri, verilen sırayla. */
+/**
+ * Kurala dayalı noktalama bulguları; model gerekmez. Paragrafların hepsi birlikte
+ * verilir. `virgul`: TDK'nin virgül koymadığı yerleri de arar.
+ */
+export const noktalamaKurallari = (metinler: string[], virgul: boolean) =>
+	invoke<DilBilgisiBulgusu[][]>('noktalama_kurallari', { metinler, virgul });
+
+/** Her metnin modele dayalı noktalama önerileri, verilen sırayla. */
 export const noktalamaDenetle = (metinler: string[]) =>
 	invoke<DilBilgisiBulgusu[][]>('noktalama_denetle', { metinler });
 

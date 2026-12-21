@@ -8,8 +8,10 @@
 
 mod cekim;
 mod cozumle;
+mod editoryal;
 mod etiket;
 mod istatistik;
+mod noktalama;
 mod sayim;
 mod tutarlilik;
 mod uslup;
@@ -20,8 +22,10 @@ use akana_core::{TurkishDeasciifier, TurkishMorphology, TurkishSyllabifier};
 
 pub use cekim::{cekimle, CekimBolumu, CekimSatiri, CekimTablosu};
 pub use cozumle::{cozumle, EkBilgisi, KelimeAnalizi, KelimeCozumu};
+pub use editoryal::{degerlendir as editor_degerlendir, BolumGirdisi, EditorRaporu, Okur};
 pub use istatistik::{metin_istatistigi, BulunanSoz, MetinIstatistigi, NadirKelime};
-pub use sayim::{kok_sayimi, KokSayimi};
+pub use noktalama::{denetle as noktalama_kurallari, virgul_konmaz};
+pub use sayim::{kok_bicimleri, kok_sayimi, KokBicimleri, KokSayimi};
 pub use uslup::{bolum_olcumleri, uyarla, BolumOlcumu, Uslup};
 
 /// Bundan uzun "kelimeler" çözümleyiciye verilmez (Türkçenin en uzun

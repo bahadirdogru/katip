@@ -21,7 +21,8 @@ type DiffMeta =
 	| { clearAll: true }
 	| { clearReviewId: string }
 	| { addRange: DiffRange }
-	| { updateRange: DiffRange };
+	| { updateRange: DiffRange }
+	| { toplu: DiffMeta[] };
 
 export const diffPluginKey = new PluginKey<DiffPluginState>('diffDecorations');
 
@@ -117,13 +118,17 @@ export function createDiffPlugin() {
 					return { ranges: new Map(), decorationSet: DecorationSet.empty };
 				}
 
-				const ranges = new Map(pluginState.ranges);
-				if ('clearReviewId' in meta) {
-					ranges.delete(meta.clearReviewId);
-				} else {
-					const range = 'addRange' in meta ? meta.addRange : meta.updateRange;
-					ranges.set(range.reviewId, range);
-				}
+				let ranges = new Map(pluginState.ranges);
+				const uygula = (m: DiffMeta) => {
+					if ('toplu' in m) m.toplu.forEach(uygula);
+					else if ('clearAll' in m) ranges = new Map();
+					else if ('clearReviewId' in m) ranges.delete(m.clearReviewId);
+					else {
+						const range = 'addRange' in m ? m.addRange : m.updateRange;
+						ranges.set(range.reviewId, range);
+					}
+				};
+				uygula(meta);
 				return { ranges, decorationSet: rebuildDecorationSet(tr.doc, ranges) };
 			}
 		},
@@ -135,8 +140,35 @@ export function createDiffPlugin() {
 	});
 }
 
+/** `topluDiff` sürerken biriken değişiklikler; tek işlemde uygulanır. */
+let kuyruk: DiffMeta[] | null = null;
+
 function dispatchMeta(editor: Editor, meta: DiffMeta) {
+	if (kuyruk) {
+		kuyruk.push(meta);
+		return;
+	}
 	editor.view.dispatch(editor.view.state.tr.setMeta(diffPluginKey, meta));
+}
+
+/**
+ * `is` içindeki dekorasyon değişikliklerini tek işlemde uygular. Yüzlerce öneri tek tek
+ * eklenirse her biri bütün dekorasyonları baştan kurar; uzun belgede arayüz donar.
+ * `is` içinde dekorasyon durumu okunmamalıdır (değişiklikler sonda uygulanır).
+ */
+export function topluDiff(editor: Editor, is: () => void): void {
+	if (kuyruk) {
+		is();
+		return;
+	}
+	kuyruk = [];
+	try {
+		is();
+	} finally {
+		const toplu = kuyruk;
+		kuyruk = null;
+		if (toplu.length > 0 && !editor.isDestroyed) dispatchMeta(editor, { toplu });
+	}
 }
 
 export function applyDiffForReview(

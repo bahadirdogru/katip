@@ -16,11 +16,21 @@ function buildSpellDecorations(doc: PMNode): DecorationSet {
 	doc.descendants((node, pos) => {
 		if (!node.isTextblock) return;
 
-		const text = node.textContent;
-		if (!text) return;
+		// Satır içi düğümler (dipnot, satır sonu) bir karakter yer tutar; konumlar kaymaz.
+		const text = node.textBetween(0, node.content.size, undefined, '\uFFFC');
+		if (!text.trim()) return;
+
+		// Yabancı dil olarak işaretlenmiş sözler denetlenmez.
+		const yabanci: [number, number][] = [];
+		node.forEach((child, offset) => {
+			if (child.marks.some((m) => m.type.name === 'yabanci')) {
+				yabanci.push([offset, offset + child.nodeSize]);
+			}
+		});
 
 		const blockStart = pos + 1;
 		for (const token of tokenize(text)) {
+			if (yabanci.some(([from, to]) => token.from < to && token.to > from)) continue;
 			if (!testSpelling(token.word)) {
 				decorations.push(
 					Decoration.inline(blockStart + token.from, blockStart + token.to, {

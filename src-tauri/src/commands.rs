@@ -793,6 +793,12 @@ pub async fn dil_kok_sayimi(metin: String, limit: Option<usize>) -> CmdResult<Ve
     blocking(move || dil::kok_sayimi(&metin, limit)).await
 }
 
+/// Kelimenin kökünü paylaşan, metindeki bütün biçimler (çekimli arama).
+#[tauri::command]
+pub async fn dil_kok_bicimleri(metin: String, kelime: String) -> CmdResult<dil::KokBicimleri> {
+    blocking(move || dil::kok_bicimleri(&metin, &kelime)).await
+}
+
 #[tauri::command]
 pub async fn dil_bolum_olcumleri(metinler: Vec<String>) -> CmdResult<Vec<dil::BolumOlcumu>> {
     blocking(move || dil::bolum_olcumleri(&metinler)).await
@@ -944,7 +950,18 @@ pub async fn adlar_dizini(
     sonuc
 }
 
-/// Her metnin (paragrafın) noktalama önerilerini verilen sırayla döner.
+/// Kurala dayalı noktalama denetimi; model gerekmez. Paragrafların hepsi birlikte
+/// verilir: paragraf sonu kuralı komşularına bakar. `virgul`, TDK'nin virgül
+/// koymadığı yerleri de arar.
+#[tauri::command]
+pub async fn noktalama_kurallari(
+    metinler: Vec<String>,
+    virgul: bool,
+) -> CmdResult<Vec<Vec<DilBilgisiBulgusu>>> {
+    blocking(move || crate::dil::noktalama_kurallari(&metinler, virgul)).await
+}
+
+/// Her metnin (paragrafın) modele dayalı noktalama önerilerini verilen sırayla döner.
 #[tauri::command]
 pub async fn noktalama_denetle(
     state: State<'_, AppState>,
@@ -1426,6 +1443,22 @@ pub async fn sozluk_metin_istatistigi(
     sozluk_ile(&app, &state, move |s| dil::metin_istatistigi(s, &metin)).await
 }
 
+/// Editör gözüyle değerlendirme: devrik cümleler, kip geçişleri, yarım kalan
+/// yerler, kişi özellikleri, hedef okura yabancı kelimeler, bölümler arası üslup.
+#[tauri::command]
+pub async fn dil_editor_degerlendir(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    bolumler: Vec<dil::BolumGirdisi>,
+    kisiler: Vec<String>,
+    okur: dil::Okur,
+) -> CmdResult<dil::EditorRaporu> {
+    sozluk_ile(&app, &state, move |s| {
+        dil::editor_degerlendir(s, &bolumler, &kisiler, okur)
+    })
+    .await
+}
+
 /// Komut listesini tek yerde tutar: hem `invoke_handler` hem de sözleşme testi
 /// (`commands.ts`, `dil.ts`, `dilbilgisi.ts` ve `sozluk.ts` ile karşılaştırma) aynı listeden üretilir.
 macro_rules! katip_commands {
@@ -1480,6 +1513,7 @@ katip_commands![
     dil_deasciify,
     dil_kok_sayimi,
     dil_bolum_olcumleri,
+    dil_kok_bicimleri,
     dil_uyarla,
     dilbilgisi_durumu,
     dilbilgisi_indir,
@@ -1507,6 +1541,7 @@ katip_commands![
     kucuk_model_sil,
     adlar_tara,
     adlar_dizini,
+    noktalama_kurallari,
     noktalama_denetle,
     duygu_tara,
     anlam_benzerler,
@@ -1526,6 +1561,7 @@ katip_commands![
     sozluk_bulmaca_ara,
     sozluk_etkisiz_kelimeler,
     sozluk_metin_istatistigi,
+    dil_editor_degerlendir,
 ];
 
 #[cfg(test)]
@@ -1591,6 +1627,8 @@ mod tests {
             "dil_deasciify" | "sozluk_metin_istatistigi" => &["metin"],
             "dil_kok_sayimi" => &["metin", "limit"],
             "dil_bolum_olcumleri" => &["metinler"],
+            "dil_kok_bicimleri" => &["metin", "kelime"],
+            "dil_editor_degerlendir" => &["bolumler", "kisiler", "okur"],
             "dil_uyarla" => &["kelime", "kok", "yeniler"],
             "dilbilgisi_denetle" => &["metinler", "ayriDe"],
             "baglam_sirala" => &["once", "sonra", "kelime", "kok", "adaylar"],
@@ -1604,6 +1642,7 @@ mod tests {
             | "kucuk_model_sil" => &["tur"],
             "adlar_tara" | "adlar_dizini" | "duygu_tara" => &["paragraflar"],
             "noktalama_denetle" => &["metinler"],
+            "noktalama_kurallari" => &["metinler", "virgul"],
             "anlam_benzerler" => &["paragraflar", "hedef", "enCok"],
             "anlam_tekrarlar" => &["paragraflar", "enCok"],
             "anlam_bolum_benzerligi" => &["paragraflar", "bolumler"],
@@ -1673,7 +1712,7 @@ mod tests {
                 .collect(),
         );
         assert_eq!(rust_names, ts_names);
-        assert_eq!(rust_names.len(), 7);
+        assert_eq!(rust_names.len(), 9);
     }
 
     #[test]

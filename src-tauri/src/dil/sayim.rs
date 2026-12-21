@@ -117,9 +117,87 @@ pub fn kok_sayimi(metin: &str, limit: Option<usize>) -> Vec<KokSayimi> {
     sayimlar
 }
 
+/// Aranan kelimenin sözlük biçimi ve metindeki çekimleri.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct KokBicimleri {
+    /// Sözlük biçimi ("gelmek"); kelime tanınmıyorsa yok.
+    pub kok: Option<String>,
+    /// Metindeki farklı yüzey biçimleri (küçük harfle), ilk geçiş sırasıyla.
+    pub bicimler: Vec<String>,
+}
+
+/// `kelime`nin (yalın ya da çekimli: "ev", "gelmek", "evlerde") kökünü paylaşan,
+/// metinde geçen bütün biçimler. Bul ve değiştir'in çekimli araması kullanır.
+pub fn kok_bicimleri(metin: &str, kelime: &str) -> KokBicimleri {
+    let aranan = super::temizle(kelime);
+    let duz = kucuk(&aranan);
+    if aranan.is_empty() || cok_uzun(&aranan) {
+        return KokBicimleri {
+            kok: None,
+            bicimler: Vec::new(),
+        };
+    }
+    // Aranan kelimenin olası kökleri: en olası çözümü ve kendisi ("gel" → gelmek).
+    let mut kokler: Vec<String> = motor()
+        .analyze(&aranan)
+        .iter()
+        .filter(|p| p.score >= 0.1)
+        .map(|p| p.display_lemma().to_owned())
+        .collect();
+    for mastar in ["mak", "mek"] {
+        let aday = format!("{duz}{mastar}");
+        if motor()
+            .analyze(&aday)
+            .first()
+            .is_some_and(|p| p.display_lemma() == aday)
+        {
+            kokler.push(aday);
+        }
+    }
+    kokler.dedup();
+    let mut bicimler: Vec<String> = Vec::new();
+    let mut gorulen: HashMap<&str, bool> = HashMap::new();
+    for ham in kelimeler(metin) {
+        let uyan = *gorulen.entry(ham).or_insert_with(|| {
+            let k: String = ham
+                .chars()
+                .map(|c| if kesme_mi(c) { '\'' } else { c })
+                .collect();
+            kucuk(&k) == duz || kokler.contains(&kok_bul(&k).0)
+        });
+        if uyan {
+            let b = kucuk(ham);
+            if !bicimler.contains(&b) {
+                bicimler.push(b);
+            }
+        }
+    }
+    KokBicimleri {
+        kok: kokler.into_iter().next(),
+        bicimler,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn kokun_butun_bicimleri() {
+        let metin = "Evler yandı. Evimizin önünde durdu; eve girmedi. Evet, geldi ve gelecekti.";
+        let b = kok_bicimleri(metin, "ev");
+        assert_eq!(b.kok.as_deref(), Some("ev"));
+        assert_eq!(b.bicimler, ["evler", "evimizin", "eve"]);
+        let b = kok_bicimleri(metin, "gel");
+        assert_eq!(b.kok.as_deref(), Some("gelmek"));
+        assert_eq!(b.bicimler, ["geldi", "gelecekti"]);
+        assert_eq!(
+            kok_bicimleri(metin, "gelmek").bicimler,
+            ["geldi", "gelecekti"]
+        );
+        assert!(kok_bicimleri(metin, "masa").bicimler.is_empty());
+        assert!(kok_bicimleri(metin, "").bicimler.is_empty());
+    }
 
     fn bul<'a>(sonuc: &'a [KokSayimi], kok: &str) -> &'a KokSayimi {
         sonuc

@@ -1,5 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import BulDegistir from '$lib/components/BulDegistir.svelte';
+	import Dipnotlar from '$lib/components/Dipnotlar.svelte';
+	import { aramaStore } from '$lib/stores/aramaStore.svelte';
 	import { guncellemeStore } from '$lib/stores/guncellemeStore.svelte';
 	import type { Editor as TipTapEditor } from '@tiptap/core';
 	import { ModeWatcher } from 'mode-watcher';
@@ -230,6 +233,12 @@
 				else saveKitapFile(editor);
 				return;
 			}
+			if ((e.code === 'KeyF' || e.code === 'KeyH') && !e.shiftKey) {
+				if (showSettings) return;
+				handled();
+				aramaStore.ac(e.code === 'KeyH');
+				return;
+			}
 			if (e.code === 'KeyO' && !e.shiftKey) {
 				handled();
 				openKitapFile(editor);
@@ -300,9 +309,12 @@
 			{/if}
 
 			<div class="flex min-h-0 flex-1 overflow-hidden">
-				<div class="relative min-w-0 flex-1">
+				<div class="relative flex min-w-0 flex-1 flex-col">
+					{#if editor}
+						<BulDegistir {editor} />
+					{/if}
 					<main
-						class="bg-background h-full overflow-y-auto"
+						class="bg-background min-h-0 flex-1 overflow-y-auto"
 						style="font-size: {settingsStore.fontSize}px; font-family: {settingsStore.fontFamily};"
 					>
 						<div class="editor-root mx-auto min-h-full max-w-3xl px-20 py-8">
@@ -311,6 +323,9 @@
 								{llmState}
 								onLookup={(word) => openDilPanel(word)}
 							/>
+							{#if editor}
+								<Dipnotlar {editor} />
+							{/if}
 						</div>
 					</main>
 					<StreamPreview />

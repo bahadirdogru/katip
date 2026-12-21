@@ -117,7 +117,7 @@ Açık lisanslı, kapsamlı bir deyim/atasözü sözlüğü **bulunmuyor**; en b
 | Kaynak | İçerik | Lisans | Karar |
 |--------|--------|--------|-------|
 | [DerlemTR 2016 — ilk 10.000](https://github.com/ahmetax/trstop) | Yazı dili sıklık listesi | MIT | **GÖMÜLÜ** |
-| [hermitdave/FrequencyWords (tr)](https://github.com/hermitdave/FrequencyWords) | OpenSubtitles 2018 sıklık listesi, 50.000 kelime | İçerik CC BY-SA 4.0 | **GÖMÜLÜ** |
+| [hermitdave/FrequencyWords (tr)](https://github.com/hermitdave/FrequencyWords) | OpenSubtitles 2018 sıklık listesi, 50.000 kelime (sözlükte). Tam listeden (`tr_full.txt`) sözlük maddelerine indirgenmiş kök sıklığı tablosu da uygulamaya gömülüdür (`src-tauri/veri/kok_sikligi.tsv`; DerlemTR yazılı derlem sayılarıyla birleştirilmiştir, aynı lisansla paylaşılır) | İçerik CC BY-SA 4.0 | **GÖMÜLÜ** |
 | [trstop](https://github.com/ahmetax/trstop) | Etkisiz kelimeler (284) | MIT | **GÖMÜLÜ** |
 | [ooguz/turkce-kufur-karaliste](https://github.com/ooguz/turkce-kufur-karaliste) | Kaba söz listesi (697) | CC BY-SA 4.0 | **ADAY** |
 | [turkish-toxic-language-lexicon](https://github.com/imserhatdemir/turkish-toxic-language-lexicon) | Sınıflandırılmış 628 terim | CC BY 4.0 | **ADAY** |

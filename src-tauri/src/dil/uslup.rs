@@ -176,14 +176,14 @@ pub struct Uslup {
 
 /// Kelimenin en olası çözümünün özeti.
 #[derive(Debug, Clone)]
-struct Ilk {
-    kok: String,
-    tur: &'static str,
+pub(super) struct Ilk {
+    pub(super) kok: String,
+    pub(super) tur: &'static str,
     /// Tekrarı ve çeşitliliği ölçülen türlerden mi (ad, sıfat, zarf, fiil)?
-    icerik: bool,
-    fiil: bool,
-    edilgen: bool,
-    zaman: String,
+    pub(super) icerik: bool,
+    pub(super) fiil: bool,
+    pub(super) edilgen: bool,
+    pub(super) zaman: String,
 }
 
 fn ilk_cozum(kelime: &str) -> Ilk {
@@ -237,27 +237,27 @@ fn ilk_cozum(kelime: &str) -> Ilk {
     }
 }
 
-struct Sozcuk<'a> {
-    metin: &'a str,
-    bas: usize,
-    cozum: usize,
+pub(super) struct Sozcuk<'a> {
+    pub(super) metin: &'a str,
+    pub(super) bas: usize,
+    pub(super) cozum: usize,
 }
 
-struct Cumle {
-    bas: usize,
-    son: usize,
+pub(super) struct Cumle {
+    pub(super) bas: usize,
+    pub(super) son: usize,
     /// `sozcukler` içindeki aralık.
-    ilk: usize,
-    bit: usize,
-    hece: usize,
-    paragraf: usize,
+    pub(super) ilk: usize,
+    pub(super) bit: usize,
+    pub(super) hece: usize,
+    pub(super) paragraf: usize,
 }
 
-struct Belge<'a> {
-    metin: &'a str,
-    sozcukler: Vec<Sozcuk<'a>>,
-    cozumler: Vec<Ilk>,
-    cumleler: Vec<Cumle>,
+pub(super) struct Belge<'a> {
+    pub(super) metin: &'a str,
+    pub(super) sozcukler: Vec<Sozcuk<'a>>,
+    pub(super) cozumler: Vec<Ilk>,
+    pub(super) cumleler: Vec<Cumle>,
 }
 
 fn unlu_mu(c: char) -> bool {
@@ -272,7 +272,7 @@ pub(super) fn baslik_gibi(satir: &str, kelime: usize) -> bool {
             .ends_with(['.', '!', '?', '…', ':', '"', '”', '»'])
 }
 
-fn incele(metin: &str) -> Belge<'_> {
+pub(super) fn incele(metin: &str) -> Belge<'_> {
     let mut b = Belge {
         metin,
         sozcukler: Vec::new(),
@@ -344,7 +344,7 @@ fn duzey(puan: f64) -> &'static str {
     }
 }
 
-fn yuvarla(x: f64) -> f64 {
+pub(super) fn yuvarla(x: f64) -> f64 {
     (x * 10.0).round() / 10.0
 }
 
@@ -386,7 +386,7 @@ impl Belge<'_> {
         ))
     }
 
-    fn olcum(&self) -> BolumOlcumu {
+    pub(super) fn olcum(&self) -> BolumOlcumu {
         let cumle = self.cumleler.len();
         let kelime: usize = self.cumleler.iter().map(|c| c.bit - c.ilk).sum();
         let hece: usize = self.cumleler.iter().map(|c| c.hece).sum();

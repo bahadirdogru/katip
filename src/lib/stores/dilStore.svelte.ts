@@ -20,7 +20,7 @@ import { kelimeAnahtari } from '$lib/editor/kelime';
 import { readStored, writeStored } from './storage';
 import { errorText } from './toastStore.svelte';
 
-export type DilSekmesi = 'kelime' | 'deyimler' | 'metin' | 'kaynaklar';
+export type DilSekmesi = 'kelime' | 'deyimler' | 'metin' | 'editor' | 'kaynaklar';
 
 /** Dil panelini açan kısayol (sekme ipucunda gösterilir). */
 export const DIL_KISAYOLU = 'F7';

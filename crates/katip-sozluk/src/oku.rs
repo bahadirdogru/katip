@@ -581,12 +581,11 @@ impl Sozluk {
             .exists([&duzle_anahtar(&anahtar), &anahtar])?)
     }
 
-    /// Sıklık listesindeki tüm yüzey biçimleri ve geçiş sayıları (alt yazı
-    /// derlemi; orada yoksa genel derlem).
-    pub fn siklik_adetleri(&self) -> Result<Vec<(String, u64)>, Hata> {
+    /// Yazılı derlemdeki (DerlemTR) yüzey biçimleri ve geçiş sayıları.
+    pub fn derlem_adetleri(&self) -> Result<Vec<(String, u64)>, Hata> {
         let mut st = self
             .conn
-            .prepare_cached("SELECT kelime, coalesce(altyazi_adet, derlem_adet, 0) FROM siklik")?;
+            .prepare_cached("SELECT kelime, derlem_adet FROM siklik WHERE derlem_adet IS NOT NULL")?;
         let v = st
             .query_map([], |r| Ok((r.get(0)?, r.get::<_, i64>(1)?.max(0) as u64)))?
             .collect::<Result<_, _>>()?;

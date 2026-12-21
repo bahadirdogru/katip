@@ -18,8 +18,11 @@ import Color from '@tiptap/extension-color';
 import TextStyle from '@tiptap/extension-text-style';
 import CharacterCount from '@tiptap/extension-character-count';
 import { CommentMark, addCommentFromSelection } from './commentMark';
+import { createAramaPlugin } from './arama';
 import { createDiffPlugin } from './diffDecorations';
+import { DipnotNode } from './dipnot';
 import { createSpellcheckPlugin } from './spellcheckPlugin';
+import { YabanciMark } from './yabanci';
 
 /**
  * Katip'e özgü eklentiler ve kısayollar.
@@ -30,7 +33,7 @@ const KatipExtension = Extension.create({
 	priority: 1000,
 
 	addProseMirrorPlugins() {
-		return [createDiffPlugin(), createSpellcheckPlugin()];
+		return [createDiffPlugin(), createSpellcheckPlugin(), createAramaPlugin()];
 	},
 
 	addKeyboardShortcuts() {
@@ -58,6 +61,8 @@ export function createExtensions(): Extensions {
 		Subscript,
 		Superscript,
 		CommentMark,
+		DipnotNode,
+		YabanciMark,
 		Image,
 		Table.configure({ resizable: true }),
 		TableRow,
@@ -65,7 +70,10 @@ export function createExtensions(): Extensions {
 		TableCell,
 		TextStyle,
 		Color,
-		CharacterCount,
+		CharacterCount.configure({
+			// Harf ya da rakam içermeyen parçalar (tek başına tire, dipnottan kalan boşluk) kelime değildir.
+			wordCounter: (text) => text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length
+		}),
 		KatipExtension
 	];
 }

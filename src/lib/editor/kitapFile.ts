@@ -40,6 +40,7 @@ const ICE_AKTARMA_FILTRELERI = [
 ];
 const DISA_AKTARMA_FILTRELERI = [
 	{ name: 'Word belgesi', extensions: ['docx'] },
+	{ name: 'InDesign / InCopy (ICML)', extensions: ['icml'] },
 	{ name: 'Düz metin', extensions: ['txt'] }
 ];
 const HECELEME_ANAHTARI = 'katip-disaAktarHecele';
@@ -299,7 +300,12 @@ function ayniBicim(a: Bicim, b: Bicim): boolean {
 		!!a.kalin === !!b.kalin &&
 		!!a.italik === !!b.italik &&
 		!!a.altiCizili === !!b.altiCizili &&
-		!!a.ustuCizili === !!b.ustuCizili
+		!!a.ustuCizili === !!b.ustuCizili &&
+		!!a.ustSimge === !!b.ustSimge &&
+		!!a.altSimge === !!b.altSimge &&
+		(a.dil ?? '') === (b.dil ?? '') &&
+		a.dipnot === undefined &&
+		b.dipnot === undefined
 	);
 }
 
@@ -315,15 +321,25 @@ function satirIciParcalar(dugum: JSONContent, onek: string): DisaAktarmaParcasi[
 	parcaEkle(parcalar, onek);
 	for (const c of dugum.content ?? []) {
 		if (c.type === 'hardBreak') {
-			parcaEkle(parcalar, '\n', parcalar.at(-1));
+			const son = parcalar.at(-1);
+			parcaEkle(parcalar, '\n', son && son.dipnot === undefined ? son : {});
+			continue;
+		}
+		if (c.type === 'dipnot') {
+			const metin = String(c.attrs?.metin ?? '').trim();
+			if (metin) parcalar.push({ metin: '', dipnot: metin });
 			continue;
 		}
 		const isaretler = new Set((c.marks ?? []).map((m) => m.type));
+		const yabanci = (c.marks ?? []).find((m) => m.type === 'yabanci');
 		parcaEkle(parcalar, c.text ?? '', {
 			kalin: isaretler.has('bold'),
 			italik: isaretler.has('italic'),
 			altiCizili: isaretler.has('underline'),
-			ustuCizili: isaretler.has('strike')
+			ustuCizili: isaretler.has('strike'),
+			ustSimge: isaretler.has('superscript'),
+			altSimge: isaretler.has('subscript'),
+			dil: yabanci ? String(yabanci.attrs?.dil ?? 'und') : undefined
 		});
 	}
 	return parcalar;
@@ -336,20 +352,38 @@ function satirIciParcalar(dugum: JSONContent, onek: string): DisaAktarmaParcasi[
  */
 export function disaAktarmaBloklari(belge: JSONContent): DisaAktarmaBlogu[] {
 	const bloklar: DisaAktarmaBlogu[] = [];
+	let alinti = 0;
 	const gez = (dugum: JSONContent, onek: string, girinti: string): string => {
-		const ortali = dugum.attrs?.textAlign === 'center';
+		const hizalama = dugum.attrs?.textAlign;
+		const ortali = hizalama === 'center';
+		const hiza = hizalama === 'right' || hizalama === 'justify' ? hizalama : undefined;
 		switch (dugum.type) {
 			case 'heading':
 				bloklar.push({
 					tur: (dugum.attrs?.level ?? 1) <= 1 ? 'h1' : 'h2',
+					duzey: Number(dugum.attrs?.level ?? 1),
 					ortali,
+					hiza,
 					parcalar: satirIciParcalar(dugum, onek)
 				});
 				return '';
 			case 'paragraph':
 			case 'codeBlock':
-				bloklar.push({ tur: 'p', ortali, parcalar: satirIciParcalar(dugum, onek) });
+				bloklar.push({
+					tur: 'p',
+					ortali,
+					hiza,
+					alinti: alinti > 0 || undefined,
+					parcalar: satirIciParcalar(dugum, onek)
+				});
 				return '';
+			case 'blockquote': {
+				alinti++;
+				let kalan = onek;
+				for (const c of dugum.content ?? []) kalan = gez(c, kalan, girinti);
+				alinti--;
+				return kalan;
+			}
 			case 'horizontalRule':
 				bloklar.push({ tur: 'p', ortali: true, parcalar: [{ metin: '* * *' }] });
 				return onek;
@@ -385,7 +419,7 @@ export function disaAktarmaBloklari(belge: JSONContent): DisaAktarmaBlogu[] {
 	return bloklar;
 }
 
-/** Word (.docx) ya da düz metin (.txt) olarak dışa aktarır; açık belgeye dokunulmaz. */
+/** Word (.docx), InDesign (.icml) ya da düz metin (.txt) olarak dışa aktarır; açık belgeye dokunulmaz. */
 export async function exportDocument(editor: Editor): Promise<void> {
 	if (!requireDesktop()) return;
 	try {

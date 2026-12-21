@@ -1,6 +1,7 @@
-//! Düzenleyicideki metni başka biçimlere vermek: Word (.docx) ve düz metin (.txt).
-//! Ön yüz, belgeyi sade bir blok listesine çevirip gönderir (başlık, paragraf, ortalama,
-//! kalın, italik, altı çizili, üstü çizili, satır sonu). İsteğe bağlı heceleme, baskıda
+//! Düzenleyicideki metni başka biçimlere vermek: Word (.docx), InDesign/InCopy (.icml,
+//! bkz. `icml.rs`) ve düz metin (.txt). Ön yüz, belgeyi sade bir blok listesine çevirip
+//! gönderir (başlık, paragraf, alıntı, hizalama, kalın, italik, altı çizili, üstü çizili,
+//! üst/alt simge, yabancı söz, dipnot, satır sonu). İsteğe bağlı heceleme, baskıda
 //! satır sonunda kelimenin bölünebileceği yerlere yumuşak tire koyar.
 
 use std::collections::HashMap;
@@ -33,6 +34,12 @@ pub struct Parca {
     pub italik: bool,
     pub alti_cizili: bool,
     pub ustu_cizili: bool,
+    pub ust_simge: bool,
+    pub alt_simge: bool,
+    /// Yabancı dildeki söz: dil kodu ("en", "fr"…).
+    pub dil: Option<String>,
+    /// Dipnot: `metin` boştur, dipnotun metni buradadır.
+    pub dipnot: Option<String>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -41,11 +48,20 @@ pub struct Blok {
     pub tur: BlokTuru,
     #[serde(default)]
     pub ortali: bool,
+    /// Başlık düzeyi (1–6); yoksa `tur`dan çıkar.
+    #[serde(default)]
+    pub duzey: Option<u8>,
+    /// "right" ya da "justify" (ortalama için `ortali`).
+    #[serde(default)]
+    pub hiza: Option<String>,
+    /// Alıntı (blockquote) içindeki paragraf.
+    #[serde(default)]
+    pub alinti: bool,
     #[serde(default)]
     pub parcalar: Vec<Parca>,
 }
 
-/// Blokları `yol`un uzantısına göre (.docx ya da .txt) dosyaya yazar.
+/// Blokları `yol`un uzantısına göre (.docx, .icml ya da .txt) dosyaya yazar.
 pub fn disa_aktar(yol: &Path, bloklar: &[Blok], hecele: bool) -> Result<(), String> {
     let uzanti = yol
         .extension()
@@ -55,9 +71,10 @@ pub fn disa_aktar(yol: &Path, bloklar: &[Blok], hecele: bool) -> Result<(), Stri
     let veri =
         match uzanti.as_str() {
             "docx" => docx_yaz(bloklar, hecele)?,
+            "icml" => crate::icml::icml_yaz(bloklar).into_bytes(),
             "txt" | "text" => duz_metin(bloklar, hecele).into_bytes(),
             _ => return Err(
-                "Bu dosya türüne dışa aktarılamıyor; Word (.docx) ya da düz metin (.txt) seçin."
+                "Bu dosya türüne dışa aktarılamıyor; Word (.docx), InDesign (.icml) ya da düz metin (.txt) seçin."
                     .into(),
             ),
         };
@@ -190,21 +207,34 @@ fn hece_sinirlari(kelime: &str) -> Vec<usize> {
 // ---------------------------------------------------------------------------
 
 /// Paragraflar boş satırla ayrılır; satır sonu yeni satırdır. Boş paragraflar atlanır.
+/// Dipnotlar metinde `[1]` olarak gösterilir, metinleri sona eklenir.
 pub fn duz_metin(bloklar: &[Blok], hecele: bool) -> String {
     let mut heceleyici = Heceleyici::default();
     let mut metin = String::new();
+    let mut dipnotlar: Vec<&str> = Vec::new();
     for blok in bloklar {
-        let mut p: String = blok.parcalar.iter().map(|p| p.metin.as_str()).collect();
+        let mut p = String::new();
+        let metinler = parca_metinleri(blok, hecele, &mut heceleyici);
+        for (parca, metin) in blok.parcalar.iter().zip(&metinler) {
+            match &parca.dipnot {
+                Some(d) => {
+                    dipnotlar.push(d.trim());
+                    p.push_str(&format!("[{}]", dipnotlar.len()));
+                }
+                None => p.push_str(metin),
+            }
+        }
         if p.trim().is_empty() {
             continue;
-        }
-        if hecele {
-            p = heceleyici.isaretle(&p);
         }
         if !metin.is_empty() {
             metin.push_str("\n\n");
         }
         metin.push_str(p.trim_end());
+    }
+    for (i, d) in dipnotlar.iter().enumerate() {
+        metin.push_str(if i == 0 { "\n\n" } else { "\n" });
+        metin.push_str(&format!("[{}] {d}", i + 1));
     }
     if !metin.is_empty() {
         metin.push('\n');
@@ -264,8 +294,34 @@ const BICEMLER: &str = concat!(
     r#"<w:next w:val="Normal"/><w:uiPriority w:val="9"/><w:unhideWhenUsed/><w:qFormat/>"#,
     r#"<w:pPr><w:keepNext/><w:spacing w:before="240" w:after="80"/><w:outlineLvl w:val="1"/></w:pPr>"#,
     r#"<w:rPr><w:b/><w:sz w:val="30"/><w:szCs w:val="30"/></w:rPr></w:style>"#,
+    r#"<w:style w:type="paragraph" w:styleId="Quote"><w:name w:val="Quote"/><w:basedOn w:val="Normal"/>"#,
+    r#"<w:next w:val="Normal"/><w:uiPriority w:val="29"/><w:qFormat/>"#,
+    r#"<w:pPr><w:ind w:left="567" w:right="567"/></w:pPr><w:rPr><w:i/><w:iCs/></w:rPr></w:style>"#,
+    r#"<w:style w:type="paragraph" w:styleId="FootnoteText"><w:name w:val="footnote text"/><w:basedOn w:val="Normal"/>"#,
+    r#"<w:uiPriority w:val="99"/><w:unhideWhenUsed/>"#,
+    r#"<w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr><w:rPr><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr></w:style>"#,
+    r#"<w:style w:type="character" w:styleId="FootnoteReference"><w:name w:val="footnote reference"/>"#,
+    r#"<w:uiPriority w:val="99"/><w:unhideWhenUsed/><w:rPr><w:vertAlign w:val="superscript"/></w:rPr></w:style>"#,
     r#"</w:styles>"#
 );
+
+const DIPNOT_ICERIK_TURU: &str = r#"<Override PartName="/word/footnotes.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml"/>"#;
+const DIPNOT_ILISKISI: &str = r#"<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footnotes" Target="footnotes.xml"/>"#;
+
+/// Yabancı sözün Word dil kodu: (kod, sağdan sola yazılan dil mi).
+fn word_dili(kod: &str) -> Option<(&'static str, bool)> {
+    Some(match kod.split('-').next().unwrap_or("") {
+        "en" => ("en-US", false),
+        "fr" => ("fr-FR", false),
+        "de" => ("de-DE", false),
+        "la" => ("la-Latn", false),
+        "el" => ("el-GR", false),
+        "ru" => ("ru-RU", false),
+        "ar" => ("ar-SA", true),
+        "fa" => ("fa-IR", true),
+        _ => return None,
+    })
+}
 
 /// A4 sayfa, 2,5 cm kenar boşlukları.
 const BOLUM_OZELLIKLERI: &str = concat!(
@@ -296,20 +352,46 @@ fn calisma_yaz(parca: &Parca, metin: &str, xml: &mut String) {
         return;
     }
     xml.push_str("<w:r>");
-    // Şemadaki sıra: b, i, strike, u.
-    if parca.kalin || parca.italik || parca.alti_cizili || parca.ustu_cizili {
+    // Yabancı söz italik dizilir; Word yazım denetimi ona bakmaz.
+    let yabanci = parca.dil.is_some();
+    let italik = parca.italik || yabanci;
+    // Şemadaki sıra: b, i, strike, noProof, u, vertAlign, lang.
+    if parca.kalin
+        || italik
+        || parca.alti_cizili
+        || parca.ustu_cizili
+        || parca.ust_simge
+        || parca.alt_simge
+    {
         xml.push_str("<w:rPr>");
         if parca.kalin {
             xml.push_str("<w:b/><w:bCs/>");
         }
-        if parca.italik {
+        if italik {
             xml.push_str("<w:i/><w:iCs/>");
         }
         if parca.ustu_cizili {
             xml.push_str("<w:strike/>");
         }
+        if yabanci {
+            xml.push_str("<w:noProof/>");
+        }
         if parca.alti_cizili {
             xml.push_str(r#"<w:u w:val="single"/>"#);
+        }
+        if parca.ust_simge {
+            xml.push_str(r#"<w:vertAlign w:val="superscript"/>"#);
+        } else if parca.alt_simge {
+            xml.push_str(r#"<w:vertAlign w:val="subscript"/>"#);
+        }
+        if let Some((kod, sagdan_sola)) = parca.dil.as_deref().and_then(word_dili) {
+            xml.push_str(if sagdan_sola {
+                r#"<w:lang w:bidi=""#
+            } else {
+                r#"<w:lang w:val=""#
+            });
+            xml.push_str(kod);
+            xml.push_str(r#""/>"#);
         }
         xml.push_str("</w:rPr>");
     }
@@ -349,6 +431,65 @@ fn calisma_yaz(parca: &Parca, metin: &str, xml: &mut String) {
 
 /// `word/document.xml` içeriği.
 pub fn belge_xml(bloklar: &[Blok], hecele: bool) -> String {
+    belge_ve_dipnotlar(bloklar, hecele).0
+}
+
+/// `word/footnotes.xml`: Word'ün beklediği iki ayırıcı ve sırayla dipnotlar (kimlik 1'den).
+fn dipnot_xml(dipnotlar: &[&str]) -> String {
+    let mut xml = String::with_capacity(512 + dipnotlar.len() * 128);
+    xml.push_str(r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>"#);
+    xml.push_str(r#"<w:footnotes xmlns:w=""#);
+    xml.push_str(W_AD_ALANI);
+    xml.push_str(r#"">"#);
+    xml.push_str(r#"<w:footnote w:type="separator" w:id="-1"><w:p><w:r><w:separator/></w:r></w:p></w:footnote>"#);
+    xml.push_str(r#"<w:footnote w:type="continuationSeparator" w:id="0"><w:p><w:r><w:continuationSeparator/></w:r></w:p></w:footnote>"#);
+    for (i, metin) in dipnotlar.iter().enumerate() {
+        xml.push_str(&format!(r#"<w:footnote w:id="{}">"#, i + 1));
+        xml.push_str(r#"<w:p><w:pPr><w:pStyle w:val="FootnoteText"/></w:pPr>"#);
+        xml.push_str(
+            r#"<w:r><w:rPr><w:rStyle w:val="FootnoteReference"/></w:rPr><w:footnoteRef/></w:r>"#,
+        );
+        xml.push_str(r#"<w:r><w:t xml:space="preserve"> "#);
+        xml_metin(metin.trim(), &mut xml);
+        xml.push_str("</w:t></w:r></w:p></w:footnote>");
+    }
+    xml.push_str("</w:footnotes>");
+    xml
+}
+
+/// Parçaların yazılacak metinleri. Heceleme açıksa kelime parça sınırını aşabileceğinden
+/// (ör. yarısı kalın) bütün paragraf hecelenir, işaretli metin parçalara geri dağıtılır.
+fn parca_metinleri(blok: &Blok, hecele: bool, heceleyici: &mut Heceleyici) -> Vec<String> {
+    if !hecele {
+        return blok.parcalar.iter().map(|p| p.metin.clone()).collect();
+    }
+    let duz: String = blok.parcalar.iter().map(|p| p.metin.as_str()).collect();
+    let isaretli = heceleyici.isaretle(&duz);
+    let mut kaynak = isaretli.chars().peekable();
+    blok.parcalar
+        .iter()
+        .map(|parca| {
+            let mut metin = String::with_capacity(parca.metin.len() + 8);
+            for c in parca.metin.chars() {
+                while kaynak.peek() == Some(&YUMUSAK_TIRE) && c != YUMUSAK_TIRE {
+                    metin.push(YUMUSAK_TIRE);
+                    kaynak.next();
+                }
+                kaynak.next();
+                metin.push(c);
+            }
+            // Yabancı söz Türkçe kurallarla hecelenmez.
+            if parca.dil.is_some() {
+                metin.retain(|c| c != YUMUSAK_TIRE);
+            }
+            metin
+        })
+        .collect()
+}
+
+/// Belge gövdesi ve metindeki sırasıyla dipnot metinleri.
+fn belge_ve_dipnotlar(bloklar: &[Blok], hecele: bool) -> (String, Vec<&str>) {
+    let mut dipnotlar: Vec<&str> = Vec::new();
     let mut heceleyici = Heceleyici::default();
     let mut xml = String::with_capacity(1024 + bloklar.len() * 128);
     xml.push_str(r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>"#);
@@ -360,41 +501,40 @@ pub fn belge_xml(bloklar: &[Blok], hecele: bool) -> String {
         let bicem = match blok.tur {
             BlokTuru::H1 => Some("Heading1"),
             BlokTuru::H2 => Some("Heading2"),
+            BlokTuru::P if blok.alinti => Some("Quote"),
             BlokTuru::P => None,
         };
-        if bicem.is_some() || blok.ortali {
+        let hiza = match (blok.ortali, blok.hiza.as_deref()) {
+            (true, _) => Some("center"),
+            (false, Some("right")) => Some("right"),
+            (false, Some("justify")) => Some("both"),
+            _ => None,
+        };
+        if bicem.is_some() || hiza.is_some() {
             xml.push_str("<w:pPr>");
             if let Some(b) = bicem {
                 xml.push_str(r#"<w:pStyle w:val=""#);
                 xml.push_str(b);
                 xml.push_str(r#""/>"#);
             }
-            if blok.ortali {
-                xml.push_str(r#"<w:jc w:val="center"/>"#);
+            if let Some(h) = hiza {
+                xml.push_str(r#"<w:jc w:val=""#);
+                xml.push_str(h);
+                xml.push_str(r#""/>"#);
             }
             xml.push_str("</w:pPr>");
         }
-        if hecele {
-            // Kelime parça sınırını aşabilir (ör. yarısı kalın): bütün paragraf hecelenip
-            // işaretli metin parçalara geri dağıtılır.
-            let duz: String = blok.parcalar.iter().map(|p| p.metin.as_str()).collect();
-            let isaretli = heceleyici.isaretle(&duz);
-            let mut kaynak = isaretli.chars().peekable();
-            for parca in &blok.parcalar {
-                let mut metin = String::with_capacity(parca.metin.len() + 8);
-                for c in parca.metin.chars() {
-                    while kaynak.peek() == Some(&YUMUSAK_TIRE) && c != YUMUSAK_TIRE {
-                        metin.push(YUMUSAK_TIRE);
-                        kaynak.next();
-                    }
-                    kaynak.next();
-                    metin.push(c);
+        let metinler = parca_metinleri(blok, hecele, &mut heceleyici);
+        for (parca, metin) in blok.parcalar.iter().zip(&metinler) {
+            match &parca.dipnot {
+                Some(dipnot) => {
+                    dipnotlar.push(dipnot);
+                    xml.push_str(&format!(
+                        r#"<w:r><w:rPr><w:rStyle w:val="FootnoteReference"/></w:rPr><w:footnoteReference w:id="{}"/></w:r>"#,
+                        dipnotlar.len()
+                    ));
                 }
-                calisma_yaz(parca, &metin, &mut xml);
-            }
-        } else {
-            for parca in &blok.parcalar {
-                calisma_yaz(parca, &parca.metin, &mut xml);
+                None => calisma_yaz(parca, metin, &mut xml),
             }
         }
         xml.push_str("</w:p>");
@@ -404,24 +544,41 @@ pub fn belge_xml(bloklar: &[Blok], hecele: bool) -> String {
     }
     xml.push_str(BOLUM_OZELLIKLERI);
     xml.push_str("</w:body></w:document>");
-    xml
+    (xml, dipnotlar)
 }
 
 pub fn docx_yaz(bloklar: &[Blok], hecele: bool) -> Result<Vec<u8>, String> {
-    let belge = belge_xml(bloklar, hecele);
+    let (belge, dipnotlar) = belge_ve_dipnotlar(bloklar, hecele);
+    // Dipnot parçaları yalnızca dipnot varsa eklenir.
+    let (turler, iliskiler, dipnot_belgesi) = if dipnotlar.is_empty() {
+        (ICERIK_TURLERI.to_owned(), BELGE_ILISKILERI.to_owned(), None)
+    } else {
+        (
+            ICERIK_TURLERI.replace("</Types>", &format!("{DIPNOT_ICERIK_TURU}</Types>")),
+            BELGE_ILISKILERI.replace(
+                "</Relationships>",
+                &format!("{DIPNOT_ILISKISI}</Relationships>"),
+            ),
+            Some(dipnot_xml(&dipnotlar)),
+        )
+    };
     let mut tampon = std::io::Cursor::new(Vec::with_capacity(belge.len() / 3 + 4096));
     let hata = |e: &dyn std::fmt::Display| format!("Word dosyası oluşturulamadı: {e}");
     {
         let mut z = zip::ZipWriter::new(&mut tampon);
         let s = zip::write::SimpleFileOptions::default()
             .compression_method(zip::CompressionMethod::Deflated);
-        for (ad, icerik) in [
-            ("[Content_Types].xml", ICERIK_TURLERI),
+        let mut parcalar = vec![
+            ("[Content_Types].xml", turler.as_str()),
             ("_rels/.rels", PAKET_ILISKILERI),
-            ("word/_rels/document.xml.rels", BELGE_ILISKILERI),
+            ("word/_rels/document.xml.rels", iliskiler.as_str()),
             ("word/styles.xml", BICEMLER),
             ("word/document.xml", belge.as_str()),
-        ] {
+        ];
+        if let Some(d) = &dipnot_belgesi {
+            parcalar.push(("word/footnotes.xml", d.as_str()));
+        }
+        for (ad, icerik) in parcalar {
             z.start_file(ad, s).map_err(|e| hata(&e))?;
             z.write_all(icerik.as_bytes()).map_err(|e| hata(&e))?;
         }
@@ -445,6 +602,9 @@ mod tests {
         Blok {
             tur,
             ortali: false,
+            duzey: None,
+            hiza: None,
+            alinti: false,
             parcalar,
         }
     }
@@ -595,6 +755,75 @@ mod tests {
     }
 
     #[test]
+    fn dipnot_yabanci_ve_icml() {
+        let mut alinti = blok(BlokTuru::P, vec![parca("Söz uçar.")]);
+        alinti.alinti = true;
+        alinti.hiza = Some("justify".into());
+        let bloklar = vec![
+            blok(
+                BlokTuru::P,
+                vec![
+                    parca("Dîvan"),
+                    Parca {
+                        dipnot: Some(" Padişahın <meclisi> ".into()),
+                        ..Parca::default()
+                    },
+                    parca(" toplandı; "),
+                    Parca {
+                        metin: "status quo".into(),
+                        dil: Some("la".into()),
+                        ..Parca::default()
+                    },
+                    Parca {
+                        metin: "2".into(),
+                        ust_simge: true,
+                        ..Parca::default()
+                    },
+                ],
+            ),
+            alinti,
+        ];
+        let (xml, dipnotlar) = belge_ve_dipnotlar(&bloklar, true);
+        assert_eq!(dipnotlar, [" Padişahın <meclisi> "]);
+        assert!(xml.contains(r#"<w:footnoteReference w:id="1"/>"#));
+        // Heceleme açık: Türkçe kelime hecelenir, yabancı söz hecelenmez.
+        assert!(xml.contains(">status quo</w:t>") && xml.contains("<w:softHyphen/>"));
+        assert!(
+            xml.contains(r#"<w:rPr><w:i/><w:iCs/><w:noProof/><w:lang w:val="la-Latn"/></w:rPr>"#)
+        );
+        assert!(xml.contains(r#"<w:vertAlign w:val="superscript"/>"#));
+        assert!(xml.contains(r#"<w:pPr><w:pStyle w:val="Quote"/><w:jc w:val="both"/></w:pPr>"#));
+        let dx = dipnot_xml(&dipnotlar);
+        assert!(dx.contains(r#"<w:footnote w:id="1">"#));
+        assert!(dx.contains("> Padişahın &lt;meclisi&gt;</w:t>"));
+
+        assert_eq!(
+            duz_metin(&bloklar, false),
+            "Dîvan[1] toplandı; status quo2
+
+Söz uçar.
+
+[1] Padişahın <meclisi>
+"
+        );
+
+        // Dipnot parçası yalnızca dipnotlu belgede bulunur.
+        let adlar = |b: &[Blok]| -> Vec<String> {
+            let veri = docx_yaz(b, false).unwrap();
+            let z = zip::ZipArchive::new(std::io::Cursor::new(veri)).unwrap();
+            z.file_names().map(str::to_owned).collect()
+        };
+        assert!(adlar(&bloklar).contains(&"word/footnotes.xml".to_owned()));
+        assert!(!adlar(&bloklar[1..]).contains(&"word/footnotes.xml".to_owned()));
+
+        let tmp = tempfile::tempdir().unwrap();
+        let yol = tmp.path().join("a.icml");
+        disa_aktar(&yol, &bloklar, true).unwrap();
+        let icml = std::fs::read_to_string(&yol).unwrap();
+        assert!(icml.contains("<Footnote>") && !icml.contains(YUMUSAK_TIRE));
+    }
+
+    #[test]
     fn json_bicimi() {
         let bloklar: Vec<Blok> = serde_json::from_str(
             r#"[{"tur":"h2","ortali":true,"parcalar":[{"metin":"a","kalin":true,"altiCizili":true}]},{"tur":"p","parcalar":[]}]"#,
@@ -606,7 +835,8 @@ mod tests {
         assert!(serde_json::from_str::<Vec<Blok>>(r#"[{"tur":"h3"}]"#).is_err());
     }
 
-    /// `KATIP_DISA_AKTAR` dizinine örnek .docx ve .txt yazar (LibreOffice ile denemek için).
+    /// `KATIP_DISA_AKTAR` dizinine örnek .docx, .icml ve .txt yazar (LibreOffice ve InDesign ile
+    /// denemek için).
     #[test]
     fn ornek_dosyalar() {
         let Ok(dizin) = std::env::var("KATIP_DISA_AKTAR") else {
@@ -625,8 +855,43 @@ mod tests {
                 ],
             ));
         }
+        // Dipnot, yabancı söz, üst simge, alıntı ve hizalama.
+        let mut alinti = blok(BlokTuru::P, vec![parca("Söz uçar, yazı kalır.")]);
+        alinti.alinti = true;
+        let mut yasli = blok(
+            BlokTuru::P,
+            vec![
+                parca("Dîvan"),
+                Parca {
+                    dipnot: Some("Padişahın <meclisi> & kurulu.".into()),
+                    ..Parca::default()
+                },
+                parca(" toplandı; vezir "),
+                Parca {
+                    metin: "status quo".into(),
+                    dil: Some("la".into()),
+                    ..Parca::default()
+                },
+                parca(" dedi"),
+                Parca {
+                    dipnot: Some("İkinci dipnot.".into()),
+                    ..Parca::default()
+                },
+                parca(". E = mc"),
+                Parca {
+                    metin: "2".into(),
+                    ust_simge: true,
+                    ..Parca::default()
+                },
+            ],
+        );
+        yasli.hiza = Some("justify".into());
+        let mut baslik = blok(BlokTuru::H2, vec![parca("Üçüncü düzey başlık")]);
+        baslik.duzey = Some(3);
+        bloklar.splice(2..2, [yasli, alinti, baslik]);
         let dizin = Path::new(&dizin);
         disa_aktar(&dizin.join("ornek.docx"), &bloklar, true).unwrap();
         disa_aktar(&dizin.join("ornek.txt"), &bloklar, true).unwrap();
+        disa_aktar(&dizin.join("ornek.icml"), &bloklar, true).unwrap();
     }
 }

@@ -5,7 +5,12 @@
 	import { sozlukYanlisYazim } from '$lib/api';
 	import { buyukHarfiKoru } from '$lib/editor/kelime';
 	import { addWord, getSuggestions } from '$lib/editor/spellChecker';
+	import { baglamStore } from '$lib/stores/baglamStore.svelte';
 	import { DIL_KISAYOLU, dilStore } from '$lib/stores/dilStore.svelte';
+
+	const GORUNEN_ONERI = 5;
+	/** Cümleye göre sıralanacak aday sayısı; doğru kelime çoğu kez ilk beşin dışındadır. */
+	const ADAY = 12;
 
 	interface Props {
 		word: string;
@@ -15,6 +20,8 @@
 		misspelled?: boolean;
 		/** Sözlükte aranacak metin (kelimenin tamamı ya da kısa seçim) */
 		lookupWord?: string;
+		/** Kelimenin paragrafındaki önceki ve sonraki metin */
+		baglam?: { once: string; sonra: string };
 		onReplace: (newWord: string) => void;
 		onClose: () => void;
 		onAIImprove?: () => void;
@@ -27,6 +34,7 @@
 		y,
 		misspelled = true,
 		lookupWord,
+		baglam,
 		onReplace,
 		onClose,
 		onAIImprove,
@@ -51,8 +59,29 @@
 		};
 	});
 
+	let adaylar = $derived(misspelled ? getSuggestions(word, ADAY) : []);
+	/** Bağlam modeli (BERTurk) kuruluysa adayların cümleye göre sırası */
+	let sirali = $state.raw<string[] | null>(null);
+
+	$effect(() => {
+		const liste = adaylar;
+		const kelime = word;
+		const b = baglam;
+		sirali = null;
+		if (!b || liste.length < 2 || !dilStore.masaustu) return;
+		let gecerli = true;
+		void (async () => {
+			if (baglamStore.kurulu === null) await baglamStore.yenile();
+			const sonuc = await baglamStore.sirala(b.once, b.sonra, kelime, null, liste);
+			if (gecerli && sonuc) sirali = sonuc.map((a) => a.kelime);
+		})();
+		return () => {
+			gecerli = false;
+		};
+	});
+
 	let suggestions = $derived(
-		(misspelled ? getSuggestions(word, 5) : []).filter((s) => s !== bilinenDogru)
+		(sirali ?? adaylar).filter((s) => s !== bilinenDogru).slice(0, GORUNEN_ONERI)
 	);
 
 	function handleAddToDictionary() {
@@ -79,9 +108,12 @@
 					<span class="spell-popup-note">sık yapılan yanlış</span>
 				</button>
 			{/if}
-			{#each suggestions as suggestion (suggestion)}
+			{#each suggestions as suggestion, i (suggestion)}
 				<button class="spell-popup-item" role="menuitem" onclick={() => onReplace(suggestion)}>
 					{suggestion}
+					{#if sirali && i === 0}
+						<span class="spell-popup-note">cümleye en uygun</span>
+					{/if}
 				</button>
 			{/each}
 		</div>

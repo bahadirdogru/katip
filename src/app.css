@@ -522,6 +522,48 @@
 /* Yazım denetimi                                                      */
 /* ------------------------------------------------------------------ */
 
+/* Dipnot numarası (metnin içinde) ve yabancı dildeki söz */
+.ProseMirror {
+	counter-reset: dipnot;
+}
+.ProseMirror sup.dipnot {
+	counter-increment: dipnot;
+	cursor: pointer;
+	color: var(--primary);
+	font-size: 0.7em;
+	font-weight: 600;
+	padding: 0 1px;
+	user-select: none;
+}
+.ProseMirror sup.dipnot::after {
+	content: counter(dipnot);
+}
+.ProseMirror sup.dipnot.ProseMirror-selectednode {
+	outline: 1px solid var(--ring);
+	border-radius: 2px;
+}
+.ProseMirror .yabanci {
+	font-style: italic;
+	text-decoration: underline dotted color-mix(in oklch, currentColor 35%, transparent);
+	text-underline-offset: 3px;
+}
+
+/* Bul ve değiştir: eşleşmeler ve geçerli eşleşme */
+.arama-eslesme {
+	background-color: oklch(0.9 0.14 95 / 55%);
+	border-radius: 2px;
+}
+.arama-gecerli {
+	background-color: oklch(0.8 0.17 65 / 85%);
+	outline: 1px solid oklch(0.65 0.18 55);
+}
+.dark .arama-eslesme {
+	background-color: oklch(0.75 0.14 95 / 30%);
+}
+.dark .arama-gecerli {
+	background-color: oklch(0.75 0.17 65 / 60%);
+}
+
 .spell-error {
 	text-decoration: underline wavy var(--spell-error);
 	text-decoration-skip-ink: none;

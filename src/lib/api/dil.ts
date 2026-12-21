@@ -118,3 +118,94 @@ export const dilBolumOlcumleri = (metinler: string[]) =>
  */
 export const dilUyarla = (kelime: string, kok: string, yeniler: string[]) =>
 	invoke<(string | null)[]>('dil_uyarla', { kelime, kok, yeniler });
+
+/** Hedef okur: 6–8 yaş, 9–11 yaş, 12–14 yaş, yetişkin */
+export type Okur = 'ilk-okuma' | 'cocuk' | 'genc' | 'yetiskin';
+
+/** Metinde [bas, son) aralığı (bölüm metninde JavaScript dizgi konumları) */
+interface EditorAraligi {
+	bas: number;
+	son: number;
+}
+
+export interface EditorYeri {
+	aralik: EditorAraligi;
+	/** Uzunsa kısaltılmış alıntı */
+	metin: string;
+}
+
+export interface EditorIsareti extends EditorYeri {
+	neden: string;
+}
+
+export interface EditorBolumu {
+	baslik: string;
+	olcum: BolumOlcumu;
+	/** Konuşma dışındaki cümleler */
+	anlatiCumlesi: number;
+	/** Kelimelerin yüzde kaçı konuşmada */
+	diyalog: number;
+	devrikOrani: number | null;
+	/** Gerçek sayı; `devrik` listesi kırpılmış olabilir */
+	devrikSayisi: number;
+	devrik: EditorYeri[];
+	/** Anlatının baskın zamanı; belirsizse null */
+	zaman: string | null;
+	zamanOrani: number | null;
+	anlatici: 'birinci' | 'üçüncü' | null;
+	kip: EditorIsareti[];
+	yarim: EditorIsareti[];
+	zamanIfadeleri: EditorYeri[];
+	uzunCumleSayisi: number;
+	/** Hedef okur için uzun cümleler */
+	uzunCumleler: EditorYeri[];
+}
+
+export interface YabanciKelime {
+	kelime: string;
+	neden: 'eskimiş' | 'argo' | 'halk ağzı' | 'alan terimi' | 'az kullanılan';
+	tanim: string | null;
+	/** Daha bilinen karşılıklar */
+	yerine: string[];
+	/** [bölüm sırası, bölümdeki yeri] */
+	gecisler: [number, EditorAraligi][];
+}
+
+export interface UslupSapmasi {
+	bolum: number;
+	olcu: string;
+	deger: string;
+	/** Öteki bölümlerdeki olağan değer */
+	olagan: string;
+}
+
+export interface KisiOzelligi {
+	kisi: string;
+	ozellik: 'göz rengi' | 'saç rengi' | 'yaş' | 'boy';
+	celiski: boolean;
+	gecisler: { bolum: number; deger: string; aralik: EditorAraligi; metin: string }[];
+}
+
+export interface EditorRaporu {
+	bolumler: EditorBolumu[];
+	ozellikler: KisiOzelligi[];
+	kelimeler: YabanciKelime[];
+	sapmalar: UslupSapmasi[];
+}
+
+/**
+ * Bölümleri editör gözüyle değerlendirir (kural ve ölçümle; model gerekmez).
+ * `kisiler`: ad dizinindeki kişi adları; boşsa kişi özellikleri aranmaz.
+ */
+export const editorDegerlendir = (
+	bolumler: { baslik: string; metin: string }[],
+	kisiler: string[],
+	okur: Okur
+) => invoke<EditorRaporu>('dil_editor_degerlendir', { bolumler, kisiler, okur });
+
+/**
+ * `kelime`nin (yalın ya da çekimli) kökünü paylaşan, metinde geçen bütün biçimler.
+ * `kok`: sözlük biçimi; kelime tanınmıyorsa null.
+ */
+export const dilKokBicimleri = (metin: string, kelime: string) =>
+	invoke<{ kok: string | null; bicimler: string[] }>('dil_kok_bicimleri', { metin, kelime });

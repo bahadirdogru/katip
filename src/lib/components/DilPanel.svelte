@@ -6,6 +6,7 @@
 	import * as Tabs from '$lib/components/ui/tabs';
 	import { dilStore, type DilSekmesi } from '$lib/stores/dilStore.svelte';
 	import DeyimlerSekmesi from './dil/DeyimlerSekmesi.svelte';
+	import EditorSekmesi from './dil/EditorSekmesi.svelte';
 	import KaynaklarSekmesi from './dil/KaynaklarSekmesi.svelte';
 	import KelimeSekmesi from './dil/KelimeSekmesi.svelte';
 	import MetinSekmesi from './dil/MetinSekmesi.svelte';
@@ -20,6 +21,7 @@
 		{ deger: 'kelime', ad: 'Kelime' },
 		{ deger: 'deyimler', ad: 'Deyimler' },
 		{ deger: 'metin', ad: 'Metin' },
+		{ deger: 'editor', ad: 'Editör' },
 		{ deger: 'kaynaklar', ad: 'Kaynaklar' }
 	];
 </script>
@@ -52,6 +54,9 @@
 		</Tabs.Content>
 		<Tabs.Content value="metin" class="min-h-0">
 			{#if dilStore.sekme === 'metin'}<MetinSekmesi {editor} />{/if}
+		</Tabs.Content>
+		<Tabs.Content value="editor" class="min-h-0">
+			{#if dilStore.sekme === 'editor'}<EditorSekmesi {editor} />{/if}
 		</Tabs.Content>
 		<Tabs.Content value="kaynaklar" class="min-h-0">
 			{#if dilStore.sekme === 'kaynaklar'}<KaynaklarSekmesi />{/if}

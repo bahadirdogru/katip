@@ -181,13 +181,17 @@ Aynı model saf Rust'ta (candle) da denendi: vektörler llama.cpp ile 0,99995 be
 
 ### 4.10 `.kitap` paketi
 
-ZIP içinde meta veri (başlık, yazar, özet, yazı tipi), içerik (HTML), yorumlar ve geçmiş. Kaydetme geçici dosya + yeniden adlandırma ile yapılır. Go sürümünün dosyalarıyla uyumludur.
+ZIP içinde meta veri (`metadata.json`: başlık, yazar, özet, yazı tipi), içerik (`content.html`), yorumlar (`comments.json`) ve geçmiş (`history.json`). İçerik TipTap'in ürettiği HTML'dir; dipnot `<span data-dipnot role="doc-footnote">metin</span>`, yabancı söz `<span lang="en" class="yabanci">` olarak saklanır (`src/lib/editor/dipnot.ts`, `yabanci.ts`). 0.5.0 ve öncesi aynı HTML'i `content.md` adıyla yazardı; okuyucu iki adı da kabul eder (ikisi de varsa yenisi geçerlidir), yazıcı eski sürümler boş belge açmasın diye ikisini de yazar. Kaydetme geçici dosya + yeniden adlandırma ile yapılır. Go sürümünün dosyalarıyla uyumludur.
 
 ### 4.11 Dışa aktarma
 
 ```
-Dosya › Dışa aktar (Word, metin)... → kitapFile.exportDocument → TipTap JSON → bloklar (h1 | h2 | p, ortalı, parçalar)
-  → belge_disa_aktar (yol, bloklar, hecele) → uzantıya göre: .docx (word/document.xml, A4, 2,5 cm) | .txt
+Dosya › Dışa aktar (Word, InDesign, metin)... → kitapFile.exportDocument → TipTap JSON
+  → bloklar (h1 | h2 | p; düzey, ortalı, hiza, alıntı; parçalar: kalın, italik, altı/üstü çizili, üst/alt simge, dil, dipnot)
+  → belge_disa_aktar (yol, bloklar, hecele) → uzantıya göre:
+      .docx (word/document.xml, A4, 2,5 cm; dipnot varsa word/footnotes.xml)
+      .icml (src-tauri/src/icml.rs: adlı paragraf ve karakter stilleri, <Footnote>; heceleme yok)
+      .txt  (dipnotlar [1] olarak, metinleri sonda)
 ```
 
 Parçalar kalın, italik, altı ve üstü çizili bilgisini taşır; satır sonu `\n`, Word'de `w:br` olur. **Hecele** açıksa (`disa_aktar.rs`, varsayılan açık, tercih web görünümü deposunda) 6+ harfli kelimelerin hece sınırlarına yumuşak tire (U+00AD; Word'de `w:softHyphen`) konur. Hece sınırları `dil` modülündeki hece kurallarından gelir; kesme işareti kelimeyi böler, rakam içeren kelimeler, tümü büyük harfli kısaltmalar ve web/e-posta adresleri atlanır, tek harf kalacak ilk ve son sınır konmaz.

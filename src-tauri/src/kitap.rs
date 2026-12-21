@@ -1,5 +1,6 @@
-//! `.kitap` paketi: içinde `content.md`, `metadata.json`, `history.json` ve
-//! `comments.json` bulunan bir ZIP arşivi. Anahtarlar ve zaman biçimi (RFC 3339)
+//! `.kitap` paketi: içinde `content.html`, `metadata.json`, `history.json` ve
+//! `comments.json` bulunan bir ZIP arşivi. İçerik HTML'dir; 0.5.0 ve öncesi aynı
+//! HTML'i `content.md` adıyla yazardı, o dosyalar da okunur. Anahtarlar ve zaman biçimi (RFC 3339)
 //! Go sürümünün yazdığı dosyalarla aynıdır.
 
 use std::io::{Read, Write};
@@ -164,13 +165,20 @@ pub fn write(doc: &Document, file_path: &Path) -> Result<(), String> {
     result
 }
 
+/// Belgenin HTML içeriğinin paketteki adı.
+const ICERIK_DOSYASI: &str = "content.html";
+/// 0.5.0 ve öncesinin kullandığı ad (içerik yine HTML'dir).
+const ESKI_ICERIK_DOSYASI: &str = "content.md";
+
 fn write_zip(doc: &Document, path: &Path) -> Result<(), String> {
     let file = std::fs::File::create(path).map_err(|e| format!("dosya oluşturulamadı: {e}"))?;
     let err = |e: &dyn std::fmt::Display| format!("dosya yazılamadı: {e}");
     let json = |v: Result<Vec<u8>, serde_json::Error>| v.map_err(|e| err(&e));
 
-    let parts: [(&str, Vec<u8>); 4] = [
-        ("content.md", doc.content.clone().into_bytes()),
+    // İçerik eski adla da yazılır: 0.5.0 ve öncesi yalnızca onu tanır, yoksa belgeyi boş açar.
+    let parts: [(&str, Vec<u8>); 5] = [
+        (ICERIK_DOSYASI, doc.content.clone().into_bytes()),
+        (ESKI_ICERIK_DOSYASI, doc.content.clone().into_bytes()),
         (
             "metadata.json",
             json(serde_json::to_vec_pretty(&doc.metadata))?,
@@ -204,19 +212,33 @@ pub fn read(file_path: &Path) -> Result<Document, String> {
     let mut archive = zip::ZipArchive::new(file).map_err(|e| err(&e))?;
 
     let mut doc = Document::default();
+    // Pakette iki ad da varsa yenisi geçerlidir.
+    let mut yeni_icerik = false;
     for index in 0..archive.len() {
         let mut entry = archive.by_index(index).map_err(|e| err(&e))?;
         let name = entry.name().to_owned();
         if !matches!(
             name.as_str(),
-            "content.md" | "metadata.json" | "history.json" | "comments.json"
+            ICERIK_DOSYASI
+                | ESKI_ICERIK_DOSYASI
+                | "metadata.json"
+                | "history.json"
+                | "comments.json"
         ) {
             continue;
         }
         let mut bytes = Vec::new();
         entry.read_to_end(&mut bytes).map_err(|e| err(&e))?;
         match name.as_str() {
-            "content.md" => doc.content = String::from_utf8_lossy(&bytes).into_owned(),
+            ICERIK_DOSYASI => {
+                doc.content = String::from_utf8_lossy(&bytes).into_owned();
+                yeni_icerik = true;
+            }
+            ESKI_ICERIK_DOSYASI => {
+                if !yeni_icerik {
+                    doc.content = String::from_utf8_lossy(&bytes).into_owned();
+                }
+            }
             "metadata.json" => {
                 if let Ok(v) = serde_json::from_slice(&bytes) {
                     doc.metadata = v;
@@ -302,6 +324,7 @@ mod tests {
             names,
             [
                 "comments.json",
+                "content.html",
                 "content.md",
                 "history.json",
                 "metadata.json"

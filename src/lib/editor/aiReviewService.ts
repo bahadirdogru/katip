@@ -1,3 +1,4 @@
+import type { Node as PMNode } from '@tiptap/pm/model';
 import type { Editor } from '@tiptap/core';
 import { TextSelection } from '@tiptap/pm/state';
 import {
@@ -148,7 +149,8 @@ function findFragmentRange(
 
 	editor.view.state.doc.descendants((node, pos) => {
 		if (!node.isTextblock) return;
-		const idx = node.textContent.indexOf(fragment);
+		// Satır içi düğümler (dipnot, satır sonu) bir karakter yer tutar; konum kaymaz.
+		const idx = node.textBetween(0, node.content.size, undefined, '\uFFFC').indexOf(fragment);
 		if (idx < 0) return;
 		const dist = Math.abs(pos - hintPos);
 		if (dist < bestDist) {
@@ -190,14 +192,15 @@ export function addGrammarReview(
 	editor: Editor,
 	range: { from: number; to: number },
 	finding: { asil: string; oneri: string; aciklama: string }
-): boolean {
+): string | null {
 	const { doc } = editor.view.state;
 	// Denetim sürerken metin değiştiyse ya da araya satır sonu girdiyse atla.
-	if (range.to > doc.content.size) return false;
-	if (doc.textBetween(range.from, range.to, ' ') !== finding.asil) return false;
+	if (range.from < 0 || range.to > doc.content.size || range.from >= range.to) return null;
+	if (doc.textBetween(range.from, range.to, ' ') !== finding.asil) return null;
 	const $from = doc.resolve(range.from);
+	if ($from.depth === 0) return null;
 	const paragraphPos = $from.before($from.depth);
-	addReviewFromResult(
+	return addReviewFromResult(
 		editor,
 		{
 			paragraphId: `p-${paragraphPos}`,
@@ -211,7 +214,6 @@ export function addGrammarReview(
 		},
 		{ paragraphPos, kind: 'grammar', selectionFrom: range.from, selectionTo: range.to }
 	);
-	return true;
 }
 
 function hasChanges(result: DiffResult | null | undefined): result is DiffResult {
@@ -252,7 +254,13 @@ function addReviewFromResult(editor: Editor, result: DiffResult, target: ReviewT
 		if (block) from = block.from + (block.text.length - block.text.trimStart().length);
 	}
 	if (from !== null) {
-		applyDiffForReview(editor, reviewId, result.paragraphId, from, reviewStore.get(reviewId)!.diffs);
+		applyDiffForReview(
+			editor,
+			reviewId,
+			result.paragraphId,
+			from,
+			reviewStore.get(reviewId)!.diffs
+		);
 	}
 
 	return reviewId;
@@ -384,6 +392,41 @@ function locateReview(editor: Editor, review: Review): { from: number; to: numbe
 	return findFragmentRange(editor, review.original, review.paragraphPos);
 }
 
+/**
+ * Eski ve yeni metnin ortak başı ile sonu dışında kalan, gerçekten değişen bölüm.
+ * Yalnızca bu bölüm değiştirilince çevredeki biçim, yorum işareti ve dipnot korunur.
+ */
+function degisenBolum(eski: string, yeni: string): { bas: number; son: number; metin: string } {
+	const enCok = Math.min(eski.length, yeni.length);
+	let bas = 0;
+	while (bas < enCok && eski[bas] === yeni[bas]) bas++;
+	let son = 0;
+	while (son < enCok - bas && eski[eski.length - 1 - son] === yeni[yeni.length - 1 - son]) son++;
+	// Vekil çiftleri (emoji) ortadan bölme.
+	const vekil = (c: string | undefined) => !!c && c >= '\uD800' && c <= '\uDFFF';
+	if (bas > 0 && vekil(eski[bas - 1]) && vekil(eski[bas])) bas--;
+	if (son > 0 && vekil(eski[eski.length - son]) && vekil(eski[eski.length - son - 1])) son--;
+	return { bas, son: eski.length - son, metin: yeni.slice(bas, yeni.length - son) };
+}
+
+/** Aralıktaki metin karakterleri ve her birinin belge konumu; metin olmayan düğümler atlanır. */
+function metinKonumlari(
+	doc: PMNode,
+	from: number,
+	to: number
+): { duz: string; konumlar: number[] } {
+	let duz = '';
+	const konumlar: number[] = [];
+	doc.nodesBetween(from, to, (node, pos) => {
+		if (!node.isText || !node.text) return;
+		const bas = Math.max(from, pos);
+		const son = Math.min(to, pos + node.text.length);
+		for (let p = bas; p < son; p++) konumlar.push(p);
+		if (son > bas) duz += node.text.slice(bas - pos, son - pos);
+	});
+	return { duz, konumlar };
+}
+
 /** Metni belgeye uygular, öneriyi onaylı işaretler ve geçmişe ekler. */
 function applyReview(editor: Editor, review: Review, improvedText: string): boolean {
 	// Tutarlılık uyarıları yalnızca bilgilendirir; metni değiştirmez.
@@ -395,12 +438,41 @@ function applyReview(editor: Editor, review: Review, improvedText: string): bool
 		}
 		clearReviewDecorations(editor, review.id);
 		const { state } = editor.view;
-		// Dil bilgisi önerisi birkaç kelimedir: insertText kelimenin biçimini (kalın, italik) korur.
-		const tr = improvedText
-			? review.kind === 'grammar'
-				? state.tr.insertText(improvedText, range.from, range.to)
-				: state.tr.replaceWith(range.from, range.to, state.schema.text(improvedText))
-			: state.tr.delete(range.from, range.to);
+		// Aralıktaki metin (dipnot, satır sonu gibi düğümler atlanarak) önerinin aslını
+		// içeriyorsa yalnızca değişen karakterler yazılır: geri kalanın biçimi (kalın, italik),
+		// yorum işareti ve aradaki dipnotlar yerinde kalır.
+		const { duz, konumlar } = metinKonumlari(state.doc, range.from, range.to);
+		const kayma = review.original ? duz.indexOf(review.original) : -1;
+		let tr = state.tr;
+		if (kayma >= 0) {
+			const d = degisenBolum(review.original, improvedText);
+			const sil = konumlar.slice(kayma + d.bas, kayma + d.son);
+			if (sil.length === 0) {
+				// Yalnızca ekleme: önceki karakterin hemen ardına (dipnot işaretinden önce).
+				const sira = kayma + d.bas;
+				const yer =
+					sira > 0 ? konumlar[sira - 1] + 1 : konumlar.length > 0 ? konumlar[0] : range.from;
+				if (d.metin) tr = tr.insertText(d.metin, yer);
+			}
+			// Silinecek karakterler ardışık koşular hâlinde, sondan başa işlenir; ilk koşu yeni
+			// metinle değişir, ötekiler silinir. Koşuların arasındaki düğümlere dokunulmaz.
+			for (let son = sil.length; son > 0;) {
+				let bas = son - 1;
+				while (bas > 0 && sil[bas - 1] === sil[bas] - 1) bas--;
+				tr =
+					bas === 0 && d.metin
+						? tr.insertText(d.metin, sil[0], sil[son - 1] + 1)
+						: tr.delete(sil[bas], sil[son - 1] + 1);
+				son = bas;
+			}
+		} else if (improvedText) {
+			tr =
+				review.kind === 'grammar'
+					? tr.insertText(improvedText, range.from, range.to)
+					: tr.replaceWith(range.from, range.to, state.schema.text(improvedText));
+		} else {
+			tr = tr.delete(range.from, range.to);
+		}
 		editor.view.dispatch(tr);
 		versionHistoryStore.addEntry({
 			paragraphId: review.paragraphId,
@@ -461,7 +533,9 @@ export function acceptAllPending(editor: Editor) {
 	if (applied === pending.length) {
 		toastStore.success(`${applied} öneri onaylandı.`);
 	} else {
-		toastStore.warning(`${applied} öneri onaylandı, ${pending.length - applied} öneri uygulanamadı.`);
+		toastStore.warning(
+			`${applied} öneri onaylandı, ${pending.length - applied} öneri uygulanamadı.`
+		);
 	}
 }
 
@@ -476,6 +550,17 @@ export function rejectAllPending(editor: Editor) {
 function reviewAnchor(editor: Editor, reviewId: string): TextblockRef | null {
 	const review = reviewStore.get(reviewId);
 	if (!review) return null;
+	// Önce belge değişikliklerine göre eşlenmiş yer: önceki önerileri onaylamak
+	// sonrakilerin kayıtlı konumunu kaydırır.
+	const eslenmis = mappedDiffFrom(editor, reviewId);
+	if (eslenmis !== null) {
+		const { doc } = editor.view.state;
+		const $pos = doc.resolve(Math.max(0, Math.min(eslenmis, doc.content.size)));
+		if ($pos.depth > 0 && $pos.parent.isTextblock) {
+			const blok = findTextblockAtPos(editor, $pos.before($pos.depth));
+			if (blok) return blok;
+		}
+	}
 	return (
 		findTextblockByText(editor, review.original, review.paragraphPos) ??
 		findTextblockAtPos(editor, review.paragraphPos)

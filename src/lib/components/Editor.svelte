@@ -39,6 +39,8 @@
 		lookupWord: string;
 		/** Tıklanan konum; "Sözlükte ara" imleci buraya taşır (seçimin içindeyse null) */
 		caret: number | null;
+		/** Kelimenin paragrafındaki önceki ve sonraki metin (önerileri cümleye göre sıralamak için) */
+		baglam?: { once: string; sonra: string };
 	} | null>(null);
 
 	let aiReady = $derived(llmState === 'ready');
@@ -116,7 +118,14 @@
 		if (target.closest('.spell-error')) {
 			const blockStart = resolved.start();
 			const offsetInBlock = found.pos - blockStart;
-			for (const match of resolved.parent.textContent.matchAll(
+			// Yazım eklentisiyle aynı metin: satır içi düğümler bir karakter yer tutar.
+			const blockText = resolved.parent.textBetween(
+				0,
+				resolved.parent.content.size,
+				undefined,
+				'\uFFFC'
+			);
+			for (const match of blockText.matchAll(
 				new RegExp(TURKISH_WORD_SOURCE, 'g')
 			)) {
 				const start = match.index;
@@ -130,7 +139,11 @@
 						to: blockStart + end,
 						misspelled: true,
 						lookupWord: lookup?.metin ?? match[0],
-						caret: inSelection ? null : found.pos
+						caret: inSelection ? null : found.pos,
+						baglam: {
+							once: blockText.slice(0, start).replaceAll('\uFFFC', ''),
+							sonra: blockText.slice(end).replaceAll('\uFFFC', '')
+						}
 					};
 					return;
 				}
@@ -274,6 +287,7 @@
 			y={spellPopup.y}
 			misspelled={spellPopup.misspelled}
 			lookupWord={spellPopup.lookupWord}
+			baglam={spellPopup.baglam}
 			onReplace={handleSpellReplace}
 			onClose={handleSpellClose}
 			onAIImprove={aiReady ? handleSpellAI : undefined}

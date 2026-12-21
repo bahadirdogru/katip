@@ -8,6 +8,7 @@
 	import { ScrollArea } from '$lib/components/ui/scroll-area';
 	import { Separator } from '$lib/components/ui/separator';
 	import { acceptAllPending, rejectAllPending, scrollToReview } from '$lib/editor/aiReviewService';
+	import { dilBilgisiStore } from '$lib/stores/dilBilgisiStore.svelte';
 	import { reviewStore } from '$lib/stores/reviewStore.svelte';
 	import DilBilgisiDenetimi from './DilBilgisiDenetimi.svelte';
 	import ReviewCard from './ReviewCard.svelte';
@@ -101,7 +102,10 @@
 				variant="link"
 				size="xs"
 				class="text-muted-foreground h-auto self-start p-0 text-[11px]"
-				onclick={() => reviewStore.clearCompleted()}
+				onclick={() => {
+					dilBilgisiStore.reddedilenleriKaydet();
+					reviewStore.clearCompleted();
+				}}
 			>
 				Tamamlananları Temizle
 			</Button>

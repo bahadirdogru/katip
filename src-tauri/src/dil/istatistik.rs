@@ -499,15 +499,15 @@ fn sozleri_bul(dizin: &Dizin, metin: &str) -> Vec<(i64, SozTipi, usize, usize)> 
 // ---------------------------------------------------------------------------
 
 /// Sözcüğün sözlükteki karşılığı ve kökü.
-struct Kavram {
+pub(super) struct Kavram {
     /// Yapım ekleriyle kurulan en uzun tanımlı madde ("gözlükçüler" → gözlükçü),
     /// yoksa kök ("kitaplar" → kitap).
-    ad: String,
-    kok: String,
-    ozel: bool,
+    pub(super) ad: String,
+    pub(super) kok: String,
+    pub(super) ozel: bool,
 }
 
-fn kavram(sozluk: &Sozluk, kelime: &str) -> Result<Option<Kavram>, Hata> {
+pub(super) fn kavram(sozluk: &Sozluk, kelime: &str) -> Result<Option<Kavram>, Hata> {
     if cok_uzun(kelime) {
         return Ok(None);
     }
@@ -534,28 +534,25 @@ fn kavram(sozluk: &Sozluk, kelime: &str) -> Result<Option<Kavram>, Hata> {
     Ok(ad.map(|ad| Kavram { ad, kok, ozel }))
 }
 
-/// Köklerin derlemdeki toplam geçişi. Sıklık listesi yüzey biçimleriyledir
-/// ("parladı"); her biçim köküne toplanır.
-static KOK_SIKLIGI: OnceLock<HashMap<String, u64>> = OnceLock::new();
+/// Sözlükteki kelimelerin alt yazı derlemindeki (OpenSubtitles 2018, yaklaşık
+/// 200 milyon kelime) geçişi, tüm çekimleriyle: "kelime\tadet" satırları.
+/// FrequencyWords'ün tam listesinden `kok_sikligi_uret` testiyle üretilir
+/// (CC BY-SA 4.0). Yabancı filmlerde az geçen "padişah, cami, köy" gibi
+/// kelimeler için DerlemTR'deki yazılı kullanımın onda biri alınır.
+/// Listede olmayan kelime derlemlerde geçmemiştir.
+const KOK_SIKLIGI: &str = include_str!("../../veri/kok_sikligi.tsv");
 
-fn kok_sikligi(sozluk: &Sozluk) -> Result<&'static HashMap<String, u64>, Hata> {
-    if let Some(s) = KOK_SIKLIGI.get() {
-        return Ok(s);
-    }
-    let adetler = sozluk.siklik_adetleri()?;
-    Ok(KOK_SIKLIGI.get_or_init(|| {
-        let mut toplam: HashMap<String, u64> = HashMap::new();
-        for (kelime, adet) in adetler {
-            if let Some(p) = motor().analyze(&kelime).first() {
-                let kok = metin::normalle(p.display_lemma());
-                if kok != kelime {
-                    *toplam.entry(kok).or_default() += adet;
-                }
-            }
-            *toplam.entry(kelime).or_default() += adet;
-        }
-        toplam
-    }))
+pub(super) fn kok_sikligi() -> &'static HashMap<&'static str, u64> {
+    static HARITA: OnceLock<HashMap<&'static str, u64>> = OnceLock::new();
+    HARITA.get_or_init(|| {
+        KOK_SIKLIGI
+            .lines()
+            .filter_map(|s| {
+                let (kelime, adet) = s.split_once('\t')?;
+                Some((kelime, adet.parse().ok()?))
+            })
+            .collect()
+    })
 }
 
 /// Çözümdeki yapım eklerinin kurduğu gövdeler, kısadan uzuna, sözlük
@@ -662,7 +659,7 @@ fn kavramlar(
         e.2.extend(baslar.into_iter().map(|b| (b, b + ham.len())));
     }
 
-    let siklik = kok_sikligi(sozluk)?;
+    let siklik = kok_sikligi();
     let adet = |k: &str| siklik.get(k).copied().unwrap_or(0);
     let mut nadir: Vec<(u64, &String, &Kayit)> = Vec::new();
     let mut diller: HashMap<&'static str, usize> = HashMap::new();
@@ -829,6 +826,49 @@ pub fn metin_istatistigi(sozluk: &Sozluk, metin: &str) -> Result<MetinIstatistig
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// `veri/kok_sikligi.tsv` dosyasını yeniden üretir. `KATIP_SIKLIK`,
+    /// FrequencyWords 2018 `tr_full.txt` dosyasının yoludur.
+    #[test]
+    #[ignore = "veri dosyası üretir"]
+    fn kok_sikligi_uret() {
+        let tam = std::fs::read_to_string(std::env::var("KATIP_SIKLIK").unwrap()).unwrap();
+        let sozluk = Sozluk::ac(crate::sozluk::depo_yolu()).unwrap();
+        let derlem = sozluk.derlem_adetleri().unwrap();
+        // [alt yazı, yazılı derlem]
+        let mut toplam: std::collections::BTreeMap<String, [u64; 2]> = Default::default();
+        let altyazi = tam
+            .lines()
+            .filter_map(|s| s.rsplit_once(' '))
+            .map(|(k, a)| (0, k, a.parse().unwrap()));
+        let derlem = derlem.iter().map(|(k, a)| (1, k.as_str(), *a));
+        for (n, kelime, adet) in altyazi.chain(derlem) {
+            // Bir iki kez geçenlerin çoğu yazım hatasıdır.
+            if adet < 3 || cok_uzun(kelime) {
+                continue;
+            }
+            // Kelimenin kendisi, kökü ve aradaki türemiş gövdeler.
+            let mut adlar = vec![metin::normalle(kelime)];
+            if let Some(p) = motor().analyze(kelime).first() {
+                adlar.push(metin::normalle(p.display_lemma()));
+                adlar.extend(turemis_govdeler(&p.analysis));
+            }
+            adlar.sort_unstable();
+            adlar.dedup();
+            for ad in adlar {
+                toplam.entry(ad).or_default()[n] += adet;
+            }
+        }
+        let mut cikti = String::new();
+        for (ad, [altyazi, derlem]) in toplam {
+            let adet = altyazi.max(derlem / 10);
+            if sozluk.tanimli_mi(&ad).unwrap() {
+                cikti += &format!("{ad}\t{adet}\n");
+            }
+        }
+        let yol = concat!(env!("CARGO_MANIFEST_DIR"), "/veri/kok_sikligi.tsv");
+        std::fs::write(yol, cikti).unwrap();
+    }
 
     fn sozluk() -> Option<Sozluk> {
         let yol = crate::sozluk::depo_yolu();

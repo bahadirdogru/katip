@@ -131,17 +131,30 @@ export interface DisaAktarmaParcasi {
 	italik?: boolean;
 	altiCizili?: boolean;
 	ustuCizili?: boolean;
+	ustSimge?: boolean;
+	altSimge?: boolean;
+	/** Yabancı dildeki söz: dil kodu ("en", "fr"…) */
+	dil?: string;
+	/** Dipnot: `metin` boştur, dipnotun metni buradadır */
+	dipnot?: string;
 }
 
 /** Dışa aktarılan blok: başlık (h1, h2) ya da paragraf. */
 export interface DisaAktarmaBlogu {
 	tur: 'h1' | 'h2' | 'p';
 	ortali?: boolean;
+	/** Başlık düzeyi (1–6) */
+	duzey?: number;
+	/** Hizalama: "right" ya da "justify" (ortalama için `ortali`) */
+	hiza?: string;
+	/** Alıntı (blockquote) içindeki paragraf */
+	alinti?: boolean;
 	parcalar: DisaAktarmaParcasi[];
 }
 
 /**
- * Belgeyi Word (.docx) ya da düz metin (.txt) olarak yazar; biçim uzantıdan seçilir.
+ * Belgeyi Word (.docx), InDesign/InCopy (.icml) ya da düz metin (.txt) olarak yazar; biçim
+ * uzantıdan seçilir.
  * `hecele` açıksa hece sınırlarına yumuşak tire konur (baskıda satır sonu bölmesi).
  */
 export const belgeDisaAktar = (yol: string, bloklar: DisaAktarmaBlogu[], hecele: boolean) =>

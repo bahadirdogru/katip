@@ -11,7 +11,7 @@ Sözlükler ve NLP ile çalışan bu araçlar internet ve model olmadan her zama
 
 - **Dil paneli (`F7`):** İmlecin üzerindeki kelime için tanımlar, eş ve zıt anlamlılar (tek tıkla metinde değiştirme), kök ve ekler, çekim tabloları, kelimeyi içeren deyim ve atasözleri, yazım kılavuzu notu.
 - **Deyim ve atasözü araması:** Tam metin arama. Türkçe karakter yazmadan da bulur.
-- **Yazım denetimi:** Hatalı kelimeler dalgalı çizgiyle işaretlenir. Sağ tık menüsü öneri verir; sık yapılan yanlışlar (*herkez* → *herkes*) listenin başında gelir. Kelime aynı menüden sözlükte aranabilir ya da kişisel sözlüğe eklenebilir.
+- **Yazım denetimi:** Hatalı kelimeler dalgalı çizgiyle işaretlenir. Sağ tık menüsü öneri verir; sık yapılan yanlışlar (*herkez* → *herkes*) listenin başında gelir. [Cümleye göre eş anlamlı](#cümleye-göre-eş-anlamlı) için kullanılan BERTurk modeli kuruluysa öneriler kelimenin geçtiği cümleye göre sıralanır ve en uygunu işaretlenir (260 yazım hatasıyla ölçüldü: doğru kelime 243 örneğin 161'inde değil 184'ünde ilk sırada geldi). Yabancı dil olarak işaretlenen sözler denetlenmez. Kelime aynı menüden sözlükte aranabilir ya da kişisel sözlüğe eklenebilir.
 - **Kaynaklar:** Dil panelinin **Kaynaklar** sekmesi, sözlük verisinin kaynaklarını ve lisanslarını listeler.
 
 ### Metin çözümlemesi
@@ -95,6 +95,36 @@ Yazarın koyduğu virgülü silmeyi önermez: bu bir üslup tercihidir. Paragraf
 
 Eşikler bilerek yüksek tutuldu: model çok sayıda virgülü kaçırır, buna karşılık önerdikleri çoğunlukla yerindedir. 8 Ömer Seyfettin hikâyesi ve Pembe İncili Kaftan'da (8.175 kelime) yazarın noktalaması doğru sayıldığında model virgüllerin %62'sini %75 kesinlikle buldu. Seçilen eşikte yazarın virgül koymadığı yere 6 kez virgül önerdi (çoğu yerindeydi: *anam, babam, efendim, …*); virgülleri silinmiş üç hikâyedeki 279 virgülün 86'sını geri buldu. Model edebî metinle eğitilmediği için yazarın bilinçli tercihlerini de işaretleyebilir; her öneriyi kendiniz değerlendirin.
 
+### Noktalama kuralları
+
+**Noktalamayı denetle** her zaman önce kuralları çalıştırır; bunun için model gerekmez. Kurallar yanlış yerde duran işaretleri arar:
+
+- Türkçede olmayan iki nokta yan yana (`..`), üç noktanın bozuk yazılışları (`. . .`, `....`), `vb...` gibi üst üste binen işaretler.
+- Yanlış yerdeki noktalı virgül: *dedi;* (iki nokta beklenen yer), *Bu yüzden;*, *geldiğinde;*, *geldiği için;* gibi bağlayıcı sözlerden sonra.
+- İşaretten önce boşluk, işaretten sonra eksik boşluk (*geldi.O*), tırnak ve ayraç çevresindeki boşluklar.
+- Yan yana gelmemesi gereken işaretler (`.!`, `,…`, `”.`) ve sıra hataları (`..!` yerine `!..`).
+
+**Virgül kuralları** seçeneği açılırsa *ve, veya, yahut, ya da* bağlaçlarından önceki virgül gibi, yazım kılavuzunun virgül koymadığı yerler de gösterilir. Varsayılan olarak kapalıdır: bu yerlerin bir bölümü yazarın tercihidir. Aktarma cümlelerindeki ve ara sözlerdeki virgüllere dokunulmaz.
+
+Kuralların bulduğu yere model ayrıca öneri eklemez. Denetim sürerken metni düzenleyebilir, önerileri onaylayabilirsiniz; reddettiğiniz öneri aynı oturumda yeniden çıkmaz. Kod blokları denetlenmez.
+
+### Editör okuması
+
+Dil panelinin **Editör** sekmesi, bir editörün metne baktığı beş aşamayı bir araya getirir. LLM gerektirmez; metin değiştikçe kendiliğinden yenilenir. Üstteki **Hedef okur** seçimi (ilk okuma, çocuk, genç, yetişkin) 4. aşamanın ölçütünü belirler. Her bulguya tıklayınca metindeki yerine gidilir.
+
+1. **Noktalama ve dil bilgisi:** iki denetimi buradan başlatır, açık öneri sayısını gösterir.
+2. **Editoryal değerlendirme:**
+   - *Devrik cümleler:* yüklemi sonda olmayan anlatı cümleleri ve oranı. Konuşmalar sayılmaz.
+   - *Kip tutarsızlığı:* anlatının baskın zamanı bulunur (ör. geçmiş, *-di*); ondan sapan cümleler, aynı cümlede *-di* ile *-iyor* karışması ve üçüncü kişi anlatıda birinci kişiye geçiş gösterilir.
+   - *Yarım kalanlar:* kapanmamış tırnak ya da ayraç, sonu işaretsiz biten paragraf, bağlaçla biten cümle, metinde unutulmuş notlar (*TODO*, *???*, köşeli ayraç içi not).
+3. **Hikâye tutarlılığı:** kişi/yer modeli kuruluysa her kişinin metinde söylenen göz rengi, saç rengi, yaşı ve boyu toplanır; birbirini tutmayanlar (bir bölümde mavi, ötekinde yeşil göz; geriye giden yaş) işaretlenir. Zaman ifadeleri (*ertesi gün*, *üç yıl sonra*) sırasıyla listelenir. Ad yazımındaki tutarsızlıklar için [Kişiler ve yerler](#kişiler-ve-yerler) sekmesine bakın.
+4. **Seviye uygunluğu:** hedef okura yabancı kalabilecek kelimeler (eskimiş, argo, halk ağzı, alan terimi ya da seyrek kullanılan) sözlük tanımı ve varsa daha tanıdık bir karşılığıyla; okur için uzun cümleler.
+5. **Üslup birliği:** bölümler ortalama cümle uzunluğu, konuşma oranı, devrik cümle oranı, kelime çeşitliliği, okunabilirlik, edilgen oranı, anlatıcı ve zaman bakımından karşılaştırılır; ötekilerden belirgin biçimde ayrılan bölüm gösterilir.
+
+Ölçüm: içine bilerek hata konmuş iki metinde 14 devrik cümlenin 12'si, kip karışmalarının ve beş tür yarım kalmış yerin tamamı, üç kişi özelliği çelişkisi bulundu; hatasız yazılmış denetim metninde yanlış uyarı çıkmadı. Sekiz Ömer Seyfettin hikâyesi ve Pembe İncili Kaftan'da (8.000 kelimeyi aşkın) bir devrik cümle ve dört kip sapması işaretlendi; dördü de yazarın bilerek şimdiki zamana geçtiği cümlelerdi.
+
+Olayların mantık sırası, bir kişinin bilmemesi gereken bir şeyi bilmesi gibi anlam gerektiren tutarsızlıklar kurallarla bulunamaz; 3. aşama yalnızca metinde açıkça yazılmış özellikleri ve zaman ifadelerini toplar.
+
 ### Kişiler ve yerler
 
 **Dil paneli › Metin** sekmesindeki **Kişiler ve yerler** bölümü, metindeki kişi, yer ve kurum adlarını çıkarır. Model: [akdeniz27/bert-base-turkish-cased-ner](https://huggingface.co/akdeniz27/bert-base-turkish-cased-ner) (420 MB, BERTurk tabanlı, haber metniyle eğitilmiş); Model Merkezi'nden ya da ilk açılış penceresinden indirilir.
@@ -139,9 +169,17 @@ Değişiklikler kelime bazlı fark olarak gösterilir. Her öneriyi onaylar ya d
 - **Hikâye özeti** ve tutarlılık taraması.
 - **İçe aktarma:** **Dosya › İçe aktar** ya da dosyayı pencereye sürükleyip bırakmak, Word (.docx), PDF, düz metin (.txt, .md) ya da görüntü dosyasını yeni bir belge olarak açar; özgün dosyaya dokunulmaz, kaydederken .kitap olur. Word'den başlıklar, kalın, italik, altı ve üstü çizili yazı, ortalanmış paragraflar ve satır sonları gelir; izlenen değişikliklerde silinenler alınmaz. PDF'ten yalnızca metin gelir: paragraf ve satır bölmeleri tahminîdir (satır sonunda bölünen kelimeler birleştirilir, sayfa numaraları atılır); taranmış sayfalar ve görüntü dosyaları [metin tanıma](#metin-tanıma-ocr) ile okunur. Eski .doc biçimi desteklenmez; Word'de .docx olarak kaydedin. Belgedeki resimler, tablolar, dipnotlar ve sayfa düzeni alınmaz.
 - **`.tarz` dosyaları:** Yayınevi kural profilleri.
-- **`.kitap` paketleri:** Metin, yorumlar, özet ve geçmiş tek dosyada açılır ve kaydedilir.
-- **Dışa aktarma:** **Dosya › Dışa aktar (Word, metin)...** belgeyi Word (.docx) ya da düz metin (.txt) olarak kaydeder; tür, seçtiğiniz dosya uzantısından anlaşılır. Başlıklar, paragraflar, ortalanmış paragraflar, kalın, italik, altı ve üstü çizili yazı ve satır sonları aktarılır; Word dosyası A4, 2,5 cm kenar boşluklu sayfayla açılır. Düz metinde paragraflar boş satırla ayrılır. Yorumlar ve geçmiş aktarılmaz; .kitap dosyanız değişmez.
+- **`.kitap` paketleri:** Metin, yorumlar, özet ve geçmiş tek dosyada açılır ve kaydedilir. Metin paketin içinde HTML olarak durur (`content.html`); eski sürümlerle kaydedilmiş dosyalar da açılır. Aynı metin eski adla da yazıldığı için 0.6.0 dosyasını eski sürümler de açar; yalnız dipnot ve yabancı söz işaretlerini tanımazlar.
+- **Bul ve değiştir** (`Ctrl+F`, `Ctrl+H`): eşleşmeler metinde vurgulanır, sayısı gösterilir; `Enter` sonrakine, `Shift+Enter` öncekine gider. Üç arama türü vardır:
+  - *Metin:* yazdığınızı arar. Büyük/küçük harf ayrımı Türkçeye göredir (*ISSIZ* ile *ıssız*, *İSTANBUL* ile *istanbul* eşleşir); **Aa** ayrımı açar, **tam kelime** yalnızca ayrı kelime olarak geçenleri bulur.
+  - *Çekimleriyle:* kelimenin bütün çekimlerini bulur (*ev* → *evler, evimizin, evde*; *gelmek* → *geldi, gelecekti*). Değiştirirken yeni kelime her eşleşmenin ekleriyle çekimlenir (*evlerimizde* → *konutlarımızda*).
+  - *Düzenli ifade:* `\d+`, `(\p{L}+)ler` gibi kalıplar; değiştirmede `$1`, `$2`, `$&`.
+  - **seçimde** yalnızca o an seçili bölümde arar. **Değiştir** geçerli eşleşmeyi, **Tümünü** hepsini tek adımda değiştirir; `Ctrl+Z` ile tek seferde geri alınır. Arama paragraf sınırını aşmaz.
+- **Dipnot** (`Ctrl+Alt+F` ya da araç çubuğundaki düğme): imlecin olduğu yere numara konur, metni sayfanın altındaki listede yazılır. Numaralar kendiliğinden sıralanır; listedeki numaraya tıklamak metindeki yerine, metindeki numaraya tıklamak listeye götürür. Dipnot metni sayıma ve dil denetimlerine girmez.
+- **Yabancı dildeki söz:** sözü seçip araç çubuğundaki dil düğmesinden dilini seçin. Söz italik görünür, yazım denetimi ona bakmaz; Word'e dil bilgisiyle, InDesign'a **Yabancı** karakter stiliyle gider.
+- **Dışa aktarma:** **Dosya › Dışa aktar (Word, InDesign, metin)...** belgeyi Word (.docx), InDesign/InCopy (.icml) ya da düz metin (.txt) olarak kaydeder; tür, seçtiğiniz dosya uzantısından anlaşılır. Dipnotlar Word'de ve InDesign'da gerçek dipnot olur; düz metinde `[1]` olarak gösterilip sona eklenir. Alıntılar, sağa hizalı ve iki yana yaslı paragraflar, üst ve alt simge de aktarılır. Başlıklar, paragraflar, ortalanmış paragraflar, kalın, italik, altı ve üstü çizili yazı ve satır sonları aktarılır; Word dosyası A4, 2,5 cm kenar boşluklu sayfayla açılır. Düz metinde paragraflar boş satırla ayrılır. Yorumlar ve geçmiş aktarılmaz; .kitap dosyanız değişmez.
 - **Dışa aktarırken hecele:** aynı menüdeki bu seçenek (varsayılan olarak açık, tercih hatırlanır), Türkçe hece kurallarına göre kelimelerin hece sınırlarına yumuşak tire koyar. Yumuşak tire yalnızca kelime satır sonunda bölünürse görünür; böylece baskıda kelimeler hece sınırından bölünebilir. Altı harften kısa kelimeler, rakam içeren kelimeler, tamamı büyük harfli kısaltmalar, web ve e-posta adresleri hecelenmez; kesme işareti kelimeyi böler (*Ali'nin* → *Ali* ve *nin* ayrı ayrı), satır başında ya da sonunda tek harf kalacak sınır atlanır.
+- **InDesign'a aktarma:** .icml dosyası InDesign'da **Dosya › Yerleştir** (`Ctrl+D`) ile bir metin çerçevesine alınır. Her paragraf adlı bir paragraf stiliyle gelir: **Gövde**, **Başlık 1**–**Başlık 6**, **Alıntı**, **Dipnot**; kalın, italik ve yabancı sözler **Kalın**, **İtalik**, **Kalın İtalik**, **Yabancı** karakter stilleriyle. Belgenizde aynı adda stiller varsa metin onların görünümünü alır; yoksa stiller belgeye eklenir, görünümü bir kez düzenlemeniz yeter. Heceleme eklenmez (InDesign kendi heceler); yazı tipi ve sayfa düzeni InDesign'da belirlenir.
 - **Örnek metin:** **Dosya › Örnek metin**, Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinin ilk iki bölümünü (kamu malı) yeni bir belge olarak açar. Araçları denemek için hazır bir metindir.
 - **Yorumlar**, gece ve gündüz modu, ilk açılışta akıllı özellikleri indirme penceresi ve model kataloğu.
 
@@ -170,6 +208,8 @@ Taranmış PDF'leri ve görüntü dosyalarını (.png, .jpg, .jpeg, .tif, .tiff,
 | `Ctrl+Shift+]` / `Ctrl+Shift+[` | Sonraki / önceki öneri |
 | `F7` | Dil panelini imleçteki kelimeyle aç |
 | `Ctrl+O` / `Ctrl+S` / `Ctrl+Shift+S` | Aç / Kaydet / Farklı kaydet |
+| `Ctrl+F` / `Ctrl+H` | Bul / Bul ve değiştir |
+| `Ctrl+Alt+F` | Dipnot ekle |
 | `Ctrl+Alt+C` | Yorum ekle |
 | `Ctrl+Shift+X` | Üstü çizili |
 
@@ -180,7 +220,10 @@ Onay ve red kısayolları, bir pencere, menü ya da form alanı odaktayken çal�
 - macOS 13.3 (Ventura) öncesi desteklenmez; ayrıntı [Kurulum](baslarken.md#sistem-gereksinimleri) sayfasında.
 - Gerçek `llama-server` ve modelle uçtan uca çalışma bu sürümde denenmedi; testler sahte sunucu kullanır.
 - Uygulama yalnızca Windows x64'te çalıştırılıp denenmiştir; Windows arm64, macOS ve Linux paketleri derlenmiş, henüz doğrulanmamıştır.
-- Yapay zekâ önerisi onaylanınca zengin biçimlendirme düz metne döner (dil bilgisi önerilerinde korunur); `.kitap` geçmişi yapısal değil, metin olarak saklanır.
+- Öneri onaylanınca yalnızca değişen bölüm yeniden yazılır; o bölümün içindeki biçim, yorum işareti ve dipnot kaybolabilir, dışındakiler kalır. Paragrafında satır sonu ya da görsel olan yapay zekâ önerilerinde bütün paragraf düz metne döner. `.kitap` geçmişi yapısal değil, metin olarak saklanır.
+- Editör okuması kurallarla çalışır: bazı devrik cümleleri kaçırır (*Koşarak indi merdivenlerden aşağı.*, soru ekiyle biten cümleler), olay sırasındaki mantık hatalarını göremez, kişi özelliklerinden yalnızca göz ve saç rengi, yaş ve boyu izler. Yabancı kelime listesindeki karşılık önerilerinin bir bölümü zayıftır; karar sizindir.
+- InDesign'a aktarılan .icml dosyasının yapısı sınandı, ancak InDesign'da açılarak denenmedi. Dipnotlu .docx dosyaları LibreOffice'te denendi, Microsoft Word'de denenmedi.
+- Bul ve değiştir paragraf sınırını aşan metni bulmaz; düzenli ifadede büyük/küçük harf eşlemesi Türkçe *I/ı*, *İ/i* çiftlerini gözetmez. Tablo ve resimler dışa aktarılmaz.
 - Dil bilgisi denetimi bazı yanlışları kaçırır (ör. *farkettim*, *herşey*); bunların bir bölümünü yazım denetimi yakalar.
 - Noktalama önerisi virgüllerin çoğunu kaçırır ve yazarın bilinçli tercihlerini de işaretleyebilir; virgül silmeyi hiç önermez.
 - Kişi ve yer tanıma haber metniyle eğitilmiş bir modeldir: küçük harfle yazılan adları kaçırabilir, edebî metinde türü şaşırabilir. Konuşmacı yalnızca adıyla anıldığında bulunur; rollerle anılanlar (*ihtiyar*, *hâkim*) atanmaz, sıra değişimine göre atananlar tahmindir.

@@ -132,7 +132,7 @@
 				</DropdownMenu.Item>
 				<DropdownMenu.Separator />
 				<DropdownMenu.Item disabled={!editor} onSelect={() => editor && exportDocument(editor)}>
-					<FileOutputIcon /> Dışa aktar (Word, metin)...
+					<FileOutputIcon /> Dışa aktar (Word, InDesign, metin)...
 				</DropdownMenu.Item>
 				<DropdownMenu.CheckboxItem
 					bind:checked={hecele}

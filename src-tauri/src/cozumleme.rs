@@ -13,7 +13,7 @@ use std::path::Path;
 use std::sync::Mutex;
 
 use katip_dilbilgisi::{
-    Duygucu, ModelDosyasi, Noktalayici, Varlik, VarlikTuru, Varlikci, DUYGU_MODELI,
+    Duygucu, ModelDosyasi, NoktalamaTuru, Noktalayici, Varlik, VarlikTuru, Varlikci, DUYGU_MODELI,
     NOKTALAMA_MODELI, VARLIK_MODELI,
 };
 use serde::Serialize;
@@ -347,6 +347,11 @@ impl Noktalama {
                 .map(|metin| {
                     Ok(n.denetle(metin)?
                         .into_iter()
+                        // Model "ve"den önce, şart ekinden sonra da virgül önerebilir.
+                        .filter(|o| {
+                            o.tur != NoktalamaTuru::Virgul
+                                || !crate::dil::virgul_konmaz(metin, o.son)
+                        })
                         .map(|o| DilBilgisiBulgusu {
                             bas: o.bas,
                             son: o.son,

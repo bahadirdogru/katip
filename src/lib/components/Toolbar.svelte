@@ -9,6 +9,7 @@
 	import Heading2Icon from '@lucide/svelte/icons/heading-2';
 	import HighlighterIcon from '@lucide/svelte/icons/highlighter';
 	import ItalicIcon from '@lucide/svelte/icons/italic';
+	import LanguagesIcon from '@lucide/svelte/icons/languages';
 	import ListIcon from '@lucide/svelte/icons/list';
 	import LoaderCircleIcon from '@lucide/svelte/icons/loader-circle';
 	import MessageSquarePlusIcon from '@lucide/svelte/icons/message-square-plus';
@@ -17,6 +18,7 @@
 	import ScanSearchIcon from '@lucide/svelte/icons/scan-search';
 	import SparklesIcon from '@lucide/svelte/icons/sparkles';
 	import StrikethroughIcon from '@lucide/svelte/icons/strikethrough';
+	import SuperscriptIcon from '@lucide/svelte/icons/superscript';
 	import TextAlignCenterIcon from '@lucide/svelte/icons/text-align-center';
 	import TextAlignEndIcon from '@lucide/svelte/icons/text-align-end';
 	import TextAlignStartIcon from '@lucide/svelte/icons/text-align-start';
@@ -35,6 +37,8 @@
 		type ParagraphRef
 	} from '$lib/editor/aiReviewService';
 	import { addCommentFromSelection } from '$lib/editor/commentMark';
+	import { dipnotEkle } from '$lib/editor/dipnot';
+	import { YABANCI_DILLER, yabanciIsaretle, yabanciKaldir } from '$lib/editor/yabanci';
 	import { aiStore, type LLMState } from '$lib/stores/aiStore.svelte';
 	import { MAX_FONT_SIZE, MIN_FONT_SIZE, settingsStore } from '$lib/stores/settingsStore.svelte';
 	import { toastStore } from '$lib/stores/toastStore.svelte';
@@ -191,9 +195,28 @@
 					}
 				},
 				isActive: () => editor.isActive('comment')
+			},
+			{
+				label: 'Dipnot Ekle',
+				shortcut: 'Ctrl+Alt+F',
+				tip: 'Metni sayfanın altındaki listede yazılır',
+				icon: SuperscriptIcon,
+				run: () => {
+					if (!dipnotEkle(editor)) toastStore.info('Dipnot için imleci bir paragrafa koyun.');
+				},
+				isActive: () => false
 			}
 		]
 	];
+
+	let yabanciDil = $derived.by(() => {
+		void aiStore.editorTick;
+		return editor.isActive('yabanci') ? String(editor.getAttributes('yabanci').dil ?? 'und') : null;
+	});
+
+	function yabanciSec(kod: string) {
+		if (!yabanciIsaretle(editor, kod)) toastStore.info('Önce yabancı dildeki sözü seçin.');
+	}
 
 	/** editorTick'e bağlanarak her editör işleminde yeniden değerlendirilir. */
 	function isActive(action: FormatAction): boolean {
@@ -324,6 +347,37 @@
 			</TooltipButton>
 		{/each}
 	{/each}
+
+	<DropdownMenu.Root>
+		<DropdownMenu.Trigger>
+			{#snippet child({ props })}
+				<Button
+					{...props}
+					variant="ghost"
+					size="icon-sm"
+					class={yabanciDil ? 'bg-accent text-accent-foreground' : 'text-muted-foreground'}
+					title="Yabancı dildeki söz (yazım denetimi atlar, italik dizilir)"
+					aria-label="Yabancı dildeki söz"
+				>
+					<LanguagesIcon />
+				</Button>
+			{/snippet}
+		</DropdownMenu.Trigger>
+		<DropdownMenu.Content class="w-52">
+			<DropdownMenu.Group>
+				<DropdownMenu.Label>Seçili söz hangi dilde?</DropdownMenu.Label>
+				{#each YABANCI_DILLER as d (d.kod)}
+					<DropdownMenu.CheckboxItem checked={yabanciDil === d.kod} onSelect={() => yabanciSec(d.kod)}>
+						{d.ad}
+					</DropdownMenu.CheckboxItem>
+				{/each}
+			</DropdownMenu.Group>
+			{#if yabanciDil}
+				<DropdownMenu.Separator />
+				<DropdownMenu.Item onSelect={() => yabanciKaldir(editor)}>İşareti kaldır</DropdownMenu.Item>
+			{/if}
+		</DropdownMenu.Content>
+	</DropdownMenu.Root>
 
 	<Separator orientation="vertical" class="mx-2 h-5! self-center!" />
 
