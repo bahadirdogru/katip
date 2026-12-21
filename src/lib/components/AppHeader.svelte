@@ -116,7 +116,7 @@
 					<DropdownMenu.Shortcut>Ctrl+O</DropdownMenu.Shortcut>
 				</DropdownMenu.Item>
 				<DropdownMenu.Item disabled={!editor} onSelect={() => editor && importDocument(editor)}>
-					<FileInputIcon /> İçe aktar (Word, PDF, metin)...
+					<FileInputIcon /> İçe aktar (Word, PDF, metin, görüntü)...
 				</DropdownMenu.Item>
 				<DropdownMenu.Item disabled={!editor} onSelect={() => editor && openSample(editor)}>
 					<FileTextIcon /> Örnek metin

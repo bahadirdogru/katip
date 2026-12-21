@@ -1,17 +1,21 @@
 //! Başka biçimlerdeki metni düzenleyiciye almak: Word (.docx), PDF ve düz metin (.txt, .md).
 //! Çıktı, düzenleyicinin anladığı sade HTML'dir (başlık, paragraf, kalın, italik, altı çizili,
 //! üstü çizili, satır sonu). Görüntü, tablo düzeni, dipnot ve sayfa yapısı alınmaz.
+//! Taranmış PDF sayfaları ve görüntü dosyaları metin tanıma (`ocr` modülü) ile okunur.
 
 use std::collections::HashMap;
 use std::io::Read;
 use std::path::Path;
+use std::sync::Arc;
 
 use quick_xml::events::{BytesStart, Event};
 use quick_xml::Reader;
 use serde::Serialize;
 
+use crate::ocr::{pdf_sayfa_sayisi, taranmis_sayfalar};
+
 /// Bundan büyük dosyalar reddedilir.
-const EN_BUYUK_DOSYA: u64 = 200 << 20;
+pub(crate) const EN_BUYUK_DOSYA: u64 = 200 << 20;
 /// Sıkıştırılmış Word dosyasının içindeki XML için üst sınır (zip bombasına karşı).
 const EN_BUYUK_XML: u64 = 128 << 20;
 
@@ -25,51 +29,111 @@ pub struct IceAktarilan {
     pub paragraf: usize,
     /// Kullanıcıya gösterilecek not (ör. PDF'te paragrafların tahminî olduğu)
     pub not: Option<String>,
+    /// PDF'te metni olmayan (taranmış, metin tanıma gerektiren) sayfa sayısı; öteki türlerde 0.
+    pub taranmis_sayfa: usize,
+    /// Metin tanıma sonrası yapılan otomatik Türkçe düzeltme sayısı; metin tanıma dışında 0.
+    pub duzeltme: usize,
 }
 
-pub fn ice_aktar(yol: &Path) -> Result<IceAktarilan, String> {
+/// Metin tanıma ile okunan görüntü dosyası uzantıları (küçük harfli).
+pub(crate) const GORUNTU_UZANTILARI: &[&str] =
+    &["png", "jpg", "jpeg", "tif", "tiff", "bmp", "webp"];
+
+/// Boşluk dışı bundan az karakteri olan PDF sayfası metinsiz sayılır.
+const METINSIZ_SAYFA_SINIRI: usize = 20;
+
+/// Küçük harfli dosya uzantısı.
+pub(crate) fn uzanti(yol: &Path) -> String {
+    yol.extension()
+        .and_then(|u| u.to_str())
+        .unwrap_or("")
+        .to_lowercase()
+}
+
+/// Uzantısız dosya adı (belgenin adı).
+pub(crate) fn belge_adi(yol: &Path) -> String {
+    yol.file_stem()
+        .and_then(|s| s.to_str())
+        .unwrap_or("İçe aktarılan belge")
+        .to_owned()
+}
+
+/// Dosyayı boyut sınırını denetleyerek okur.
+pub(crate) fn dosya_oku(yol: &Path) -> Result<Vec<u8>, String> {
     let boyut = std::fs::metadata(yol)
         .map_err(|e| format!("dosya okunamadı: {e}"))?
         .len();
     if boyut > EN_BUYUK_DOSYA {
         return Err("Dosya çok büyük (200 MB'tan büyük).".into());
     }
-    let uzanti = yol
-        .extension()
-        .and_then(|u| u.to_str())
-        .unwrap_or("")
-        .to_lowercase();
-    let veri = std::fs::read(yol).map_err(|e| format!("dosya okunamadı: {e}"))?;
+    std::fs::read(yol).map_err(|e| format!("dosya okunamadı: {e}"))
+}
+
+/// HTML'deki paragraf ve başlık sayısı.
+pub(crate) fn paragraf_say(html: &str) -> usize {
+    html.matches("</p>").count() + html.matches("</h").count()
+}
+
+/// Dosyayı metin tanıma kullanmadan aktarır. PDF'in taranmış sayfaları `taranmis_sayfa`
+/// ile bildirilir; sayfaların tümü taranmışsa boş sonuç döner (hata değil): arayüz o
+/// zaman metin tanımayı önerir.
+pub fn ice_aktar(yol: &Path) -> Result<IceAktarilan, String> {
+    let uzanti = uzanti(yol);
+    if GORUNTU_UZANTILARI.contains(&uzanti.as_str()) {
+        return Err("Görüntü dosyaları metin tanıma ile içe aktarılır.".into());
+    }
+    let veri = Arc::new(dosya_oku(yol)?);
+    let mut taranmis_sayfa = 0;
     let (html, not) = match uzanti.as_str() {
         "docx" => (docx_html(&veri)?, None),
-        "pdf" => (
-            pdf_html(&veri)?,
-            Some("PDF'te paragraf ve satır bölmeleri tahminîdir; biçimlendirme alınmaz. Metni gözden geçirin.".to_owned()),
-        ),
+        "pdf" => {
+            let sayfalar = pdf_oku(&veri)?;
+            taranmis_sayfa = sayfalar.iter().filter(|s| s.taranmis).count();
+            let mut not = String::from(PDF_NOTU);
+            if taranmis_sayfa > 0 && taranmis_sayfa < sayfalar.len() {
+                not.push_str(&format!(
+                    " {taranmis_sayfa} sayfada metin yok (taranmış olabilir); bu sayfalar metin tanıma ile okunabilir."
+                ));
+            }
+            // Tümü taranmışsa kısa metin katmanı (tarayıcı damgası, sayfa numarası) alınmaz.
+            let html = if taranmis_sayfa == sayfalar.len() {
+                String::new()
+            } else {
+                pdf_html(&sayfalar)
+            };
+            (html, Some(not))
+        }
         "txt" | "md" | "markdown" | "text" => (duz_metin_html(&metin_coz(&veri)), None),
         "doc" => return Err("Eski Word biçimi (.doc) desteklenmiyor; dosyayı Word'de .docx olarak kaydedip yeniden deneyin.".into()),
-        _ => return Err("Bu dosya türü desteklenmiyor; Word (.docx), PDF ya da düz metin (.txt) seçin.".into()),
+        _ => return Err("Bu dosya türü desteklenmiyor; Word (.docx), PDF, düz metin (.txt) ya da görüntü seçin.".into()),
     };
-    let paragraf = html.matches("</p>").count() + html.matches("</h").count();
+    let paragraf = paragraf_say(&html);
     if paragraf == 0 {
-        return Err(if uzanti == "pdf" {
-            "Bu PDF'te okunabilir metin yok; taranmış bir görüntü olabilir (Katip görüntüden metin okuyamaz).".into()
-        } else {
-            "Dosyada metin bulunamadı.".into()
-        });
+        if taranmis_sayfa > 0 {
+            // Tümüyle taranmış PDF: metin tanıma gerekir.
+            return Ok(IceAktarilan {
+                html: String::new(),
+                ad: belge_adi(yol),
+                paragraf: 0,
+                not: Some("Bu PDF'te okunabilir metin yok; taranmış bir görüntü olabilir. Metin tanıma ile okunabilir.".into()),
+                taranmis_sayfa,
+                duzeltme: 0,
+            });
+        }
+        return Err("Dosyada metin bulunamadı.".into());
     }
-    let ad = yol
-        .file_stem()
-        .and_then(|s| s.to_str())
-        .unwrap_or("İçe aktarılan belge")
-        .to_owned();
     Ok(IceAktarilan {
         html,
-        ad,
+        ad: belge_adi(yol),
         paragraf,
         not,
+        taranmis_sayfa,
+        duzeltme: 0,
     })
 }
+
+pub(crate) const PDF_NOTU: &str =
+    "PDF'te paragraf ve satır bölmeleri tahminîdir; biçimlendirme alınmaz. Metni gözden geçirin.";
 
 fn kacis(s: &str) -> String {
     let mut c = String::with_capacity(s.len());
@@ -116,7 +180,7 @@ fn cp1254(b: u8) -> char {
 // Düz metin ve PDF
 // ---------------------------------------------------------------------------
 
-fn paragraflari_html(paragraflar: impl IntoIterator<Item = String>) -> String {
+pub(crate) fn paragraflari_html(paragraflar: impl IntoIterator<Item = String>) -> String {
     let mut html = String::new();
     for p in paragraflar {
         let p = p.split_whitespace().collect::<Vec<_>>().join(" ");
@@ -140,34 +204,156 @@ fn duz_metin_html(metin: &str) -> String {
     }
 }
 
-fn pdf_html(veri: &[u8]) -> Result<String, String> {
+pub(crate) const PDF_PAROLALI: &str = "PDF parolalı; önce parolasını kaldırıp yeniden deneyin.";
+
+/// PDF'in bir sayfası.
+pub(crate) struct PdfSayfasi {
+    /// Sayfanın kendi metni (boş ya da çok kısa olabilir)
+    pub metin: String,
+    /// Metni yok denecek kadar az ve üzerinde görüntü ya da çizim var: metin tanıma gerekir.
+    pub taranmis: bool,
+}
+
+/// PDF'in sayfaları. Metni çıkarılamayan (parolalı değil) ama açılabilen PDF'in sayfaları
+/// taranmış sayılır.
+pub(crate) fn pdf_oku(veri: &Arc<Vec<u8>>) -> Result<Vec<PdfSayfasi>, String> {
+    let (mut metinler, hata) = match pdf_sayfalari(veri) {
+        Ok(m) => (m, None),
+        Err(e) if e == PDF_PAROLALI => return Err(e),
+        Err(e) => (Vec::new(), Some(e)),
+    };
+    let cikarilan = metinler.len();
+    match pdf_sayfa_sayisi(veri) {
+        // Metin çıkarıcı hata verdiği ilk sayfada durur; kalan sayfalar metinsiz sayılır.
+        Ok(n) if n > cikarilan => metinler.resize(n, String::new()),
+        Err(e) if cikarilan == 0 => {
+            return Err(match hata {
+                Some(h) if e != PDF_PAROLALI => h,
+                _ => e,
+            })
+        }
+        _ => {}
+    }
+    if metinler.is_empty() {
+        return Err(hata.unwrap_or_else(|| "PDF'te sayfa bulunamadı.".into()));
+    }
+    let bakilacak: Vec<(usize, usize)> = metinler[..cikarilan]
+        .iter()
+        .enumerate()
+        .filter(|(_, m)| metinsiz(m))
+        .map(|(i, m)| (i, bosluk_disi(m)))
+        .collect();
+    let mut taranmis = vec![false; metinler.len()];
+    taranmis[cikarilan..].fill(true);
+    for (i, t) in taranmis_sayfalar(veri, &bakilacak) {
+        taranmis[i] = t;
+    }
+    // Hiç metin yok, taranmış sayfa da seçilemedi: hepsi tanınmaya değer.
+    if !taranmis.contains(&true) && !metinler.iter().any(|m| m.contains(char::is_alphabetic)) {
+        taranmis.fill(true);
+    }
+    Ok(metinler
+        .into_iter()
+        .zip(taranmis)
+        .map(|(metin, taranmis)| PdfSayfasi { metin, taranmis })
+        .collect())
+}
+
+/// PDF'in sayfa sayfa metni (metinsiz sayfa boş ya da çok kısa olur).
+fn pdf_sayfalari(veri: &[u8]) -> Result<Vec<String>, String> {
     // Bozuk PDF'lerde çözümleyici panikleyebilir; uygulamayı düşürmesin.
     let sonuc = std::panic::catch_unwind(|| pdf_extract::extract_text_from_mem_by_pages(veri));
-    let sayfalar = match sonuc {
-        Ok(Ok(s)) => s,
+    match sonuc {
+        Ok(Ok(s)) => Ok(s),
         Ok(Err(e)) => {
             let e = e.to_string();
-            return Err(
+            Err(
                 if e.to_lowercase().contains("encrypt") || e.contains("password") {
-                    "PDF parolalı; önce parolasını kaldırıp yeniden deneyin.".into()
+                    PDF_PAROLALI.into()
                 } else {
                     format!("PDF okunamadı: {e}")
                 },
-            );
+            )
         }
-        Err(_) => {
-            return Err("PDF okunamadı (dosya bozuk ya da desteklenmeyen bir yapıda).".into())
-        }
-    };
+        Err(_) => Err("PDF okunamadı (dosya bozuk ya da desteklenmeyen bir yapıda).".into()),
+    }
+}
+
+/// Boşluk dışı karakter sayısı.
+pub(crate) fn bosluk_disi(metin: &str) -> usize {
+    metin.chars().filter(|c| !c.is_whitespace()).count()
+}
+
+/// Sayfada (boşluk dışı) yeterli metin yok; görüntü ya da çizim de varsa taranmıştır.
+fn metinsiz(sayfa: &str) -> bool {
+    bosluk_disi(sayfa) < METINSIZ_SAYFA_SINIRI
+}
+
+/// Sayfaların satırları (sayfa sonları boş satırdır) paragraflara toplanır. Kısa metinli
+/// sayfalar (bölüm adı, "Son") da alınır.
+fn pdf_html(sayfalar: &[PdfSayfasi]) -> String {
     let satirlar: Vec<String> = sayfalar
         .iter()
         .flat_map(|s| {
-            s.lines()
+            s.metin
+                .lines()
                 .map(str::to_owned)
                 .chain(std::iter::once(String::new()))
         })
         .collect();
-    Ok(paragraflari_html(pdf_paragraflari(&satirlar)))
+    paragraflari_html(satir_paragraflari(&satirlar, false))
+}
+
+/// Sayfanın paragraflarını belgeye ekler. Önceki sayfanın son paragrafı cümle ortasında
+/// bittiyse ve yeni sayfa konuşmayla başlamıyorsa ikisi tek paragraftır (sayfa sonunda
+/// bölünmüş paragraf; tireyle bölünmüş kelime de birleştirilir). Birleşme olduysa yeni
+/// sayfa metninin önceki paragrafta başladığı yeri (bayt) döner.
+pub(crate) fn sayfa_ekle(paragraflar: &mut Vec<String>, yeni: Vec<String>) -> Option<usize> {
+    let mut yeni = yeni.into_iter();
+    let ilk = yeni.next()?;
+    let mut yer = None;
+    match paragraflar.last_mut() {
+        Some(son) if !cumle_sonu(son) && !konusma_basi(&ilk, son) => {
+            if son.ends_with('-')
+                && son.chars().rev().nth(1).is_some_and(char::is_alphabetic)
+                && ilk.chars().next().is_some_and(char::is_lowercase)
+            {
+                if tire_atilsin(&son[..son.len() - 1], &ilk) {
+                    son.pop();
+                }
+            } else {
+                son.push(' ');
+            }
+            yer = Some(son.len());
+            son.push_str(&ilk);
+        }
+        _ => paragraflar.push(ilk),
+    }
+    paragraflar.extend(yeni);
+    yer
+}
+
+/// Satır konuşmayla mı başlıyor: uzun tire, "- " ya da önceki cümle bitmişken hemen
+/// ardından büyük harf ya da tırnak gelen kısa tire ("-Nereye?"; "-tahta geçer" değil).
+fn konusma_basi(satir: &str, onceki: &str) -> bool {
+    satir.starts_with(['—', '–'])
+        || satir.starts_with("- ")
+        || (satir.strip_prefix('-').is_some_and(|k| {
+            k.starts_with(|c: char| c.is_uppercase() || matches!(c, '"' | '“' | '«'))
+        }) && cumle_sonu(onceki))
+}
+
+/// Yalnızca sayfa numarası olan satır: "45", "— 45 —", "- 45 -".
+fn sayfa_numarasi(satir: &str) -> bool {
+    const TIRELER: [char; 3] = ['—', '–', '-'];
+    let sayi = match satir
+        .strip_prefix(TIRELER)
+        .and_then(|k| k.strip_suffix(TIRELER))
+    {
+        Some(k) => k.trim_matches(|c: char| c.is_whitespace() || TIRELER.contains(&c)),
+        None => satir,
+    };
+    (1..=4).contains(&sayi.len()) && sayi.chars().all(|c| c.is_ascii_digit())
 }
 
 fn cumle_sonu(s: &str) -> bool {
@@ -175,11 +361,37 @@ fn cumle_sonu(s: &str) -> bool {
         .ends_with(['.', '!', '?', '…', ':', '"', '”', '»', ')'])
 }
 
-/// PDF satırlarını paragraflara toplar: boş satır paragraf biter; nokta ile biten ve
-/// sayfa genişliğinden belirgin kısa satır paragrafı bitirir; tire ile başlayan satır
-/// (konuşma) yeni paragraf açar; satır sonunda bölünmüş kelimeler birleştirilir;
-/// yalnızca sayı olan satırlar (sayfa numarası) atılır.
-fn pdf_paragraflari(satirlar: &[String]) -> Vec<String> {
+/// Satır sonunda tireyle bölünmüş sözcüğün tiresi atılsın mı: birleşik biçim tanınıyorsa
+/// ya da ilk parça tek başına geçersizse evet; yoksa ("İsmail-" + "i") tire korunur.
+fn tire_atilsin(ilk: &str, ikinci: &str) -> bool {
+    let harf = |c: char| c.is_alphabetic() || crate::dil::kesme_mi(c);
+    let parca = &ilk[ilk
+        .char_indices()
+        .rev()
+        .find(|&(_, c)| !harf(c))
+        .map_or(0, |(i, c)| i + c.len_utf8())..];
+    let devam: String = ikinci.chars().take_while(|&c| harf(c)).collect();
+    if parca.is_empty() || devam.is_empty() {
+        return true;
+    }
+    // Hecelemede ünsüz sonraki ünlüyle alt satıra geçer; tek başına kalan ünlü tamlama
+    // ekidir ("Aşk-/ı Memnu").
+    if matches!(devam.as_str(), "ı" | "i" | "u" | "ü")
+        && !parca.ends_with(|c| "aeıioöuüâîû".contains(c))
+    {
+        return false;
+    }
+    use crate::ocr::{gecerli, gecerli_ya_da_duzeltilebilir};
+    gecerli_ya_da_duzeltilebilir(&format!("{parca}{devam}")) || !gecerli(parca)
+}
+
+/// Satırları paragraflara toplar: boş satır paragraf biter; nokta ile biten ve sayfa
+/// genişliğinden belirgin kısa satır paragrafı bitirir; tire ile başlayan satır (konuşma) yeni
+/// paragraf açar; satır sonunda bölünmüş kelimeler birleştirilir; yalnızca sayı olan satırlar
+/// (sayfa numarası) atılır. `ocr` açıksa (metin tanıma çıktısı) cümle bitiminden sonra
+/// tırnakla başlayan satır da yeni paragraf açar; cümle ortasındaki boş satır (sütun ya da
+/// açık kitapta sayfa geçişi), ardından küçük harf geliyorsa paragrafı bitirmez.
+pub(crate) fn satir_paragraflari(satirlar: &[String], ocr: bool) -> Vec<String> {
     let mut uzunluklar: Vec<usize> = satirlar
         .iter()
         .map(|s| s.trim().chars().count())
@@ -193,6 +405,7 @@ fn pdf_paragraflari(satirlar: &[String]) -> Vec<String> {
         .unwrap_or(60);
     let mut paragraflar = Vec::new();
     let mut p = String::new();
+    let mut bos_satir = false;
     let bitir = |p: &mut String, paragraflar: &mut Vec<String>| {
         if !p.trim().is_empty() {
             paragraflar.push(std::mem::take(p));
@@ -202,13 +415,17 @@ fn pdf_paragraflari(satirlar: &[String]) -> Vec<String> {
     for satir in satirlar {
         let s = satir.trim();
         if s.is_empty() {
-            bitir(&mut p, &mut paragraflar);
+            bos_satir = true;
             continue;
         }
-        if s.chars().all(|c| c.is_ascii_digit()) && s.len() <= 4 {
-            continue; // sayfa numarası
+        if sayfa_numarasi(s) {
+            continue;
         }
-        if s.starts_with(['—', '–']) || s.starts_with("- ") {
+        let surer = ocr && !cumle_sonu(&p) && s.starts_with(char::is_lowercase);
+        if (std::mem::take(&mut bos_satir) && !surer)
+            || konusma_basi(s, &p)
+            || (ocr && s.starts_with(['"', '“', '«']) && cumle_sonu(&p))
+        {
             bitir(&mut p, &mut paragraflar);
         }
         if p.is_empty() {
@@ -217,7 +434,10 @@ fn pdf_paragraflari(satirlar: &[String]) -> Vec<String> {
             && p.chars().rev().nth(1).is_some_and(char::is_alphabetic)
             && s.chars().next().is_some_and(char::is_lowercase)
         {
-            p.pop(); // satır sonunda bölünmüş kelime
+            // Satır sonunda bölünmüş kelime: tire yalnızca kelimenin parçasıysa korunur.
+            if tire_atilsin(&p[..p.len() - 1], s) {
+                p.pop();
+            }
             p.push_str(s);
         } else {
             p.push(' ');
@@ -491,6 +711,112 @@ fn docx_html(veri: &[u8]) -> Result<String, String> {
     Ok(html)
 }
 
+/// Sınamalar için: her sayfası tek bir gri tonlamalı JPEG görüntü olan (metinsiz, taranmış
+/// gibi) PDF. `sayfalar`: (JPEG verisi, genişlik, yükseklik); sayfa 300 DPI'lık boyuttadır.
+#[cfg(test)]
+pub(crate) fn goruntulu_pdf(sayfalar: &[(&[u8], u32, u32)]) -> Vec<u8> {
+    let mut pdf: Vec<u8> = b"%PDF-1.4\n".to_vec();
+    let mut yerler = Vec::new();
+    let n = sayfalar.len();
+    // Nesneler: 1 katalog, 2 sayfa ağacı, her sayfa için (sayfa, içerik, görüntü).
+    let kids: Vec<String> = (0..n).map(|i| format!("{} 0 R", 3 + i * 3)).collect();
+    let mut nesne = |pdf: &mut Vec<u8>, govde: &[u8]| {
+        yerler.push(pdf.len());
+        pdf.extend_from_slice(format!("{} 0 obj\n", yerler.len()).as_bytes());
+        pdf.extend_from_slice(govde);
+        pdf.extend_from_slice(b"\nendobj\n");
+    };
+    nesne(&mut pdf, b"<< /Type /Catalog /Pages 2 0 R >>");
+    nesne(
+        &mut pdf,
+        format!("<< /Type /Pages /Kids [{}] /Count {n} >>", kids.join(" ")).as_bytes(),
+    );
+    for (i, &(jpeg, g, y)) in sayfalar.iter().enumerate() {
+        let (sg, sy) = (g as f32 * 72.0 / 300.0, y as f32 * 72.0 / 300.0);
+        let (icerik, resim) = (4 + i * 3, 5 + i * 3);
+        nesne(
+            &mut pdf,
+            format!(
+                "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {sg} {sy}] /Resources << /XObject << /I {resim} 0 R >> >> /Contents {icerik} 0 R >>"
+            )
+            .as_bytes(),
+        );
+        let akis = format!("q {sg} 0 0 {sy} 0 0 cm /I Do Q");
+        nesne(
+            &mut pdf,
+            format!("<< /Length {} >>\nstream\n{akis}\nendstream", akis.len()).as_bytes(),
+        );
+        let mut govde = format!(
+            "<< /Type /XObject /Subtype /Image /Width {g} /Height {y} /ColorSpace /DeviceGray /BitsPerComponent 8 /Filter /DCTDecode /Length {} >>\nstream\n",
+            jpeg.len()
+        )
+        .into_bytes();
+        govde.extend_from_slice(jpeg);
+        govde.extend_from_slice(b"\nendstream");
+        nesne(&mut pdf, &govde);
+    }
+    let xref = pdf.len();
+    pdf.extend_from_slice(
+        format!("xref\n0 {}\n0000000000 65535 f \n", yerler.len() + 1).as_bytes(),
+    );
+    for y in &yerler {
+        pdf.extend_from_slice(format!("{y:010} 00000 n \n").as_bytes());
+    }
+    pdf.extend_from_slice(
+        format!(
+            "trailer\n<< /Size {} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n",
+            yerler.len() + 1
+        )
+        .as_bytes(),
+    );
+    pdf
+}
+
+/// Sınamalar için: her sayfasında (gömülü olmayan Helvetica ile) verilen ASCII metin olan PDF.
+#[cfg(test)]
+pub(crate) fn metinli_pdf(sayfalar: &[&str]) -> Vec<u8> {
+    let kids: Vec<String> = (0..sayfalar.len())
+        .map(|i| format!("{} 0 R", 4 + i * 2))
+        .collect();
+    let mut nesneler = vec![
+        "<< /Type /Catalog /Pages 2 0 R >>".to_owned(),
+        format!(
+            "<< /Type /Pages /Kids [{}] /Count {} >>",
+            kids.join(" "),
+            sayfalar.len()
+        ),
+        "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"
+            .to_owned(),
+    ];
+    for (i, metin) in sayfalar.iter().enumerate() {
+        nesneler.push(format!(
+            "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F 3 0 R >> >> /Contents {} 0 R >>",
+            5 + i * 2
+        ));
+        let akis = if metin.is_empty() {
+            String::new()
+        } else {
+            format!("BT /F 12 Tf 72 700 Td ({metin}) Tj ET")
+        };
+        nesneler.push(format!(
+            "<< /Length {} >>\nstream\n{akis}\nendstream",
+            akis.len()
+        ));
+    }
+    let mut pdf = String::from("%PDF-1.4\n");
+    let mut xref = format!("xref\n0 {}\n0000000000 65535 f \n", nesneler.len() + 1);
+    for (i, n) in nesneler.iter().enumerate() {
+        xref += &format!("{:010} 00000 n \n", pdf.len());
+        pdf += &format!("{} 0 obj\n{n}\nendobj\n", i + 1);
+    }
+    let yer = pdf.len();
+    pdf += &format!(
+        "{xref}trailer\n<< /Size {} /Root 1 0 R >>\nstartxref\n{yer}\n%%EOF\n",
+        nesneler.len() + 1
+    );
+    pdf.into_bytes()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -566,7 +892,7 @@ mod tests {
             "",
             "Sadrazam bu adamı tanımıyordu. Sordu:",
         ]);
-        let p = pdf_paragraflari(&satirlar);
+        let p = satir_paragraflari(&satirlar, false);
         assert_eq!(p.len(), 4, "{p:#?}");
         assert!(
             p[0].contains("gölgeliydi. Pencerelerden süzülen"),
@@ -609,6 +935,206 @@ mod tests {
             )
             .unwrap();
         }
+    }
+
+    fn beyaz_jpeg() -> Vec<u8> {
+        let mut jpeg = Vec::new();
+        image::GrayImage::from_pixel(300, 400, image::Luma([255]))
+            .write_to(
+                &mut std::io::Cursor::new(&mut jpeg),
+                image::ImageFormat::Jpeg,
+            )
+            .unwrap();
+        jpeg
+    }
+
+    /// Tümüyle taranmış PDF artık hata değil: boş sonuç, bütün sayfalar taranmış.
+    #[test]
+    fn metinsiz_pdf_bos_doner() {
+        let tmp = tempfile::tempdir().unwrap();
+        let yol = tmp.path().join("Taranmış.pdf");
+        let jpeg = beyaz_jpeg();
+        std::fs::write(&yol, goruntulu_pdf(&[(jpeg.as_slice(), 300, 400); 3])).unwrap();
+        let s = ice_aktar(&yol).unwrap();
+        assert_eq!(s.html, "");
+        assert_eq!((s.paragraf, s.taranmis_sayfa, s.duzeltme), (0, 3, 0));
+        assert_eq!(s.ad, "Taranmış");
+        assert!(s.not.unwrap().contains("Metin tanıma"));
+    }
+
+    #[test]
+    fn goruntu_dosyasi_metin_tanimaya_yonlendirilir() {
+        let tmp = tempfile::tempdir().unwrap();
+        for ad in [
+            "a.png", "b.JPG", "c.jpeg", "d.tif", "e.tiff", "f.bmp", "g.webp",
+        ] {
+            let yol = tmp.path().join(ad);
+            std::fs::write(&yol, b"x").unwrap();
+            assert_eq!(
+                ice_aktar(&yol).unwrap_err(),
+                "Görüntü dosyaları metin tanıma ile içe aktarılır."
+            );
+        }
+    }
+
+    /// Kısa metinli ve boş sayfalar taranmış sayılmaz; kısa metin (bölüm adı) kaybolmaz.
+    #[test]
+    fn kisa_metinli_sayfalar_alinir() {
+        let tmp = tempfile::tempdir().unwrap();
+        let yol = tmp.path().join("Kısa.pdf");
+        let uzun = "Buyuk kubbeli serin salon bugun daha sakin daha golgeliydi.";
+        let yaz = |sayfalar: &[&str]| std::fs::write(&yol, metinli_pdf(sayfalar)).unwrap();
+        yaz(&["Birinci Kitap", uzun, "", "Son"]);
+        let s = ice_aktar(&yol).unwrap();
+        assert_eq!(
+            s.html,
+            format!("<p>Birinci Kitap</p><p>{uzun}</p><p>Son</p>")
+        );
+        assert_eq!((s.paragraf, s.taranmis_sayfa), (3, 0));
+        yaz(&["Merhaba."]);
+        assert_eq!(ice_aktar(&yol).unwrap().html, "<p>Merhaba.</p>");
+        // Hiçbir şey bulunamadıysa bütün sayfalar tanınabilir.
+        yaz(&["", ""]);
+        let s = ice_aktar(&yol).unwrap();
+        assert_eq!((s.paragraf, s.taranmis_sayfa), (0, 2));
+    }
+
+    #[test]
+    fn sayfasiz_pdf_hata_verir() {
+        let tmp = tempfile::tempdir().unwrap();
+        let yol = tmp.path().join("Boş.pdf");
+        std::fs::write(&yol, goruntulu_pdf(&[])).unwrap();
+        assert!(ice_aktar(&yol).is_err());
+    }
+
+    /// Metin çıkarıcının okuyamadığı (MediaBox'sız) PDF metin tanımaya yönlendirilir.
+    #[test]
+    fn metni_cikarilamayan_pdf_taranmis_sayilir() {
+        let tmp = tempfile::tempdir().unwrap();
+        let yol = tmp.path().join("Bozuk.pdf");
+        let jpeg = beyaz_jpeg();
+        let mut pdf = goruntulu_pdf(&[(jpeg.as_slice(), 300, 400); 2]);
+        for i in 0..pdf.len() {
+            if pdf[i..].starts_with(b"/MediaBox") {
+                pdf[i..i + 9].copy_from_slice(b"/MediaBax");
+            }
+        }
+        assert!(pdf_sayfalari(&pdf).map_or(true, |m| m.is_empty()));
+        std::fs::write(&yol, pdf).unwrap();
+        let s = ice_aktar(&yol).unwrap();
+        assert_eq!((s.paragraf, s.taranmis_sayfa), (0, 2));
+    }
+
+    #[test]
+    fn kisa_tireli_konusma_ve_sayfa_numarasi() {
+        let s = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<Vec<_>>();
+        let p = satir_paragraflari(
+            &s(&[
+                "-Nereye gidiyorsun böyle, diye sordu annesi ona pencereden bakarak.",
+                "-Eve gidiyorum anne, dedi; artık bu işin sonuna geldik ve merak",
+                "-tahta parçasını gösterdi- ediyorum ben de senin kadar onu.",
+                "-Peki, dedi annesi.",
+            ]),
+            true,
+        );
+        assert_eq!(p.len(), 3, "{p:#?}");
+        assert!(p[1].contains("merak -tahta"));
+        for no in ["— 45 —", "- 45 -", "-45-", "45"] {
+            let p = satir_paragraflari(&s(&["Yavaşça yürüdü", no, "ve köye vardı."]), true);
+            assert_eq!(p, ["Yavaşça yürüdü ve köye vardı."]);
+        }
+        assert!(!sayfa_numarasi("— 45"));
+        assert!(!sayfa_numarasi("— —"));
+    }
+
+    #[test]
+    fn metin_tanimada_cumle_ortasindaki_bos_satir() {
+        let s = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<Vec<_>>();
+        let satirlar = s(&[
+            "Bunları kitap-",
+            "",
+            "larımızdan aldık.",
+            "",
+            "Sonra çıktık.",
+        ]);
+        assert_eq!(
+            satir_paragraflari(&satirlar, true),
+            ["Bunları kitaplarımızdan aldık.", "Sonra çıktık."]
+        );
+        assert_eq!(satir_paragraflari(&satirlar, false).len(), 3);
+    }
+
+    #[test]
+    fn tamlama_tiresi_korunur() {
+        let s = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<Vec<_>>();
+        for (a, b, c) in [
+            ("Aşk-", "ı Memnu", "Aşk-ı Memnu"),
+            ("Kanun-", "i Esasî", "Kanun-i Esasî"),
+        ] {
+            assert_eq!(satir_paragraflari(&s(&[a, b]), true), [c]);
+        }
+    }
+
+    #[test]
+    fn metinsiz_sayfa_siniri() {
+        assert!(metinsiz(""));
+        assert!(metinsiz("  12 \n\n 13  "));
+        assert!(metinsiz("ç ğ ı ö ş ü Ç Ğ İ Ö Ş Ü 1 2 3 4 5 6 7"));
+        assert!(!metinsiz("Büyük kubbeli serin Dîvan"));
+    }
+
+    #[test]
+    fn tireleme_akana_ile() {
+        let s = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<Vec<_>>();
+        // Birleşik biçim tanınıyor: tire atılır.
+        let p = satir_paragraflari(&s(&["Bunları kitap-", "larımızdan aldık."]), true);
+        assert_eq!(p, ["Bunları kitaplarımızdan aldık."]);
+        // İlk parça da birleşik biçim de tanınmıyor: tire atılır.
+        let p = satir_paragraflari(&s(&["bir qzxw-", "vbnm daha"]), true);
+        assert_eq!(p, ["bir qzxwvbnm daha"]);
+        // İlk parça tek başına geçerli, birleşik biçim tanınmıyor: tire korunur.
+        let p = satir_paragraflari(
+            &s(&["bir anda gören İsmail-", "i Safevî'ye gönderilecekti!"]),
+            true,
+        );
+        assert_eq!(p, ["bir anda gören İsmail-i Safevî'ye gönderilecekti!"]);
+        // Metin tanımada tırnakla başlayan satır, cümle bittiyse yeni paragraftır.
+        let satirlar = s(&[
+            "Sadrazam bu adamı hiç tanımıyordu, bir süre düşündü ve sordu:",
+            "\"Kim gidecek?\" dedi, sonra kalkıp pencerenin önüne yürüdü ve",
+            "dışarıya baktı; aklına yedi sene sonra gelecek olan takdirin",
+            "\"Yavuz\" namındaki yaman sillesi geldi, uzun uzun düşündü.",
+        ]);
+        let p = satir_paragraflari(&satirlar, true);
+        assert_eq!(p.len(), 2, "{p:#?}");
+        assert!(p[1].starts_with("\"Kim gidecek?\"") && p[1].contains("takdirin \"Yavuz\""));
+        // PDF metninde tırnak paragraf açmaz.
+        assert_eq!(satir_paragraflari(&satirlar, false).len(), 1);
+    }
+
+    #[test]
+    fn sayfa_sonunda_bolunen_paragraf() {
+        let s = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<Vec<_>>();
+        let mut p = s(&["Birinci.", "Geçtiği yerlerde büyük babası"]);
+        sayfa_ekle(&mut p, s(&["Cüneyd'in intikamını aldı.", "İkinci."]));
+        assert_eq!(
+            p,
+            s(&[
+                "Birinci.",
+                "Geçtiği yerlerde büyük babası Cüneyd'in intikamını aldı.",
+                "İkinci."
+            ])
+        );
+        sayfa_ekle(&mut p, s(&["— Evet!"]));
+        sayfa_ekle(&mut p, s(&["Yeni paragraf."]));
+        assert_eq!(p.len(), 5);
+        let mut p = s(&["Bunları kitap-"]);
+        sayfa_ekle(&mut p, s(&["larımızdan aldık."]));
+        assert_eq!(p, s(&["Bunları kitaplarımızdan aldık."]));
+        let mut p = Vec::new();
+        sayfa_ekle(&mut p, Vec::new());
+        sayfa_ekle(&mut p, s(&["a"]));
+        assert_eq!(p, s(&["a"]));
     }
 
     #[test]

@@ -1,19 +1,23 @@
 // .kitap paketlerini açma / kaydetme (Tauri dialog eklentisi + load_kitap / save_kitap).
 import type { Editor, JSONContent } from '@tiptap/core';
 import { EditorState } from '@tiptap/pm/state';
-import { confirm, open, save } from '@tauri-apps/plugin-dialog';
+import { confirm, message, open, save } from '@tauri-apps/plugin-dialog';
 import {
 	belgeDisaAktar,
 	belgeIceAktar,
+	GORUNTU_UZANTILARI,
 	loadKitap,
 	saveKitap,
 	type DisaAktarmaBlogu,
 	type DisaAktarmaParcasi,
+	type IceAktarilan,
 	type KitapDocument
 } from '$lib/api';
 import { commentStore } from '$lib/stores/commentStore.svelte';
 import { documentStore } from '$lib/stores/documentStore.svelte';
 import { fileNameOf, fileStore, titleOf } from '$lib/stores/fileStore.svelte';
+import { ocrModeli } from '$lib/stores/kucukModelStore.svelte';
+import { iptalMi, ocrStore } from '$lib/stores/ocrStore.svelte';
 import { reviewStore } from '$lib/stores/reviewStore.svelte';
 import { settingsStore } from '$lib/stores/settingsStore.svelte';
 import { readStored, writeStored } from '$lib/stores/storage';
@@ -23,11 +27,16 @@ import { clearReviewDecorations } from './diffDecorations';
 import { ORNEK_ADI, ornekHtml } from './ornek';
 
 const FILTERS = [{ name: 'Katip Belgesi', extensions: ['kitap'] }];
+const BELGE_UZANTILARI = ['docx', 'pdf', 'txt', 'md'];
 const ICE_AKTARMA_FILTRELERI = [
-	{ name: 'Word, PDF ve metin', extensions: ['docx', 'pdf', 'txt', 'md'] },
+	{
+		name: 'Word, PDF, metin ve görüntü',
+		extensions: [...BELGE_UZANTILARI, ...GORUNTU_UZANTILARI]
+	},
 	{ name: 'Word belgesi', extensions: ['docx'] },
 	{ name: 'PDF', extensions: ['pdf'] },
-	{ name: 'Düz metin', extensions: ['txt', 'md'] }
+	{ name: 'Düz metin', extensions: ['txt', 'md'] },
+	{ name: 'Görüntü (metin tanıma)', extensions: GORUNTU_UZANTILARI }
 ];
 const DISA_AKTARMA_FILTRELERI = [
 	{ name: 'Word belgesi', extensions: ['docx'] },
@@ -108,9 +117,17 @@ async function writeTo(editor: Editor, path: string): Promise<boolean> {
 	return true;
 }
 
+let iceAktariliyor = false;
+
+/** İçe aktarma (metin tanıma dakikalar sürebilir) bitmeden başka belge açılmaz. */
+function iceAktarmaSuruyor(): boolean {
+	if (iceAktariliyor) toastStore.info('Başka bir içe aktarma sürüyor.');
+	return iceAktariliyor;
+}
+
 /** Aç: kaydedilmemiş değişiklik varsa onay ister. */
 export async function openKitapFile(editor: Editor): Promise<void> {
-	if (!requireDesktop()) return;
+	if (!requireDesktop() || iceAktarmaSuruyor()) return;
 	try {
 		if (fileStore.dirty) {
 			const proceed = await confirm(
@@ -120,7 +137,8 @@ export async function openKitapFile(editor: Editor): Promise<void> {
 			if (!proceed) return;
 		}
 		const path = await open({ multiple: false, directory: false, filters: FILTERS });
-		if (!path) return;
+		// Dosya seçici açıkken sürükle-bırakla içe aktarma başlamış olabilir.
+		if (!path || iceAktarmaSuruyor()) return;
 		const doc = await loadKitap(path);
 		applyDocument(editor, path, doc);
 		toastStore.success(`"${fileStore.fileName}" açıldı.`);
@@ -147,30 +165,97 @@ function taslakAc(editor: Editor, html: string, ad: string): void {
 
 /** Örnek metni (Pembe İncili Kaftan) kaydedilmemiş yeni bir belge olarak açar. */
 export async function openSample(editor: Editor): Promise<void> {
-	if (!(await degisikliklerGitsinMi('Kaydedilmemiş değişiklikler var. Yine de örnek metin açılsın mı?')))
+	if (iceAktarmaSuruyor()) return;
+	if (
+		!(await degisikliklerGitsinMi(
+			'Kaydedilmemiş değişiklikler var. Yine de örnek metin açılsın mı?'
+		))
+	)
 		return;
 	taslakAc(editor, ornekHtml(), ORNEK_ADI);
 	toastStore.success(`Örnek metin açıldı: Ömer Seyfettin, “${ORNEK_ADI}”.`);
 }
 
+function uzantiVar(yol: string, uzantilar: string[]): boolean {
+	const ad = fileNameOf(yol);
+	const nokta = ad.lastIndexOf('.');
+	return nokta >= 0 && uzantilar.includes(ad.slice(nokta + 1).toLowerCase());
+}
+
+/** İçe aktarılabilen dosya mı (sürükle-bırak için)? */
+export function iceAktarilabilir(yol: string): boolean {
+	return uzantiVar(yol, BELGE_UZANTILARI) || uzantiVar(yol, GORUNTU_UZANTILARI);
+}
+
+/** Metin tanıma ile okur; model kurulu değilse indirme onayı ister. null: vazgeçildi. */
+async function metinTani(yol: string): Promise<IceAktarilan | null> {
+	await ocrModeli.yenile();
+	if (!ocrModeli.kurulu) {
+		const indirilsin = await confirm('Metin tanıma modeli (4,3 MB) indirilsin mi?', {
+			title: 'Katip',
+			kind: 'info',
+			okLabel: 'İndir',
+			cancelLabel: 'Vazgeç'
+		});
+		if (!indirilsin) return null;
+	}
+	return ocrStore.oku(yol);
+}
+
+/** Dosyayı okur; taranmış sayfalar için metin tanıma önerir. null: vazgeçildi. */
+async function dosyayiOku(yol: string): Promise<IceAktarilan | null> {
+	if (uzantiVar(yol, GORUNTU_UZANTILARI)) return metinTani(yol);
+	const sonuc = await belgeIceAktar(yol);
+	const taranmis = sonuc.taranmisSayfa;
+	if (taranmis === 0) return sonuc;
+	if (sonuc.paragraf === 0) {
+		const okunsun = await confirm(
+			`Bu PDF taranmış görüntülerden oluşuyor (${taranmis} sayfa). Metin tanıma ile okunsun mu?`,
+			{ title: 'Katip', kind: 'info', okLabel: 'Oku', cancelLabel: 'Vazgeç' }
+		);
+		return okunsun ? metinTani(yol) : null;
+	}
+	const dugmeler = { yes: 'Metin tanımayla oku', no: 'Yalnız metni al', cancel: 'Vazgeç' };
+	const secim = await message(
+		`Bu PDF’in ${taranmis} sayfasında metin bulunamadı (taranmış görüntü olabilir). Bu sayfalar metin tanımayla okunsun mu?`,
+		{ title: 'Katip', kind: 'info', buttons: dugmeler }
+	);
+	if (secim === dugmeler.yes) return metinTani(yol);
+	return secim === dugmeler.no ? sonuc : null;
+}
+
 /**
- * Word (.docx), PDF ya da düz metin dosyasını yeni bir belge olarak içe aktarır.
+ * Word (.docx), PDF, düz metin ya da görüntü dosyasını yeni bir belge olarak içe aktarır;
+ * görüntüler ve taranmış PDF sayfaları metin tanıma (OCR) ile okunur.
  * Özgün dosyaya dokunulmaz; kaydederken .kitap olarak kaydedilir.
  */
 export async function importDocument(editor: Editor, yol?: string): Promise<void> {
-	if (!requireDesktop()) return;
+	if (!requireDesktop() || iceAktarmaSuruyor()) return;
+	const soru = 'Kaydedilmemiş değişiklikler var. Yine de dosya içe aktarılsın mı?';
+	iceAktariliyor = true;
 	try {
-		if (!(await degisikliklerGitsinMi('Kaydedilmemiş değişiklikler var. Yine de dosya içe aktarılsın mı?')))
-			return;
-		const secilen = yol ?? (await open({ multiple: false, directory: false, filters: ICE_AKTARMA_FILTRELERI }));
+		if (!(await degisikliklerGitsinMi(soru))) return;
+		const secilen =
+			yol ?? (await open({ multiple: false, directory: false, filters: ICE_AKTARMA_FILTRELERI }));
 		if (!secilen) return;
-		const sonuc = await belgeIceAktar(secilen);
+		const onceki = fileStore.changeCount;
+		const sonuc = await dosyayiOku(secilen);
+		if (!sonuc) return;
+		if (sonuc.paragraf === 0) {
+			toastStore.warning(sonuc.not ?? 'Metin bulunamadı.');
+			return;
+		}
+		// Okuma sürerken belge değiştiyse onay yeniden istenir.
+		if (fileStore.changeCount !== onceki && !(await degisikliklerGitsinMi(soru))) return;
 		taslakAc(editor, sonuc.html, sonuc.ad);
 		const ozet = `“${sonuc.ad}” içe aktarıldı (${sonuc.paragraf} paragraf).`;
 		if (sonuc.not) toastStore.warning(`${ozet} ${sonuc.not}`);
 		else toastStore.success(ozet);
 	} catch (err) {
-		toastStore.error('Dosya içe aktarılamadı: ' + errorText(err));
+		if (iptalMi(err)) toastStore.info('Metin tanıma durduruldu; belge değişmedi.');
+		else toastStore.error('Dosya içe aktarılamadı: ' + errorText(err));
+	} finally {
+		iceAktariliyor = false;
 	}
 }
 

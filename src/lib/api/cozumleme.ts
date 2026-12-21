@@ -5,7 +5,8 @@ import { invoke } from '@tauri-apps/api/core';
 import type { DilBilgisiBulgusu, DilBilgisiDurumu } from './dilbilgisi';
 import type { DownloadProgress } from './types';
 
-export type KucukModelTuru = 'varlik' | 'noktalama' | 'duygu';
+/** 'ocr': metin tanıma (Tesseract Türkçe modeli) */
+export type KucukModelTuru = 'varlik' | 'noktalama' | 'duygu' | 'ocr';
 
 /** -1 olumsuz … +1 olumlu; kelimesiz paragrafta null */
 export type DuyguTonu = number | null;

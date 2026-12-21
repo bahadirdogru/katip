@@ -6,7 +6,7 @@
 
 Çevrimdışı çalışan Türkçe masaüstü metin düzenleyici. İki katmanlı dil desteği sunar:
 
-- **1. nesil, LLM'siz dil araçları** (sözlükler ve NLP; her zaman hazır): sözlük, eş/zıt anlamlılar, deyimler, atasözleri, kök ve ek çözümleme, çekim tabloları, yazım kılavuzu, yazım denetimi, yazım tutarlılığı, metin çözümlemesi; isteğe bağlı, işlemcide çalışan küçük modellerle dil bilgisi ve noktalama denetimi, cümleye göre eş anlamlı, kişiler ve yerler, duygu akışı, anlamsal arama ve anlam benzerliği. Bu modeller ilk açılışta birlikte indirilebilir.
+- **1. nesil, LLM'siz dil araçları** (sözlükler ve NLP; her zaman hazır): sözlük, eş/zıt anlamlılar, deyimler, atasözleri, kök ve ek çözümleme, çekim tabloları, yazım kılavuzu, yazım denetimi, yazım tutarlılığı, metin çözümlemesi; isteğe bağlı, işlemcide çalışan küçük modellerle dil bilgisi ve noktalama denetimi, cümleye göre eş anlamlı, kişiler ve yerler, duygu akışı, anlamsal arama, anlam benzerliği ve taranmış sayfalar için metin tanıma (OCR). Bu modeller ilk açılışta birlikte indirilebilir.
 - **2. nesil, yerel AI düzeltme** (LLM desteği; isteğe bağlı): cihazda çalışan `llama-server` + GGUF modelle paragraf iyileştirme, kelime bazlı fark gösterimi ve onay/red akışı.
 
 Veriler cihazdan çıkmaz. Windows, macOS ve Linux için [paket sunulur](https://github.com/bahadirdogru/katip/releases/latest); şu an yalnızca Windows x64'te çalıştırılıp denenmiştir.
@@ -125,6 +125,7 @@ Bütün arayüz açık ve koyu temada çalışır; tercih hatırlanır.
 
 - **`.kitap` paketleri:** metin, yorumlar, hikâye özeti ve geçmişi tek dosyada aç/kaydet (`Ctrl+O`, `Ctrl+S`); kaydedilmemiş değişiklikle çıkarken onay.
 - **İçe aktarma:** Word (.docx), PDF ve düz metin dosyaları **Dosya › İçe aktar** ile ya da pencereye sürüklenerek açılır. Word'den başlık ve biçimler gelir; PDF'ten yalnızca metin (paragraflar tahminî).
+- **Metin tanıma (OCR)** (isteğe bağlı, LLM'siz): taranmış PDF'ler ve görüntüler (PNG, JPEG, TIFF, BMP, WebP) aynı menüden metne çevrilir; metni olan PDF sayfaları olduğu gibi alınır. Tesseract 5 uygulamanın içindedir, Türkçe modeli (4,3 MB) bir kez indirilir; sayfalar cihazdan çıkmaz. Sentetik sekiz sayfa görüntüsünde (gerçek tarama değil) karakter hatası %0,94, süre sayfa başına yaklaşık bir saniyeydi (i7-6700). Okunan metin gözden geçirilmelidir.
 - **Dışa aktarma:** **Dosya › Dışa aktar (Word, metin)...** belgeyi .docx ya da .txt olarak kaydeder; başlıklar ve biçimler korunur. **Dışa aktarırken hecele** (varsayılan açık) Türkçe hece kurallarıyla yumuşak tire koyar; altı harften kısa kelimeler, kısaltmalar, sayılar ve adresler hecelenmez.
 - **Yorumlar:** metne bağlı, çıktıya yansımayan notlar (`Ctrl+Alt+C`).
 - **Hikâye özeti, tutarlılık taraması ve `.tarz` profilleri:** yayınevi yazım kurallarına göre denetim.
@@ -135,9 +136,10 @@ Bütün arayüz açık ve koyu temada çalışır; tercih hatırlanır.
 
 ## Geliştirme gereksinimleri
 
-- [Rust](https://rustup.rs/) (stable)
+- [Rust](https://rustup.rs/) (stable, en az 1.92)
 - [Node.js 20+](https://nodejs.org/)
 - Platform bağımlılıkları: [Tauri önkoşulları](https://tauri.app/start/prerequisites/) (Windows: MSVC derleme araçları + WebView2; Linux: `webkit2gtk-4.1`; macOS: Xcode komut satırı araçları)
+- [CMake](https://cmake.org/) ve C++17 derleyicisi: metin tanıma için Tesseract ve Leptonica kaynaktan derlenir. İlk derleme kaynakları GitHub'dan indirir ve birkaç dakika uzun sürer (i7-6700'de yaklaşık 5,5 dakika); sonuç kullanıcı dizininde önbelleğe alınır (Windows: `%AppData%\tesseract-rs`).
 
 ## Hızlı başlangıç
 
@@ -164,7 +166,7 @@ cd crates/katip-dilbilgisi && cargo test --release    # dil bilgisi denetimi
 
 ## İlk kullanım
 
-Dil paneli ve yazım denetimi kurulum gerektirmez. İlk açılışta **Akıllı özellikleri indir** penceresi LLM'siz modelleri önerir: GECTurk dil bilgisi (420 MB), noktalama (420 MB), BERTurk cümleye göre eş anlamlı (424 MB), kişi ve yer adları (420 MB), duygu akışı (422 MB), `llama-server` (~40 MB) ve Bilge-embedding-1B anlamsal arama (793 MB). Hepsi seçili gelir, arka planda sırayla iner; istenirse atlanır ve sonradan Ayarlar › Model Merkezi'nden tek tek indirilir.
+Dil paneli ve yazım denetimi kurulum gerektirmez. İlk açılışta **Akıllı özellikleri indir** penceresi LLM'siz modelleri önerir: GECTurk dil bilgisi (420 MB), noktalama (420 MB), metin tanıma (4,3 MB), BERTurk cümleye göre eş anlamlı (424 MB), kişi ve yer adları (420 MB), duygu akışı (422 MB), `llama-server` (~40 MB) ve Bilge-embedding-1B anlamsal arama (793 MB). Hepsi seçili gelir, arka planda sırayla iner; istenirse atlanır ve sonradan Ayarlar › Model Merkezi'nden tek tek indirilir.
 
 AI düzeltme isteğe bağlıdır ve ilk açılışta indirilmez: GGUF sohbet modeli (~1–4,5 GB) Ayarlar › Model Merkezi'nden, `llama-server` gerekiyorsa Motor & Sunucu'dan kurulur.
 
@@ -184,6 +186,7 @@ Tauri 2
 │   ├── cozumleme   kişi/yer, noktalama, duygu (crates/katip-dilbilgisi)
 │   ├── anlam       Bilge-embedding-1B, ayrı llama-server (gömme)
 │   ├── ice_aktar, disa_aktar   docx/pdf/txt içe, docx/txt dışa
+│   ├── ocr/        metin tanıma: taranmış PDF ve görüntü (Tesseract, hayro)
 │   └── kitap, tarz, diff, hardware, config
 └── SvelteKit SPA (src/)   Svelte 5 + TypeScript + shadcn-svelte + TipTap
          ↕ HTTP (OpenAI uyumlu)
@@ -225,7 +228,7 @@ Kendi listelerinizi `veri/yerel/*.tsv` dosyalarına ekleyebilirsiniz (biçimler:
 
 ## Veri depolama
 
-Ayarlar, modeller (dil bilgisi modeli dâhil) ve `llama-server` kullanıcı yapılandırma dizininde tutulur:
+Ayarlar, modeller (dil bilgisi ve metin tanıma modelleri dâhil) ve `llama-server` kullanıcı yapılandırma dizininde tutulur:
 
 | Platform | Dizin |
 |----------|-------|

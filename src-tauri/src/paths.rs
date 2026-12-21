@@ -63,6 +63,11 @@ pub fn duygu_dir() -> PathBuf {
     data_dir().join("duygu")
 }
 
+/// Metin tanıma (OCR) Türkçe modeli dizini.
+pub fn ocr_dir() -> PathBuf {
+    data_dir().join("ocr")
+}
+
 pub fn profiles_dir() -> PathBuf {
     data_dir().join("profiles")
 }

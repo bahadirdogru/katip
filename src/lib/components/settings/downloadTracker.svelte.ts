@@ -9,7 +9,7 @@ import {
 	type DownloadProgress,
 	type DownloadProgressEvent
 } from '$lib/api';
-import { clampPercent } from './format';
+import { clampPercent, errText } from './format';
 
 type Unlisten = () => void;
 export type DownloadKind = DownloadProgressEvent['kind'];
@@ -22,7 +22,8 @@ const READERS: Record<DownloadKind, () => Promise<DownloadProgress>> = {
 	anlam: anlamIndirmeDurumu,
 	varlik: () => kucukModelIndirmeDurumu('varlik'),
 	noktalama: () => kucukModelIndirmeDurumu('noktalama'),
-	duygu: () => kucukModelIndirmeDurumu('duygu')
+	duygu: () => kucukModelIndirmeDurumu('duygu'),
+	ocr: () => kucukModelIndirmeDurumu('ocr')
 };
 
 export interface DownloadTrackerOptions {
@@ -161,4 +162,42 @@ export class DownloadTracker {
 			this.#timer = null;
 		}
 	}
+}
+
+const MESGUL = 'zaten devam ediyor';
+
+/** Tek bir indirmeyi başlatır (sürüyorsa devralır) ve bitmesini ya da hata vermesini bekler. */
+export function indirVeBekle(
+	tur: DownloadKind,
+	indir: () => Promise<void>,
+	yuzdeBildir: (yuzde: number) => void
+): Promise<void> {
+	return new Promise<void>((resolve, reject) => {
+		let zamanlayici: ReturnType<typeof setInterval> | undefined;
+		const bitir = (hata?: string) => {
+			clearInterval(zamanlayici);
+			izleyici.detach();
+			if (hata === undefined) resolve();
+			else reject(new Error(hata));
+		};
+		const izleyici = new DownloadTracker(tur, {
+			onDone: () => bitir(),
+			onError: (m) => bitir(m)
+		});
+		zamanlayici = setInterval(() => yuzdeBildir(izleyici.percent), 500);
+		void (async () => {
+			await izleyici.attach();
+			// Başka bir yerden aynı model zaten iniyorsa onu bekle.
+			if (izleyici.active) return;
+			izleyici.begin('Başlatılıyor...');
+			try {
+				await indir();
+				izleyici.started();
+			} catch (e) {
+				const m = errText(e);
+				if (m.includes(MESGUL)) izleyici.started();
+				else izleyici.fail(m); // onError → bitir(m)
+			}
+		})();
+	});
 }

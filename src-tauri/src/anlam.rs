@@ -503,15 +503,9 @@ impl Matris {
 fn nokta(a: &[f32], b: &[f32]) -> f32 {
     const N: usize = 16;
     let mut t = [0.0f32; N];
-    let (ap, bp) = (a.chunks_exact(N), b.chunks_exact(N));
-    let kalan: f32 = ap
-        .remainder()
-        .iter()
-        .zip(bp.remainder())
-        .map(|(x, y)| x * y)
-        .sum();
-    for (x, y) in ap.zip(bp) {
-        let (x, y): (&[f32; N], &[f32; N]) = (x.try_into().unwrap(), y.try_into().unwrap());
+    let ((ap, ar), (bp, br)) = (a.as_chunks::<N>(), b.as_chunks::<N>());
+    let kalan: f32 = ar.iter().zip(br).map(|(x, y)| x * y).sum();
+    for (x, y) in ap.iter().zip(bp) {
         for k in 0..N {
             t[k] += x[k] * y[k];
         }
@@ -687,8 +681,10 @@ fn onbellegi_oku(dosya: &Path) -> Onbellek {
         for k in veri[4..].chunks_exact(kayit) {
             let h = u64::from_le_bytes(k[..8].try_into().unwrap());
             let v = k[8..]
-                .chunks_exact(4)
-                .map(|b| f32::from_le_bytes(b.try_into().unwrap()))
+                .as_chunks::<4>()
+                .0
+                .iter()
+                .map(|b| f32::from_le_bytes(*b))
                 .collect();
             ob.vektorler.insert(h, v);
         }

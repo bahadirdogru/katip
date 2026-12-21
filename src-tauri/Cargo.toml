@@ -4,7 +4,7 @@ version = "0.4.0"
 license = "AGPL-3.0-or-later"
 description = "Profesyonel Türkçe Metin Düzenleyici"
 edition = "2021"
-rust-version = "1.82"
+rust-version = "1.92"
 
 [lib]
 name = "katip_lib"
@@ -43,6 +43,13 @@ tauri-plugin-updater = "2"
 tauri-plugin-process = "2"
 pdf-extract = "0.12"
 quick-xml = "0.42"
+# Metin tanıma (OCR): Tesseract 5 ve Leptonica kaynaktan derlenip statik bağlanır. Sürüm sabit.
+# Türkçe model derleme anında indirilmez (.cargo/config.toml: TESSERACT_RS_SKIP_TESSDATA);
+# kullanıcı Ayarlar'dan indirir.
+tesseract-rs = { version = "=0.6.1", default-features = false, features = ["bundled", "download"] }
+# Taranmış PDF sayfalarını görüntüye çizmek için (gömülü yazı tipleri gerekmez: metinsiz sayfalar).
+hayro = { version = "0.10", default-features = false }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "tiff", "bmp", "webp"] }
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"

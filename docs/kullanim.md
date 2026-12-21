@@ -1,13 +1,13 @@
 ---
 title: Kullanım
-description: Katip'in dil paneli, metin çözümlemesi, yazım, dil bilgisi ve noktalama denetimi, kişiler ve yerler, duygu akışı, anlam benzerliği, yerel yapay zekâ düzeltme, .kitap paketleri, dışa aktarma ve klavye kısayolları.
+description: Katip'in dil paneli, metin çözümlemesi, yazım, dil bilgisi ve noktalama denetimi, kişiler ve yerler, duygu akışı, anlam benzerliği, yerel yapay zekâ düzeltme, .kitap paketleri, içe aktarma, taranmış sayfalar için metin tanıma (OCR), dışa aktarma ve klavye kısayolları.
 ---
 
 # Kullanım
 
 ## Dil araçları: 1. nesil, LLM'siz
 
-Sözlükler ve NLP ile çalışan bu araçlar internet ve model olmadan her zaman hazırdır. İstisnalar, küçük bir model indirmeyi gerektiren [dil bilgisi denetimi](#dil-bilgisi-denetimi), [noktalama önerisi](#noktalama-önerisi), [eş anlamlıların cümleye göre sıralanması](#cümleye-göre-eş-anlamlı), [kişiler ve yerler](#kişiler-ve-yerler), [duygu akışı](#duygu-akışı), [anlamsal arama](#anlamsal-arama) ve [anlam benzerliğidir](#anlam-benzerliği). Bu modellerin hiçbiri sohbet modeli (LLM) gerektirmez; hepsi ilk açılıştaki **Akıllı özellikleri indir** penceresinden birlikte ya da **Ayarlar › Model Merkezi › Küçük modeller**'den tek tek indirilir ([Kurulum](baslarken.md#sistem-gereksinimleri)).
+Sözlükler ve NLP ile çalışan bu araçlar internet ve model olmadan her zaman hazırdır. İstisnalar, küçük bir model indirmeyi gerektiren [dil bilgisi denetimi](#dil-bilgisi-denetimi), [noktalama önerisi](#noktalama-önerisi), [eş anlamlıların cümleye göre sıralanması](#cümleye-göre-eş-anlamlı), [kişiler ve yerler](#kişiler-ve-yerler), [duygu akışı](#duygu-akışı), [anlamsal arama](#anlamsal-arama), [anlam benzerliği](#anlam-benzerliği) ve [metin tanımadır](#metin-tanıma-ocr). Bu modellerin hiçbiri sohbet modeli (LLM) gerektirmez; hepsi ilk açılıştaki **Akıllı özellikleri indir** penceresinden birlikte ya da **Ayarlar › Model Merkezi › Küçük modeller**'den tek tek indirilir ([Kurulum](baslarken.md#sistem-gereksinimleri)).
 
 - **Dil paneli (`F7`):** İmlecin üzerindeki kelime için tanımlar, eş ve zıt anlamlılar (tek tıkla metinde değiştirme), kök ve ekler, çekim tabloları, kelimeyi içeren deyim ve atasözleri, yazım kılavuzu notu.
 - **Deyim ve atasözü araması:** Tam metin arama. Türkçe karakter yazmadan da bulur.
@@ -137,13 +137,29 @@ Değişiklikler kelime bazlı fark olarak gösterilir. Her öneriyi onaylar ya d
 ## Metin ve proje araçları
 
 - **Hikâye özeti** ve tutarlılık taraması.
-- **İçe aktarma:** **Dosya › İçe aktar** ya da dosyayı pencereye sürükleyip bırakmak, Word (.docx), PDF ve düz metin (.txt, .md) dosyasını yeni bir belge olarak açar; özgün dosyaya dokunulmaz, kaydederken .kitap olur. Word'den başlıklar, kalın, italik, altı ve üstü çizili yazı, ortalanmış paragraflar ve satır sonları gelir; izlenen değişikliklerde silinenler alınmaz. PDF'ten yalnızca metin gelir: paragraf ve satır bölmeleri tahminîdir (satır sonunda bölünen kelimeler birleştirilir, sayfa numaraları atılır), taranmış PDF'ler okunamaz. Eski .doc biçimi desteklenmez; Word'de .docx olarak kaydedin. Görüntüler, tablolar, dipnotlar ve sayfa düzeni alınmaz.
+- **İçe aktarma:** **Dosya › İçe aktar** ya da dosyayı pencereye sürükleyip bırakmak, Word (.docx), PDF, düz metin (.txt, .md) ya da görüntü dosyasını yeni bir belge olarak açar; özgün dosyaya dokunulmaz, kaydederken .kitap olur. Word'den başlıklar, kalın, italik, altı ve üstü çizili yazı, ortalanmış paragraflar ve satır sonları gelir; izlenen değişikliklerde silinenler alınmaz. PDF'ten yalnızca metin gelir: paragraf ve satır bölmeleri tahminîdir (satır sonunda bölünen kelimeler birleştirilir, sayfa numaraları atılır); taranmış sayfalar ve görüntü dosyaları [metin tanıma](#metin-tanıma-ocr) ile okunur. Eski .doc biçimi desteklenmez; Word'de .docx olarak kaydedin. Belgedeki resimler, tablolar, dipnotlar ve sayfa düzeni alınmaz.
 - **`.tarz` dosyaları:** Yayınevi kural profilleri.
 - **`.kitap` paketleri:** Metin, yorumlar, özet ve geçmiş tek dosyada açılır ve kaydedilir.
 - **Dışa aktarma:** **Dosya › Dışa aktar (Word, metin)...** belgeyi Word (.docx) ya da düz metin (.txt) olarak kaydeder; tür, seçtiğiniz dosya uzantısından anlaşılır. Başlıklar, paragraflar, ortalanmış paragraflar, kalın, italik, altı ve üstü çizili yazı ve satır sonları aktarılır; Word dosyası A4, 2,5 cm kenar boşluklu sayfayla açılır. Düz metinde paragraflar boş satırla ayrılır. Yorumlar ve geçmiş aktarılmaz; .kitap dosyanız değişmez.
 - **Dışa aktarırken hecele:** aynı menüdeki bu seçenek (varsayılan olarak açık, tercih hatırlanır), Türkçe hece kurallarına göre kelimelerin hece sınırlarına yumuşak tire koyar. Yumuşak tire yalnızca kelime satır sonunda bölünürse görünür; böylece baskıda kelimeler hece sınırından bölünebilir. Altı harften kısa kelimeler, rakam içeren kelimeler, tamamı büyük harfli kısaltmalar, web ve e-posta adresleri hecelenmez; kesme işareti kelimeyi böler (*Ali'nin* → *Ali* ve *nin* ayrı ayrı), satır başında ya da sonunda tek harf kalacak sınır atlanır.
 - **Örnek metin:** **Dosya › Örnek metin**, Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinin ilk iki bölümünü (kamu malı) yeni bir belge olarak açar. Araçları denemek için hazır bir metindir.
 - **Yorumlar**, gece ve gündüz modu, ilk açılışta akıllı özellikleri indirme penceresi ve model kataloğu.
+
+### Metin tanıma (OCR)
+
+Taranmış PDF'leri ve görüntü dosyalarını (.png, .jpg, .jpeg, .tif, .tiff, .bmp, .webp) düzenlenebilir metne çevirir. Her şey cihazda, işlemcide çalışır; sayfalar hiçbir yere gönderilmez. LLM ve `llama-server` gerekmez.
+
+1. **Dosya › İçe aktar** ile dosyayı seçin ya da pencereye sürükleyin.
+2. PDF'te taranmış sayfa varsa Katip sorar. Bütün sayfalar taranmışsa **Oku** deyin. Yalnızca bir bölümü taranmışsa **Metin tanımayla oku** o sayfaları da okur, **Yalnız metni al** yalnızca PDF'teki hazır metni açar. Metni olan sayfaların metni iki durumda da olduğu gibi alınır.
+3. Türkçe modeli (4,3 MB) kurulu değilse indirme onayı istenir; bir kez iner. İlk açılış penceresinde seçtiyseniz kuruludur; **Ayarlar › Model Merkezi › Küçük modeller**'den de indirilir ya da silinir.
+4. Okuma sürerken sayfa ilerlemesi görünür ve düzenleme kapalıdır. **Durdur** derseniz okunmakta olan sayfalar bitince durur, açık belgeniz değişmez.
+5. Sonuç yeni bir belge olarak açılır; bildirim kaç sayfa okunduğunu, kaç otomatik düzeltme yapıldığını ve varsa okunamayan sayfaların numaralarını söyler. **Metni gözden geçirin.**
+
+Çok sayfalı TIFF'in bütün sayfaları, açık kitap taramasında (iki sayfa yan yana) önce sol, sonra sağ sayfa okunur. Kalın, italik, başlık ve sayfa düzeni gelmez; paragraflar tahminîdir.
+
+**Otomatik düzeltme:** okuma sırasında karışan Türkçe harfler, sözlükte olmayan kelimelerde ve tek bir karşılık varsa düzeltilir (*kizini* → *kızını*, *Ismail* → *İsmail*, *sükün* → *sükûn*). PDF'in kendi metnine dokunulmaz. Şapkalı *â* ve *î* şapkasız okunabilir (*Dîvan* → *Divan*); bunlar geri konmaz.
+
+**Ne kadar doğru:** bilgisayarda üretilmiş iki sayfalık bir metnin dört hâlinde (temiz, farklı yazı tipi, tarama benzeri bozulma, düşük çözünürlük) karakterlerin %0,94'ü, kelimelerin %2,60'ı yanlış okundu; sayfa başına yaklaşık bir saniye sürdü (i7-6700). Bu sayfalar gerçek tarama değildir ve küçük bir denemedir: eğik, lekeli, soluk ya da eski baskılı sayfalarda sonuç daha kötü olabilir. El yazısı denenmedi.
 
 ## Klavye kısayolları
 
@@ -171,6 +187,7 @@ Onay ve red kısayolları, bir pencere, menü ya da form alanı odaktayken çal�
 - Duygu akışı tahminî bir eğilimdir; tek paragrafın tonuna güvenilmemelidir. Sevinç, korku, öfke gibi duygular ayrılmaz.
 - Anlam benzerliği, aynı konuyu işleyen ama ayrı sahneleri de benzer bulabilir; tekrar listesi aday listesidir.
 - Yazım tutarlılığı yalnızca dört türü arar ve en çok 60 grup gösterir; hangi biçimin doğru olduğunu söylemez.
+- Metin tanıma yalnızca bilgisayarda üretilmiş sayfalarla ölçüldü, gerçek taramalarla değil. Otomatik düzeltme, metinde bir kez geçen seyrek bir kelimeyi ya da yabancı bir adı yanlışlıkla değiştirebilir.
 - Eş anlamlılar, bağlam modeli kurulu değilse sözlük sırasıyla gelir ve her zaman cümleye uymaz; model kuruluyken de ilk öneri her cümlede doğru değildir. Az bilinen kelimeler film alt yazısı sıklığına dayandığından bildik kelimeler de listeye girebilir.
 - Biçimbilimde cümle bağlamına göre belirsizlik giderme yoktur. Birleşik adların iyelikli çekimi ile kısa çizgili ve şapkalı kelimelerin üretimi hatalı olabilir.
 - Sözlük verisinde eş ve zıt anlam gürültüsü ve sezgisel deyim ile atasözü ayrımı vardır; ayrıntı [Veri kaynakları](kaynaklar.md) sayfasında.

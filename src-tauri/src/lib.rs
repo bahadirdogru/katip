@@ -19,6 +19,7 @@ pub mod hardware;
 pub mod ice_aktar;
 pub mod kitap;
 pub mod llm;
+pub mod ocr;
 pub mod paths;
 pub mod sozluk;
 pub mod state;

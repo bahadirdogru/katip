@@ -26,7 +26,7 @@ Genel ilkeler:
 1. **TDK kaynaklı kazıma veriler internetten indirilip gömülmez.** sozluk.gov.tr içeriği "Tüm hakları saklıdır"; ondan kazınan listeler depo lisansı ne derse desin türev risk taşır. **İstisna:** proje sahibinin sağladığı yerel derleme dosyaları (bkz. [10. bölüm](#10-yerel-derleme-dosyaları-veriyerelham)) proje sahibinin kararıyla depoya alınmıştır; bunların kökeni TDK biçimli görünmektedir ve lisans incelemesi proje sahibince sürdürülmektedir.
 2. **Ticari olmayan (NC) lisanslı veriler gömülmez** (ör. UD Turkish-IMST).
 3. **"Aynı lisansla paylaş" (CC BY-SA) veriler** kaynak ve lisans etiketiyle, atıf verilerek gömülür.
-4. **Çalışma zamanında yalnızca Rust (ve web görünümünde WASM/JS) çalışır**; JVM veya Python gerektiren araçlar doğrudan kullanılmaz, yalnızca verilerinden veya tasarımlarından yararlanılır. Sinir ağları yalnızca isteğe bağlı indirilen modellerdir: saf Rust'ta (candle) çalışan GECTurk ve BERTurk tabanlı modeller ile ayrı bir `llama-server` sürecinde çalışan Bilge-embedding-1B ([5. bölüm](#5-yazım-denetimi-ve-düzeltme)). Hiçbiri uygulamayla dağıtılmaz.
+4. **Çalışma zamanında yalnızca Rust (ve web görünümünde WASM/JS) çalışır**; tek istisna, metin tanıma için ikiliye statik bağlanan Tesseract ve Leptonica'dır (C++/C). JVM veya Python gerektiren araçlar doğrudan kullanılmaz, yalnızca verilerinden veya tasarımlarından yararlanılır. Sinir ağları yalnızca isteğe bağlı indirilen modellerdir: saf Rust'ta (candle) çalışan GECTurk ve BERTurk tabanlı modeller ile ayrı bir `llama-server` sürecinde çalışan Bilge-embedding-1B ve Tesseract'ın Türkçe modeli ([5. bölüm](#5-yazım-denetimi-ve-düzeltme)). Hiçbiri uygulamayla dağıtılmaz.
 
 ---
 
@@ -106,6 +106,7 @@ Açık lisanslı, kapsamlı bir deyim/atasözü sözlüğü **bulunmuyor**; en b
 | [uygarkurt/bert-restore-punctuation-turkish](https://huggingface.co/uygarkurt/bert-restore-punctuation-turkish) | Kelimeden sonra nokta, virgül ya da soru işareti gerekip gerekmediğini etiketleyen BERT modeli; BERTurk tabanlı; noktalama önerisi; 420 MB | MIT | **İNDİRİLİR** (Ayarlar › Model Merkezi ya da ilk açılış penceresi; sabit sürüm, SHA-256 ile doğrulanır) |
 | [emrecan/bert-base-turkish-cased-allnli_tr](https://huggingface.co/emrecan/bert-base-turkish-cased-allnli_tr) | Doğal dil çıkarımı (NLI) modeli; BERTurk tabanlı, Türkçe NLI veri kümeleriyle (nli_tr) eğitilmiş; sıfır atışla duygu tonu (duygu akışı); 422 MB | MIT | **İNDİRİLİR** (Ayarlar › Model Merkezi ya da ilk açılış penceresi; sabit sürüm, SHA-256 ile doğrulanır) |
 | [Bilge-embedding-1B](https://huggingface.co/BILGEM-AI/Bilge-embedding-1B) ([GGUF](https://huggingface.co/risorc/risorc-Bilge-embedding-1B-GGUF)) | TÜBİTAK BİLGEM'in Türkçe gömme modeli; anlamsal arama; Q4_K_M, 793 MB | bilge-community-1.0 ("Bilge ile geliştirilmiştir") | **İNDİRİLİR** (Ayarlar › Model Merkezi; sabit sürüm, SHA-256 ile doğrulanır; `llama-server` ile çalışır) |
+| [Tesseract `tessdata_fast`](https://github.com/tesseract-ocr/tessdata_fast) `tur` | Tesseract 5'in Türkçe metin tanıma (OCR) modeli; taranmış PDF ve görüntüler; 4,3 MB | Apache-2.0 | **İNDİRİLİR** (Ayarlar › Model Merkezi, ilk açılış penceresi ya da ilk kullanım; sabit sürüm, SHA-256 ile doğrulanır; motor [Tesseract](https://github.com/tesseract-ocr/tesseract) ikiliye gömülüdür) |
 | [Vikikaynak: *Pembe İncili Kaftan*](https://tr.wikisource.org/wiki/Pembe_%C4%B0ncili_Kaftan) | Ömer Seyfettin'in hikâyesi; örnek metin olarak ilk iki bölümü | Kamu malı | **GÖMÜLÜ** (`ornekler/`) |
 | [Fixy](https://github.com/Fixy-TR/fixy) | de/da, ki, mi düzeltici sinir ağı modelleri | MIT | **ALINMADI** (Python/Keras; bu iş için GECTurk kullanılıyor) |
 | trspell-10 ([mukayese](https://github.com/alisafaya/mukayese)) | 9.488 yapay yazım hatası çifti | Veri lisansı belirtilmemiş | **ALINMADI** |
@@ -260,6 +261,7 @@ Birleştirmede 178.496 birebir ve 19.285 yakın yinelenen tanım, 60.484 yinelen
 | Kişiler ve yerler, konuşma atfı | `akdeniz27/bert-base-turkish-cased-ner` (indirilir), BERTurk kelime dağarcığı; konuşma atfı kural tabanlı |
 | Duygu akışı | `emrecan/bert-base-turkish-cased-allnli_tr` (indirilir), BERTurk kelime dağarcığı |
 | Anlamsal arama, anlam benzerliği | Bilge-embedding-1B (indirilir, `llama-server` ile) |
+| Metin tanıma (OCR) | Tesseract `tessdata_fast` Türkçe modeli (indirilir); düzeltmede `akana-core` |
 | Sık yapılan yanlışlar | Katip listeleri → Starlang |
 | Sıklık, etkisiz kelimeler | DerlemTR, FrequencyWords, trstop |
 
@@ -269,7 +271,7 @@ Birleştirme sırasında öncelik soldan sağadır: aynı tanım veya ilişki bi
 
 - **CC BY-SA 4.0** (KeNet, Vikisözlük, agmmnn, FrequencyWords, ConceptNet): kaynak gösterilir; bu kayıtlardan türetilen veri aynı lisansla paylaşılır.
 - **CC BY 4.0** (Kreb1907): kaynak gösterilir.
-- **MIT / Apache-2.0** (DerlemTR, trstop, Zemberek, Google, BERTurk, GECTurk modeli; kişi/yer, noktalama ve duygu modelleri): telif ve lisans bildirimi korunur.
+- **MIT / Apache-2.0** (DerlemTR, trstop, Zemberek, Google, BERTurk, GECTurk modeli; kişi/yer, noktalama ve duygu modelleri; Tesseract ve Türkçe modeli): telif ve lisans bildirimi korunur.
 - **LGPL-2.1** (mythes-tr): lisans metni ve kaynak belirtilir; değişiklikler `veri/yerel/mythes-tr/` altında açıktır.
 - **bilge-community-1.0** (Bilge-embedding-1B): Apache-2.0 koşullarına ek olarak "Bilge ile geliştirilmiştir" bildirimi ve <https://bilge.gov.tr/license> bağlantısı gösterilir; TÜBİTAK onayı ima edilmez.
 - **GPL-3.0** (Starlang): AGPL-3.0 proje içinde kullanılabilir; lisans metni ve kaynak belirtilir.

@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Model Merkezi'ndeki LLM'siz küçük modeller: dil bilgisi denetimi (GECTurk)
 	// eş anlamlıları cümleye göre sıralama (BERTurk), anlamsal arama (Bilge-embedding-1B),
-	// kişi/yer tanıma, noktalama önerisi ve duygu tonu.
+	// kişi/yer tanıma, noktalama önerisi, duygu tonu ve metin tanıma (OCR).
 	import { openUrl } from '@tauri-apps/plugin-opener';
 	import {
 		anlamIndir,
@@ -16,7 +16,8 @@
 	import { anlamStore } from '$lib/stores/anlamStore.svelte';
 	import { baglamStore } from '$lib/stores/baglamStore.svelte';
 	import { dilBilgisiStore } from '$lib/stores/dilBilgisiStore.svelte';
-	import { duyguModeli, varlikModeli } from '$lib/stores/kucukModelStore.svelte';
+	import { duyguModeli, ocrModeli, varlikModeli } from '$lib/stores/kucukModelStore.svelte';
+	import { ocrStore } from '$lib/stores/ocrStore.svelte';
 	import KucukModel from './KucukModel.svelte';
 </script>
 
@@ -145,6 +146,32 @@
 						onclick={() => void openUrl('https://huggingface.co/emrecan/bert-base-turkish-cased-allnli_tr').catch(() => {})}
 					>
 						emrecan/bert-base-turkish-cased-allnli_tr
+					</button>
+				</p>
+			{/snippet}
+		</KucukModel>
+		<KucukModel
+			tur="ocr"
+			ad="Metin tanıma (OCR)"
+			aciklama="Taranmış PDF ve görüntülerden (PNG, JPEG, TIFF, BMP, WebP) Türkçe metin okur; İçe aktar menüsünden kullanılır."
+			kurulu={ocrModeli.kurulu}
+			boyut={ocrModeli.boyut}
+			masaustu={ocrModeli.masaustu}
+			mesgul={ocrStore.asama !== null}
+			indir={() => kucukModelIndir('ocr')}
+			sil={() => kucukModelSil('ocr')}
+			yenile={() => ocrModeli.yenile()}
+		>
+			{#snippet ek()}
+				<p class="text-muted-foreground mt-1 text-[11px]">
+					Tesseract · Apache-2.0 lisansı ·
+					<button
+						type="button"
+						class="underline underline-offset-2"
+						onclick={() =>
+							void openUrl('https://github.com/tesseract-ocr/tessdata_fast').catch(() => {})}
+					>
+						tesseract-ocr/tessdata_fast
 					</button>
 				</p>
 			{/snippet}

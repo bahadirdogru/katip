@@ -63,7 +63,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libssl-dev build-essential curl wget file xdg-utils
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libssl-dev build-essential cmake curl wget file xdg-utils
 
       - uses: actions/setup-node@v4
         with:
@@ -84,6 +84,10 @@ jobs:
       - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Metin tanıma (tesseract-rs): Tesseract ve Leptonica kaynaktan derlenir (cmake, C++17);
+          # Türkçe model derlemede indirilmez, kullanıcı uygulamadan indirir
+          # (src-tauri/.cargo/config.toml'da da var).
+          TESSERACT_RS_SKIP_TESSDATA: '1'
           # Güncelleme paketlerinin imzası; latest.json bu imzalarla sürüme yüklenir.
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}

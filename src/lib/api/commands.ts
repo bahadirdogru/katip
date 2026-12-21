@@ -99,10 +99,30 @@ export interface IceAktarilan {
 	paragraf: number;
 	/** Kullanıcıya gösterilecek not (ör. PDF'te paragrafların tahminî olduğu) */
 	not: string | null;
+	/** PDF'te metni olmayan (taranmış, metin tanıma gerektiren) sayfa sayısı; öteki türlerde 0 */
+	taranmisSayfa: number;
+	/** Metin tanıma sonrası otomatik Türkçe düzeltme sayısı; metin tanıma dışında 0 */
+	duzeltme: number;
 }
 
-/** Word (.docx), PDF ya da düz metin (.txt, .md) dosyasını içe aktarır. */
+/**
+ * Word (.docx), PDF ya da düz metin (.txt, .md) dosyasını içe aktarır. Görüntü dosyaları hata
+ * verir (metin tanıma ile aktarılır); tümüyle taranmış PDF boş sonuç ve `taranmisSayfa` döner.
+ */
 export const belgeIceAktar = (yol: string) => invoke<IceAktarilan>('belge_ice_aktar', { yol });
+
+/** Desteklenen görüntü uzantıları (metin tanıma ile içe aktarılır). */
+export const GORUNTU_UZANTILARI = ['png', 'jpg', 'jpeg', 'tif', 'tiff', 'bmp', 'webp'];
+
+/**
+ * Görüntü dosyasını ya da PDF'i metin tanıma (OCR) ile içe aktarır; PDF'in metinli sayfaları
+ * olduğu gibi alınır. İlerleme `ocr-ilerleme` olayıyla gelir. Model kurulu değilse
+ * "Metin tanıma modeli kurulu değil." hatası, iptal edilirse "İptal edildi." hatası verir.
+ */
+export const ocrIceAktar = (yol: string) => invoke<IceAktarilan>('ocr_ice_aktar', { yol });
+
+/** Süren metin tanıma işini iptal eder (o anda tanınan sayfalar bitince durur). */
+export const ocrIptal = () => invoke<void>('ocr_iptal');
 
 /** Dışa aktarılan metin parçası (aynı biçimde). Satır sonu, metin içinde "\n" ile gösterilir. */
 export interface DisaAktarmaParcasi {

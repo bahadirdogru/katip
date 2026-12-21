@@ -34,6 +34,8 @@ Duygu akışının modeli [`emrecan/bert-base-turkish-cased-allnli_tr`](https://
 
 Anlamsal arama modeli TÜBİTAK BİLGEM'in [Bilge-embedding-1B](https://huggingface.co/BILGEM-AI/Bilge-embedding-1B)'sidir; Katip, aynı ağırlıkların [topluluk GGUF dönüşümünü](https://huggingface.co/risorc/risorc-Bilge-embedding-1B-GGUF) indirir. Lisansı **TÜBİTAK Bilge Topluluk Lisansı 1.0**'dır (`bilge-community-1.0`: Apache-2.0 ve ek koşullar). Uygulamayla dağıtılmaz; Ayarlar'dan siz indirirsiniz. Lisansın istediği bildirim: **Bilge ile geliştirilmiştir** — <https://bilge.gov.tr/license>. Katip TÜBİTAK ya da TÜBİTAK BİLGEM tarafından onaylanmış, sınanmış ya da desteklenmiş değildir.
 
+Metin tanımanın (OCR) modeli, Tesseract projesinin [`tessdata_fast`](https://github.com/tesseract-ocr/tessdata_fast) deposundaki Türkçe verisidir (`tur.traineddata`, **Apache-2.0**). Modeli okuyan Tesseract motoru ise uygulamanın içindedir; bkz. [Üçüncü taraf bileşenler](#üçüncü-taraf-bileşenler).
+
 ## Örnek metin
 
 **Dosya › Örnek metin** ile açılan metin, Ömer Seyfettin'in (1884–1920) *Pembe İncili Kaftan* hikâyesinden bir bölümdür. Yazar 1920'de öldüğü için eser **kamu malıdır**. Metin [Vikikaynak](https://tr.wikisource.org/wiki/Pembe_%C4%B0ncili_Kaftan)'tan alındı; yapılan değişiklikler [`ornekler/README.md`]({{ site.repo }}/blob/main/ornekler/README.md) dosyasındadır.
@@ -45,6 +47,14 @@ Anlamsal arama modeli TÜBİTAK BİLGEM'in [Bilge-embedding-1B](https://huggingf
 ## Üçüncü taraf bileşenler
 
 Katip ikilisine gömülen kod ve dil verilerinin listesi [THIRD_PARTY_NOTICES.md]({{ site.repo }}/blob/main/src-tauri/THIRD_PARTY_NOTICES.md) dosyasındadır.
+
+Metin tanıma için gömülen bileşenler:
+
+- [Tesseract](https://github.com/tesseract-ocr/tesseract) (metin tanıma motoru): **Apache-2.0**
+- [Leptonica](http://www.leptonica.org/) (görüntü işleme): iki maddeli **BSD** türü lisans
+- [tesseract-rs](https://crates.io/crates/tesseract-rs) (Rust bağlaması): **MIT**
+- [hayro](https://crates.io/crates/hayro) (PDF sayfalarını görüntüye çevirme): **MIT ya da Apache-2.0**
+- [image](https://crates.io/crates/image) (görüntü dosyalarını okuma): **MIT ya da Apache-2.0**
 
 ## Bu site
 

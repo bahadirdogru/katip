@@ -1,0 +1,3 @@
+# Tesseract (tesseract-rs) derlenirken Türkçe model indirilmesin; model çalışma anında indirilir.
+[env]
+TESSERACT_RS_SKIP_TESSDATA = "1"

@@ -8,7 +8,7 @@ description: "Katip'in teknik mimarisi, teknoloji kararları, veri akışları v
 
 ## 1. Vizyon
 
-Katip, bireysel yazar ve editörün metne odaklanmasını hedefleyen, tamamen çevrimdışı bir Türkçe metin düzenleyicidir. Dil desteği iki katmandır: her zaman hazır olan **LLM'siz dil araçları** (dil bilgisi, noktalama, eş anlamlı sıralama, kişi/yer, duygu ve anlamsal araçlar isteğe bağlı küçük modeller indirir; ilk açılışta hepsi birlikte önerilir) ve isteğe bağlı **yerel LLM düzeltme**. İşbirliği, her şeyi tek dosyada taşıyan `.kitap` paketleriyle e-posta üzerinden yürür; takım/yetki yönetimi ve eşzamanlı düzenleme kapsam dışıdır.
+Katip, bireysel yazar ve editörün metne odaklanmasını hedefleyen, tamamen çevrimdışı bir Türkçe metin düzenleyicidir. Dil desteği iki katmandır: her zaman hazır olan **LLM'siz dil araçları** (dil bilgisi, noktalama, eş anlamlı sıralama, kişi/yer, duygu, metin tanıma ve anlamsal araçlar isteğe bağlı küçük modeller indirir; ilk açılışta hepsi birlikte önerilir) ve isteğe bağlı **yerel LLM düzeltme**. İşbirliği, her şeyi tek dosyada taşıyan `.kitap` paketleriyle e-posta üzerinden yürür; takım/yetki yönetimi ve eşzamanlı düzenleme kapsam dışıdır.
 
 ## 2. Teknoloji kararları
 
@@ -21,6 +21,8 @@ Katip, bireysel yazar ve editörün metne odaklanmasını hedefleyen, tamamen ç
 | **llama-server alt süreci** | OpenAI uyumlu HTTP; modelden bağımsız (herhangi bir GGUF); C bağlaması yok |
 | **akana-core** (biçimbilim) | Saf Rust, Zemberek kök sözlüğü üzerine çözümleyici + üretici; JVM/Python gerektirmez |
 | **candle** (dil bilgisi denetimi, bağlama göre sıralama, noktalama, kişi/yer tanıma, duygu tonu) | BERT modellerini saf Rust'ta, işlemcide çalıştırır; ONNX Runtime, Python ya da ek DLL gerektirmez. GECTurk etiketleyicisi, BERTurk dil modeli ve BERTurk tabanlı üç sınıflandırıcı (kelime etiketleyici ve dizi sınıflandırıcı) aynı gövde kodunu paylaşır |
+| **Tesseract 5 + tessdata_fast** (metin tanıma; `tesseract-rs`, statik bağlı) | Türkçe modeli 4,3 MB, işlemcide sayfa başına ~1 sn; sistemde kurulu Tesseract ya da ek DLL gerekmez. Bedeli: C++ derlemesi (CMake) |
+| **hayro** (PDF sayfası çizimi) | Taranmış sayfaları saf Rust'ta görüntüye çevirir; PDFium gibi ek bir ikili gerekmez |
 | **SQLite** (`veri/sozluk.db`) | Tek dosya, salt okunur, indeksli ve tam metin aramalı; bellek yüklemez |
 | **hunspell-wasm + hunspell-tr** | Yazım denetimi web görünümünde, backend'e gidip gelmeden |
 
@@ -37,6 +39,7 @@ Katip, bireysel yazar ve editörün metne odaklanmasını hedefleyen, tamamen ç
 │  ├ cozumleme  kişi/yer, noktalama, duygu (candle, önbellekli)   │
 │  ├ anlam  Bilge-embedding-1B, ayrı llama-server (gömme kipi)    │
 │  ├ ice_aktar, disa_aktar  docx/pdf/txt ↔ HTML / docx/txt        │
+│  ├ ocr/  metin tanıma (Tesseract), sayfa çizimi (hayro)         │
 │  └ kitap, tarz, diff, hardware, config  stores/                  │
 │        │ HTTP /v1/chat/completions (SSE)                         │
 │        ▼                                                         │
@@ -68,9 +71,9 @@ Başlatma → sağlık yoklaması → `get_llm_status`. Çıktılar halka tampon
 
 ### 4.3 İndirme
 
-`llama-server`: GitHub sürümlerinden işletim sistemi/mimari/backend'e göre arşiv seçilir (CUDA için çalışma zamanı arşivi de), açılır, yol ayarlara yazılır. Model: HuggingFace'ten `.part` dosyasına, `Range` ile kaldığı yerden. Dil bilgisi, bağlam, noktalama, kişi/yer, duygu ve anlamsal arama modelleri: HuggingFace'teki sabit bir sürümden (`ModelDosyasi`: ad, URL, bayt boyutu, SHA-256), aynı `.part` düzeniyle; kurulmadan önce SHA-256 ile doğrulanır. Model, dosyası beklenen boyuttaysa kurulu sayılır. İlerleme `download-progress` olayıyla bildirilir.
+`llama-server`: GitHub sürümlerinden işletim sistemi/mimari/backend'e göre arşiv seçilir (CUDA için çalışma zamanı arşivi de), açılır, yol ayarlara yazılır. Model: HuggingFace'ten `.part` dosyasına, `Range` ile kaldığı yerden. Dil bilgisi, bağlam, noktalama, kişi/yer, duygu ve anlamsal arama modelleri: HuggingFace'teki sabit bir sürümden (`ModelDosyasi`: ad, URL, bayt boyutu, SHA-256), aynı `.part` düzeniyle; kurulmadan önce SHA-256 ile doğrulanır. Metin tanıma modeli de aynı düzenle, GitHub'daki `tessdata_fast` deposunun sabit bir işlemesinden (commit) iner. Model, dosyası beklenen boyuttaysa kurulu sayılır. İlerleme `download-progress` olayıyla bildirilir.
 
-**İlk açılış indirmesi** (`src/lib/stores/ilkKurulumStore.svelte.ts`, `src/lib/components/IlkKurulum.svelte`): açılışta, masaüstünde ve daha önce sorulmadıysa, LLM'siz modellerin ve `llama-server`'ın kurulu olup olmadığına bakılır; eksikler hepsi seçili bir pencerede boyutlarıyla listelenir. Sıra sabittir: GECTurk (440.256.301 bayt), noktalama (440.191.469), BERTurk (444.996.256), kişi/yer (440.156.076), duygu (442.562.733), `llama-server` (≈ 40 MB), Bilge-embedding-1B (831.922.496); `llama-server` Bilge'den önce iner ve Bilge seçilince birlikte seçilir. Seçilenler var olan indirme komutlarıyla (`dilbilgisi_indir`, `kucuk_model_indir`, `baglam_indir`, `download_llama_server`, `anlam_indir`) arka planda tek tek indirilir; her biri `DownloadTracker` ile izlenir, aynı model Ayarlar'dan zaten iniyorsa o beklenir. Kalan sıra yerel depoya (`katip-ilk-kurulum-sira`) yazılır, uygulama kapanırsa sonraki açılışta sürer; pencere bir kez sorulur (`katip-ilk-kurulum-soruldu`). Sohbet modeli bu akışta yoktur; Ayarlar › Model Merkezi'nden kurulur. Eski kurulum sihirbazı (`SetupWizard`) kaldırılmıştır.
+**İlk açılış indirmesi** (`src/lib/stores/ilkKurulumStore.svelte.ts`, `src/lib/components/IlkKurulum.svelte`): açılışta, masaüstünde ve daha önce sorulmadıysa, LLM'siz modellerin ve `llama-server`'ın kurulu olup olmadığına bakılır; eksikler hepsi seçili bir pencerede boyutlarıyla listelenir. Sıra sabittir: GECTurk (440.256.301 bayt), noktalama (440.191.469), metin tanıma (4.550.554), BERTurk (444.996.256), kişi/yer (440.156.076), duygu (442.562.733), `llama-server` (≈ 40 MB), Bilge-embedding-1B (831.922.496); toplam ≈ 3,08 milyar bayt, arayüzde (1024 tabanlı) 2,9 GB. `llama-server` Bilge'den önce iner ve Bilge seçilince birlikte seçilir. Seçilenler var olan indirme komutlarıyla (`dilbilgisi_indir`, `kucuk_model_indir`, `baglam_indir`, `download_llama_server`, `anlam_indir`) arka planda tek tek indirilir; her biri `DownloadTracker` ile izlenir, aynı model Ayarlar'dan zaten iniyorsa o beklenir. Kalan sıra yerel depoya (`katip-ilk-kurulum-sira`) yazılır, uygulama kapanırsa sonraki açılışta sürer; pencere bir kez sorulur (`katip-ilk-kurulum-soruldu`). Sohbet modeli bu akışta yoktur; Ayarlar › Model Merkezi'nden kurulur. Eski kurulum sihirbazı (`SetupWizard`) kaldırılmıştır.
 
 Uygulama güncellemesi (`tauri-plugin-updater`): açılıştan 5 sn sonra (kapatılmadıysa) `releases/latest/download/latest.json` okunur. Yeni sürüm varsa kullanıcıya sorulur; onaylanırsa paket indirilir, `tauri.conf.json`'daki açık anahtarla imzası doğrulanır, kurulur ve uygulama yeniden başlatılır (`tauri-plugin-process`). `latest.json` ve `.sig` dosyalarını sürüm iş akışı (`tauri-action`) üretir; gizli imza anahtarı GitHub depo sırrıdır (`TAURI_SIGNING_PRIVATE_KEY`).
 
@@ -141,7 +144,7 @@ Metin › Duygu akışı → duygu_tara (8'er paragraf, ≥ 4 kelime)
   → ton = olumlu − olumsuz (-1 … +1) → ön yüzde kelime ağırlıklı kayan ortalama (pencere ≈ %5) ve SVG grafik
 ```
 
-İndirme, durum ve silme tek komut ailesiyle yapılır: `kucuk_model_durumu`, `kucuk_model_indir`, `kucuk_model_indirme_durumu`, `kucuk_model_sil` (argüman `tur`: `varlik` | `noktalama` | `duygu`); her türün kendi indirme yuvası vardır.
+İndirme, durum ve silme tek komut ailesiyle yapılır: `kucuk_model_durumu`, `kucuk_model_indir`, `kucuk_model_indirme_durumu`, `kucuk_model_sil` (argüman `tur`: `varlik` | `noktalama` | `duygu` | `ocr`; sonuncusu [metin tanıma](#413-metin-tanıma-ocr) modelidir); her türün kendi indirme yuvası vardır.
 
 **Önbellek:** ad ve duygu sonuçları paragraf metninin özetiyle (`DefaultHasher`) bellekte tutulur; kitap yeniden tarandığında yalnızca değişen paragraflar modele gider. Önbellek 100.000 paragrafı aşınca boşaltılır, model silinince temizlenir; diske yazılmaz. Noktalama önerileri önbelleğe alınmaz.
 
@@ -193,6 +196,40 @@ Parçalar kalın, italik, altı ve üstü çizili bilgisini taşır; satır sonu
 
 `sozluk_metin_istatistigi` sonucundaki `tutarlilik` alanı `src-tauri/src/dil/tutarlilik.rs`'ten gelir: metin tek geçişte sözcüklere ayrılır, biçimbilim motoru yalnızca aday sözcüklerde çalışır. Dört grup türü: `sapka` (şapkalı/şapkasız; aynı şapkasız yazılış ya da aynı kök), `bitisik` (ayrı ya da tek kısa çizgiyle yazılmış iki sözcüğün birleşimi metinde tek sözcük olarak da geçiyorsa; 5 harfe kadar ek farkı hoş görülür), `kesme` (metinde kesmeyle görülen ad + ek birleşiminin kesmesiz yazılışı; bilinen özel ad ya da sıradan kelime okunabilenler atlanır), `buyuk-harf` (cümle ortasında iki biçim de en az ikişer kez). Anlamı farklı olabilen yaygın kelimeler sabit listelerle not alır ya da dışarıda kalır; en çok 60 grup döner. `dil/uslup.rs` ayrıca art arda en az üç aynı kelimeyle başlayan cümleleri ve bağlaç/dolgu kelimelerinin binde sıklığını (sabit eşikler, ≥ 300 kelimelik metin, ≥ 5 geçiş) verir. Konumlar UTF-16 birimiyledir.
 
+### 4.13 Metin tanıma (OCR)
+
+```
+Dosya › İçe aktar / sürükle-bırak → kitapFile.importDocument
+  ├ docx, txt, md → belge_ice_aktar
+  ├ pdf → belge_ice_aktar → taranmisSayfa > 0 ise sorulur → ocr_ice_aktar
+  └ png, jpg, jpeg, tif, tiff, bmp, webp → ocr_ice_aktar
+ocr_ice_aktar (src-tauri/src/ocr/) → model kurulu değilse hata (ön yüz önceden sorup indirir)
+  → PDF: metni olan sayfanın metni korunur; ötekiler hayro ile 300 DPI gri tonlamaya çizilir
+  → görüntü: EXIF yönü, saydam zemin → beyaz, kısa kenar < 1000 piksel ise 2×; TIFF'in bütün sayfaları
+  → iş parçacıkları (mantıksal çekirdeğin yarısı, 1–4), her birinin kendi Tesseract'ı → "ocr-ilerleme" { sayfa, toplam }
+  → satırlar → paragraflar, sayfa sonunda bölünenler birleşir → duzelt.rs → IceAktarilan
+```
+
+**Hangi sayfa taranmış sayılır:** boşluk dışı 20 karakterden az metni olan ve görüntü, yoğun çizim ya da metne çevrilemeyen yazı içeren sayfa. Boş sayfalar ve yalnızca bölüm adı taşıyan sayfalar sayılmaz. `pdf-extract` PDF'i okuyamazsa (parola dışında) bütün sayfalar tanımaya gider. PDF'teki kısa metin, tanınan metin ondan kısaysa ya da sayfa okunamadıysa korunur.
+
+**Tesseract:** `tesseract-rs` Tesseract ve Leptonica'yı kaynaktan derleyip ikiliye statik bağlar. Model bellekten verilir; böylece ASCII dışı kullanıcı adlı yollar sorun çıkarmaz. Sayfa düzeni kipi `PSM_AUTO`'dur (iki sütun, açık kitap).
+
+**Türkçe düzeltme** (`duzelt.rs`) yalnızca metin tanımadan gelen parçalara, sayfalar birleştikten sonra uygulanır. Biçimbilim motorunun tanımadığı sözcükte i→ı (*kizini* → *kızını*) ve ü→û (*sükün* → *sükûn*) denenir; tek bir en az değişiklikli biçim tanınıyorsa alınır. Sözcük başındaki I, yalnızca i'li okuma tanınıyorsa İ olur (*Ismail* → *İsmail*). Cümle içinde büyük harfle başlayan ve belgede yinelenen biçimlere ilk adım uygulanmaz; bilinen yabancı adlar listeyle korunur. Düşen â ve î geri konmaz: basılı yazım bilinemez (*silah* / *silâh*).
+
+**İptal ve hatalar:** aynı anda tek iş yürür. `ocr_iptal` sayfa sınırında durdurur ("İptal edildi."). Okunamayan sayfa işi düşürmez, numarasıyla nota yazılır; hiçbiri okunamazsa hata döner.
+
+**Ölçüm** (i7-6700; aynı iki sayfalık metnin bilgisayarda üretilmiş dört hâli: temiz, Times yazı tipi, tarama benzeri bozulma, düşük çözünürlük; toplam 8 görüntü):
+
+| Görüntü | Karakter hatası (ham → düzeltilmiş) | Kelime hatası (ham → düzeltilmiş) | Sn/sayfa |
+|---------|-------------------------------------|-----------------------------------|----------|
+| Temiz | %0,96 → %0,93 | %2,69 → %2,50 | 0,91 |
+| Times | %0,96 → %0,93 | %2,69 → %2,50 | 0,89 |
+| Tarama benzeri | %1,01 → %0,98 | %3,08 → %2,88 | 0,97 |
+| Düşük çözünürlük | %0,96 → %0,93 | %2,69 → %2,50 | 1,22 |
+| **Toplam** | **%0,97 → %0,94** | **%2,79 → %2,60** | – |
+
+Sayfalar sentetiktir; gerçek taramalarla ölçüm yapılmadı, sonuç genel doğruluğun kanıtı sayılmaz. Düzeltme katmanının bu setteki kazancı küçüktür: hepsi aynı sözcükte (*sükûnunu*) dört doğru düzeltme.
+
 ## 5. Veri depolama
 
 | Veri | Konum |
@@ -203,6 +240,7 @@ Parçalar kalın, italik, altı ve üstü çizili bilgisini taşır; satır sonu
 | Bağlam modeli (BERTurk) | `<yapılandırma dizini>/Katip/baglam/` |
 | Anlamsal arama modeli ve paragraf vektörleri | `<yapılandırma dizini>/Katip/anlam/` (`vektorler.bin`, 256 MB'ı aşınca sıfırlanır) |
 | Kişi/yer, noktalama ve duygu modelleri | `<yapılandırma dizini>/Katip/varlik/`, `noktalama/`, `duygu/` |
+| Metin tanıma modeli (`tur.traineddata`) | `<yapılandırma dizini>/Katip/ocr/` |
 | İlk açılış indirme sırası, dışa aktarma heceleme tercihi | Web görünümü yerel deposu |
 | Örnek metin | `ornekler/pembe-incili-kaftan.md`, derlemede arayüze gömülür |
 | `.tarz` profilleri | `<yapılandırma dizini>/Katip/profiles/` |
@@ -212,7 +250,7 @@ Parçalar kalın, italik, altı ve üstü çizili bilgisini taşır; satır sonu
 ## 6. Sınama
 
 - `src-tauri`: birim testleri + sahte HTTP sunucusuyla akış, iptal, `Range` ile sürdürme; sözleşme testi; gerçek `sozluk.db` üzerinde biçim testi.
-- `crates/katip-dilbilgisi`: kelime parçalama, kural ve eşik testleri; gerçek modelle çalışan testler `KATIP_GEC_MODEL`, `KATIP_BERTURK`, `KATIP_VARLIK_MODEL`, `KATIP_NOKTALAMA_MODEL` ve `KATIP_DUYGU_MODEL` ortam değişkenleri verilince koşar (`src-tauri` için `KATIP_GEC_DIZIN`, `KATIP_BERTURK_DIZIN`, `KATIP_VARLIK_DIZINI` ve `KATIP_DIZIN_METNI`; anlamsal arama için `KATIP_ANLAM_MODEL` ve `KATIP_LLAMA_SERVER`; dışa aktarma örnek dosyaları için `KATIP_DISA_AKTAR`).
+- `crates/katip-dilbilgisi`: kelime parçalama, kural ve eşik testleri; gerçek modelle çalışan testler `KATIP_GEC_MODEL`, `KATIP_BERTURK`, `KATIP_VARLIK_MODEL`, `KATIP_NOKTALAMA_MODEL` ve `KATIP_DUYGU_MODEL` ortam değişkenleri verilince koşar (`src-tauri` için `KATIP_GEC_DIZIN`, `KATIP_BERTURK_DIZIN`, `KATIP_VARLIK_DIZINI` ve `KATIP_DIZIN_METNI`; anlamsal arama için `KATIP_ANLAM_MODEL` ve `KATIP_LLAMA_SERVER`; dışa aktarma örnek dosyaları için `KATIP_DISA_AKTAR`; metin tanıma için `KATIP_OCR_MODEL`, ölçüm için ayrıca `KATIP_OCR_DIZINI` ve `KATIP_OCR_METIN`).
 - `crates/katip-sozluk`, `tools/sozluk-derle`: normalleştirme, birleştirme ve ayrıştırıcı testleri.
 - Ön yüz: `npm run check` (svelte-check). Arayüz için otomatik test yoktur.
 
@@ -223,6 +261,7 @@ Parçalar kalın, italik, altı ve üstü çizili bilgisini taşır; satır sonu
 - Uygulama yalnızca Windows x64'te çalıştırılıp denenmiştir; Windows arm64, macOS ve Linux paketleri derlenmiş, henüz doğrulanmamıştır.
 - Dil bilgisi denetimi bazı yanlışları kaçırır (ör. *farkettim*); "sen de kalmış → sende" kuralı yanlış alarmı artırdığı için varsayılan olarak kapalıdır.
 - Kişi/yer, noktalama ve duygu modelleri edebî metinle eğitilmedi (kişi/yer modeli haber metniyle, duygu modeli Türkçe NLI veri kümeleriyle). Noktalama eşikleri kesinlik için yüksek tutuldu, virgüllerin çoğu kaçar; duygu tonu tahminî bir eğilimdir; konuşma atfı yalnızca adıyla anılan konuşmacıyı bulur.
+- Metin tanıma yalnızca sentetik sayfalarla ölçüldü. Düzeltme katmanı, motorun tanımadığı ve belgede bir kez geçen doğru bir sözcüğü (ör. *gari*, *mevali*) ya da listede olmayan yabancı bir adı değiştirebilir.
 - AI onayında zengin biçimlendirme düz metne döner; `.kitap` geçmişi yapısal değil, metin olarak saklanır.
 - Biçimbilim: cümle bağlamına göre belirsizlik giderme yok; birleşik adların iyelikli çekimi ve kısa çizgili/şapkalı kelimelerin üretimi hatalı olabilir.
 - Sözlük verisinde eş/zıt anlam gürültüsü ve sezgisel deyim/atasözü ayrımı vardır ([Veri kaynakları](kaynaklar.md)).

@@ -61,6 +61,73 @@ kullanıcı isterse uygulama içinden indirir.
 
 Ağırlıklar ikiliye gömülmez; kullanıcı isterse uygulama içinden indirir ve `llama-server` ile çalıştırılır.
 
+## Tesseract 5 ve Leptonica — metin tanıma (OCR)
+
+- Kullanım: `src-tauri/src/ocr/`; `tesseract-rs` ile kaynaktan derlenip ikiliye statik bağlanır.
+- Tesseract: <https://github.com/tesseract-ocr/tesseract>, lisans **Apache License 2.0**.
+- Leptonica 1.87: <http://www.leptonica.org/>, lisans iki maddeli BSD türü:
+
+```
+Copyright (C) 2001-2020 Leptonica.  All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above
+   copyright notice, this list of conditions and the following
+   disclaimer in the documentation and/or other materials
+   provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL ANY
+CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
+OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+- tesseract-rs 0.6.1: <https://crates.io/crates/tesseract-rs>, lisans **MIT**:
+
+```
+MIT License
+
+Copyright (c) 2024 Cafer Can Gündoğdu
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+Türkçe model (`tur.traineddata`, <https://github.com/tesseract-ocr/tessdata_fast>, Apache-2.0)
+ikiliye gömülmez; kullanıcı isterse uygulama içinden indirir.
+
+## hayro 0.10 ve image 0.25 — sayfa ve görüntü okuma
+
+- Kullanım: `src-tauri/src/ocr/sayfa.rs` (taranmış PDF sayfasını çizme, görüntü dosyasını çözme).
+- Kaynak: <https://crates.io/crates/hayro>, <https://crates.io/crates/image>
+- Lisans: ikisi de **MIT OR Apache-2.0** (seçimli). hayro: Copyright (c) The Hayro Authors.
+
 ## Örnek metin
 
 - Ömer Seyfettin, "Pembe İncili Kaftan" (1917), ilk iki bölüm.

@@ -40,6 +40,7 @@ Sözlük, yazım denetimi ve metin çözümlemesi ek gereksinim istemez. İsteğ
 |---------|---------|-------------------|
 | Dil bilgisi denetimi (GECTurk) | 420 MB | Yaklaşık 450 MB ek; iki dakika kullanılmayınca bırakılır |
 | Noktalama önerisi | 420 MB | Yaklaşık 450 MB ek; beş dakika kullanılmayınca bırakılır |
+| Metin tanıma (OCR, Tesseract Türkçe) | 4,3 MB | Yalnızca okuma sürerken kullanılır, iş bitince bırakılır; miktarı ölçülmedi |
 | Cümleye göre eş anlamlı (BERTurk) | 424 MB | Yaklaşık 450 MB ek; beş dakika kullanılmayınca bırakılır |
 | Kişi ve yer adları | 420 MB | Yaklaşık 450 MB ek; beş dakika kullanılmayınca bırakılır |
 | Duygu akışı | 422 MB | Yaklaşık 450 MB ek; beş dakika kullanılmayınca bırakılır |
@@ -54,9 +55,10 @@ Mac'inizin sürümünü Apple menüsü › **Bu Mac Hakkında** bölümünde gö
 
 ## Geliştirme gereksinimleri
 
-- [Rust](https://rustup.rs/) (stable)
+- [Rust](https://rustup.rs/) (stable, en az 1.92)
 - [Node.js 20+](https://nodejs.org/)
 - Platform bağımlılıkları: [Tauri önkoşulları](https://tauri.app/start/prerequisites/). Windows için MSVC derleme araçları ve WebView2, Linux için `webkit2gtk-4.1`, macOS için Xcode komut satırı araçları.
+- [CMake](https://cmake.org/) ve C++17 derleyicisi. Metin tanıma için Tesseract ve Leptonica kaynaktan derlenir; ilk derleme bu kaynakları GitHub'dan indirir ve birkaç dakika uzun sürer (i7-6700'de yaklaşık 5,5 dakika). Sonuç kullanıcı dizininde önbelleğe alınır.
 
 ## Kaynaktan derleme
 
@@ -89,6 +91,7 @@ Dil paneli, yazım denetimi ve metin çözümlemesi kurulum gerektirmez. Katip i
 |-----|--------------|---------|
 | Dil bilgisi denetimi (GECTurk) | *de/da*, *ki*, *mi* ve birleşik kelimelerin yazımı | 420 MB |
 | Noktalama önerisi | Eksik virgül, nokta ve soru işareti | 420 MB |
+| Metin tanıma (OCR, Tesseract Türkçe) | Taranmış PDF ve görüntülerdeki metni okur | 4,3 MB |
 | Cümleye göre eş anlamlı (BERTurk) | Eş anlamlıları cümleye en iyi oturandan başlayarak sıralar | 424 MB |
 | Kişi ve yer adları | Ad dizini, benzer yazılan adlar, konuşmacılar | 420 MB |
 | Duygu akışı | Kitap boyunca olumlu/olumsuz ton | 422 MB |
@@ -102,7 +105,7 @@ Dil paneli, yazım denetimi ve metin çözümlemesi kurulum gerektirmez. Katip i
 - Bir model inemezse bir bildirim çıkar; o modeli **Ayarlar › Model Merkezi**'nden yeniden deneyebilirsiniz.
 - **Şimdi değil** derseniz ya da pencereyi kapatırsanız pencere bir daha çıkmaz. Modelleri istediğiniz zaman **Ayarlar › Model Merkezi › Küçük modeller**'den tek tek indirebilir ya da silebilirsiniz. Hepsi zaten kuruluysa pencere hiç görünmez.
 
-Bu modellerin hiçbiri sohbet modeli gerektirmez; dil bilgisi, noktalama, eş anlamlı, kişi/yer ve duygu modelleri `llama-server` ile de ilgili değildir. Yalnızca Bilge, sohbet sunucusundan ayrı çalışan bir `llama-server` süreci kullanır. Ayrıntı: [Kullanım](kullanim.md).
+Bu modellerin hiçbiri sohbet modeli gerektirmez; dil bilgisi, noktalama, eş anlamlı, kişi/yer, duygu ve metin tanıma modelleri `llama-server` ile de ilgili değildir. Yalnızca Bilge, sohbet sunucusundan ayrı çalışan bir `llama-server` süreci kullanır. Ayrıntı: [Kullanım](kullanim.md).
 
 **Yapay zekâ düzeltme isteğe bağlıdır** ve ilk açılışta indirilmez. Kullanmak isterseniz **Ayarlar › Model Merkezi**'nden bir GGUF sohbet modeli (yaklaşık 1 ile 4,5 GB) kurun; `llama-server` yukarıda inmediyse **Ayarlar › Motor & Sunucu**'dan indirilir. Sohbet modeli kurulu değilken başlıktaki **AI Kapalı** göstergesinin ipucu, modelin Model Merkezi'nden kurulabileceğini söyler. 0.4.0 ve öncesinde bu pencere yerine açılışta yapay zekâ kurulum sihirbazı çıkar; artık kaldırılmıştır.
 
@@ -113,7 +116,7 @@ Katip ilk açılışta Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinden b
 Yazdığınız metin cihazdan çıkmaz. Katip internete yalnızca şu durumlarda bağlanır:
 
 - açılışta güncelleme denetlerken GitHub'a (Ayarlar › Gelişmiş'ten kapatılabilir). Bu istekte yalnızca uygulamanın sürüm listesi indirilir; metin, ayar ya da kimlik bilgisi gönderilmez
-- siz istediğinizde: `llama-server` indirirken GitHub'a
+- siz istediğinizde: `llama-server` ya da metin tanıma modelini indirirken GitHub'a. Taranmış sayfalar ve görüntüler cihazda okunur, hiçbir yere gönderilmez
 - siz istediğinizde: yapay zekâ modeli ya da LLM'siz modellerden birini (dil bilgisi, noktalama, bağlam, kişi/yer, duygu, anlamsal arama) indirirken ve Ayarlar'da model ararken Hugging Face'e, güncellemeyi onayladığınızda GitHub'a. İlk açılış penceresinde **Seçilenleri indir** dediğinizde de yalnızca seçtiğiniz modeller indirilir
 
 Dil panelindeki TDK bağlantısı, `sozluk.gov.tr` sayfasını kendi tarayıcınızda açar.

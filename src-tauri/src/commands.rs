@@ -815,7 +815,7 @@ pub async fn dil_uyarla(
 /// Son kullanımdan bu kadar sonra model bellekten (~450 MB) bırakılır.
 const COZUMLEME_BOSTA: std::time::Duration = std::time::Duration::from_secs(300);
 
-/// `tur`: "varlik" | "noktalama" | "duygu".
+/// `tur`: "varlik" | "noktalama" | "duygu" | "ocr" (metin tanıma).
 fn kucuk_model(
     state: &AppState,
     tur: &str,
@@ -840,6 +840,11 @@ fn kucuk_model(
             state.duygu_download.clone(),
             &katip_dilbilgisi::DUYGU_MODELI,
         ),
+        "ocr" => (
+            state.ocr.dosya(),
+            state.ocr_download.clone(),
+            &crate::ocr::OCR_MODELI,
+        ),
         _ => return Err(format!("bilinmeyen model türü: {tur}")),
     })
 }
@@ -850,14 +855,16 @@ pub async fn kucuk_model_durumu(
     tur: String,
 ) -> CmdResult<DilBilgisiDurumu> {
     kucuk_model(&state, &tur)?;
-    let (adlar, noktalama, duygu) = (
+    let (adlar, noktalama, duygu, ocr) = (
         state.adlar.clone(),
         state.noktalama.clone(),
         state.duygu.clone(),
+        state.ocr.clone(),
     );
     blocking(move || match tur.as_str() {
         "varlik" => adlar.model.durum(),
         "noktalama" => noktalama.durum(),
+        "ocr" => ocr.durum(),
         _ => duygu.model.durum(),
     })
     .await
@@ -888,14 +895,16 @@ pub async fn kucuk_model_sil(state: State<'_, AppState>, tur: String) -> CmdResu
     if kucuk_model(&state, &tur)?.1.is_active() {
         return Err(MODEL_BUSY.to_owned());
     }
-    let (adlar, noktalama, duygu) = (
+    let (adlar, noktalama, duygu, ocr) = (
         state.adlar.clone(),
         state.noktalama.clone(),
         state.duygu.clone(),
+        state.ocr.clone(),
     );
     blocking(move || match tur.as_str() {
         "varlik" => adlar.sil(),
         "noktalama" => noktalama.sil(),
+        "ocr" => ocr.sil(),
         _ => duygu.sil(),
     })
     .await?
@@ -1085,6 +1094,41 @@ pub async fn baglam_sirala(
 #[tauri::command]
 pub async fn belge_ice_aktar(yol: String) -> CmdResult<crate::ice_aktar::IceAktarilan> {
     blocking(move || crate::ice_aktar::ice_aktar(std::path::Path::new(&yol))).await?
+}
+
+/// Metin tanıma ilerlemesi olayı (`ocr-ilerleme`).
+pub const EVENT_OCR_ILERLEME: &str = "ocr-ilerleme";
+
+#[derive(Debug, Clone, Copy, Serialize)]
+pub struct OcrIlerlemeOlayi {
+    /// Tanınması biten sayfa sayısı
+    pub sayfa: usize,
+    /// Tanınacak sayfa sayısı
+    pub toplam: usize,
+}
+
+/// Görüntü dosyasını ya da PDF'i metin tanıma (OCR) ile aktarır: PDF'in metinli sayfaları
+/// olduğu gibi alınır, metinsiz sayfalar tanınır. İlerleme `ocr-ilerleme` olayıyla gelir.
+#[tauri::command]
+pub async fn ocr_ice_aktar(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    yol: String,
+) -> CmdResult<crate::ice_aktar::IceAktarilan> {
+    let ocr = state.ocr.clone();
+    blocking(move || {
+        ocr.ice_aktar(std::path::Path::new(&yol), &|sayfa, toplam| {
+            let _ = app.emit(EVENT_OCR_ILERLEME, OcrIlerlemeOlayi { sayfa, toplam });
+        })
+    })
+    .await?
+}
+
+/// Süren metin tanıma işini iptal eder (o anda tanınan sayfalar bitince durur).
+#[tauri::command]
+pub async fn ocr_iptal(state: State<'_, AppState>) -> CmdResult<()> {
+    state.ocr.iptal_et();
+    Ok(())
 }
 
 /// Belgeyi Word (.docx) ya da düz metin (.txt) olarak yazar; biçim uzantıdan seçilir.
@@ -1449,6 +1493,8 @@ katip_commands![
     baglam_sirala,
     belge_ice_aktar,
     belge_disa_aktar,
+    ocr_ice_aktar,
+    ocr_iptal,
     anlam_durumu,
     anlam_indir,
     anlam_indirme_durumu,
@@ -1549,7 +1595,7 @@ mod tests {
             "dilbilgisi_denetle" => &["metinler", "ayriDe"],
             "baglam_sirala" => &["once", "sonra", "kelime", "kok", "adaylar"],
             "anlam_dizinle" => &["paragraflar"],
-            "belge_ice_aktar" => &["yol"],
+            "belge_ice_aktar" | "ocr_ice_aktar" => &["yol"],
             "belge_disa_aktar" => &["yol", "bloklar", "hecele"],
             "anlam_ara" => &["sorgu", "paragraflar", "enCok"],
             "kucuk_model_durumu"
@@ -1577,7 +1623,7 @@ mod tests {
     /// Arayüzün `invoke` çağırdığı sözleşme dosyaları ve her birinde beklenen
     /// en az komut sayısı (ayrıştırıcının sessizce boş dönmesine karşı).
     const CONTRACT_FILES: &[(&str, usize)] = &[
-        ("commands.ts", 36),
+        ("commands.ts", 38),
         ("dil.ts", 7),
         ("dilbilgisi.ts", 19),
         ("sozluk.ts", 14),
@@ -1921,6 +1967,30 @@ mod tests {
         );
         assert_eq!(EVENT_IMPROVE_STREAM, "improve-stream");
         assert_eq!(EVENT_DOWNLOAD_PROGRESS, "download-progress");
+        assert_eq!(EVENT_OCR_ILERLEME, "ocr-ilerleme");
+        let v = serde_json::to_value(OcrIlerlemeOlayi {
+            sayfa: 1,
+            toplam: 3,
+        })
+        .unwrap();
+        assert_eq!(v, serde_json::json!({"sayfa": 1, "toplam": 3}));
+    }
+
+    #[test]
+    fn ice_aktarilan_keys() {
+        let v = serde_json::to_value(crate::ice_aktar::IceAktarilan {
+            html: String::new(),
+            ad: "a".into(),
+            paragraf: 0,
+            not: None,
+            taranmis_sayfa: 2,
+            duzeltme: 0,
+        })
+        .unwrap();
+        assert_eq!(
+            keys(&v),
+            ["ad", "duzeltme", "html", "not", "paragraf", "taranmisSayfa"]
+        );
     }
 
     #[test]

@@ -1,5 +1,5 @@
-// Kişi/yer tanıma ve duygu tonu modellerinin kurulum durumu (Model Merkezi ve
-// Metin sekmesi ortak kullanır). Noktalama modelinin durumu dilBilgisiStore'dadır.
+// Kişi/yer tanıma, duygu tonu ve metin tanıma (OCR) modellerinin kurulum durumu (Model
+// Merkezi, Metin sekmesi ve içe aktarma ortak kullanır). Noktalama modelinin durumu dilBilgisiStore'dadır.
 import { isTauri } from '@tauri-apps/api/core';
 import { kucukModelDurumu, type KucukModelTuru } from '$lib/api';
 
@@ -25,3 +25,4 @@ class KucukModelDurumu {
 
 export const varlikModeli = new KucukModelDurumu('varlik');
 export const duyguModeli = new KucukModelDurumu('duygu');
+export const ocrModeli = new KucukModelDurumu('ocr');

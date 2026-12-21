@@ -21,6 +21,7 @@
 	import ReviewPanel from '$lib/components/ReviewPanel.svelte';
 	import SettingsDialog from '$lib/components/SettingsDialog.svelte';
 	import IlkKurulum from '$lib/components/IlkKurulum.svelte';
+	import OcrIlerleme from '$lib/components/OcrIlerleme.svelte';
 	import StreamPreview from '$lib/components/StreamPreview.svelte';
 	import SummaryPanel from '$lib/components/SummaryPanel.svelte';
 	import Toolbar from '$lib/components/Toolbar.svelte';
@@ -35,7 +36,13 @@
 		scrollToReview
 	} from '$lib/editor/aiReviewService';
 	import { imlecHedefi } from '$lib/editor/kelime';
-	import { importDocument, openKitapFile, saveKitapFile, saveKitapFileAs } from '$lib/editor/kitapFile';
+	import {
+		iceAktarilabilir,
+		importDocument,
+		openKitapFile,
+		saveKitapFile,
+		saveKitapFileAs
+	} from '$lib/editor/kitapFile';
 	import type { LLMState } from '$lib/stores/aiStore.svelte';
 	import { dilStore } from '$lib/stores/dilStore.svelte';
 	import { fileStore } from '$lib/stores/fileStore.svelte';
@@ -118,13 +125,13 @@
 		let unlistenClose: (() => void) | null = null;
 		let unlistenDrop: (() => void) | null = null;
 		let disposed = false;
-		// Pencereye bırakılan Word, PDF ya da metin dosyası içe aktarılır.
+		// Pencereye bırakılan Word, PDF, metin ya da görüntü dosyası içe aktarılır.
 		(async () => {
 			try {
 				const { getCurrentWebview } = await import('@tauri-apps/api/webview');
 				const off = await getCurrentWebview().onDragDropEvent((event) => {
 					if (event.payload.type !== 'drop' || !editor) return;
-					const yol = event.payload.paths.find((p) => /\.(docx|pdf|txt|md)$/i.test(p));
+					const yol = event.payload.paths.find(iceAktarilabilir);
 					if (yol) void importDocument(editor, yol);
 				});
 				if (disposed) off();
@@ -267,6 +274,7 @@
 <ModeWatcher modeStorageKey="katip-theme" defaultMode="light" track={false} />
 <Toaster position="bottom-center" richColors closeButton />
 <IlkKurulum />
+<OcrIlerleme />
 
 <Tooltip.Provider delayDuration={400}>
 	{#if loading}

@@ -12,6 +12,7 @@ use crate::dilbilgisi::{BaglamSiralama, DilBilgisi};
 use crate::llm::client::Client;
 use crate::llm::downloader::DownloadProgress;
 use crate::llm::manager::Manager;
+use crate::ocr::Ocr;
 use crate::paths;
 use crate::sozluk::SozlukKasasi;
 
@@ -27,7 +28,7 @@ struct EmitState {
 /// Tek bir indirme türünün (llama-server ya da model) durumu.
 pub struct DownloadSlot {
     /// Olay yükündeki tür: `"llama"` | `"model"` | `"dilbilgisi"` | `"baglam"` | `"anlam"`
-    /// | `"varlik"` | `"noktalama"` | `"duygu"`.
+    /// | `"varlik"` | `"noktalama"` | `"duygu"` | `"ocr"`.
     pub kind: &'static str,
     active: AtomicBool,
     progress: Mutex<DownloadProgress>,
@@ -116,6 +117,9 @@ pub struct AppState {
     /// Paragraf duygu tonu; modeli ilk taramada yüklenir.
     pub duygu: Arc<Duygu>,
     pub duygu_download: Arc<DownloadSlot>,
+    /// Metin tanıma (OCR); Tesseract her işte modelden kurulur, iş bitince bırakılır.
+    pub ocr: Arc<Ocr>,
+    pub ocr_download: Arc<DownloadSlot>,
 }
 
 impl AppState {
@@ -146,6 +150,8 @@ impl AppState {
             noktalama_download: Arc::new(DownloadSlot::new("noktalama")),
             duygu: Arc::new(Duygu::new(paths::duygu_dir())),
             duygu_download: Arc::new(DownloadSlot::new("duygu")),
+            ocr: Arc::new(Ocr::new(paths::ocr_dir())),
+            ocr_download: Arc::new(DownloadSlot::new("ocr")),
         }
     }
 

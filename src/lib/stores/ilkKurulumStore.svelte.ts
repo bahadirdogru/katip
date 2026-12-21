@@ -15,11 +15,11 @@ import {
 	kucukModelDurumu,
 	kucukModelIndir
 } from '$lib/api';
-import { DownloadTracker, type DownloadKind } from '$lib/components/settings/downloadTracker.svelte';
+import { indirVeBekle, type DownloadKind } from '$lib/components/settings/downloadTracker.svelte';
 import { anlamStore } from './anlamStore.svelte';
 import { baglamStore } from './baglamStore.svelte';
 import { dilBilgisiStore } from './dilBilgisiStore.svelte';
-import { duyguModeli, varlikModeli } from './kucukModelStore.svelte';
+import { duyguModeli, ocrModeli, varlikModeli } from './kucukModelStore.svelte';
 import { readStored, writeStored } from './storage';
 import { errorText, toastStore } from './toastStore.svelte';
 
@@ -57,6 +57,15 @@ export const OGELER: KurulumOgesi[] = [
 		kurulu: async () => (await kucukModelDurumu('noktalama')).kurulu,
 		indir: () => kucukModelIndir('noktalama'),
 		yenile: () => dilBilgisiStore.noktalamaYenile()
+	},
+	{
+		tur: 'ocr',
+		ad: 'Metin tanıma (OCR, Tesseract Türkçe)',
+		aciklama: 'Taranmış PDF ve görüntülerdeki metni okur',
+		boyut: 4_550_554,
+		kurulu: async () => (await kucukModelDurumu('ocr')).kurulu,
+		indir: () => kucukModelIndir('ocr'),
+		yenile: () => ocrModeli.yenile()
 	},
 	{
 		tur: 'baglam',
@@ -104,8 +113,6 @@ export const OGELER: KurulumOgesi[] = [
 		yenile: () => anlamStore.yenile()
 	}
 ];
-
-const MESGUL = 'zaten devam ediyor';
 
 class IlkKurulumStore {
 	readonly masaustu = isTauri();
@@ -181,7 +188,7 @@ class IlkKurulumStore {
 				this.simdiki = o;
 				this.yuzde = 0;
 				try {
-					if (!(await o.kurulu())) await this.#indir(o);
+					if (!(await o.kurulu())) await indirVeBekle(o.tur, o.indir, (y) => (this.yuzde = y));
 					await o.yenile();
 				} catch (e) {
 					hatalar.push(`${o.ad}: ${errorText(e)}`);
@@ -201,38 +208,6 @@ class IlkKurulumStore {
 		} else if (!this.#durdur) {
 			toastStore.success('Modeller indirildi; akıllı özellikler kullanıma hazır.');
 		}
-	}
-
-	/** Tek bir indirmeyi başlatır ve bitmesini (ya da hata vermesini) bekler. */
-	#indir(o: KurulumOgesi): Promise<void> {
-		return new Promise<void>((resolve, reject) => {
-			let zamanlayici: ReturnType<typeof setInterval> | undefined;
-			const bitir = (hata?: string) => {
-				clearInterval(zamanlayici);
-				izleyici.detach();
-				if (hata === undefined) resolve();
-				else reject(new Error(hata));
-			};
-			const izleyici = new DownloadTracker(o.tur, {
-				onDone: () => bitir(),
-				onError: (m) => bitir(m)
-			});
-			zamanlayici = setInterval(() => (this.yuzde = izleyici.percent), 500);
-			void (async () => {
-				await izleyici.attach();
-				// Ayarlar'dan aynı model zaten iniyorsa onu bekle.
-				if (izleyici.active) return;
-				izleyici.begin('Başlatılıyor...');
-				try {
-					await o.indir();
-					izleyici.started();
-				} catch (e) {
-					const m = errorText(e);
-					if (m.includes(MESGUL)) izleyici.started();
-					else izleyici.fail(m); // onError → bitir(m)
-				}
-			})();
-		});
 	}
 }
 
