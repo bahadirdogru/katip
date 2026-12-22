@@ -389,8 +389,9 @@ export const test = temel.extend<{ uyg: Uygulama }, { calisan: Calisan }>({
 					...process.env,
 					KATIP_VERI_DIZINI: veri,
 					WEBVIEW2_USER_DATA_FOLDER: join(kok, 'webview'),
-					// Kapıyı WebView2 seçer (0) ve DevToolsActivePort dosyasına yazar.
-					WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=0'
+					// Uygulama hata ayıklama kapısını açar; numarayı WebView2 seçer (0) ve
+					// DevToolsActivePort dosyasına yazar.
+					KATIP_E2E_KAPI: '0'
 				},
 				stdio: ['ignore', 'ignore', 'pipe']
 			});

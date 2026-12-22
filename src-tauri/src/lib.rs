@@ -30,8 +30,27 @@ use tauri::Manager as _;
 
 use state::AppState;
 
+/// Verilirse pencere, WebView2 hata ayıklama kapısı açık olarak kurulur (yalnızca testler için).
+const E2E_KAPI_DEGISKENI: &str = "KATIP_E2E_KAPI";
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    let mut baglam = tauri::generate_context!();
+    // Arayüz testleri (testler/arayuz) pencereyi sürebilmek için WebView2'nin hata ayıklama
+    // kapısına bağlanır. Kapı yalnızca bu ortam değişkeni verildiğinde açılır (0: boş bir kapı
+    // seçilir). Tauri'nin varsayılan tarayıcı argümanları korunur.
+    if let Some(kapi) = std::env::var(E2E_KAPI_DEGISKENI)
+        .ok()
+        .and_then(|k| k.trim().parse::<u16>().ok())
+    {
+        for pencere in &mut baglam.config_mut().app.windows {
+            pencere.additional_browser_args = Some(format!(
+                "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection \
+                 --remote-debugging-port={kapi}"
+            ));
+        }
+    }
+
     let app = tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
@@ -40,7 +59,7 @@ pub fn run() {
         .plugin(tauri_plugin_process::init())
         .manage(AppState::load())
         .invoke_handler(commands::handler())
-        .build(tauri::generate_context!())
+        .build(baglam)
         .expect("Katip başlatılamadı");
 
     app.run(|handle, event| {

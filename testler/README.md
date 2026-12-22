@@ -73,6 +73,7 @@ Katip'in kaçırdığı ya da yanlış uyardığı bir yer gördüğünüzde:
 
 - Dosya seçme ve onay pencereleri ile Rust çağrıları tek bir yerden geçer ([`src/lib/api/kopru.ts`](../src/lib/api/kopru.ts)); test oraya bir kanca (`window.__katipTest`) kurar. Yeni kodda `invoke` ve pencere işlevleri bu dosyadan alınmalıdır, yoksa test sırasında gerçek pencere açılır ve test bekler.
 - `npm run test:derle` derlemeyi `katip-e2e.exe` adıyla kopyalar; testler onu açar. (`cargo test`, `katip.exe` dosyasını arayüzü gömülü olmayan bir derlemeyle değiştirdiği için.)
+- Pencereye bağlanmak için uygulama `KATIP_E2E_KAPI` değişkeniyle açılır; yalnızca o zaman WebView2'nin hata ayıklama kapısı açılır.
 - Uygulama boş bir veri diziniyle açılır (`KATIP_VERI_DIZINI`). Kendi ayarlarınıza ve indirdiğiniz modellere dokunulmaz.
 - Her testin sonunda sayfada yakalanmamış hata olup olmadığına bakılır.
 - Dışa aktarmada arayüzün ürettiği bloklar `beklenen/bicimli.bloklar.json` ile karşılaştırılır; arka uç testi Word ve InDesign dosyalarını aynı dosyadan üretir. İki taraf böylece aynı sözleşmeye bağlıdır.
