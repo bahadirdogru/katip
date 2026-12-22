@@ -406,7 +406,17 @@ export const test = temel.extend<{ uyg: Uygulama }, { calisan: Calisan }>({
 					throw new Error(`${(e as Error).message}\n${teshis(kok, hataCiktisi, kapi)}`);
 				}
 				tarayici = await chromium.connectOverCDP(adres);
-				const sayfa = tarayici.contexts()[0].pages()[0];
+				// Bağlanır bağlanmaz pencere sayfası listede olmayabilir (yavaş makinede).
+				const bagli = tarayici;
+				const bul = () =>
+					bagli
+						.contexts()
+						.flatMap((c) => c.pages())
+						.find((s) => !s.url().startsWith('devtools://'));
+				await expect
+					.poll(() => !!bul(), { timeout: 60_000, message: 'Katip penceresi bulunamadı' })
+					.toBe(true);
+				const sayfa = bul()!;
 				await sayfa.locator('.ProseMirror').first().waitFor({ timeout: 60_000 });
 				const uygulama = new Uygulama(sayfa, cikti, veri);
 				await uygulama.aracKur();
