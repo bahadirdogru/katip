@@ -66,17 +66,40 @@ function bosKapi(): Promise<number> {
 	});
 }
 
-async function kapiyiBekle(kapi: number, surec: ChildProcess, sureMs: number): Promise<void> {
+/**
+ * WebView2'nin hata ayıklama adresini bekler. Kapı önce istenen numarada, sonra WebView2'nin
+ * kendi yazdığı `DevToolsActivePort` dosyasındaki numarada; IPv4 ve IPv6 adreslerinde denenir.
+ */
+async function kapiyiBekle(
+	kapi: number,
+	surec: ChildProcess,
+	sureMs: number,
+	webDizini: string
+): Promise<string> {
 	const son = Date.now() + sureMs;
 	for (;;) {
 		if (surec.exitCode !== null) {
 			throw new Error(`Katip açılmadan kapandı (çıkış kodu ${surec.exitCode}).`);
 		}
+		const kapilar = new Set([kapi]);
 		try {
-			const y = await fetch(`http://127.0.0.1:${kapi}/json/version`);
-			if (y.ok) return;
+			const yazilan = readFileSync(join(webDizini, 'EBWebView', 'DevToolsActivePort'), 'utf8');
+			const n = Number(yazilan.split('\n')[0]);
+			if (n > 0) kapilar.add(n);
 		} catch {
-			// henüz açılmadı
+			// dosya henüz yok
+		}
+		for (const k of kapilar) {
+			for (const adres of ['127.0.0.1', '[::1]', 'localhost']) {
+				try {
+					const y = await fetch(`http://${adres}:${k}/json/version`, {
+						signal: AbortSignal.timeout(2000)
+					});
+					if (y.ok) return `http://${adres}:${k}`;
+				} catch {
+					// henüz açılmadı
+				}
+			}
 		}
 		if (Date.now() > son) throw new Error('Katip penceresine bağlanılamadı (süre doldu).');
 		await new Promise((r) => setTimeout(r, 250));
@@ -273,7 +296,7 @@ export class Uygulama {
 }
 
 /** Uygulama açılamadığında nedenini bulmaya yarayan bilgiler. */
-function teshis(kok: string, hataCiktisi: string): string {
+function teshis(kok: string, hataCiktisi: string, kapi: number): string {
 	const dene = (ad: string, is: () => string) => {
 		try {
 			return `${ad}: ${is()}`;
@@ -285,7 +308,18 @@ function teshis(kok: string, hataCiktisi: string): string {
 	return [
 		dene('Uygulamanın hata çıktısı', () => hataCiktisi.trim() || '(boş)'),
 		dene('WebView2 veri dizini', () =>
-			existsSync(web) ? readdirSync(web, { recursive: true }).slice(0, 40).join(', ') : '(oluşmadı)'
+			existsSync(web) ? readdirSync(join(web, 'EBWebView')).join(', ') : '(oluşmadı)'
+		),
+		dene('İstenen kapı', () => String(kapi)),
+		dene('DevToolsActivePort', () =>
+			readFileSync(join(web, 'EBWebView', 'DevToolsActivePort'), 'utf8').replace(/\n/g, ' ')
+		),
+		dene('Dinlenen kapılar', () =>
+			execSync('netstat -ano -p TCP', { encoding: 'utf8' })
+				.split('\n')
+				.filter((s) => s.includes('LISTENING') && (s.includes(`:${kapi} `) || /:9\d{3} /.test(s)))
+				.slice(0, 8)
+				.join(' | ')
 		),
 		dene('WebView2 süreçleri', () =>
 			execSync('tasklist /FI "IMAGENAME eq msedgewebview2.exe" /FO CSV /NH', { encoding: 'utf8' })
@@ -355,12 +389,13 @@ export const test = temel.extend<{ uyg: Uygulama }, { calisan: Calisan }>({
 			surec.stderr?.on('data', (v) => (hataCiktisi = (hataCiktisi + String(v)).slice(-4000)));
 			let tarayici: Browser | undefined;
 			try {
+				let adres: string;
 				try {
-					await kapiyiBekle(kapi, surec, 90_000);
+					adres = await kapiyiBekle(kapi, surec, 90_000, join(kok, 'webview'));
 				} catch (e) {
-					throw new Error(`${(e as Error).message}\n${teshis(kok, hataCiktisi)}`);
+					throw new Error(`${(e as Error).message}\n${teshis(kok, hataCiktisi, kapi)}`);
 				}
-				tarayici = await chromium.connectOverCDP(`http://127.0.0.1:${kapi}`);
+				tarayici = await chromium.connectOverCDP(adres);
 				const sayfa = tarayici.contexts()[0].pages()[0];
 				await sayfa.locator('.ProseMirror').first().waitFor({ timeout: 60_000 });
 				const uygulama = new Uygulama(sayfa, cikti, veri);
