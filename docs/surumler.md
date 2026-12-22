@@ -7,6 +7,17 @@ description: Katip sürümlerinde neler değişti; 0.1.0'dan bugüne yenilikler.
 
 Kurulum dosyaları ve her sürümün tam notları [GitHub sürümler sayfasındadır]({{ site.repo }}/releases).
 
+## 0.6.1
+
+23 Aralık 2026
+
+- Arama çubuğu açılırken arka planda oluşan hata döngüsü giderildi.
+- Yabancı dil menüsü dil seçilince kapanır.
+- Yeni dipnot eklenince imleç dipnot kutusuna güvenilir biçimde geçer.
+- Her sürüm artık örnek metinlerle ve gerçek uygulamayla yapılan otomatik denetimden geçmeden paketlenmez.
+
+[Tam notlar]({{ site.repo }}/releases/tag/v0.6.1)
+
 ## 0.6.0
 
 21 Aralık 2026
