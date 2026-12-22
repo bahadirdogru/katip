@@ -81,7 +81,7 @@ async function kapiyiBekle(
 		if (surec.exitCode !== null) {
 			throw new Error(`Katip açılmadan kapandı (çıkış kodu ${surec.exitCode}).`);
 		}
-		const kapilar = new Set([kapi]);
+		const kapilar = new Set(kapi > 0 ? [kapi] : []);
 		try {
 			const yazilan = readFileSync(join(webDizini, 'EBWebView', 'DevToolsActivePort'), 'utf8');
 			const n = Number(yazilan.split('\n')[0]);
@@ -321,6 +321,14 @@ function teshis(kok: string, hataCiktisi: string, kapi: number): string {
 				.slice(0, 8)
 				.join(' | ')
 		),
+		dene('WebView2 komut satırı', () =>
+			execSync(
+				"powershell -NoProfile -Command \"(Get-CimInstance Win32_Process -Filter \\\"name='msedgewebview2.exe'\\\" | Where-Object { $_.CommandLine -notmatch '--type=' } | Select-Object -First 2 -ExpandProperty CommandLine) -join ' || '\"",
+				{ encoding: 'utf8' }
+			)
+				.trim()
+				.slice(0, 1500)
+		),
 		dene('WebView2 süreçleri', () =>
 			execSync('tasklist /FI "IMAGENAME eq msedgewebview2.exe" /FO CSV /NH', { encoding: 'utf8' })
 				.trim()
@@ -375,13 +383,14 @@ export const test = temel.extend<{ uyg: Uygulama }, { calisan: Calisan }>({
 			const cikti = join(kok, 'cikti');
 			mkdirSync(veri, { recursive: true });
 			mkdirSync(cikti);
-			const kapi = await bosKapi();
+			const kapi = 0;
 			const surec = spawn(exe, [], {
 				env: {
 					...process.env,
 					KATIP_VERI_DIZINI: veri,
 					WEBVIEW2_USER_DATA_FOLDER: join(kok, 'webview'),
-					WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${kapi}`
+					// Kapıyı WebView2 seçer (0) ve DevToolsActivePort dosyasına yazar.
+					WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=0'
 				},
 				stdio: ['ignore', 'ignore', 'pipe']
 			});
