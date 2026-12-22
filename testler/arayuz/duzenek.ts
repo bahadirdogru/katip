@@ -6,8 +6,16 @@
 // Yalnızca Windows'ta çalışır: WebView2 Chromium tabanlıdır ve bu kapıyı açar. Linux ve
 // macOS'teki WebKit açmaz; orada arka uç testleri (`npm run test:arka`) çalışır.
 import { test as temel, expect, chromium, type Browser, type Page } from '@playwright/test';
-import { spawn, type ChildProcess } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execSync, spawn, type ChildProcess } from 'node:child_process';
+import {
+	existsSync,
+	mkdirSync,
+	mkdtempSync,
+	readdirSync,
+	readFileSync,
+	rmSync,
+	writeFileSync
+} from 'node:fs';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -264,6 +272,37 @@ export class Uygulama {
 	}
 }
 
+/** Uygulama açılamadığında nedenini bulmaya yarayan bilgiler. */
+function teshis(kok: string, hataCiktisi: string): string {
+	const dene = (ad: string, is: () => string) => {
+		try {
+			return `${ad}: ${is()}`;
+		} catch (e) {
+			return `${ad}: (okunamadı: ${(e as Error).message.split('\n')[0]})`;
+		}
+	};
+	const web = join(kok, 'webview');
+	return [
+		dene('Uygulamanın hata çıktısı', () => hataCiktisi.trim() || '(boş)'),
+		dene('WebView2 veri dizini', () =>
+			existsSync(web) ? readdirSync(web, { recursive: true }).slice(0, 40).join(', ') : '(oluşmadı)'
+		),
+		dene('WebView2 süreçleri', () =>
+			execSync('tasklist /FI "IMAGENAME eq msedgewebview2.exe" /FO CSV /NH', { encoding: 'utf8' })
+				.trim()
+				.split('\n')
+				.slice(0, 6)
+				.join(' | ')
+		),
+		dene('WebView2 sürümü', () =>
+			execSync(
+				'reg query "HKLM\\SOFTWARE\\WOW6432Node\\Microsoft\\EdgeUpdate\\Clients\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" /v pv',
+				{ encoding: 'utf8' }
+			).trim()
+		)
+	].join('\n');
+}
+
 /** Anlık görüntü: `testler/beklenen/<ad>`. `KATIP_BEKLENEN_YAZ=1` ise dosya yeniden yazılır. */
 export function anlik(ad: string, cikti: string): void {
 	const yol = join(BEKLENEN, ad);
@@ -310,11 +349,17 @@ export const test = temel.extend<{ uyg: Uygulama }, { calisan: Calisan }>({
 					WEBVIEW2_USER_DATA_FOLDER: join(kok, 'webview'),
 					WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${kapi}`
 				},
-				stdio: 'ignore'
+				stdio: ['ignore', 'ignore', 'pipe']
 			});
+			let hataCiktisi = '';
+			surec.stderr?.on('data', (v) => (hataCiktisi = (hataCiktisi + String(v)).slice(-4000)));
 			let tarayici: Browser | undefined;
 			try {
-				await kapiyiBekle(kapi, surec, 60_000);
+				try {
+					await kapiyiBekle(kapi, surec, 90_000);
+				} catch (e) {
+					throw new Error(`${(e as Error).message}\n${teshis(kok, hataCiktisi)}`);
+				}
 				tarayici = await chromium.connectOverCDP(`http://127.0.0.1:${kapi}`);
 				const sayfa = tarayici.contexts()[0].pages()[0];
 				await sayfa.locator('.ProseMirror').first().waitFor({ timeout: 60_000 });
