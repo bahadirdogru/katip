@@ -1,0 +1,79 @@
+{
+ "kumru-2b": {
+  "duzeltilen": 9,
+  "toplam": 30,
+  "benzerlik": 0.808,
+  "enkotu": 0.18,
+  "temiz": 0,
+  "oran": 1.09,
+  "bos": 0,
+  "hiz": 12.3,
+  "sn": 5
+ },
+ "qwen25-3b": {
+  "duzeltilen": 9,
+  "toplam": 30,
+  "benzerlik": 0.891,
+  "enkotu": 0.012,
+  "temiz": 1,
+  "oran": 1.5,
+  "bos": 0,
+  "hiz": 8.7,
+  "sn": 14
+ },
+ "gemma4-e4b": {
+  "duzeltilen": 12,
+  "toplam": 30,
+  "benzerlik": 0.45,
+  "enkotu": 0.003,
+  "temiz": 1,
+  "oran": 6.05,
+  "bos": 0,
+  "hiz": 5.4,
+  "sn": 60
+ },
+ "turkcell-7b": {
+  "duzeltilen": 19,
+  "toplam": 30,
+  "benzerlik": 0.884,
+  "enkotu": 0.216,
+  "temiz": 1,
+  "oran": 1.02,
+  "bos": 0,
+  "hiz": 3.9,
+  "sn": 14
+ },
+ "openr1-qwen-7b": {
+  "duzeltilen": 8,
+  "toplam": 30,
+  "benzerlik": 0.132,
+  "enkotu": 0.005,
+  "temiz": 0,
+  "oran": 10.27,
+  "bos": 0,
+  "hiz": 3.9,
+  "sn": 158
+ },
+ "trendyol-8b-t1": {
+  "duzeltilen": 18,
+  "toplam": 30,
+  "benzerlik": 0.974,
+  "enkotu": 0.894,
+  "temiz": 3,
+  "oran": 1.0,
+  "bos": 0,
+  "hiz": 3.7,
+  "sn": 21
+ },
+ "gemma4-12b": {
+  "duzeltilen": 30,
+  "toplam": 30,
+  "benzerlik": 0.997,
+  "enkotu": 0.979,
+  "temiz": 2,
+  "oran": 1.0,
+  "bos": 0,
+  "hiz": 2.4,
+  "sn": 31
+ }
+}

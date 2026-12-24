@@ -45,7 +45,7 @@ Sözlük, yazım denetimi ve metin çözümlemesi ek gereksinim istemez. İsteğ
 | Kişi ve yer adları | 420 MB | Yaklaşık 450 MB ek; beş dakika kullanılmayınca bırakılır |
 | Duygu akışı | 422 MB | Yaklaşık 450 MB ek; beş dakika kullanılmayınca bırakılır |
 | Anlamsal arama ve anlam benzerliği (Bilge-embedding-1B) | 793 MB, ayrıca `llama-server` (yaklaşık 40 MB) | Yaklaşık 1 GB ek; on dakika kullanılmayınca bırakılır |
-| Yapay zekâ düzeltme | Yaklaşık 1 ile 4,5 GB model, ayrıca `llama-server` | Modele göre değişir; katalogdaki modeller için en az 2 ile 8 GB RAM belirtilir |
+| Yapay zekâ düzeltme | 5 ya da 7 GB model, ayrıca `llama-server` | Katalogdaki iki model için 8 ve 16 GB RAM önerilir; yaklaşık 6 GB'ın altında katalogdan kurulabilecek model yoktur |
 
 Yapay zekâ düzeltme dışındaki satırlar sohbet modeli (LLM) gerektirmez ve işlemcide çalışır; ilk açılışta hepsi birlikte indirilebilir (toplam yaklaşık 2,9 GB).
 
@@ -108,7 +108,7 @@ Dil paneli, yazım denetimi ve metin çözümlemesi kurulum gerektirmez. Katip i
 
 Bu modellerin hiçbiri sohbet modeli gerektirmez; dil bilgisi, noktalama, eş anlamlı, kişi/yer, duygu ve metin tanıma modelleri `llama-server` ile de ilgili değildir. Yalnızca Bilge, sohbet sunucusundan ayrı çalışan bir `llama-server` süreci kullanır. Ayrıntı: [Kullanım](kullanim.md).
 
-**Yapay zekâ düzeltme isteğe bağlıdır** ve ilk açılışta indirilmez. Kullanmak isterseniz **Ayarlar › Model Merkezi**'nden bir GGUF sohbet modeli (yaklaşık 1 ile 4,5 GB) kurun; `llama-server` yukarıda inmediyse **Ayarlar › Motor & Sunucu**'dan indirilir. Sohbet modeli kurulu değilken başlıktaki **AI Kapalı** göstergesinin ipucu, modelin Model Merkezi'nden kurulabileceğini söyler. 0.4.0 ve öncesinde bu pencere yerine açılışta yapay zekâ kurulum sihirbazı çıkar; artık kaldırılmıştır.
+**Yapay zekâ düzeltme isteğe bağlıdır** ve ilk açılışta indirilmez. Kullanmak isterseniz **Ayarlar › Model Merkezi**'nden bir GGUF sohbet modeli (5 ya da 7 GB) kurun; `llama-server` yukarıda inmediyse **Ayarlar › Motor & Sunucu**'dan indirilir. Sohbet modeli kurulu değilken başlıktaki **AI Kapalı** göstergesinin ipucu, modelin Model Merkezi'nden kurulabileceğini söyler. 0.4.0 ve öncesinde bu pencere yerine açılışta yapay zekâ kurulum sihirbazı çıkar; artık kaldırılmıştır.
 
 Katip ilk açılışta Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinden bir bölümle gelir *(sonraki sürümden itibaren)*; sonraki açılışlar boş sayfayla başlar. Aynı metni **Dosya › Örnek metin** ile istediğiniz zaman açabilirsiniz.
 

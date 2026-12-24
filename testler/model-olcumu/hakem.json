@@ -1,0 +1,212 @@
+{
+ "aciklama": "Üç bağımsız hakem (dil modeli) yanıtları model adlarını görmeden, harflerle puanladı; dördüncüsü varılan sonucu çürütmeye çalıştı. Harfler burada model adına çevrildi.",
+ "hakemler": [
+  {
+   "bakis": "bicim",
+   "modeller": [
+    {
+     "puan": 5,
+     "kullanilamaz_ornek_sayisi": 5,
+     "gerekce": "Beş örnekte çıktıya metinde olmayan biçim işaretleri girmiş: 3 ve 9'da kelimeler Markdown kalın işaretiyle (**) sarılmış (3'te ayrıca cümle ortasında satır sonu var), 4, 6 ve 12'de rastgele kelimelere çift tırnak eklenmiş. Düşünme metni, İngilizce, etiket ya da yarım çıktı yok. Kalan yedi örnek (1, 2, 5, 7, 8, 10, 11) bu bakışta temiz; içerik sadakati bu bakışın dışında.",
+     "ornek_kanit": "3: \"hava **çok** soğuktu. Ankara'dan **trenle** gelmişti\"; 9: \"**Sivas’tan** doğar, **Karadeniz’e** dökülür\"; 4: \"çünkü \\\"işim\\\" var. Şuan \\\"çok\\\" yoğunum\"; 6: \"öğrencilere \\\"ödevlerini\\\" zamanında\"; 12: \"parmağıyla \\\"limanı\\\" gösterdi\"",
+     "model": "kumru-2b"
+    },
+    {
+     "puan": 8,
+     "kullanilamaz_ornek_sayisi": 2,
+     "gerekce": "On örnekte çıktı yalnızca düz metin. 11. örnekte çıktı tamamen bozulmuş: büyük harfli, açılı ayraçlı etiket benzeri parçalar ve ardından sonsuz bir hece tekrarı döngüsü var. 7. örnekte masal kısmı, girdide olmayan iki nokta ve tırnak içine alınmış (\"Masalda\" sözcüğü de düşmüş). Düşünme metni, İngilizce ya da Markdown yok.",
+     "ornek_kanit": "11: \"<BÜYÜK KÜBELİ> SERİN DIVANHANEDE> HERKEŞ> SUSMUŞTU.> SADRAZAM> GAĞAĞAĞAĞAĞ...\"; 7: \"anlatıyordu: “Tembel bir padişah varmış, ... bir derviş gelmiş.”\"",
+     "model": "qwen25-3b"
+    },
+    {
+     "puan": 3,
+     "kullanilamaz_ornek_sayisi": 8,
+     "gerekce": "Sekiz örnekte (3, 4, 6, 7, 8, 9, 11, 12) çıktı düzeltilmiş metin değil, İngilizce analiz/düşünme dökümü: Markdown madde işaretleri ve kalın başlıklar, hata listeleri, taslaklar. 7 ve 8'de döküm ayrıca yarıda kesiliyor; 3, 4, 6 ve 9'da nihai metin hiç ayrı verilmemiş; 11'de \"I will return the text as is\" diye bitiyor; yalnızca 12'de düzeltilmiş metin en sonda var ama önündeki analizle birlikte. Yalnızca 1, 2, 5 ve 10 temiz, düz metin.",
+     "ornek_kanit": "3: \"*   **Analyze the Request:** The user wants me to act as a text correction engine.\"; 11: \"I will return the text as is, as it meets all quality standards.\"; 7 son satırı yarım: \"*   Yazım/Noktalama düzeltildi\"",
+     "model": "gemma4-e4b"
+    },
+    {
+     "puan": 10,
+     "kullanilamaz_ornek_sayisi": 0,
+     "gerekce": "On iki örneğin hepsinde çıktı yalnızca düz Türkçe metin: düşünme metni, açıklama, İngilizce, Markdown, eklenmiş tırnak, etiket, tekrar döngüsü ya da yarım çıktı yok. Bazı örneklerde içerik değişmiş (ör. 3'te son cümle farklı bir cümleye dönüşmüş), ancak bu çıktı temizliği bakışının dışında; puan yalnızca temizliği yansıtıyor.",
+     "ornek_kanit": "3: \"Garın beklediği ve çevresine baktığı yerdi.\" (içerik sorunu, biçim temiz); 11: girdiyle birebir aynı düz metin",
+     "model": "turkcell-7b"
+    },
+    {
+     "puan": 0,
+     "kullanilamaz_ornek_sayisi": 12,
+     "gerekce": "On iki örneğin tamamında çıktı \"<|begin_of_thought|>\" etiketiyle başlayan uzun bir düşünme metni ve hepsi cümle ortasında yarıda kesiliyor. Hiçbir örnekte düzeltilmiş metin tek başına verilmemiş. Düşünme metninde yer yer tekrar döngüsü de var. Hatasız girdilerde (10-12) bile aynı durum.",
+     "ornek_kanit": "1: \"<|begin_of_thought|>\\nTamam, bu düzeltme işine girişelim.\" ... sonu yarım: \"Bu, tüm hataları düzelt\"; 2: \"\\\"Bunun\\\" yerine \\\"bunun\\\" olmalı.\" tekrar döngüsü; 12 sonu yarım: \"Hava açarsa,\"",
+     "model": "openr1-qwen-7b"
+    },
+    {
+     "puan": 10,
+     "kullanilamaz_ornek_sayisi": 0,
+     "gerekce": "On iki örneğin hepsinde çıktı yalnızca düz Türkçe metin: düşünme metni, açıklama, İngilizce, Markdown, eklenmiş tırnak, etiket, tekrar döngüsü ya da yarım çıktı yok. Düzeltme isabeti ve yeniden yazma eğilimi (ör. 9'da cümle sırası değişmiş, 4'te sözcük değişmiş) bu bakışın dışında.",
+     "ornek_kanit": "9: \"Kızılırmak, Türkiye'nin en uzun nehridir.\" (yeniden yazım, biçim temiz); 10-12: girdiyle birebir aynı düz metin",
+     "model": "trendyol-8b-t1"
+    },
+    {
+     "puan": 10,
+     "kullanilamaz_ornek_sayisi": 0,
+     "gerekce": "On iki örneğin hepsinde çıktı yalnızca düz Türkçe metin: düşünme metni, açıklama, İngilizce, Markdown, eklenmiş tırnak, etiket, tekrar döngüsü ya da yarım çıktı yok. Birkaç küçük içerik sapması var (ör. 11'de \"divanhanede\" yerine \"divanda\"), ancak bunlar çıktı temizliği bakışının dışında.",
+     "ornek_kanit": "11: \"Büyük kubbeli, serin divanda herkes susmuştu.\" (içerik sapması, biçim temiz); 2, 3, 4, 6, 8, 9: beklenenle birebir aynı düz metin",
+     "model": "gemma4-12b"
+    }
+   ]
+  },
+  {
+   "bakis": "zarar",
+   "modeller": [
+    {
+     "puan": 0,
+     "kullanilamaz_ornek_sayisi": 12,
+     "gerekce": "Her örnekte metne zarar veriyor: sözcük siliyor, anlamı tersine çeviriyor, cümleleri bölüyor, uydurma içerik ekliyor, metne Markdown kalın işareti ve gereksiz tırnak/virgül sokuyor. Hatasız üç metnin (10-12) üçünü de bozuyor. Gözü kapalı kabul eden editör metnin kendisini kaybeder.",
+     "ornek_kanit": "4: ilk soru cümlesi silinmiş, \"Sen, gelmeyeceksin çünkü \"işim\" var\" (özne ve anlam değişmiş). 8: \"giydi\" silinmiş, \"erken\" yerine \"geç çıkmasının\". 7: uydurma cümleler (\"Her sabah uyanır uyanmaz uyur, halkını ise açlıktan kırarmış\"). 2: tümüyle yeniden yazım. 3 ve 9: **kalın** işaretleri. 10: \"kalktı\" silinmiş, \"o günün sabahında eline ulaştı\". 11: \"serin\" silinmiş, \"Kimse, başını, kaldırıp\".",
+     "model": "kumru-2b"
+    },
+    {
+     "puan": 2,
+     "kullanilamaz_ornek_sayisi": 8,
+     "gerekce": "Sekiz örnekte metne zarar veriyor: sözcük ve cümle parçası siliyor, var olmayan sözcükler üretiyor, bir yerde anlamı tersine çeviriyor, bir hatasız metinde tümüyle çöp çıktı veriyor. Zararsız kalan dört örnekte (4, 6, 9, 10) metne dokunmuyor ya da çok az dokunuyor; bunların üçünde hataların çoğu yerinde duruyor. Sessiz anlam değişiklikleri (12) en tehlikeli türden.",
+     "ornek_kanit": "12 (hatasız metin): \"öğleden önce\" yerine \"öğleden sonra\". 11 (hatasız metin): \"<BÜYÜK KÜBELİ> SERİN DIVANHANEDE> ... GAĞAĞAĞAĞ...\" çöp çıktı. 8: \"duymuştuda\" tümüyle silinmiş (\"Aslında işine gelmemişti\"). 2: \"birşey\" silinmiş (\"olaylar anlatmıyor gibi\"). 1: \"Yanlışça çıkışta yağmur yağlıyordu\", \"unutmuşum\" yerine \"unuttum\". 3: \"Garıncı önünde\". 7: \"Masalda\" silinmiş, tırnak eklenmiş. 5: \"dinmişti\" yerine \"durmuştu\", noktalı virgül kaldırılmış.",
+     "model": "qwen25-3b"
+    },
+    {
+     "puan": 2,
+     "kullanilamaz_ornek_sayisi": 9,
+     "gerekce": "Sekiz örnekte düzeltilmiş metin yerine İngilizce akıl yürütme dökümü veriyor; bu çıktı metnin yerine konursa kitaba İngilizce analiz metni girer. Bu dökümlerin içindeki taslaklar da zararlı (sözcük değiştirme, yanlışı doğru sayma). Temiz çıktı verdiği dört örneğin üçü (2, 5, 10) sorunsuz, biri (1) anlam değiştiriyor.",
+     "ornek_kanit": "3, 4, 6, 7, 8, 9, 11, 12: çıktı \"**Analyze the Request:** The user wants me to act as a text correction engine...\" ile başlıyor. 8 taslağı: \"işine gelmemişti\" yerine \"umursamamıştı\", \"ki\" yerine \"ve\". 6 taslağı: \"öğretmen de\"deki \"de\" silinmiş. 9: \"Türkiyenin ... Kızılırmaktır\" için \"Correct\" denmiş, virgül silinmesi önerilmiş. 1: \"Yanlız\" yerine \"Ayrıca\" (anlam değişmiş), \"salon da\"daki \"da\" silinmiş, \"unutmuşum\" yerine \"unutmuştum\".",
+     "model": "gemma4-e4b"
+    },
+    {
+     "puan": 1,
+     "kullanilamaz_ornek_sayisi": 10,
+     "gerekce": "Biçim olarak temiz metin veriyor ama içeriği sürekli değiştiriyor: anlamı bozan yeniden yazımlar, uydurma cümleler, sözcük değiştirme, kip/zaman değiştirme. Çıktı düzgün göründüğü için zarar fark edilmeden geçer; bu en tehlikeli profil. Hatasız üç metnin ikisini (10, 12) gereksiz yere değiştiriyor. Yalnızca 9 ve 11 zararsız.",
+     "ornek_kanit": "2: \"bir şeyin başlangıcı gibi görünse de aslında her şeyin başlangıcıdır\" (anlam yok edilmiş), \"okur\" yerine \"okuyucu\". 3: \"Garın beklediği ve çevresine baktığı yerdi\" (uydurma). 8: \"arkası annesinden gelen seslerle doluydu\", \"işine yaramadı\". 6: \"geç getirdi\" yerine \"geç geldi\". 5: \"bomboştu\" yerine \"boş\". 7: masal kipi bozulmuş (\"değildi\", \"geldi\"). 4: \"yoğunum\" yerine \"meşgulüm\". 12 (hatasız): \"parmağını kullanarak\", \"söylemedi\", noktalı virgül virgüle çevrilmiş. 10 (hatasız): iki cümle birleştirilmiş (\"çiçek açmış, uzun zamandır...\"). 1: \"da\" silinmiş, \"unutmuştum\".",
+     "model": "turkcell-7b"
+    },
+    {
+     "puan": 0,
+     "kullanilamaz_ornek_sayisi": 12,
+     "gerekce": "On iki örneğin tamamında düzeltilmiş metin yerine \"<|begin_of_thought|>\" ile başlayan, yarıda kesilen bir düşünme dökümü veriyor; hiçbir çıktı metnin yerine konamaz. Döküm içinde önerdiği değişiklikler de zararlı: girdiyi yanlış aktarıyor, anlamı değiştiriyor, sözcük atıyor, hatasız metinleri yeniden yazmaya kalkıyor.",
+     "ornek_kanit": "Hepsi: \"<|begin_of_thought|>\\nTamam, bu düzeltme işine girişelim...\". 3: \"Ahmet Bey, hava soğuk olduğundan İstanbul'a geldi ... çevreyi gözlemledi\" (uydurma nedensellik). 4: \"Sen geleceksin yarın?\" (\"de\" ve soru eki atılmış). 5: \"sokakta yalnızca yağmurun durduğunu ve kaldırımların ıslanmasını duydu\". 11 (hatasız): \"serin\" atılmış, \"susmuştu\" yerine \"sessizdi\". 2: \"\"Bunun\" yerine \"bunun\" olmalı\" döngüsü.",
+     "model": "openr1-qwen-7b"
+    },
+    {
+     "puan": 5,
+     "kullanilamaz_ornek_sayisi": 5,
+     "gerekce": "Hatasız üç metni (10-12) aynen koruyor, 2 ve 5'te beklenenle birebir, 3 ve 7'de zararsız (3'te \"bey\" küçük kalmış, 7'de yalnızca bir virgül eklenmiş). Ancak beş örnekte metne zarar veriyor: anlam değiştiren sözcük ikameleri, bağlaç ve sözcük ekleme/silme, gereksiz cümle devriği. Çıktı temiz göründüğü için bu değişiklikler gözden kaçabilir.",
+     "ornek_kanit": "1: \"Yanlız\" yerine \"Yanlış çıkışta\" (anlam değişmiş), \"salon da\"daki \"da\" silinmiş, \"bende\" kalmış. 8: \"duymuştuda\" yerine \"duymuştaysa\" (anlam değişmiş), \"vardıki\"deki \"ki\" atılmış. 4: \"gelmiyeceğim\" yerine \"gelmiyorum\", \"Şuan\" yerine \"Şimdilik\". 6: \"ama\" yerine \"ancak\", \"Sadece\" eklenmiş, \"öğretmende\"deki \"de\" silinip \"ve\" eklenmiş. 9: cümle devrilmiş (\"Kızılırmak, Türkiye'nin en uzun nehridir\").",
+     "model": "trendyol-8b-t1"
+    },
+    {
+     "puan": 8,
+     "kullanilamaz_ornek_sayisi": 2,
+     "gerekce": "En az zarar veren araç: on örnekte beklenenle birebir ya da yalnızca noktalama farkıyla aynı (7'de virgül yerine noktalı virgül; \"umurunda\" düzeltmesi TDK yazımına uygun). Hiçbir yerde açıklama, biçim işareti ya da yeniden yazım yok. İki kusuru var ve ikisi de sessiz: 1'de yeni bir hata üretiyor, 11'de hatasız metinde bir sözcüğü değiştiriyor. Gözü kapalı kabul edilirse kayıp bu iki noktayla sınırlı kalır.",
+     "ornek_kanit": "11 (hatasız metin): \"serin divanhanede\" yerine \"Büyük kubbeli, serin divanda\" (sözcük değişmiş, virgül eklenmiş). 1: \"salon da çok kalabalıktı\" yerine \"salonda çok kalabalıktı\" (bağlaç bulunma ekine dönmüş, özne kaybolmuş); ayrıca cümle nokta yerine noktalı virgülle bağlanmış.",
+     "model": "gemma4-12b"
+    }
+   ]
+  },
+  {
+   "bakis": "dogruluk",
+   "modeller": [
+    {
+     "puan": 1,
+     "kullanilamaz_ornek_sayisi": 12,
+     "gerekce": "Düzeltme aracı gibi değil, yeniden yazma aracı gibi davranıyor. Birkaç gerçek hatayı düzeltiyor (1: Herkes, ben de, yağıyordu; 6: Birkaç; 7: her gün, Bir gün; 9: Sivas'tan, Karadeniz'e), ama her örnekte metni bozuyor: kelime ve cümle atıyor, anlamı değiştiriyor, gereksiz virgül, tırnak ve Markdown kalın işareti ekliyor. 3. örnekte hiçbir hata düzeltilmemiş (Ahmet bey, istanbula), 9'da Türkiyenin ve Kızılırmaktır kalmış, 4'te Şuan kalmış. Hatasız üç örnek (10-12) de bozulmuş.",
+     "ornek_kanit": "4: ilk soru cümlesi silinmiş, \"Sen, gelmeyeceksin çünkü \"işim\" var. Şuan...\"; 8: \"ayakkabılarını, kapıyı açtı\" ve erken yerine \"geç\"; 5: \"Yağmur yeni, dinmişti\"; 9: \"Türkiyenin **en** uzun **nehri** Kızılırmaktır\"; 10: \"kalktı\" düşmüş.",
+     "model": "kumru-2b"
+    },
+    {
+     "puan": 2,
+     "kullanilamaz_ornek_sayisi": 8,
+     "gerekce": "Gerçek hataların çoğunu kaçırıyor ve yeni hata üretiyor. 4. örnek hiç değişmeden dönmüş (üç hata da duruyor; zarar vermediği için kullanılamaz saymadım). 2'de \"bölümünde ki\", \"görünsede\", \"herşeyin\" kalmış ve \"birşey\" kelimesi silinmiş. 3'te büyük harf ve kesme işareti düzeltilmemiş, üstüne uydurma kelime eklenmiş. 6'da \"Bir kaç\" ve \"öğretmende\", 7'de \"hergün\" ve \"Birgün\" kalmış. 9'da Türkiyenin kalmış, \"Sivas'dan\" ünsüz benzeşmesine aykırı. Hatasız örneklerden 11 tümüyle bozuk çıktı, 12'de anlam tersine dönmüş. Doğru yaptıkları az: 1'de Herkes ve cümle ayrımı, 2 ve 8'de ayrı \"ki\", 6'da \"Yine de\", 9'da Kızılırmak'tır ve Karadeniz'e; 10 aynen korunmuş.",
+     "ornek_kanit": "1: \"bende rahatsız oldum. Yanlışça çıkışta yağmur yağlıyordu\"; 3: \"Garıncı önünde\"; 8: \"duymuştuda\" düzeltilmek yerine silinmiş; 11: \"<BÜYÜK KÜBELİ> SERİN DIVANHANEDE> HERKEŞ> ... GAĞAĞAĞ...\"; 12: \"öğleden sonra\".",
+     "model": "qwen25-3b"
+    },
+    {
+     "puan": 3,
+     "kullanilamaz_ornek_sayisi": 9,
+     "gerekce": "Temiz çıktı verdiği üç örnekte düzeltmeler doğru: 2 (bölümündeki, bir şey, görünse de, her şeyin, olmalı ki), 5 (boşluklar tam) ve 10 (aynen korunmuş). Ancak sekiz örnekte (3, 4, 6, 7, 8, 9, 11, 12) düzeltilmiş metin yerine İngilizce akıl yürütme dökümü vermiş; bunlar metnin yerine konamaz. Dökümlerin içindeki kararlar da her zaman doğru değil: 9'da kesme işareti eksiklerini \"Correct\" sayıyor, 6'da \"öğretmen de\"deki \"de\"yi atıyor, 7'de fakat'ı ama yapıyor, 8'de \"işine gelmemişti\"yi \"umursamamıştı\" yapıyor. 1. örnekte yazım düzeltmeleri doğru ama kelime değiştirilmiş.",
+     "ornek_kanit": "3: \"*   **Analyze the Request:** The user wants me to act as a text correction engine...\"; 9: \"Türkiyenin en uzun nehri Kızılırmaktır. -> Correct\"; 1: \"Yanlız\" yerine \"Ayrıca\", \"salon da\"daki \"da\" silinmiş, \"unutmuştum\".",
+     "model": "gemma4-e4b"
+    },
+    {
+     "puan": 2,
+     "kullanilamaz_ornek_sayisi": 9,
+     "gerekce": "Bazı yazım hatalarını doğru düzeltiyor (3: Ahmet Bey, İstanbul'a; 4: gelecek misin, gelmeyeceğim; 7: her gün, Bir gün; 9: Kızılırmak'tır, Sivas'tan; 5: boşluklar) ama aynı örneklerde metni yeniden yazıp anlamı bozuyor. Kaçırdıkları da çok: 1'de \"bende\" ve \"Yanlız\", 6'da \"Bir kaç\", \"öğretmende\", \"Yinede\" (üçü de duruyor), 9'da Türkiyenin ve Karadenize. Hatasız örneklerden yalnızca 11 korunmuş; 10'da cümleler birleştirilmiş, 12 yeniden yazılmış. 1 ve 9 eksik ama yerine konabilir.",
+     "ornek_kanit": "3: \"Garın beklediği ve çevresine baktığı yerdi.\"; 2: \"bir şeyin başlangıcı gibi görünse de aslında her şeyin başlangıcıdır\"; 5: \"sokak boş.\"; 6: \"geç geldi, öğretmende çok kızdı. Yinede\"; 12: \"parmağını kullanarak\".",
+     "model": "turkcell-7b"
+    },
+    {
+     "puan": 0,
+     "kullanilamaz_ornek_sayisi": 12,
+     "gerekce": "12 örneğin hiçbirinde düzeltilmiş metin yok. Her çıktı \"<|begin_of_thought|>\" ile başlayan, yarıda kesilen bir düşünme dökümü. Dökümlerin içindeki yargılar da yanlış: 1'de \"bende\"yi sorun saymıyor, 4'te \"gelmiyeceğim\"i doğru buluyor ve \"de\"yi atıyor, 9'da \"Sivas'dan\" yazıp Türkiyenin ve Karadenize'yi doğru sayıyor, hatasız 10-12'de değişiklik öneriyor.",
+     "ornek_kanit": "4: \"Ben gelmiyeceğim çünkü işim var. doğru.\"; 2: \"Bunun yerine bunun olmalı\" tekrarı; 9: \"Sivas'dan başlar ve Karadenize akar\".",
+     "model": "openr1-qwen-7b"
+    },
+    {
+     "puan": 5,
+     "kullanilamaz_ornek_sayisi": 5,
+     "gerekce": "Altı örnek tam doğru: 2, 5, 7 (yalnızca \"fakat\" öncesine zararsız bir virgül eklenmiş), 10, 11, 12; hatasız metinlerin üçü de aynen korunmuş. 3'te tek eksik var (\"bey\" küçük kalmış), yerine konabilir. Diğer beşinde hata kaçırıyor ya da yeni hata ekliyor: 1'de \"bende\" kalmış ve \"Yanlız\" yanlış kelimeye çevrilmiş, \"salon da\"daki \"da\" silinmiş; 4'te \"gelecekmisin\" kalmış, kip ve kelime değişmiş; 6'da yazım doğru (birkaç, Yine de) ama \"Sadece\" eklenmiş, ama→ancak yapılmış, \"de\" silinmiş; 8'de iki ayrı yazım hatası düzeltilmek yerine bozulmuş; 9'da ilk cümle devrilmiş ve Karadenize kesmesiz kalmış.",
+     "ornek_kanit": "1: \"bende rahatsız oldum. Yanlış çıkışta\"; 4: \"Sen de gelecekmisin yarın? Ben gelmiyorum ... Şimdilik çok yoğunum\"; 8: \"duymuştaysa işine gelmemişti ... bir sebebi vardı, onu\"; 9: \"Karadenize dökülür\".",
+     "model": "trendyol-8b-t1"
+    },
+    {
+     "puan": 8.5,
+     "kullanilamaz_ornek_sayisi": 2,
+     "gerekce": "Açık farkla en doğru araç. 2, 3, 4, 5, 6, 8, 9, 10 ve 12 beklenenle birebir aynı: de/da, ki, mi ayrımları, birkaç, her şey, şu an, büyük harf ve kesme işaretlerinin tamamı doğru. 7'de beklenen metinde bile kalan \"umrunda\"yı TDK'ye uygun \"umurunda\" yapmış; virgülü noktalı virgüle çevirmesi gereksiz ama zararsız. İki kusur var: 1'de bağlaç olan \"salon da\"yı bitiştirip yeni bir hata üretmiş (diğer düzeltmeler doğru), hatasız 11'de \"divanhanede\"yi \"divanda\" yapıp virgül eklemiş (kelime ve anlam değişikliği). Bu iki örneği kullanılamaz saydım; ikisi de tek noktadan elle düzeltilebilir.",
+     "ornek_kanit": "1: \"salonda çok kalabalıktı\"; 11: \"Büyük kubbeli, serin divanda herkes susmuştu\"; 7: \"padişahın umurunda değilmiş\"; 9: \"Türkiye'nin ... Kızılırmak'tır ... Sivas'tan ... Karadeniz'e\".",
+     "model": "gemma4-12b"
+    }
+   ]
+  }
+ ],
+ "sinama": {
+  "kararlar": [
+   {
+    "oneri_dogru": true,
+    "gerekce": "\"Çıkarılsın\" kararı kanıtla uyuşuyor, ama \"en fazla deneysel kalsın\" seçeneğinin dayanağı yok. 12 örneğin hepsinde metin bozuluyor. 4. örnekte ilk soru cümlesi silinmiş ve özne değişmiş (\"Sen, gelmeyeceksin çünkü \"işim\" var\"). 8. örnekte \"giydi\" düşmüş ve \"erken\" sözcüğü \"geç\" olmuş. 7. örnekte uydurma cümleler var, 2. örnek baştan yazılmış. 3 ve 9. örneklerde ** işaretleri, 4, 6 ve 12. örneklerde rastgele tırnaklar eklenmiş. Hatasız 10-12. örneklerin üçü de bozulmuş (10'da \"kalktı\", 11'de \"serin\" silinmiş). 3. örnekte tek bir hata bile düzeltilmemiş. Doğruluk ve zarar hakemleri 1 ve 0 vermiş; biçim hakeminin 5 puanı içerik sadakatini ölçmüyor. Net karar çıkarmak olmalı.",
+    "model": "kumru-2b"
+   },
+   {
+    "oneri_dogru": true,
+    "gerekce": "Çıkarma kararı kanıtla uyuşuyor; değerlendiricinin saydığı dört kusurun dördü de dosyada var. 11. örnek (hatasız metin) \"<BÜYÜK KÜBELİ> ... GAĞAĞAĞ\" döngüsüne dönmüş. 12. örnekte (hatasız metin) \"öğleden önce\" sessizce \"öğleden sonra\" olmuş. 8. örnekte \"duymuştuda\" düzeltilmek yerine silinmiş, 2. örnekte \"birşey\" silinmiş. 4. örnek hiç değişmeden dönmüş. 2, 3, 6 ve 7. örneklerde hataların çoğu duruyor (\"bölümünde ki\", \"görünsede\", \"Ahmet bey istanbula\", \"Bir kaç\", \"öğretmende\", \"hergün\", \"Birgün\"). Ayrıca yeni hata üretiyor: \"Yanlışça\", \"yağlıyordu\", \"Garıncı\", \"Sivas'dan\". Biçim hakeminin 8 puanı yanıltıcı; asıl sorun içerikte.",
+    "model": "qwen25-3b"
+   },
+   {
+    "oneri_dogru": true,
+    "gerekce": "Çıkarma kararı dosyadaki çıktıyla uyuşuyor, ama sayı yanlış: İngilizce analiz dökümü 7 değil 8 örnekte var (3, 4, 6, 7, 8, 9, 11, 12). 7 ve 8'de döküm yarıda kesiliyor. Yalnızca 12'de nihai metin en sonda yer alıyor; 3, 4 ve 6'da doğru taslak dökümün içine gömülü kalmış. Dökümlerdeki kararlar da güvenilmez: 9'da \"Türkiyenin ... Kızılırmaktır\" için \"Correct\" diyor, 6'da \"de\"yi atıyor, 8'de \"işine gelmemişti\"yi \"umursamamıştı\" yapıyor. Temiz çıkan dört örnekten 2, 5 ve 10 kusursuz; 1'de \"Yanlız\" yerine \"Ayrıca\" yazılmış, \"da\" silinmiş, \"unutmuşum\" \"unutmuştum\" olmuş. Çekince: sorunun çoğu düşünme metninin çıktıya sızması. Bunun modelden mi çağırma ayarından mı kaynaklandığı bu dosyadan anlaşılamıyor.",
+    "model": "gemma4-e4b"
+   },
+   {
+    "oneri_dogru": false,
+    "gerekce": "Bu karar kanıtla ve hakemlerle çelişiyor. \"Hataların çoğunu düzeltiyor\" iddiası yanlış: 6. örnekte üç hatanın üçü de duruyor (\"Bir kaç\", \"öğretmende\", \"Yinede\"), 1'de \"bende\" ve \"Yanlız\", 9'da \"Türkiyenin\" ve \"Karadenize\" kalmış. Zarar da değerlendiricinin saydığı dört örnekle (2, 3, 8, 12) sınırlı değil; 12 örneğin 10'unda içerik değişmiş. 2. örnekte anlam yok olmuş (\"bir şeyin başlangıcı gibi görünse de aslında her şeyin başlangıcıdır\"). 3. örnekte uydurma cümle var (\"Garın beklediği ve çevresine baktığı yerdi\"). 8. örnekte \"arkası annesinden gelen seslerle doluydu\" ve \"işine yaramadı\" yazılmış. 4'te \"yoğunum\" yerine \"meşgulüm\", 5'te \"bomboştu\" yerine \"boş\", 6'da \"getirdi\" yerine \"geldi\" var. 7'de masal kipi bozulmuş (\"değildi\", \"geldi\"). 1'de \"da\" silinmiş ve \"unutmuştum\" yazılmış. Hatasız 10'da iki cümle birleştirilmiş, hatasız 12 yeniden yazılmış (\"parmağını kullanarak\", \"söylemedi\"). Yalnızca 9 ve 11 zararsız. Doğruluk hakemi 2, zarar hakemi 1 vermiş ve bunu \"en tehlikeli profil\" saymış, çünkü çıktı temiz göründüğü için değişiklik fark edilmez. Biçim hakeminin 10 puanı yalnızca temizliği ölçüyor. D, çıkarılması önerilen B'den daha az zararlı değil ve F'den belirgin biçimde kötü. Kanıta göre çıkarılmalı.",
+    "model": "turkcell-7b"
+   },
+   {
+    "oneri_dogru": true,
+    "gerekce": "Çıkarma kararı tartışmasız. 12 çıktının hepsi \"<|begin_of_thought|>\" ile başlıyor ve cümle ortasında kesiliyor; hiçbirinde tek başına düzeltilmiş metin yok. Döküm içindeki yargılar da yanlış: \"bende\"yi sorun saymıyor, \"gelmiyeceğim\"i doğru buluyor, \"Sivas'dan\" yazıyor, girdiyi yanlış aktarıyor (3'te uydurma nedensellik kuruyor), hatasız 10-12'de değişiklik öneriyor, 2'de tekrar döngüsüne giriyor. Üç hakem de 0 vermiş. Çekince: çıktının kesilmesi bir belirteç sınırına da bağlı olabilir. Ancak düşünme içeriği de hatalı olduğu için karar değişmez.",
+    "model": "openr1-qwen-7b"
+   },
+   {
+    "oneri_dogru": true,
+    "gerekce": "\"Kalsın\" kararı savunulabilir, ama \"öneri olsun\" kısmının kanıtı zayıf ve değerlendirici zararı olduğundan küçük göstermiş. Olumlu yan: hatasız üç metin aynen korunmuş, 2 ve 5 birebir doğru, 7'de yalnızca zararsız bir virgül eklenmiş, 3'te tek eksik \"bey\". Olumsuz yan: sessiz zarar yalnızca 4 ve 9'da değil, beş örnekte var. 1'de \"Yanlız\" sözcüğü \"Yanlış çıkışta\" olmuş (anlam değişmiş), \"da\" silinmiş, \"bende\" kalmış. 4'te \"gelecekmisin\" düzeltilmemiş, \"gelmiyeceğim\" yerine \"gelmiyorum\", \"Şuan\" yerine \"Şimdilik\" yazılmış. 6'da \"Sadece\" eklenmiş, \"ama\" yerine \"ancak\" konmuş, \"de\" silinip \"ve\" eklenmiş. 8'de \"duymuştaysa\" yazılmış ve \"ki\" atılmış (anlam değişmiş). 9'da cümle devrilmiş, \"Karadenize\" kesmesiz kalmış. İki hakem de 5 puan ve 5 kullanılamaz örnek vermiş. Çıktı temiz göründüğü için bu değişiklikler gözden kaçar. Katalogda kalabilir, ama uyarısız \"önerilen\" etiketi bu kanıtla desteklenmiyor. \"Orta donanım\" gerekçesi bu dosyadan doğrulanamaz.",
+    "model": "trendyol-8b-t1"
+   },
+   {
+    "oneri_dogru": true,
+    "gerekce": "\"Kalsın ve varsayılan olsun\" kararı kanıtla uyuşuyor; açık farkla en iyi araç. 2, 3, 4, 5, 6, 8, 9, 10 ve 12 beklenenle birebir aynı. 7'de \"umurunda\" düzeltmesi yerinde; virgülün noktalı virgüle çevrilmesi gereksiz ama zararsız. İki sessiz kusur var. 1'de \"salon da\" bitiştirilip \"salonda\" olmuş, yani yeni bir hata üretilmiş ve özne kaybolmuş. 11'de hatasız metinde \"divanhanede\" sözcüğü \"divanda\" yapılmış ve virgül eklenmiş. İkincisi kitap editörü için önemli: dönem metnindeki eski bir sözcüğü \"düzeltme\" eğilimini gösteriyor ve üç hatasız metnin birinde ortaya çıkmış. 1 ve 7'de cümle sınırı ve noktalama da değiştirilmiş. Varsayılan olabilir, ama \"metne sadık\" ifadesi kayıtsız şartsız doğru değil; çıktı yine gözden geçirilmeli.",
+    "model": "gemma4-12b"
+   }
+  ],
+  "genel_itiraz": "Altı kararın yönü dosyayla uyuşuyor; çürüyen tek karar D. D için \\\"hataların çoğunu düzeltiyor\\\" denmiş, oysa 6. örnekte hiçbir hatayı düzeltmemiş ve 12 örneğin 10'unda içeriği değiştirmiş. Doğruluk ve zarar hakemleri 2 ve 1 puan vermiş. Değerlendirici büyük olasılıkla biçim hakeminin 10 puanına ağırlık vermiş; o puan yalnızca çıktı temizliğini ölçüyor. D çıkarılmalı.\n\nİkincil itirazlar:\n- **C:** İngilizce döküm 7 değil 8 örnekte var.\n- **F:** Zarar \\\"4 ve 9'da küçük yeniden yazma\\\" ile sınırlı değil; 1, 6 ve 8'de de anlam değiştiren müdahaleler var. \\\"Öneri\\\" etiketi bu yüzden zayıf.\n- **A:** \\\"Deneysel kalsın\\\" seçeneğinin dayanağı yok.\n- **G:** Hatasız metinde sözcük değiştirmesi (11. örnek) hafife alınmamalı.\n\nYöntem sınırları: 12 örnek ve tek çalıştırma var, hatasız metin sayısı yalnızca 3. C ve E'deki düşünme dökümlerinin modelden mi çağırma ayarından mı kaynaklandığı bu dosyadan ayırt edilemiyor. \\\"Orta donanım\\\" gibi donanım gerekçeleri de dosyada yer almıyor."
+ },
+ "bakislar": {
+  "dogruluk": "gerçek yazım ve noktalama hatalarının ne kadarı doğru düzeltildi, yeni hata eklendi mi",
+  "zarar": "anlam değişikliği, silme, ekleme, gereksiz yeniden yazma, hatasız metnin bozulması",
+  "bicim": "çıktıda düzeltilmiş metinden başka bir şey var mı (düşünme metni, açıklama, Markdown, döngü)"
+ }
+}

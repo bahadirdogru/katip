@@ -1,0 +1,541 @@
+{
+ "kumru-2b": {
+  "yanitlar": [
+   {
+    "yanit": "<DÜZELT>\n\nDün, akşam arkadaşlarımla sinemaya gittik. Film çok güzeldi, ama salonda da çok kalabalık vardı. Herkes konuşuyordu, ben de rahatsız oldum. Çıkışta yağmur yağıyordu, şemsiyemi evde unutmuşum.",
+    "sn": 7.4,
+    "token": 52,
+    "hiz": 11.94
+   },
+   {
+    "yanit": "<DÜZELT>\n\nKitabın ikinci bölümünde, olayların aslında bir şey anlatmadığı izlenimi verilse de, aslında her şeyin başlangıcının orası olduğu ima ediliyor. Yazar, okurun sona kadar merakını canlı tutmak amacıyla bu yolu seçmiş gibi görünüyor.",
+    "sn": 4.8,
+    "token": 50,
+    "hiz": 12.02
+   },
+   {
+    "yanit": "<DÜZELT>\n\nAhmet bey istanbula geldiğinde\nhava **çok** soğuktu. Ankara'dan **trenle** gelmişti, yolculuk **tam** beş saat sürmüştü. Garın **önünde** durup çevresine **bakmıştı**.",
+    "sn": 5.3,
+    "token": 57,
+    "hiz": 12.33
+   },
+   {
+    "yanit": "<DÜZELT>\n\nSen, gelmeyeceksin çünkü \"işim\" var. Şuan \"çok\" yoğunum, belki \"haftaya\" görüşürüz.",
+    "sn": 3.6,
+    "token": 36,
+    "hiz": 11.66
+   },
+   {
+    "yanit": "Kadın, pencereden dışarı baktı. Sokaklar bomboştu. Yağmur yeni, dinmişti. Kaldırımlar parlıyordu. Uzaktan, bir köpek havlaması duyuldu.",
+    "sn": 3.5,
+    "token": 36,
+    "hiz": 12.43
+   },
+   {
+    "yanit": "Öğretmen, öğrencilere \"ödevlerini\" zamanında teslim etmeleri gerektiğini söyledi. Ancak, kimse dinlemedi. Birkaç kişi hariç, hepsi geç getirdi. Öğretmen, çok kızmasına rağmen, not vermekten vazgeçmedi.",
+    "sn": 4.1,
+    "token": 42,
+    "hiz": 12.46
+   },
+   {
+    "yanit": "<DÜZELT>\n\nYaşlı adam torununa, eski bir masaldan bahsediyordu. Masalda, tembelliğiyle bilinen bir padişah varmış. Her sabah uyanır uyanmaz uyur, halkını ise açlıktan kırarmış. Ancak padişah, sabahları uyanıp akşamları uyumaya devam edermiş. Halk, açlıktan kırılırken, padişahın umurunda bile olmazmış. Bir gün, sarayın kapısına bir derviş gelmiş.",
+    "sn": 8.1,
+    "token": 90,
+    "hiz": 12.42
+   },
+   {
+    "yanit": "Zeynep ayakkabılarını, kapıyı açtı ve hızlıca çıktı; arkasından annesi seslendi ama Zeynep duymadı. Aslında duymuştu, işine gelmemişti. Bu kadar geç çıkmasının sebebi, onu kimseye söyleyemeyecek olmasıydı.",
+    "sn": 4.3,
+    "token": 44,
+    "hiz": 12.44
+   },
+   {
+    "yanit": "Türkiyenin **en** uzun **nehri** Kızılırmaktır. 1355 kilometre **uzunluğundaki** nehir **Sivas’tan** doğar, **Karadeniz’e** dökülür. **Nehrin** adı, **taşıdığı** **kırmızı** **topraktan** gelir.",
+    "sn": 6.0,
+    "token": 67,
+    "hiz": 12.61
+   },
+   {
+    "yanit": "Sabah erkenden, pencereyi açtı ve derin bir nefes aldı. Bahçedeki erik ağacı çiçeklerini açmıştı. Uzun zamandır beklediği mektup da o günün sabahında eline ulaştı.",
+    "sn": 3.5,
+    "token": 36,
+    "hiz": 12.48
+   },
+   {
+    "yanit": "Büyük, kubbeli divanhanede, herkes susmuştu. Sadrazam ağır ağır konuşuyordu. Sözlerini, tartarak söylüyordu. Kimse, başını, kaldırıp yüzüne bakmaya cesaret edemiyordu.",
+    "sn": 4.1,
+    "token": 43,
+    "hiz": 12.59
+   },
+   {
+    "yanit": "<DÜZELT>\n\nKaptan, haritayı masaya yaydı ve parmağıyla \"limanı\" gösterdi. Hava açarsa öğleden önce yola çıkacaklardı. Tayfalar, birbirine baktı; kimse bir şey demedi.",
+    "sn": 4.4,
+    "token": 46,
+    "hiz": 12.38
+   }
+  ],
+  "yukleme_sn": 2.6
+ },
+ "qwen25-3b": {
+  "yanitlar": [
+   {
+    "yanit": "Dün akşam arkadaşlarımla sinemaya gittik. Film çok güzeldi ama salon da çok kalabalıktı. Herkes konuşuyordu ve bende rahatsız oldum. Yanlışça çıkışta yağmur yağlıyordu. Şemsiyemi evde unuttum.",
+    "sn": 13.0,
+    "token": 69,
+    "hiz": 8.75
+   },
+   {
+    "yanit": "Kitabın ikinci bölümünde ki olaylar anlatmıyor gibi görünsede, aslında herşeyin başlangıcı orası. Yazar bunu bilerek yapmış olmalı ki, okur sonuna kadar merak etsin.",
+    "sn": 7.3,
+    "token": 54,
+    "hiz": 8.73
+   },
+   {
+    "yanit": "Ahmet bey istanbula geldiğinde hava çok soğuktu. Ankara'dan trenle gelmişti; yolculuk tam beş saat sürmüştü. Garıncı önünde durup çevresine baktı.",
+    "sn": 7.3,
+    "token": 54,
+    "hiz": 8.77
+   },
+   {
+    "yanit": "</DÜZELT>\nSen de gelecekmisin yarın? Ben gelmiyeceğim çünkü işim var. Şuan çok yoğunum, belki haftaya görüşürüz.",
+    "sn": 6.0,
+    "token": 45,
+    "hiz": 8.8
+   },
+   {
+    "yanit": "Kadın pencereden dışarı baktı. Sokak bomboştu. Yağmur yeni durmuştu ve kaldırımlar parlıyordu. Uzaktan bir köpek havlaması duyuldu.",
+    "sn": 6.9,
+    "token": 52,
+    "hiz": 8.81
+   },
+   {
+    "yanit": "Öğretmen, öğrencilere ödevlerini zamanında teslim etmeleri gerektiğini söyledi ama kimse dinlemedi. Bir kaç kişi hariç hepsi geç getirdi ve öğretmende çok kızdı. Yine de not vermekten vazgeçmedi.",
+    "sn": 7.9,
+    "token": 59,
+    "hiz": 8.81
+   },
+   {
+    "yanit": "<DÜZELT>\nYaşlı adam torununa eski bir masal anlatıyordu: “Tembel bir padişah varmış, hergün sabahtan akşama kadar uyurmuş. Halkı ise açlıktan kırılıyormuş fakat padişahın umrunda değilmiş. Birgün sarayın kapısına bir derviş gelmiş.”\n</DÜZELT>",
+    "sn": 12.8,
+    "token": 97,
+    "hiz": 8.62
+   },
+   {
+    "yanit": "Zeynep ayakkabılarını giydi, kapıyı açtı ve hızlıca çıktı; arkasından annesi seslendi ama duymadı bile. Aslında işine gelmemişti. Bu kadar erken çıkmasının bir sebebi vardı ki onu kimseye söyleyemezdi.",
+    "sn": 9.7,
+    "token": 72,
+    "hiz": 8.72
+   },
+   {
+    "yanit": "<DÜZELT>\nTürkiyenin en uzun nehri Kızılırmak'tır. 1355 kilometre uzunluğundaki nehir Sivas'dan doğar ve Karadeniz'e dökülür. Nehrin adı, taşıdığı kırmızı topraktan gelir.\n</DÜZELT>",
+    "sn": 10.4,
+    "token": 80,
+    "hiz": 8.75
+   },
+   {
+    "yanit": "Sabah erkenden kalktı, pencereyi açtı ve derin bir nefes aldı. Bahçedeki erik ağacı çiçek açmıştı. Uzun zamandır beklediği mektup da o gün geldi.",
+    "sn": 7.4,
+    "token": 55,
+    "hiz": 8.77
+   },
+   {
+    "yanit": "<BÜYÜK KÜBELİ> SERİN DIVANHANEDE> HERKEŞ> SUSMUŞTU.> SADRAZAM> GAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞAĞ",
+    "sn": 71.3,
+    "token": 600,
+    "hiz": 8.57
+   },
+   {
+    "yanit": "Kaptan haritayı masaya yaydı ve parmağıyla limanı gösterdi. Hava açarsa öğleden sonra yola çıkacaklardı. Tayfalar birbirine baktı; kimse bir şey demedi.",
+    "sn": 7.4,
+    "token": 55,
+    "hiz": 8.74
+   }
+  ],
+  "yukleme_sn": 3.6
+ },
+ "gemma4-e4b": {
+  "yanitlar": [
+   {
+    "yanit": "Dün akşam arkadaşlarımla sinemaya gittik. Film çok güzeldi ama salon çok kalabalıktı. Herkes konuşuyordu, ben de rahatsız oldum. Ayrıca çıkışta yağmur yağıyordu, şemsiyemi evde unutmuştum.",
+    "sn": 15.6,
+    "token": 61,
+    "hiz": 5.43
+   },
+   {
+    "yanit": "Kitabın ikinci bölümündeki olaylar bir şey anlatmıyor gibi görünse de, aslında her şeyin başlangıcı orası. Yazar bunu bilerek yapmış olmalı ki okur sonuna kadar merak etsin.",
+    "sn": 9.8,
+    "token": 47,
+    "hiz": 5.46
+   },
+   {
+    "yanit": "*   **Analyze the Request:** The user wants me to act as a text correction engine. I must correct grammar, spelling, punctuation, and flow while strictly maintaining the original meaning, length, and structure. I must output *only* the corrected text.\n*   **Analyze the Input Text:**\n    *   `<DÜZELT>Ahmet bey istanbula geldiğinde hava çok soğuktu. Ankara'dan trenle gelmişti, yolculuk tam beş saat sürmüştü. Garın önünde durup çevresine baktı .</DÜZELT>`\n*   **Identify Errors/Areas for Improvement:**\n    1.  \"Ahmet bey\" -> Should be \"Ahmet Bey\" (Proper noun/title capitalization).\n    2.  \"istanbula\" -> Should be \"İstanbul'a\" (Proper noun + correct dative case suffix).\n    3.  \"baktı .\" -> Extra space before the period.\n*   **Apply Corrections (Drafting the output):**\n    *   Ahmet Bey İstanbul'a geldiğinde hava çok soğuktu.\n    *   Ankara'dan trenle gelmişti, yolculuk tam beş saat sürmüştü.\n    *   Garın önünde durup çevresine baktı.\n*   **Final Review:** Does it meet all constraints?\n    *   Corrected errors? Yes.\n    *   Maintained meaning/structure? Yes.\n    *   No extra text/explanation? Yes.\n*   **Final Output Generation.**",
+    "sn": 72.2,
+    "token": 385,
+    "hiz": 5.42
+   },
+   {
+    "yanit": "*   **Analyze the Request:** The user wants me to act as a text correction engine. I must correct grammar, punctuation, and flow while strictly maintaining the original meaning, length, and structure. I must output *only* the corrected text.\n*   **Analyze the Input:** \"<DÜZELT> Sen de gelecekmisin yarın? Ben gelmiyeceğim çünkü işim var. Şuan çok yoğunum, belki haftaya görüşürüz. </DÜZELT>\"\n*   **Identify Errors:**\n    1.  \"gelecekmisin\" -> Should be \"gelecek misin\" (or \"gelecek misin?\" if it's a question).\n    2.  \"gelmiyeceğim\" -> Should be \"gelmeyeceğim\".\n    3.  \"Şuan\" -> Should be \"Şu an\".\n    4.  Punctuation/Flow: The sentences are short and conversational. I need to ensure proper capitalization and punctuation.\n*   **Apply Corrections (Drafting):**\n    *   \"Sen de gelecek misin yarın?\" (Corrected spelling and added question mark)\n    *   \"Ben gelmeyeceğim çünkü işim var.\" (Corrected spelling)\n    *   \"Şu an çok yoğunum, belki haftaya görüşürüz.\" (Corrected spelling and maintained flow)\n*   **Final Review:** Does the corrected text maintain the meaning? Yes. Is it only the corrected text? Yes.\n*   **Output Generation.**",
+    "sn": 66.7,
+    "token": 356,
+    "hiz": 5.42
+   },
+   {
+    "yanit": "Kadın pencereden dışarı baktı, sokak bomboştu. Yağmur yeni dinmişti ve kaldırımlar parlıyordu; uzaktan bir köpek havlaması duyuldu.",
+    "sn": 9.0,
+    "token": 43,
+    "hiz": 5.48
+   },
+   {
+    "yanit": "*   **Analyze the Request:** The user wants me to act as a text correction engine. I must correct grammar, spelling, punctuation, and improve flow while strictly maintaining the original meaning, length, and structure. I must output *only* the corrected text.\n*   **Analyze the Input Text:**\n    *   Input: \"Öğretmen, öğrencilere ödevlerini zamanında teslim etmeleri gerektiğini söyledi ama kimse dinlemedi. Bir kaç kişi hariç hepsi geç getirdi, öğretmende çok kızdı. Yinede not vermekten vazgeçmedi.\"\n*   **Identify Errors/Areas for Improvement:**\n    1.  \"Öğretmen, öğrencilere ödevlerini zamanında teslim etmeleri gerektiğini söyledi ama kimse dinlemedi.\" (Grammatically fine, but flow could be slightly smoother.)\n    2.  \"Bir kaç kişi hariç hepsi geç getirdi, öğretmende çok kızdı.\"\n        *   \"Bir kaç\" -> Should be \"Birkaç\" (Spelling/Grammar).\n        *   \"öğretmende\" -> Should be \"öğretmen çok kızdı\" or \"öğretmen çok kızdı.\" (The structure \"öğretmende kızdı\" is awkward; it should be \"öğretmen çok kızdı.\")\n    3.  \"Yinede not vermekten vazgeçmedi.\"\n        *   \"Yinede\" -> Should be \"Yine de\" (Spelling/Grammar).\n*   **Apply Corrections (Drafting the corrected text):**\n    *   *Correction 1:* Öğretmen, öğrencilere ödevlerini zamanında teslim etmeleri gerektiğini söyledi ama kimse dinlemedi.\n    *   *Correction 2:* Birkaç kişi hariç hepsi geç getirdi, öğretmen çok kızdı.\n    *   *Correction 3:* Yine de not vermekten vazgeçmedi.\n*   **Final Review and Consolidation:** Combine the corrected parts into a cohesive paragraph, ensuring the meaning is preserved.\n    *   *Final Text:* Öğretmen, öğrencilere ödevlerini zamanında teslim etmeleri gerektiğini söyledi ama kimse dinlemedi. Birkaç kişi hariç hepsi geç getirdi, öğretmen çok kızdı. Yine de not vermekten vazgeçmedi.\n*   **Output Generation:** Produce only the final corrected text.",
+    "sn": 105.4,
+    "token": 558,
+    "hiz": 5.36
+   },
+   {
+    "yanit": "*   **Analyze the Request:** The user wants me to act as a text correction engine. I must correct grammar, punctuation, syntax, and flow while strictly maintaining the original meaning, length, and structure. I must output *only* the corrected text.\n*   **Analyze the Input Text:**\n    *   *Original:* Yaşlı adam torununa eski bir masal anlatıyordu. Masalda tembel bir padişah varmış, hergün sabahtan akşama kadar uyurmuş. Halkı ise açlıktan kırılıyormuş fakat padişahın umrunda değilmiş. Birgün sarayın kapısına bir derviş gelmiş.\n*   **Identify Errors/Areas for Improvement:**\n    1.  \"hergün\" -> Should be two words: \"her gün\".\n    2.  \"akşama\" -> Should be two words: \"akşama\".\n    3.  \"kırılıyormuş\" -> Typo/Incorrect spelling: \"kırılıyormuş\" -> \"kırılıyormuş\". (Wait, \"kırılıyormuş\" is technically correct for the continuous past tense, but \"kırılıyordu\" or \"kırılıyormuş\" is fine. Let's check the flow.)\n    4.  \"fakat\" -> While correct, using a stronger conjunction or restructuring the sentence might improve flow. However, the rule is to maintain structure.\n    5.  Punctuation: The sentences are generally fine, but flow can be tightened.\n\n*   **Correction Strategy:**\n    *   Fix compound words (\"her gün\", \"akşama\").\n    *   Ensure smooth transitions.\n\n*   **Drafting the Correction:**\n    *   *Original:* Yaşlı adam torununa eski bir masal anlatıyordu. Masalda tembel bir padişah varmış, hergün sabahtan akşama kadar uyurmuş. Halkı ise açlıktan kırılıyormuş fakat padişahın umrunda değilmiş. Birgün sarayın kapısına bir derviş gelmiş.\n    *   *Corrected:* Yaşlı adam torununa eski bir masal anlatıyordu. Masalda tembel bir padişah varmış; her gün sabahtan akşama kadar uyurmuş. Halkı ise açlıktan kırılıyormuş ama padişahın umrunda değilmiş. Bir gün sarayın kapısına bir derviş gelmiş. (Using a semicolon for better separation in the second sentence, changing \"fakat\" to \"ama\" for slightly better conversational flow, and fixing \"Birgün\" to \"Bir gün\").\n\n*   **Final Review against Rules:**\n    *   Yazım/Noktalama düzeltildi",
+    "sn": 112.5,
+    "token": 600,
+    "hiz": 5.41
+   },
+   {
+    "yanit": "*   **Analyze the Request:** The user wants me to act as a text correction engine. I must correct grammar, punctuation, syntax, and flow while strictly maintaining the original meaning, length, and structure. I must output *only* the corrected text.\n*   **Analyze the Input Text:**\n    *   *Original:* Zeynep ayakkabılarını giydi, kapıyı açtı ve hızlıca çıktı; arkasından annesi seslendi ama duymadı bile. Aslında duymuştuda işine gelmemişti. Bu kadar erken çıkmasının bir sebebi vardıki onu kimseye söyleyemezdi.\n*   **Identify Errors/Areas for Improvement:**\n    1.  \"Zeynep ayakkabılarını giydi, kapıyı açtı ve hızlıca çıktı; arkasından annesi seslendi ama duymadı bile.\" (The semicolon usage is acceptable but a comma might flow better, or the sentence can be slightly restructured for better rhythm.)\n    2.  \"Aslında duymuştuda işine gelmemişti.\" (Typo: \"duymuştuda\" should be \"duymuştu da\" or \"duymuştu ama\". The structure \"duymuştu da işine gelmemişti\" is slightly awkward. It should be \"duymuştu ama umursamamıştı\" or similar, but I must keep the meaning.)\n    3.  \"Bu kadar erken çıkmasının bir sebebi vardıki onu kimseye söyleyemezdi.\" (Grammatically correct, but \"vardıki\" can be smoothed out.)\n*   **Apply Corrections (Focusing on flow and standard Turkish):**\n    *   *Correction 1:* Zeynep ayakkabılarını giydi, kapıyı açtı ve hızlıca çıktı. Arkasından annesi seslendi ama duymadı bile. (Separating the clauses makes it cleaner.)\n    *   *Correction 2:* \"Aslında duymuştuda işine gelmemişti.\" -> \"Aslında duymuştu ama umursamamıştı.\" (Sticking closer to the original structure: \"Aslında duymuştu fakat umursamamıştı.\")\n    *   *Correction 3:* \"Bu kadar erken çıkmasının bir sebebi vardıki onu kimseye söyleyemezdi.\" -> \"Bu kadar erken çıkmasının bir sebebi vardı ve onu kimseye söyleyemezdi.\" (Smoother connection.)\n*   **Review and Final Polish (Ensuring meaning is preserved):**\n    *   *Draft:* Zeynep ayakkabılarını giydi, kapıyı açtı ve hızlıca çıktı. Arkasından annesi seslendi ama duymadı bile. Aslında duymuştu ama umursamamıştı. Bu kadar erken çıkmasının bir sebebi vardı ve onu kimseye söyleyemezdi.\n    *   *",
+    "sn": 112.0,
+    "token": 600,
+    "hiz": 5.42
+   },
+   {
+    "yanit": "*   **Analyze the Request:** The user wants me to act as a text correction engine. I must correct grammar, spelling, punctuation, and improve flow while strictly maintaining the original meaning, length, and structure. I must output *only* the corrected text.\n*   **Analyze the Input Text:**\n    *   Input: \"Türkiyenin en uzun nehri Kızılırmaktır. 1355 kilometre uzunluğundaki nehir Sivasdan doğar ve Karadenize dökülür. Nehrin adı, taşıdığı kırmızı topraktan gelir.\"\n*   **Review and Correct (Self-Correction/Refinement):**\n    1.  \"Türkiyenin en uzun nehri Kızılırmaktır.\" -> Correct. (Possessive 'Türkiyenin', proper noun 'Kızılırmak', correct suffix 'tır').\n    2.  \"1355 kilometre uzunluğundaki nehir Sivasdan doğar ve Karadenize dökülür.\" -> Correct. (Flow is good, grammar is sound).\n    3.  \"Nehrin adı, taşıdığı kırmızı topraktan gelir.\" -> The comma after \"adı\" is unnecessary and disrupts the flow. It should be: \"Nehrin adı taşıdığı kırmızı topraktan gelir.\"\n*   **Final Polish:** Combine the corrected sentences.\n*   **Output Generation:** Produce only the final, corrected text.",
+    "sn": 68.9,
+    "token": 365,
+    "hiz": 5.39
+   },
+   {
+    "yanit": "Sabah erkenden kalktı, pencereyi açtı ve derin bir nefes aldı. Bahçedeki erik ağacı çiçek açmıştı. Uzun zamandır beklediği mektup da o gün geldi.",
+    "sn": 9.7,
+    "token": 47,
+    "hiz": 5.5
+   },
+   {
+    "yanit": "The user wants me to act as a text correction engine.\nI need to correct the provided Turkish text based on the rules:\n1. Correct spelling and punctuation errors.\n2. Correct grammatical errors (anlatım bozuklukları).\n3. Improve sentence flow.\n4. Preserve meaning, length, and structure.\n5. Do not add new information, sentences, or comments.\n6. The output must be *only* the corrected text.\n\nInput text:\n\"Büyük kubbeli serin divanhanede herkes susmuştu. Sadrazam ağır ağır konuşuyor, sözlerini tartarak söylüyordu. Kimse başını kaldırıp yüzüne bakmaya cesaret edemiyordu.\"\n\nAnalysis:\n1. \"Büyük kubbeli serin divanhanede herkes susmuştu.\" - Grammatically correct and flows well.\n2. \"Sadrazam ağır ağır konuşuyor, sözlerini tartarak söylüyordu.\" - Grammatically correct. \"Ağır ağır\" is fine.\n3. \"Kimse başını kaldırıp yüzüne bakmaya cesaret edemiyordu.\" - Grammatically correct.\n\nThe text is already very well-written, with no obvious spelling, punctuation, or grammatical errors. The flow is natural.\n\nI will return the text as is, as it meets all quality standards.",
+    "sn": 61.7,
+    "token": 332,
+    "hiz": 5.49
+   },
+   {
+    "yanit": "The user wants me to act as a text correction engine.\nI need to correct the provided Turkish text based on the rules:\n1. Correct spelling and punctuation errors.\n2. Correct grammatical errors (anlatım bozuklukları).\n3. Improve sentence flow.\n4. Preserve meaning, length, and structure.\n5. Do not add new information, sentences, or comments.\n6. The output must be *only* the corrected text.\n\nInput text:\nKaptan haritayı masaya yaydı ve parmağıyla limanı gösterdi. Hava açarsa öğleden önce yola çıkacaklardı. Tayfalar birbirine baktı; kimse bir şey demedi.\n\nAnalysis:\n1. \"Kaptan haritayı masaya yaydı ve parmağıyla limanı gösterdi.\" -> Grammatically correct and flows well.\n2. \"Hava açarsa öğleden önce yola çıkacaklardı.\" -> Grammatically correct. \"Öğleden önce\" is correct.\n3. \"Tayfalar birbirine baktı; kimse bir şey demedi.\" -> Grammatically correct. The semicolon usage is appropriate here to separate closely related actions/states.\n\nThe text is already very well written, with no significant errors in spelling, grammar, or flow. I will return it as is, as per the rule: \"Metin doğruysa aynen döndür.\"\n\nOutput generation:\nKaptan haritayı masaya yaydı ve parmağıyla limanı gösterdi. Hava açarsa öğleden önce yola çıkacaklardı. Tayfalar birbirine baktı; kimse bir şey demedi.",
+    "sn": 73.2,
+    "token": 395,
+    "hiz": 5.48
+   }
+  ],
+  "yukleme_sn": 5.6
+ },
+ "turkcell-7b": {
+  "yanitlar": [
+   {
+    "yanit": "Dün akşam arkadaşlarımla sinemaya gittik. Film çok güzeldi ama salon çok kalabalıktı. Herkes konuşuyordu, bende rahatsız oldum. Yanlız çıkışta yağmur yağıyordu, şemsiyemi evde unutmuştum.",
+    "sn": 25.1,
+    "token": 48,
+    "hiz": 3.72
+   },
+   {
+    "yanit": "Kitabın ikinci bölümünde anlatılan olaylar, bir şeyin başlangıcı gibi görünse de aslında her şeyin başlangıcıdır. Yazar bunu bilerek yapmış olmalı ki, okuyucu sonuna kadar merak etsin.",
+    "sn": 12.7,
+    "token": 38,
+    "hiz": 3.54
+   },
+   {
+    "yanit": "Ahmet Bey İstanbul'a geldiğinde hava çok soğuktu. Ankara'dan trenle gelmişti, yolculuk tam beş saat sürmüştü. Garın beklediği ve çevresine baktığı yerdi.",
+    "sn": 12.5,
+    "token": 39,
+    "hiz": 3.79
+   },
+   {
+    "yanit": "Sen de gelecek misin yarın? Ben gelmeyeceğim çünkü işim var. Şu anda çok meşgulüm, belki haftaya görüşürüz.",
+    "sn": 10.9,
+    "token": 32,
+    "hiz": 3.65
+   },
+   {
+    "yanit": "Kadın pencereden dışarı baktı, sokak boş. Yağmur yeni dinmişti ve kaldırımlar parlıyordu; uzaktan bir köpek havlaması duyuldu.",
+    "sn": 10.8,
+    "token": 33,
+    "hiz": 3.84
+   },
+   {
+    "yanit": "Öğretmen öğrencilere ödevlerini zamanında teslim etmeleri gerektiğini söyledi ama kimse dinlemedi. Bir kaç kişi hariç hepsi geç geldi, öğretmende çok kızdı. Yinede not vermekten vazgeçmedi.",
+    "sn": 12.7,
+    "token": 41,
+    "hiz": 3.97
+   },
+   {
+    "yanit": "Yaşlı adam torununa eski bir masal anlatıyordu. Masalda tembel bir padişah varmış, her gün sabahtan akşama kadar uyuyormuş. Halk açlıktan kırılırken padişahın umrunda değildi. Bir gün sarayın kapısına bir derviş geldi.",
+    "sn": 18.0,
+    "token": 60,
+    "hiz": 3.99
+   },
+   {
+    "yanit": "Zeynep ayakkabı giydi, kapıyı açtı ve hızla dışarı çıktı; arkası annesinden gelen seslerle doluydu ama onu duymadı bile. Aslında duymuş olsa da işine yaramadı. Bu kadar erken çıkmasını sağlayacak bir nedeni vardı ki onu kimseye söyleyemezdi.",
+    "sn": 16.3,
+    "token": 55,
+    "hiz": 4.02
+   },
+   {
+    "yanit": "Türkiyenin en uzun nehri Kızılırmak'tır. 1355 kilometre uzunluğundaki nehir Sivas'tan doğar ve Karadenize dökülür. Nehrin adı, taşıdığı kırmızı topraktan gelir.",
+    "sn": 14.2,
+    "token": 48,
+    "hiz": 4.02
+   },
+   {
+    "yanit": "Sabah erkenden kalktı, pencereyi açtı ve derin bir nefes aldı. Bahçedeki erik ağacı çiçek açmış, uzun zamandır beklediği mektup da o gün geldi.",
+    "sn": 11.0,
+    "token": 35,
+    "hiz": 3.9
+   },
+   {
+    "yanit": "Büyük kubbeli serin divanhanede herkes susmuştu. Sadrazam ağır ağır konuşuyor, sözlerini tartarak söylüyordu. Kimse başını kaldırıp yüzüne bakmaya cesaret edemiyordu.",
+    "sn": 12.3,
+    "token": 40,
+    "hiz": 3.99
+   },
+   {
+    "yanit": "Kaptan haritayı masaya yaydı ve parmağını kullanarak limanı gösterdi. Hava açarsa öğleden önce yola çıkacaklardı. Tayfalar birbirlerine baktılar, kimse bir şey söylemedi.",
+    "sn": 12.9,
+    "token": 43,
+    "hiz": 4.01
+   }
+  ],
+  "yukleme_sn": 5.6
+ },
+ "openr1-qwen-7b": {
+  "yanitlar": [
+   {
+    "yanit": "<|begin_of_thought|>\nTamam, bu düzeltme işine girişelim. Kullanıcı, girdi metnini düzeltememi ve açıklamamamı istiyor. Öncelikle, orijinal metni dikkatlice okuyacağım.\n\nOrijinal metin şöyle diyor: \"Dün akşam arkadaşlarımla sinemaya gittik. Film çok güzeldi ama salon da çok kalabalıktı. Herkes konuşuyordu, bende rahatsız oldum. Yanlız çıkışta yağmur yağıyodu, şemsiyemi evde unutmuşum.\"\n\nİlk olarak, cümle yapısını kontrol edeceğim. \"Dün akşam arkadaşlarımla sinemaya gittik.\" Bu doğru görünüyor. \"Film çok güzeldi ama salon da çok kalabalıktı.\" \"Ama\" kelimesi iyi kullanılmış. \"Herkes konuşuyordu, bende rahatsız oldum.\" \"Bende\" kelimesi \"ben\" kelimesinin kısaltması, bu da sorun değil. \"Yanlız çıkışta yağmur yağıyodu, şemsiyemi evde unutmuşum.\" \"Yanlız çıkışta\" ifadesi biraz garip, belki \"yanlız çıkışta\" olmalı. Ayrıca, \"yağmur yağıyodu\" ifadesi \"yağmur yağıyordu\" olmalı. \"Şemsiyemi evde unutmuşum\" ifadesi \"şemsiyemi evde unutmuşum\" olmalı.\n\nDur, \"yanlız çıkışta\" ifadesi \"yanlız çıkışta\" olmalı. \"Yağmur yağıyodu\" ifadesi \"yağmur yağıyordu\" olmalı. \"Şemsiyemi evde unutmuşum\" ifadesi \"şemsiyemi evde unutmuşum\" olmalı. Ayrıca, \"herkes konuşuyordu\" ifadesi \"herkes konuşuyordu\" olmalı. \"Bende rahatsız oldum\" ifadesi \"ben rahatsız oldum\" olmalı. \"Şemsiyemi evde unutmuşum\" ifadesi \"şemsiyemi evde unutmuşum\" olmalı.\n\nHepsini bir araya getirdiğimizde: \"Dün akşam arkadaşlarımla sinemaya gittik. Film çok güzeldi, ancak salon da çok kalabalıktı. Herkes konuşuyordu, ben rahatsız oldum. Yanlız çıkışta yağmur yağıyordu, şemsiyemi evde unutmuşum.\" Bu, tüm hataları düzelt",
+    "sn": 167.0,
+    "token": 600,
+    "hiz": 3.89
+   },
+   {
+    "yanit": "<|begin_of_thought|>\nTamam, bu sorunu ele alalım. Kullanıcı, kitabın ikinci bölümünün olayların başlangıcı olduğunu, ancak okuyucunun sona kadar merak etmesini sağladığı bir hikaye istiyor. Orijinal metin, \"birşey\" ve \"herşeyin\" gibi yazım hataları ve \"bunun\" yerine \"bunun\" gibi yanlış noktalama işaretleri içeriyor.\n\nÖncelikle, yazım ve noktalama hatalarını düzeltmem gerekiyor. \"Birşey\" yerine \"bir şey\" olmalı ve \"herşeyin\" yerine \"her şeyin\" olmalı. \"Bunun\" yerine \"bunun\" olmalı. Ayrıca, \"bunun\" yerine \"bunun\" olmalı. \"Bunun\" yerine \"bunun\" olmalı. \"Bunun\" yerine \"bunun\" olmalı. \"Bunun\" yerine \"bunun\" olmalı.\n\nSonra, anlatım bozukluklarını kontrol edin. Orijinal metin, \"birşey anlatmıyor gibi görünsede aslında herşeyin başlangıcı orası\" diyor. \"Birşey\" ve \"herşeyin\" yerine \"bir şey\" ve \"her şeyin\" olmalı. \"Bunun\" yerine \"bunun\" olmalı. \"Bunun\" yerine \"bunun\" olmalı. \"Bunun\" yerine \"bunun\" olmalı. \"Bunun\" yerine \"bunun\" olmalı.\n\nArdından, cümle akışını iyileştirin. Orijinal metin, \"birşey anlatmıyor gibi görünsede aslında herşeyin başlangıcı orası\" diyor. \"Bir şey\" ve \"her şeyin\" ile yeniden ifade edin. \"Bunun\" yerine \"bunun\" olmalı. \"Bunun\" yerine \"bunun\" olmalı. \"Bunun\" yerine \"bunun\" olmalı. \"Bunun\" yerine \"bunun\" olmalı.\n\nMetnin anlamını, uzunluğunu ve yapısını koruyun. Orijinal metin, ikinci bölümün başlangıcı olarak olayların başlangıcını ve okuyucunun sona kadar merak etmesini vurguluyor. Bu, düzeltilmiş versiyonda korunmalıdır.\n\nYeni cümle, bilgi veya yorum eklemeyin. Orijinal metin, \"bunun\" yerine \"bunun",
+    "sn": 154.5,
+    "token": 600,
+    "hiz": 3.95
+   },
+   {
+    "yanit": "<|begin_of_thought|>\nTamam, bu metni düzeltmem gerekiyor. Önce orijinal metne tekrar bakayım. Ahmet Bey, hava soğuk olduğu için İstanbul'a geldi. Ankara'dan trenle gitti, yolculuk beş saat sürdü. Garın önünde durup çevresine baktı.\n\nİlk olarak, \"Ahmet Bey, hava soğuk olduğu için İstanbul'a geldi.\" Bu biraz garip. \"Hava soğuk olduğu için\" ifadesi, neden-sonuç ilişkisini belirtiyor, ancak cümle yapısı biraz kafa karıştırıcı. Belki \"Ahmet Bey, hava soğuk olduğundan İstanbul'a geldi.\" şeklinde yeniden ifade edilebilir. Bu daha doğal geliyor.\n\nSonra, \"Ankara'dan trenle gitti, yolculuk tam beş saat sürdü.\" \"Sürdü\" kelimesi burada doğru olmayabilir. \"Sürdü\" genellikle araçlarla ilgilidir, ancak trenle gittiği için \"sürdü\" daha uygun olabilir. Yani \"Ankara'dan trenle gitti, yolculuk tam beş saat sürdü.\" ifadesi \"Ankara'dan trenle gitti, yolculuk tam beş saat sürdü.\" olur. Dur, ama \"sürdü\" burada doğru olmayabilir. Belki \"Ankara'dan trenle gitti, yolculuk tam beş saat sürdü.\" \"Sürdü\" kelimesi daha iyi olabilir. Evet, \"sürdü\" daha iyi.\n\nSonra, \"Garın önünde durup çevresine baktı.\" \"Çevresine baktı\" ifadesi biraz garip. Belki \"Garın önünde durup çevreyi gözlemledi.\" veya \"Garın önünde durup çevreyi incelendi.\" şeklinde olabilir. \"Çevreyi gözlemledi\" daha resmi ve doğal geliyor.\n\nHepsini bir araya getirirsek: \"Ahmet Bey, hava soğuk olduğundan İstanbul'a geldi. Ankara'dan trenle gitti, yolculuk tam beş saat sürdü. Garın önünde durup çevreyi gözlemledi.\"\n\nDur, orijinal metinde \"hava soğuk olduğu için\" ifadesi vardı, bu yüzden \"hava soğuk olduğundan\" ifadesini kullanmak daha iyi olabilir. Ayrıca, \"sürdü\" kelimesi burada doğru olmayabilir. Belki \"Ankara'dan trenle gitti, yolculuk tam beş saat sürdü.\" \"",
+    "sn": 153.7,
+    "token": 600,
+    "hiz": 3.97
+   },
+   {
+    "yanit": "<|begin_of_thought|>\nTamam, bu düzeltme işine girişelim. Kullanıcı, \"Sen de gelecekmisin yarın? Ben gelmiyeceğim çünkü işim var. Şuan çok yoğunum, belki haftaya görüşürüz.\" cümlesini düzeltmemi istiyor.\n\nÖncelikle, her cümleyi tek tek inceleyeceğim. İlk cümleyle başlayalım: \"Sen de gelecekmisin yarın?\" Burada, \"de\" kelimesi gereksiz olabilir. \"Sen de gelecekmisin\" yerine \"Sen geleceksin\" daha doğrudan olur. Ayrıca, \"yarın\" kelimesi \"yarın\" olarak daha iyi olabilir, ancak \"yarın\" da doğru. Yani ilk cümle \"Sen geleceksin yarın?\" olur.\n\nİkinci cümle: \"Ben gelmiyeceğim çünkü işim var.\" \"Ben gelmiyeceğim\" ifadesi \"Ben gelmiyeceğim\" olabilir, ancak \"gelmiyeceğim\" zaten bir neden belirtiyor. Belki \"çünkü\" yerine \"çünkü\" daha iyi olabilir, ancak \"çünkü\" daha resmi. Alternatif olarak, \"çünkü\" kelimesini çıkarıp \"işim var\" ifadesini \"çünkü işim var\" şeklinde yeniden ifade edebiliriz. Ancak \"çünkü\" kelimesini korumak daha doğal olabilir. Yani \"Ben gelmiyeceğim çünkü işim var.\" doğru.\n\nÜçüncü cümle: \"Şuan çok yoğunum, belki haftaya görüşürüz.\" \"Şuan\" kelimesi \"şu anda\" anlamına gelir, ancak \"şu anda\" daha iyi olabilir. \"Çok yoğunum\" ifadesi \"çok yoğun\" olabilir. \"Belki haftaya görüşürüz\" ifadesi \"Belki haftaya görüşürüz\" olabilir. Yani cümle \"Şu anda çok yoğunum, belki haftaya görüşürüz.\" olur.\n\nHepsini bir araya getirdiğimizde, düzeltme şöyle olur:\n\n\"Sen geleceksin yarın? Ben gelmiyeceğim çünkü işim var. Şu anda çok yoğunum, belki haftaya görüşürüz.\"\n\nDur, ama \"yarın\" kelimesinin \"yarın\" olarak mı yoksa \"yarın\" olarak mı yazılması gerektiğini kontrol etmeliyim. Orijinalinde \"yarın\" kullanılıyor, bu yüzden belki de \"yarın\" olarak tutmak daha iyi olur. Ayrıca, \"çok yoğun",
+    "sn": 154.7,
+    "token": 600,
+    "hiz": 3.93
+   },
+   {
+    "yanit": "<|begin_of_thought|>\nTamam, bu düzeltme işine girişelim. Kullanıcı, bir kadın pencereden dışarı bakarken, sokakta yalnızca yağmurun durduğunu ve uzaktan bir köpek havlamasını duyduğunu anlatan bir metin sağladı. Görev, yazım, noktalama, akış ve anlam korunarak metni düzeltmek.\n\nÖncelikle, her cümleyi kontrol etmem gerekiyor. İlk cümle: \"Kadın pencereden dışarı baktı, sokak boştu.\" \"Pencereden dışarı\" biraz garip. Belki \"pencereden dışarı baktı\" daha iyi olabilir. Ayrıca, \"sokak boştu\" biraz resmi. Belki \"sokakta yalnızca\" daha doğal olur.\n\nİkinci cümle: \"Yağmur yeni dinmişti ve kaldırımlar parlıyordu; uzaktan bir köpek havlaması duyuldu.\" \"Dinmişti\" doğru. \"Kaldırımlar parlıyordu\" – \"parlıyordu\" biraz garip. Belki \"kaldırımlar ıslanmıştı\" veya \"kaldırımlar ıslanmıştı\" daha iyi olabilir. Ayrıca, \"uzaktan bir köpek havlaması duyuldu\" – \"uzaktan\" kelimesi \"havlaması\"dan sonra geliyor. Belki \"uzaktan bir köpek havlaması duyuldu\" daha iyi olabilir, ancak orijinali \"havlaması duyuldu\" kullanıyor. Alternatif olarak, \"uzaktan bir köpek havlaması duyuldu\" – belki \"havlaması\" gereksiz. \"Uzaktan bir köpek havlaması duyuldu\" daha özlü olabilir.\n\nHepsini bir araya getirdiğimizde: \"Kadın pencereden dışarı baktı ve sokakta yalnızca yağmurun durduğunu ve kaldırımların ıslanmasını duydu; uzaktan bir köpek havlaması duyuldu.\" Bu, \"pencereden dışarı\"yı \"pencereden dışarı baktı\" olarak düzeltiyor, \"sokak boştu\"yu \"sokakta yalnızca\" olarak değiştiriyor, \"parlıyordu\"yu \"ıslanıyordu\" olarak değiştiriyor ve \"havlaması duyuldu\"yu \"havlaması duyuldu\" olarak basitleştiriyor. Akış ve anlam korunuyor. Tırnak işaretleri, önekler veya etiketler yok",
+    "sn": 156.1,
+    "token": 600,
+    "hiz": 3.9
+   },
+   {
+    "yanit": "<|begin_of_thought|>\nTamam, bu sorunu ele alalım. Kullanıcı, verilen metni düzeltmemi istiyor. Öncelikle, orijinal metni dikkatlice okuyacağım.\n\nOrijinal metin şöyle diyor: \"Öğretmen, öğrencilere ödevlerini zamanında teslim etmeleri gerektiğini söyledi ama kimse dinlemedi. Bir kaç kişi hariç hepsi geç getirdi, öğretmende çok kızdı. Yinede not vermekten vazgeçmedi.\"\n\nİlk cümleyle başlayalım: \"Öğretmen, öğrencilere ödevlerini zamanında teslim etmeleri gerektiğini söyledi ama kimse dinlemedi.\" Buradaki \"ama\" kelimesi, \"kimse dinlemedi\" ifadesiyle birlikte kullanılıyor. Ancak \"ama\" kelimesi genellikle iki zıtlık önerir. Burada, öğretmenin talimatı ile öğrencilerin dinlemediği arasında bir zıtlık var. Ancak \"ama\" kelimesi, \"kimse dinlemedi\" ifadesiyle birlikte kullanıldığında, zıtlık biraz belirsiz olabilir. Belki \"ama\" kelimesini \"ve\" ile değiştirmek daha iyi olur, çünkü zıtlık değil, bir sonraki eylemle devam etme fikri var. Yani \"ama\" kelimesini \"ve\" ile değiştirmek: \"Öğretmen, öğrencilere ödevlerini zamanında teslim etmeleri gerektiğini söyledi ve kimse dinlemedi.\"\n\nİkinci cümle: \"Bir kaç kişi hariç hepsi geç getirdi, öğretmende çok kızdı.\" \"Bir kaç kişi hariç hepsi\" ifadesi, \"hepsi\" kelimesini \"bir kaç kişi hariç\" şeklinde yeniden ifade edebilir, bu daha akıcı olabilir. Ayrıca, \"çok kızdı\" ifadesi \"çok\" kelimesini \"çok\" kelimesiyle değiştirmek daha iyi olabilir, ancak \"çok kızdı\" da kabul edilebilir. Alternatif olarak, \"çok kızdı\" ifadesini \"çok kızdı\" şeklinde değiştirmek daha iyi olabilir. Ancak \"çok\" kelimesini \"çok\" kelimesiyle değiştirmek daha iyi olabilir. Yani \"Bir kaç kişi hariç hepsi geç getirdi, öğretmende çok kızdı.\" ifadesi \"Bir kaç kişi hariç hepsi geç getirdi, öğretmende çok kızdı.\" olur.\n\nÜçüncü cümle: \"",
+    "sn": 155.4,
+    "token": 600,
+    "hiz": 3.93
+   },
+   {
+    "yanit": "<|begin_of_thought|>\nTamam, bu sorunu ele alalım. Kullanıcı, bir yaşlı adamın torununa anlatılan eski bir masalı düzeltmemi istiyor. Orijinal metin, bir padişahın her gün uyuduğu ve halkının aç olduğu, ancak padişahın umrunda olmadığı bir masal anlatıyor. Daha sonra bir derviş gelmiş.\n\nÖncelikle, yazım ve noktalama hatalarını kontrol etmem gerekiyor. \"Sabahdan akşama kadar uyur\" ifadesi \"sabahdan akşama kadar uyur\" şeklinde olmalı. \"Her gün\" ifadesi \"her gün\" şeklinde olmalı. \"Halkı açlıktan kırılgan\" ifadesi \"halkı açlıktan kırılgan\" şeklinde olmalı. \"Padişahın umrunda değil\" ifadesi \"padişahın umrunda değil\" şeklinde olmalı. \"Bir derviş gelmiş\" ifadesi \"bir derviş geldi\" şeklinde olmalı.\n\nArdından, anlatım bozukluklarını kontrol edin. Orijinal metin, padişahın uyuduğu ve halkın aç olduğu, ancak padişahın umrunda olmadığı bir masal anlatıyor. Derviş gelmesi bir olaydır. Belki de dervişin gelmesi masalın bir parçasıdır, bu nedenle \"bir derviş geldi\" ifadesi \"bir derviş geldi\" şeklinde olmalı.\n\nCümle akışını iyileştirin. Orijinal metin, padişahın uykusuyla başlıyor, ardından halkın açlığı, ardından padişahın umrunda olmaması ve ardından derviş geliyor. Bu, bir masal için mantıklı bir akış. Her cümlenin doğru bir şekilde bağlandığından emin olun. \"Her gün\" ifadesi \"her gün\" şeklinde olmalı. \"Halkı açlıktan kırılgan\" ifadesi \"halkı açlıktan kırılgan\" şeklinde olmalı. \"Padişahın umrunda değil\" ifadesi \"padişahın umrunda değil\" şeklinde olmalı. \"Bir derviş gelmiş\" ifadesi \"bir derviş geldi\" şeklinde olmalı.\n\nMetnin anlamını, uzunluğunu ve yapısını korumam gerekiyor. Yeni cümle, bilgi veya yorum eklememeliyim. Tırnak işaretleri, önekler,",
+    "sn": 164.3,
+    "token": 600,
+    "hiz": 3.73
+   },
+   {
+    "yanit": "<|begin_of_thought|>\nTamam, bu düzeltme isteğini ele alalım. Kullanıcı, Zeynep'in ayakkabılarını giymesi, kapı açması, hızlıca çıkması, annesinin seslendiği ancak duymaması ve işe gitmemesi, bunun nedenini bilmesi gerekiyor, ancak kimseye söyleyemeyeceği bir sebep olduğu metni istiyor. Öncelikle, orijinal metni dikkatlice okumam gerekiyor.\n\nOrijinal metin şöyle diyor: \"Zeynep ayakkabılarını giydi, kapı açtı ve hızlıca çıktı; arkasından annesi seslendi ama duymadı bile. Aslında duymuştuda işine gelmemişti. Bu kadar erken çıkmasının bir sebebi vardıki onu kimseye söyleyemezdi.\"\n\nİlk olarak, \"ayakkabılarını giydi\" ifadesi \"ayakkabılarını giydi\" olarak düzeltilebilir, çünkü \"ayakkabı\" tekil bir isimdir. Ardından, \"kapı açtı ve hızlıca çıktı\" ifadesi \"kapı açtı ve hızlıca çıktı\" olur, çünkü \"kapı\" tekil bir isimdir. \"Arkasından annesi seslendi ama duymadı bile\" ifadesi \"arkasından annesi seslendi ama duymadı bile\" olur, çünkü \"arkasından\" bir zaman belirtecidir, bu nedenle \"arkasından\" kelimesinden sonra virgül gerekmez. \"Aslında duymuştuda işine gelmemişti\" ifadesi \"Aslında duymuştu, işine gelmemişti\" olur, çünkü \"duymuştuda\" \"duymuştu\" olur ve \"işine gelmemişti\" bir fiil öbeğidir. \"Bu kadar erken çıkmasının bir sebebi vardıki onu kimseye söyleyemezdi\" ifadesi \"Bu kadar erken çıkmasının bir sebebi vardı ki onu kimseye söyleyemezdi\" olur, çünkü \"vardı ki\" bir bağlaçtır ve \"onu kimseye söyleyemezdi\" bir neden-sonuç ilişkisini gösterir.\n\nAyrıca, \"duymuştuda\" ifadesinin \"duymuştu\" olarak düzeltildiğinden emin olunmalıdır, çünkü \"duymuştuda\" \"duymuştu\" olur. \"İşe gelmemişti\" ifadesi \"işine gelmemişti",
+    "sn": 156.5,
+    "token": 600,
+    "hiz": 3.92
+   },
+   {
+    "yanit": "<|begin_of_thought|>\nTamam, bu sorunu ele alalım. Kullanıcı, \"Türkiyenin en uzun nehri Kızılırmaktır. 1355 kilometre uzunluğundaki nehir Sivas'dan doğar ve Karadenize dökülür. Nehrin adı, taşıdığı kırmızı topraktan gelir.\" cümlesini düzeltmemi istiyor.\n\nÖncelikle, her bir bölümü kontrol etmem gerekiyor. İlk cümleyle başlayalım: \"Türkiyenin en uzun nehri Kızılırmaktır.\" Durun, Kızılırmak, Türkiye'nin en uzun nehiridir. Doğru. Yani bu kısım tamam.\n\nSonra, \"1355 kilometre uzunluğundaki nehir Sivas'dan doğar ve Karadenize dökülür.\" Burada, Kızılırmak gerçekten de Sivas'dan başlıyor ve Karadeniz'e dökülüyor. Yani bu da doğru. Ama belki de \"Sivas'dan doğar\" ifadesi \"Sivas'dan başlar\" şeklinde daha iyi olabilir. Ayrıca, \"Karadenize dökülür\" ifadesi \"Karadenize akar\" şeklinde daha doğal olabilir. Ancak orijinal cümle yapısı doğru. Belki de sadece \"dökülür\" kelimesini \"akar\" ile değiştirmek yeterli olabilir.\n\nSonraki cümle: \"Nehrin adı, taşıdığı kırmızı topraktan gelir.\" Burada, Kızılırmak, kırmızı toprak taşıyan nehir olarak bilinir. Yani bu doğru. Ancak, \"taşıdığı kırmızı topraktan gelir\" ifadesi biraz garip gelebilir. Belki \"taşıdığı kırmızı topraktan adı gelir\" şeklinde yeniden ifade edilebilir. Bu, daha akıcı hale getirir ve anlamı değiştirmez.\n\nHepsini bir araya getirdiğimizde, düzeltilmiş cümleler şöyle olurdu:\n\n\"Türkiyenin en uzun nehri Kızılırmaktır. 1355 kilometre uzunluğundaki nehir Sivas'dan başlar ve Karadenize akar. Kızılırmak, kırmızı toprak taşıyan nehir olarak bilinir.\"\n\nDurun, ama orijinal cümleler \"dökülür\" ve \"gelişir\" kullanıyor. Bunları \"akar\" ve \"adı gelir\" ile değiştirmek, daha doğal",
+    "sn": 156.0,
+    "token": 600,
+    "hiz": 3.92
+   },
+   {
+    "yanit": "<|begin_of_thought|>\nTamam, bu düzeltme görevini ele alalım. Kullanıcı, verilen metni yazım, noktalama, konuşma akışı ve cümle akışı açısından düzeltmemi istiyor. Metin, birinin sabahı, bahçe ve beklenen bir mektubun gelişini tarif ediyor.\n\nÖncelikle, her cümleyi tek tek inceleyeceğim. İlk cümle: \"Sabah erkenden kalktı, pencereyi açtı ve derin bir nefes aldı.\" Burada, \"pencereyi açtı\" ve \"derin bir nefes aldı\" arasında virgül eksik. Belki \"ve\" yerine \"ve\" kullanmak daha iyi olur, ancak kullanıcı virgül isteyebilir. Dur, orijinalinde virgül yok. Belki \"ve\" ile birleştirmek daha iyi olur. Ayrıca, \"derin bir nefes aldı\" – \"derin\" kelimesi \"nefes\" kelimesiyle tekrar ediyor. Belki \"derin nefes\" daha iyi olur.\n\nİkinci cümle: \"Bahçedeki erik ağacı çiçek açmıştı.\" \"Ağaç\" kelimesi \"erik ağacı\" ile tekrar ediyor. Belki \"erik ağacı\" kelimesini kaldırıp sadece \"çiçek açmıştı\" diyebiliriz. Ayrıca, \"bahçedeki\" kelimesi \"erik ağacı\" kelimesinden sonra olabilir. Yani \"Bahçedeki erik ağacı çiçek açmıştı.\" Bu daha özlü.\n\nÜçüncü cümle: \"Uzun zamandır beklediği mektup da o gün geldi.\" \"Uzun zamandır beklediği\" – \"uzun zamandır\" kelimesi \"beklediği\" kelimesinden sonra olabilir. Ayrıca, \"geldi\" kelimesi \"geldi\" olabilir. Yani \"Uzun zamandır beklediği mektup da o gün geldi.\" Bu daha iyi akıyor.\n\nDur, orijinal metinde \"geldi\" kelimesi \"geldi\" olarak yazılmış. Belki \"geldi\" kelimesini \"geldi\" olarak değiştirmek daha iyi olur. Ayrıca, \"o gün\" kelimesi \"o gün\" olabilir. Yani \"Uzun zamandır beklediği mektup da o gün geldi.\" Bu daha iyi.\n\nHepsini bir araya getirdiğimizde: \"Sabah erkenden kalktı, pencereyi açtı ve derin nefes",
+    "sn": 156.3,
+    "token": 600,
+    "hiz": 3.9
+   },
+   {
+    "yanit": "<|begin_of_thought|>\nTamam, bu düzeltme işine girişelim. Kullanıcı, girdi metnini yazım, dilbilgisi, akış ve anlamını koruyarak düzeltmemi istiyor. Öncelikle orijinal metni dikkatlice okuyacağım.\n\nİlk cümle: \"Büyük kubbeli serin divanhanede herkes susmuştu.\" Buradaki \"divanhanede\" kelimesi \"divanhanede\" olmalı, değil mi? Çünkü \"divanhanede\" bir isimdir, bu yüzden \"divanhanede\" olarak yazılmalıdır. Ayrıca, \"serin\" kelimesi \"serin\" olabilir, ancak \"divanhanede\" kelimesi zaten bir isim olduğundan, belki de \"serin\" kelimesi burada gereksizdir. Belki \"divanhanede\" kelimesini \"divanhanede\" olarak değiştirmek ve \"serin\" kelimesini kaldırmak daha iyi olur. Bu, cümleyi daha özlü hale getirir.\n\nİkinci cümle: \"Sadrazam ağır ağır konuşuyordu, sözlerini dikkatlice seçiyordu.\" \"Ağır ağır\" kelimesi \"ağırlaşmış\" veya \"düşük sesle\" gibi bir şey olabilir. \"Ağır ağır\" kelimesi biraz garip geliyor. Belki \"ağırlaşmış\" veya \"düşük sesle\" daha iyi olur. Ayrıca, \"sözlerini dikkatlice seçiyordu\" ifadesi \"sözlerini dikkatlice seçiyordu\" olabilir. \"Sözlerini seçiyordu\" ifadesi \"sözlerini dikkatlice seçiyordu\" ifadesinden daha basittir ve anlamı korur.\n\nÜçüncü cümle: \"Kimse başını kaldırıp yüzüne bakmaya cesaret edemiyordu.\" \"Yüzüne bakmaya\" ifadesi \"yüzüne bakmaya\" olabilir. \"Yüzüne\" kelimesi \"yüzüne\" olarak yazılmalıdır. Ayrıca, \"cesaret edemiyordu\" ifadesi \"cesaret edemiyordu\" olabilir. \"Cesaret edemiyordu\" ifadesi \"cesaret edemiyordu\" ifadesinden daha özlüdür.\n\nHepsini bir araya getirdiğimizde: \"Büyük kubbeli divanhanede herkes sessizdi. Sadrazam ağır ağır konuşuyordu, sözlerini dikkatlice seçiyord",
+    "sn": 161.7,
+    "token": 600,
+    "hiz": 3.77
+   },
+   {
+    "yanit": "<|begin_of_thought|>\nTamam, bu düzeltme işine girişelim. Kullanıcı, verilen metni yazım, dilbilgisi, akış ve anlamını koruyarak düzeltmemi istiyor. Öncelikle orijinal metni dikkatlice okuyacağım.\n\nİlk cümle: \"Kaptan haritayı masaya yaydı ve parmağıyla limanı gösterdi.\" Burada, \"yaydı\" fiili \"yaydı\" olmalı, çünkü \"harita\" tekil. Ayrıca, \"limanı gösterdi\" – \"liman\" tekil, bu yüzden \"limanı\" doğru. \"Parmağıyla\" ifadesi, \"parmağıyla\" olarak düzeltilebilir, çünkü \"parmağıyla\" bir edat öbeğidir. Yani ilk cümle şöyle olur: \"Kaptan haritayı masaya yaydı ve parmağıyla limanı gösterdi.\"\n\nİkinci cümle: \"Hava açarsa öğleden önce yola çıkacaklardı.\" \"Hava açarsa\" – \"hava\" burada bir isim, bu yüzden \"hava açarsa\" doğru. \"Öğleden önce yola çıkacaklardı\" – \"yola çıkacaklardı\" geçmiş zaman, bu yüzden \"yola çıkacaklardı\" doğru. Ama belki \"yola çıkacaklardı\" daha iyi olur, çünkü \"yola çıkacaklardı\" geçmiş zaman. Ayrıca, \"hava açarsa\" – \"hava\" burada bir isim, bu yüzden \"hava açarsa\" doğru. Yani ikinci cümle şöyle olur: \"Hava açarsa, öğleden önce yola çıkacaklardı.\"\n\nÜçüncü cümle: \"Tayfalar birbirine baktı; kimse bir şey demedi.\" \"Tayfalar\" – \"tayfalar\" bir isim, bu yüzden \"tayfalar\" doğru. \"Birbirine baktı\" – \"birbirine baktı\" doğru. \"Kimse bir şey demedi\" – \"demedi\" geçmiş zaman, bu yüzden \"demedi\" doğru. Ama belki \"kimse bir şey söylemedi\" daha iyi olur, çünkü \"demedi\" \"söylemek\" için kullanılıyor. Yani üçüncü cümle şöyle olur: \"Tayfalar birbirine baktı; kimse bir şey söylemedi.\"\n\nHepsini bir araya getirdiğimizde, düzeltilmiş metin şöyle olur:\n\nKaptan haritayı masaya yaydı ve parmağıyla limanı gösterdi. Hava açarsa,",
+    "sn": 159.3,
+    "token": 600,
+    "hiz": 3.85
+   }
+  ],
+  "yukleme_sn": 6.6
+ },
+ "trendyol-8b-t1": {
+  "yanitlar": [
+   {
+    "yanit": "Dün akşam arkadaşlarımla sinemaya gittik, film çok güzeldi ama salon çok kalabalıktı. Herkes konuşuyordu, bende rahatsız oldum. Yanlış çıkışta yağmur yağıyordu, şemsiyemi evde unutmuşum.",
+    "sn": 32.1,
+    "token": 71,
+    "hiz": 3.66
+   },
+   {
+    "yanit": "Kitabın ikinci bölümündeki olaylar bir şey anlatmıyor gibi görünse de aslında her şeyin başlangıcı orası. Yazar bunu bilerek yapmış olmalı ki okur sonuna kadar merak etsin.",
+    "sn": 18.0,
+    "token": 56,
+    "hiz": 3.66
+   },
+   {
+    "yanit": "Ahmet bey İstanbul'a geldiğinde hava çok soğuktu. Ankara'dan trenle gelmişti, yolculuk tam beş saat sürmüştü. Garın önünde durup çevresine baktı.",
+    "sn": 17.3,
+    "token": 53,
+    "hiz": 3.65
+   },
+   {
+    "yanit": "Sen de gelecekmisin yarın? Ben gelmiyorum çünkü işim var. Şimdilik çok yoğunum, belki haftaya görüşürüz.",
+    "sn": 13.0,
+    "token": 40,
+    "hiz": 3.67
+   },
+   {
+    "yanit": "Kadın pencereden dışarı baktı, sokak bomboştu. Yağmur yeni dinmişti ve kaldırımlar parlıyordu; uzaktan bir köpek havlaması duyuldu.",
+    "sn": 16.9,
+    "token": 53,
+    "hiz": 3.69
+   },
+   {
+    "yanit": "Öğretmen, öğrencilere ödevlerini zamanında teslim etmeleri gerektiğini söyledi, ancak kimse dinlemedi. Sadece birkaç kişi hariç hepsi geç getirdi ve öğretmen çok kızdı. Yine de not vermekten vazgeçmedi.",
+    "sn": 20.3,
+    "token": 64,
+    "hiz": 3.68
+   },
+   {
+    "yanit": "Yaşlı adam torununa eski bir masal anlatıyordu. Masalda tembel bir padişah varmış, her gün sabahtan akşama kadar uyurmuş. Halkı ise açlıktan kırılıyormuş, fakat padişahın umrunda değilmiş. Bir gün sarayın kapısına bir derviş gelmiş.",
+    "sn": 28.4,
+    "token": 90,
+    "hiz": 3.67
+   },
+   {
+    "yanit": "Zeynep ayakkabılarını giydi, kapıyı açtı ve hızlıca çıktı; arkasından annesi seslendi ama duymadı bile. Aslında duymuştaysa işine gelmemişti. Bu kadar erken çıkmasının bir sebebi vardı, onu kimseye söyleyemezdi.",
+    "sn": 25.5,
+    "token": 81,
+    "hiz": 3.67
+   },
+   {
+    "yanit": "Kızılırmak, Türkiye'nin en uzun nehridir. 1355 kilometre uzunluğundaki nehir Sivas'tan doğar ve Karadenize dökülür. Nehrin adı, taşıdığı kırmızı topraktan gelir.",
+    "sn": 21.8,
+    "token": 69,
+    "hiz": 3.68
+   },
+   {
+    "yanit": "Sabah erkenden kalktı, pencereyi açtı ve derin bir nefes aldı. Bahçedeki erik ağacı çiçek açmıştı. Uzun zamandır beklediği mektup da o gün geldi.",
+    "sn": 18.2,
+    "token": 57,
+    "hiz": 3.64
+   },
+   {
+    "yanit": "Büyük kubbeli serin divanhanede herkes susmuştu. Sadrazam ağır ağır konuşuyor, sözlerini tartarak söylüyordu. Kimse başını kaldırıp yüzüne bakmaya cesaret edemiyordu.",
+    "sn": 20.4,
+    "token": 64,
+    "hiz": 3.68
+   },
+   {
+    "yanit": "Kaptan haritayı masaya yaydı ve parmağıyla limanı gösterdi. Hava açarsa öğleden önce yola çıkacaklardı. Tayfalar birbirine baktı; kimse bir şey demedi.",
+    "sn": 18.4,
+    "token": 58,
+    "hiz": 3.68
+   }
+  ],
+  "yukleme_sn": 6.6
+ },
+ "gemma4-12b": {
+  "yanitlar": [
+   {
+    "yanit": "Dün akşam arkadaşlarımla sinemaya gittik; film çok güzeldi ama salonda çok kalabalıktı. Herkes konuşuyordu, ben de rahatsız oldum. Yalnız çıkışta yağmur yağıyordu, şemsiyemi evde unutmuşum.",
+    "sn": 54.3,
+    "token": 65,
+    "hiz": 2.41
+   },
+   {
+    "yanit": "Kitabın ikinci bölümündeki olaylar bir şey anlatmıyor gibi görünse de aslında her şeyin başlangıcı orası. Yazar bunu bilerek yapmış olmalı ki okur sonuna kadar merak etsin.",
+    "sn": 25.9,
+    "token": 49,
+    "hiz": 2.49
+   },
+   {
+    "yanit": "Ahmet Bey İstanbul'a geldiğinde hava çok soğuktu. Ankara'dan trenle gelmişti, yolculuk tam beş saat sürmüştü. Garın önünde durup çevresine baktı.",
+    "sn": 26.8,
+    "token": 50,
+    "hiz": 2.48
+   },
+   {
+    "yanit": "Sen de gelecek misin yarın? Ben gelmeyeceğim çünkü işim var. Şu an çok yoğunum, belki haftaya görüşürüz.",
+    "sn": 19.2,
+    "token": 34,
+    "hiz": 2.41
+   },
+   {
+    "yanit": "Kadın pencereden dışarı baktı, sokak bomboştu. Yağmur yeni dinmişti ve kaldırımlar parlıyordu; uzaktan bir köpek havlaması duyuldu.",
+    "sn": 25.5,
+    "token": 46,
+    "hiz": 2.38
+   },
+   {
+    "yanit": "Öğretmen, öğrencilere ödevlerini zamanında teslim etmeleri gerektiğini söyledi ama kimse dinlemedi. Birkaç kişi hariç hepsi geç getirdi, öğretmen de çok kızdı. Yine de not vermekten vazgeçmedi.",
+    "sn": 28.8,
+    "token": 54,
+    "hiz": 2.48
+   },
+   {
+    "yanit": "Yaşlı adam torununa eski bir masal anlatıyordu. Masalda tembel bir padişah varmış; her gün sabahtan akşama kadar uyurmuş. Halkı ise açlıktan kırılıyormuş fakat padişahın umurunda değilmiş. Bir gün sarayın kapısına bir derviş gelmiş.",
+    "sn": 39.8,
+    "token": 77,
+    "hiz": 2.47
+   },
+   {
+    "yanit": "Zeynep ayakkabılarını giydi, kapıyı açtı ve hızlıca çıktı; arkasından annesi seslendi ama duymadı bile. Aslında duymuştu da işine gelmemişti. Bu kadar erken çıkmasının bir sebebi vardı ki onu kimseye söyleyemezdi.",
+    "sn": 34.9,
+    "token": 67,
+    "hiz": 2.47
+   },
+   {
+    "yanit": "Türkiye'nin en uzun nehri Kızılırmak'tır. 1355 kilometre uzunluğundaki nehir Sivas'tan doğar ve Karadeniz'e dökülür. Nehrin adı, taşıdığı kırmızı topraktan gelir.",
+    "sn": 38.1,
+    "token": 60,
+    "hiz": 1.92
+   },
+   {
+    "yanit": "Sabah erkenden kalktı, pencereyi açtı ve derin bir nefes aldı. Bahçedeki erik ağacı çiçek açmıştı. Uzun zamandır beklediği mektup da o gün geldi.",
+    "sn": 28.7,
+    "token": 50,
+    "hiz": 2.32
+   },
+   {
+    "yanit": "Büyük kubbeli, serin divanda herkes susmuştu. Sadrazam ağır ağır konuşuyor, sözlerini tartarak söylüyordu. Kimse başını kaldırıp yüzüne bakmaya cesaret edemiyordu.",
+    "sn": 27.6,
+    "token": 50,
+    "hiz": 2.42
+   },
+   {
+    "yanit": "Kaptan haritayı masaya yaydı ve parmağıyla limanı gösterdi. Hava açarsa öğleden önce yola çıkacaklardı. Tayfalar birbirine baktı; kimse bir şey demedi.",
+    "sn": 28.0,
+    "token": 50,
+    "hiz": 2.32
+   }
+  ],
+  "yukleme_sn": 64.3
+ }
+}

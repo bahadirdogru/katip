@@ -174,7 +174,7 @@ cd crates/katip-dilbilgisi && cargo test --release    # dil bilgisi denetimi
 
 Dil paneli ve yazım denetimi kurulum gerektirmez. İlk açılışta **Akıllı özellikleri indir** penceresi LLM'siz modelleri önerir: GECTurk dil bilgisi (420 MB), noktalama (420 MB), metin tanıma (4,3 MB), BERTurk cümleye göre eş anlamlı (424 MB), kişi ve yer adları (420 MB), duygu akışı (422 MB), `llama-server` (~40 MB) ve Bilge-embedding-1B anlamsal arama (793 MB). Hepsi seçili gelir, arka planda sırayla iner; istenirse atlanır ve sonradan Ayarlar › Model Merkezi'nden tek tek indirilir.
 
-AI düzeltme isteğe bağlıdır ve ilk açılışta indirilmez: GGUF sohbet modeli (~1–4,5 GB) Ayarlar › Model Merkezi'nden, `llama-server` gerekiyorsa Motor & Sunucu'dan kurulur.
+AI düzeltme isteğe bağlıdır ve ilk açılışta indirilmez: GGUF sohbet modeli (5 ya da 7 GB) Ayarlar › Model Merkezi'nden, `llama-server` gerekiyorsa Motor & Sunucu'dan kurulur.
 
 Katip açılışta GitHub'daki son sürüme bakar ve yeni sürüm varsa güncellemeyi önerir; onaylarsanız imzası doğrulanmış paketi kurup yeniden açılır. Bu denetim Ayarlar › Gelişmiş'ten kapatılabilir. Metniniz hiçbir zaman gönderilmez.
 

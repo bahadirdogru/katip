@@ -28,6 +28,7 @@ testler/
   metinler/   Örnek metinler ve elle yazılmış beklentiler
   beklenen/   Anlık görüntüler: çıktının tamamı (kendiliğinden yazılır, git'te tutulur)
   arayuz/     Uygulamayı süren testler (Playwright)
+  model-olcumu/  Katalogdaki sohbet modellerinin ölçümü (elle çalıştırılır; bkz. aşağıda)
 src-tauri/tests/ornek_metinler.rs   Örnek metinleri arka uçtan geçiren test
 ```
 
@@ -98,3 +99,7 @@ Kendi veri dizininizi değil, bir kopyasını verin.
 - Arayüz testleri yalnızca Windows'ta çalışır (WebView2). Linux ve macOS'te arayüz aynı koddur ama orada pencere sürülemez; o platformlarda arka uç testleri çalışır.
 - Dosyaların InDesign ve Microsoft Word'de nasıl göründüğü denetlenmez; yalnızca içerikleri karşılaştırılır.
 - Yapay zekâ (sohbet modeli) yanıtları ve model indirme denetlenmez.
+
+## Model ölçümü
+
+Yapay zekâ düzeltme kataloğundaki modeller sürüm denetiminin dışında, ayrıca ölçülür: her model Katip'in gerçek düzeltme isteğiyle 12 örnek paragraftan geçirilir ve yanıtlar okunur. Hangi modelin neden katalogda olduğu, hangilerinden neden vazgeçildiği ve ham yanıtlar [`model-olcumu/README.md`](model-olcumu/README.md) dosyasındadır. 30 GB indirme gerektirdiği için elle çalıştırılır; kataloğa model eklemeden önce yapılması gerekir.

@@ -164,6 +164,19 @@ Kişiler ve yerler ile duygu akışında ilk çalıştırma kitabın uzunluğuna
 
 Değişiklikler kelime bazlı fark olarak gösterilir. Her öneriyi onaylar ya da reddedersiniz. **Toplu tarama** ve **düzeltme paneli** aynı akışı değişiklik bloğu bazında sunar.
 
+### Hangi model
+
+**Ayarlar › Model Merkezi**'ndeki katalogda iki model vardır; ikisi de Katip'in kendi düzeltme isteğiyle, 12 örnek paragrafta denenmiştir:
+
+| Model | Dosya | Bellek | Ölçümde |
+|---|---|---|---|
+| **Gemma 4 12B** | 7 GB | 16 GB | 30 hatanın 30'unu düzeltti; 12 örneğin 2'sinde metne gereksiz dokundu. Yavaştır: kısa bir paragraf işlemcide yaklaşık yarım dakika sürer |
+| **Trendyol-LLM-8B-T1** | 5 GB | 8 GB | 30 hatanın 18'ini düzeltti; hatasız metinlere dokunmadı, 5 örnekte anlamı etkileyen küçük değişiklik yaptı |
+
+Katip belleğinize göre birini önerir (14 GB'ın altında Trendyol, üstünde Gemma). İkisi de hata yapabilir: Gemma hatasız bir metinde *divanhanede*'yi *divanda* yaptı, Trendyol *yanlız*'ı *yanlış* diye düzeltti. Önerileri okumadan toplu onaylamayın.
+
+0.6.1 ve öncesindeki katalogda duran Turkcell-LLM-7b, OpenR1-Qwen-7B-Turkish, Qwen2.5-3B ve BitNet aynı ölçümde metni yeniden yazdığı, düşünme metnini çıktıya döktüğü ya da hiç yüklenemediği için **0.7.0'da katalogdan çıkarıldı**. Bu modellerden birini önceden indirdiyseniz dosyanız silinmez ve Katip onu kullanmaya devam eder; yalnızca katalog listesinde görünmez, bu yüzden uygulama içinden silinemez (dosyayı elle silersiniz). Küçük model kalmadı: denenen küçük modellerin hiçbiri metni bozmadan düzeltemedi. Trendyol 8 GB bellek için önerilir; yaklaşık 6 GB'ın altında Katip "Sığmaz" der ve indirmeyi kapatır. Başka bir GGUF modelini Model Merkezi'ndeki Hugging Face içe aktarmasıyla kurabilirsiniz. Ölçümün tamamı, örnekler ve ham yanıtlar: [Model ölçümü]({{ site.repo }}/blob/main/testler/model-olcumu/README.md).
+
 ## Metin ve proje araçları
 
 - **Hikâye özeti** ve tutarlılık taraması.
