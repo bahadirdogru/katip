@@ -24,7 +24,7 @@ Katip, bireysel yazar ve editörün metne odaklanmasını hedefleyen, tamamen ç
 | **Tesseract 5 + tessdata_fast** (metin tanıma; `tesseract-rs`, statik bağlı) | Türkçe modeli 4,3 MB, işlemcide sayfa başına ~1 sn; sistemde kurulu Tesseract ya da ek DLL gerekmez. Bedeli: C++ derlemesi (CMake) |
 | **hayro** (PDF sayfası çizimi) | Taranmış sayfaları saf Rust'ta görüntüye çevirir; PDFium gibi ek bir ikili gerekmez |
 | **SQLite** (`veri/sozluk.db`) | Tek dosya, salt okunur, indeksli ve tam metin aramalı; bellek yüklemez |
-| **hunspell-wasm + hunspell-tr** | Yazım denetimi web görünümünde, backend'e gidip gelmeden |
+| **hunspell-wasm + hunspell-tr** | Yazım denetimi web görünümünde; yalnızca büyük harfle başlayıp sözlükte bulunmayan kelimeler özel ad mı diye arka uca sorulur (`dil_ozel_adlar`) |
 
 ## 3. Sistem
 
@@ -54,7 +54,7 @@ Katip, bireysel yazar ve editörün metne odaklanmasını hedefleyen, tamamen ç
 | Modül | İş |
 |-------|----|
 | `lib.rs` | Uygulamayı kurar: eklentiler (dialog, opener, updater, process), `AppState`, komut işleyicisi; kapanışta `llama-server` süreçlerini sonlandırır |
-| `commands.rs` | Arayüze açılan bütün komutlar (89 komut, `katip_commands!` listesi) ve olay adları |
+| `commands.rs` | Arayüze açılan bütün komutlar (90 komut, `katip_commands!` listesi) ve olay adları |
 | `state.rs` | Paylaşılan durum: ayarlar, LLM istemcisi, süreç yöneticisi, indirme yuvaları, model yaşam döngüleri |
 | `config.rs` | `config.json`: model ve `llama-server` yolu, host, port, bağlam, iş parçacığı, GPU katmanı, backend, sistem istemi, açılışta başlatma, HuggingFace belirteci |
 | `paths.rs` | Veri dizini ve alt dizinler; `KATIP_VERI_DIZINI` ortam değişkeni dizini başka yere çevirir (arayüz testleri için) |
@@ -80,7 +80,7 @@ Katip, bireysel yazar ve editörün metne odaklanmasını hedefleyen, tamamen ç
 | Sohbet modelleri | `get_model_catalog`, `get_installed_models`, `download_model`, `get_model_download_progress`, `select_model`, `delete_model`, `get_disk_usage`, `list_hugging_face_gguf`, `download_hugging_face_model` |
 | Donanım | `get_hardware_profile`, `refresh_hardware_profile`, `get_system_monitor` |
 | Dosya | `save_kitap`, `load_kitap`, `belge_ice_aktar`, `belge_disa_aktar`, `ocr_ice_aktar`, `ocr_iptal` |
-| Biçimbilim ve metin | `dil_cozumle`, `dil_cekimle`, `dil_hecele`, `dil_deasciify`, `dil_kok_sayimi`, `dil_bolum_olcumleri`, `dil_kok_bicimleri`, `dil_uyarla`, `dil_editor_degerlendir`, `noktalama_kurallari` |
+| Biçimbilim ve metin | `dil_cozumle`, `dil_cekimle`, `dil_hecele`, `dil_ozel_adlar`, `dil_deasciify`, `dil_kok_sayimi`, `dil_bolum_olcumleri`, `dil_kok_bicimleri`, `dil_uyarla`, `dil_editor_degerlendir`, `noktalama_kurallari` |
 | Sözlük | `sozluk_ara`, `sozluk_onerile`, `sozluk_es_anlamlilar`, `sozluk_zit_anlamlilar`, `sozluk_deyim_ara`, `sozluk_rastgele_atasozu`, `sozluk_kaynaklar`, `sozluk_istatistik`, `sozluk_yanlis_yazim`, `sozluk_yazim`, `sozluk_ozel_ad`, `sozluk_bulmaca_ara`, `sozluk_etkisiz_kelimeler`, `sozluk_metin_istatistigi` |
 | Dil bilgisi ve bağlam modelleri | `dilbilgisi_durumu`, `dilbilgisi_indir`, `dilbilgisi_indirme_durumu`, `dilbilgisi_sil`, `dilbilgisi_denetle`; `baglam_durumu`, `baglam_indir`, `baglam_indirme_durumu`, `baglam_sil`, `baglam_sirala` |
 | Küçük modeller | `kucuk_model_durumu`, `kucuk_model_indir`, `kucuk_model_indirme_durumu`, `kucuk_model_sil`; `adlar_tara`, `adlar_dizini`, `noktalama_denetle`, `duygu_tara` |
@@ -112,7 +112,7 @@ Toplu tarama (**Tümünü Tara**) en az 10 karakterlik paragrafları seçili mod
 Aynı istemci iki iş daha yapar; ikisi de akışsızdır:
 
 - `generate_plot_summary` (Özet paneli › **Otomatik Bağlam Çıkar**): metinden hikâye özeti üretir (`temperature` 0,3). Arayüz en az 50 karakterlik metin ister.
-- `check_consistency` (Özet paneli › **Tutarlılık Tara**): bir paragrafı özetle karşılaştırır (`temperature` 0,2). Arayüz en az 20 karakterlik paragraflardan yalnızca ilk beşini gönderir.
+- `check_consistency` (Özet paneli › **Tutarlılık Tara**): bir paragrafı özetle karşılaştırır (`temperature` 0,2). Arayüz en az 20 karakterlik paragrafları sırayla gönderir; tarama düğmeden durdurulabilir.
 
 **Tarz Denetimi** (`check_tarz_style`, `tarz.rs`) LLM kullanmaz: seçili `.tarz` profilindeki "şunu yazma, bunu yaz" kurallarını paragraflara uygular ve aynı düzeltme kartlarını üretir.
 
@@ -436,7 +436,6 @@ Bir sürüm şu sırayla çıkar: sürüm numarası her yerde güncellenir ve `d
 
 - En düşük macOS sürümü 13.3'tür (`tauri.conf.json` › `bundle.macOS.minimumSystemVersion`). Tailwind 4 Safari 16.4 ister ve WebKit sistemden gelir; ayrıca `rfd`/`objc2-app-kit` macOS 11 ile gelen `UniformTypeIdentifiers` framework'üne bağlanır, bu yüzden 10.15'te uygulama açılışta çöker.
 - Yapay zekâ düzeltme gerçek modellerle yalnızca betikle ölçüldü: katalogdaki modeller Katip'in düzeltme isteği ve indirdiği `llama-server` ile, Düzelt modunda, 12 örnek paragrafta (6.4). Öteki modlar (Kısalt, Akıcılaştır, Resmileştir), özet çıkarma ve tutarlılık taraması gerçek modelle ölçülmedi. Otomatik testler sahte HTTP sunucusu kullanır; arayüz testleri sohbet modeli yanıtlarını ve model indirmeyi denetlemez.
-- Tutarlılık taraması yalnızca ilk beş paragrafa bakar.
 - Arayüz testleri yalnızca Windows'ta çalışır (WebView2); Linux'ta yalnızca arka uç testleri koşar. Dışa aktarılan dosyaların Word ve InDesign'da nasıl göründüğü denetlenmez, yalnızca içerikleri karşılaştırılır.
 - Uygulama yalnızca Windows x64'te çalıştırılıp denenmiştir; Windows arm64, macOS ve Linux paketleri derlenmiş, henüz doğrulanmamıştır.
 - Dil bilgisi denetimi bazı yanlışları kaçırır (ör. *farkettim*); "sen de kalmış → sende" kuralı yanlış alarmı artırdığı için varsayılan olarak kapalıdır.

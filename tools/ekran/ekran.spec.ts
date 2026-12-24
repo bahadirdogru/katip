@@ -162,7 +162,7 @@ async function cek(uyg: Uygulama, ad: string, fareyiCek = true): Promise<void> {
 			.forEach((d) => d.click())
 	);
 	await expect(bildirim).toHaveCount(0, { timeout: 10_000 });
-	await expect(s.getByText('Katip v0.7.0')).toBeVisible();
+	await expect(s.getByText(/Katip v\d+\.\d+\.\d+/)).toBeVisible();
 	await s.waitForTimeout(600);
 	expect(await s.evaluate(() => [innerWidth, innerHeight, devicePixelRatio])).toEqual([
 		1280, 800, 1

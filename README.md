@@ -143,7 +143,7 @@ Bütün arayüz açık ve koyu temada çalışır; başlıktaki **Gece modu** / 
 - **InDesign'a aktarma:** .icml dosyası adlı paragraf ve karakter stilleriyle (Gövde, Başlık 1…6, Alıntı, Dipnot, Kalın, İtalik, Yabancı) ve gerçek dipnotlarla gelir; InDesign'da **Yerleştir** ile alınır.
 - **Dışa aktarma:** **Dosya › Dışa aktar (Word, InDesign, metin)...** belgeyi .docx, .icml ya da .txt olarak kaydeder; başlıklar ve biçimler korunur. **Dışa aktarırken hecele** (varsayılan açık) Türkçe hece kurallarıyla yumuşak tire koyar; altı harften kısa kelimeler, kısaltmalar, sayılar ve adresler hecelenmez.
 - **Yorumlar:** metne bağlı, çıktıya yansımayan notlar (`Ctrl+Alt+C`).
-- **Hikâye özeti ve tutarlılık taraması:** **Özet** panelinde özet elle yazılır ya da **Otomatik Bağlam Çıkar** ile modele çıkarttırılır; **Tutarlılık Tara** paragrafları özetle karşılaştırır. İkisi de yapay zekâ sunucusu ister; tutarlılık taraması yalnızca ilk beş paragrafa bakar.
+- **Hikâye özeti ve tutarlılık taraması:** **Özet** panelinde özet elle yazılır ya da **Otomatik Bağlam Çıkar** ile modele çıkarttırılır; **Tutarlılık Tara** paragrafları özetle karşılaştırır. İkisi de yapay zekâ sunucusu ister.
 - **`.tarz` profilleri:** aynı paneldeki **Tarz Denetimi** yayınevi yazım kurallarını paragraflara uygular; LLM gerektirmez.
 
 ## Sistem gereksinimleri

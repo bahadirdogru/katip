@@ -17,6 +17,19 @@ Eski sürümlerin dosya adları aynı kalıptadır; yalnızca sürüm numarası 
 
 0.4.0 ve sonrasını kullananlara Katip yeni sürümü açılışta önerir. 0.3.0 ve öncesinde güncelleyici yoktur; yeni sürüm elle kurulur.
 
+## 0.7.1
+
+25 Aralık 2026
+
+0.7.0'daki beş hatayı gideren düzeltme sürümü; yeni özellik yoktur.
+
+- **Eş anlamlılar:** çekimlenen iki öneri aynı biçime düşünce liste kilitleniyordu; yinelenen öneriler ve bakılan kelimenin kendisi artık listeye girmez.
+- **Yazım denetimi:** bilinen kişi ve yer adları (*Zeynep*, *Bozcaada*) ile kesme işaretinden sonraki ekler (*Foça’nın*) işaretlenmez.
+- **Kısayol:** `Ctrl+Shift+I` araç çubuğunda seçili kipi kullanır; önceden her zaman **Düzelt** kipiyle çalışıyordu.
+- **Tutarlılık Tara:** yalnızca ilk beş paragrafa bakıyordu; artık bütün paragraflara bakar, ilerlemeyi gösterir ve durdurulabilir.
+- **Tarz Denetimi:** varsayılan profildeki "yani → d.h." kuralının yerine "ve saire → vs." geldi. Kart onaylanınca yalnızca kuralın bulduğu söz değişir; söz kelimenin ortasında aranmaz. Ayrıntı: [Tarz denetimi](kullanim.md#tarz-denetimi).
+- Sitedeki sayfalar koda karşı baştan denetlendi; ekran görüntüleri güncel uygulamadan alındı.
+
 ## 0.7.0
 
 24 Aralık 2026

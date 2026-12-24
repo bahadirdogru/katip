@@ -84,7 +84,7 @@ Değiştirme satırında **Değiştir** (`Enter`) geçerli eşleşmeyi, **Tümü
 Dil bilgisi denetimi, noktalama denetimi, tarz denetimi ve yapay zekâ önerilerinin hepsi başlıktaki **Düzeltmeler** sekmesinde, kart olarak toplanır; metinde de ilgili yer işaretlenir. Hiçbir öneri siz onaylamadan metne uygulanmaz.
 
 - Panelin başında **Noktalamayı denetle** düğmesi ve gereksiz virgül anahtarı durur; dil bilgisi modeli kuruluysa **Dil bilgisini denetle** düğmesi ve "-de/-da" anahtarı da görünür ([Dil bilgisi denetimi](#dil-bilgisi-denetimi), [Noktalama kuralları](#noktalama-kuralları)).
-- Her kartta önerinin özeti, türü (**Yazım**, **Anlatım**, **Stil** ya da **Tutarlılık**), kaynağı (**Dil bilgisi** ya da **AI önerisi**) ve değişiklikler bulunur. Silinen ve eklenen metin kelime bazlı fark olarak gösterilir ([örnek]({{ '/ekran/01-duzeltme.png' | relative_url }}); görüntüdeki öneri elle yazılmış bir örnektir, model yanıtı değildir).
+- Her kartta önerinin özeti, türü (**Yazım**, **Anlatım**, **Stil** ya da **Tutarlılık**), kaynağı (**Dil bilgisi**, **Tarz kuralı** ya da **AI önerisi**) ve değişiklikler bulunur. Silinen ve eklenen metin kelime bazlı fark olarak gösterilir ([örnek]({{ '/ekran/01-duzeltme.png' | relative_url }}); görüntüdeki öneri elle yazılmış bir örnektir, model yanıtı değildir).
 - Birden çok değişiklik içeren kartta her satırın kendi **Onayla** ve **Reddet** düğmesi vardır; kartın altındaki düğmeler önerinin tamamını onaylar (`Ctrl+Enter`) ya da reddeder (`Esc`).
 - Karta tıklayınca metindeki yerine gidilir. **Önceki öneri** ve **Sonraki öneri** okları (`Ctrl+Shift+[` ve `Ctrl+Shift+]`) bekleyen öneriler arasında gezdirir.
 - **Tümünü Onayla** ve **Tümünü Reddet** bekleyen bütün önerilere birden karar verir. Önerileri okumadan toplu onaylamayın.
@@ -98,7 +98,7 @@ Dil araçları başlıktaki **Dil** sekmesinde toplanır. Panelin beş sekmesi v
 
 - **Dil paneli (`F7`):** `F7`, paneli **Kelime** sekmesinde açar ve imlecin üzerindeki kelimeye bakar; imleç bir kelimede değilse arama kutusuna geçer. Ayrıntı: [Kelime sekmesi](#kelime-sekmesi).
 - **Deyim ve atasözü araması:** **Deyimler** sekmesindeki **Deyim ya da atasözü ara…** kutusu tam metin arar; Türkçe karakter yazmadan da bulur ([görüntü]({{ '/ekran/05-deyimler.png' | relative_url }})). **Tümü**, **Deyim** ve **Atasözü** düğmeleri sonucu türe göre süzer; **Rastgele atasözü** her basışta bir atasözü getirir. Sonuçlar anlamları ve örnekleriyle gelir, en çok ilk 100 sonuç gösterilir. Her sözün yanındaki **Metne ekle** onu imlecin olduğu yere yazar.
-- **Yazım denetimi:** Hatalı kelimeler dalgalı çizgiyle işaretlenir. Sağ tık menüsü en çok beş öneri verir ([görüntü]({{ '/ekran/08-yazim.png' | relative_url }})); sık yapılan yanlışlar (*herkez* → *herkes*) "sık yapılan yanlış" etiketiyle listenin başında gelir. [Cümleye göre eş anlamlı](#cümleye-göre-eş-anlamlı) için kullanılan BERTurk modeli kuruluysa öneriler kelimenin geçtiği cümleye göre sıralanır ve en uygunu "cümleye en uygun" diye işaretlenir (260 yazım hatasıyla ölçüldü: doğru kelime 243 örneğin 161'inde değil 184'ünde ilk sırada geldi). Yabancı dil olarak işaretlenen sözler denetlenmez. Menünün alt bölümünde dört öge vardır: **Sözlükte ara** (kelimeyi Dil panelinde açar), **Sözlüğe ekle** (kelimeyi kişisel sözlüğe ekler; artık işaretlenmez), **AI ile düzelt** (yalnızca yapay zekâ sunucusu hazırken görünür; kelimeyi seçip Düzelt kipiyle öneri ister) ve **Yoksay** (menüyü kapatır, kelimeye dokunmaz). Doğru yazılmış bir kelimeye sağ tıklayınca yalnızca **Sözlükte ara** çıkar.
+- **Yazım denetimi:** Hatalı kelimeler dalgalı çizgiyle işaretlenir. Bilinen kişi ve yer adları (*Zeynep*, *Bozcaada*) ile kesme işaretinden sonraki ekler işaretlenmez. Sağ tık menüsü en çok beş öneri verir ([görüntü]({{ '/ekran/08-yazim.png' | relative_url }})); sık yapılan yanlışlar (*herkez* → *herkes*) "sık yapılan yanlış" etiketiyle listenin başında gelir. [Cümleye göre eş anlamlı](#cümleye-göre-eş-anlamlı) için kullanılan BERTurk modeli kuruluysa öneriler kelimenin geçtiği cümleye göre sıralanır ve en uygunu "cümleye en uygun" diye işaretlenir (260 yazım hatasıyla ölçüldü: doğru kelime 243 örneğin 161'inde değil 184'ünde ilk sırada geldi). Yabancı dil olarak işaretlenen sözler denetlenmez. Menünün alt bölümünde dört öge vardır: **Sözlükte ara** (kelimeyi Dil panelinde açar), **Sözlüğe ekle** (kelimeyi kişisel sözlüğe ekler; artık işaretlenmez), **AI ile düzelt** (yalnızca yapay zekâ sunucusu hazırken görünür; kelimeyi seçip Düzelt kipiyle öneri ister) ve **Yoksay** (menüyü kapatır, kelimeye dokunmaz). Doğru yazılmış bir kelimeye sağ tıklayınca yalnızca **Sözlükte ara** çıkar.
 - **Kaynaklar:** Dil panelinin **Kaynaklar** sekmesi, sözlükteki kayıt sayılarını, sözlük verisinin kaynaklarını, lisanslarını ve biçimbilim notunu gösterir ([görüntü]({{ '/ekran/07-kaynaklar.png' | relative_url }})).
 
 ### Kelime sekmesi
@@ -278,7 +278,7 @@ Yayınevinin ya da sizin "şunu yazma, bunu yaz" kurallarınızı metne uygular.
 
 1. Başlıktaki **Özet** sekmesini açın.
 2. Profil listesinden bir profil seçin. Katip `varsayilan` adlı örnek bir profille gelir.
-3. **Tarz Denetimi** düğmesine basın. En az 10 karakterlik bütün paragraflar taranır; kuralın aradığı söz bir paragrafta geçiyorsa (büyük/küçük harfe bakılmaz) [Düzeltmeler paneli](#düzeltmeler-paneli)'nde kuralın adıyla bir kart açılır: yazılan söz ve yerine önerilen. Sonunda kaç uyarı bulunduğu bildirilir.
+3. **Tarz Denetimi** düğmesine basın. En az 10 karakterlik bütün paragraflar taranır; kuralın aradığı söz bir paragrafta geçiyorsa (büyük/küçük harfe bakılmaz; söz kelimenin ortasında aranmaz, birden çok kelimelik söz ek almışsa da sayılmaz) [Düzeltmeler paneli](#düzeltmeler-paneli)'nde kuralın adıyla bir kart açılır: yazılan söz ve yerine önerilen. Sonunda kaç uyarı bulunduğu bildirilir.
 
 Profiller, veri klasöründeki `profiles` klasöründe duran `.tarz` uzantılı dosyalardır (Windows'ta `%AppData%\Katip\profiles`; öteki sistemler için [Verilerin yeri](baslarken.md#verilerin-yeri)). Dosya adı profilin adıdır. Arayüzde profil düzenleyici yoktur; dosya bir metin düzenleyiciyle yazılır. Biçimi JSON'dur:
 
@@ -315,7 +315,7 @@ Araç çubuğundaki **AI modu** menüsünden dört kipten biri seçilir:
 
 Menünün yanındaki üç düğme seçili kiple çalışır:
 
-- **AI İyileştir:** imlecin bulunduğu paragrafı işler. `Ctrl+Shift+I` kısayolu da paragrafı işler, ancak menüde hangi kip seçili olursa olsun **Düzelt** kipiyle.
+- **AI İyileştir:** imlecin bulunduğu paragrafı işler. `Ctrl+Shift+I` kısayolu aynı işi, menüde seçili kiple yapar.
 - **Seçimi İyileştir:** yalnızca seçili metni işler. Önce metni seçmeniz gerekir.
 - **Tümünü Tara** (toplu tarama): belgedeki en az 10 karakterlik bütün paragrafları sırayla işler. Düğmede ilerleme ("12 / 240") görünür. **Durdur** taramayı duraklatır (süren paragraf bitince durur), **Devam** kaldığı yerden sürdürür, **İptal** bitirir. Sonunda kaç paragraftan kaçında öneri bulunduğu bildirilir.
 
@@ -328,7 +328,7 @@ Sonuç metne doğrudan yazılmaz. Değişiklikler kelime bazlı fark olarak meti
 Başlıktaki **Özet** sekmesinde **Hikaye Özeti (Bağlam)** kutusu durur. Buraya olay örgüsünü ve karakter notlarını yazarsınız; her düzeltme isteğine bağlam olarak eklenir, böylece model kişileri ve olayları bilerek düzeltir. Özet `.kitap` dosyasında saklanır.
 
 - **Otomatik Bağlam Çıkar:** özeti belgenin metninden modele yazdırır ve kutuya koyar. Yapay zekâ sunucusu çalışıyor ve metin en az 50 karakter olmalıdır. Kutudaki eski özetin yerine geçer.
-- **Tutarlılık Tara:** paragrafları özetle karşılaştırır; modelin özetle çeliştiğini söylediği paragraf için Düzeltmeler paneline **Tutarlılık uyarısı** kartı eklenir (kartta bir değişiklik değil, modelin açıklaması yazar). Yapay zekâ sunucusu ve dolu bir özet gerekir. Bu sürümde yalnızca belgenin ilk beş paragrafına (en az 20 karakterlik) bakılır.
+- **Tutarlılık Tara:** paragrafları özetle karşılaştırır; modelin özetle çeliştiğini söylediği paragraf için Düzeltmeler paneline **Tutarlılık uyarısı** kartı eklenir (kartta bir değişiklik değil, modelin açıklaması yazar). Yapay zekâ sunucusu ve dolu bir özet gerekir. En az 20 karakterlik bütün paragraflara sırayla bakılır; düğme ilerlemeyi gösterir ve yeniden tıklanınca tarama durur.
 - **Tarz Denetimi** de bu paneldedir; yapay zekâ gerektirmez ([Tarz denetimi](#tarz-denetimi)).
 - **Geçmiş:** panelin başlığındaki bu düğme **Değişiklik Geçmişi**'ni açar: onayladığınız önerilerin özeti, eski ve yeni metniyle listesi. **Özet** düğmesi geri döndürür. Geçmiş `.kitap` dosyasında saklanır.
 
@@ -457,7 +457,7 @@ macOS'te `Ctrl` yerine `Cmd` kullanılır.
 | `Ctrl+Shift+8` | Madde listesi |
 | `Ctrl+Alt+C` | Yorum ekle |
 | `Ctrl+Alt+F` | Dipnot ekle |
-| `Ctrl+Shift+I` | Yapay zekâ ile iyileştir (paragraf, Düzelt kipi) |
+| `Ctrl+Shift+I` | Yapay zekâ ile iyileştir (paragraf, seçili kip) |
 | `Ctrl+Enter` / `Esc` | Etkin öneriyi onayla / reddet |
 | `Ctrl+Shift+]` / `Ctrl+Shift+[` | Sonraki / önceki öneri |
 
@@ -478,8 +478,6 @@ Onay ve red kısayolları, bir pencere, menü ya da form alanı odaktayken çal�
 
 - macOS 13.3 (Ventura) öncesi desteklenmez; ayrıntı [Kurulum](baslarken.md#sistem-gereksinimleri) sayfasında.
 - Yapay zekâ düzeltme, gerçek `llama-server` ve katalogdaki modellerle yalnızca **Düzelt** kipinde, 12 örnek paragrafta ve betikle ölçüldü ([Hangi model](#hangi-model)). **Kısalt**, **Akıcılaştır** ve **Resmileştir** kipleri, özet çıkarma ve tutarlılık taraması gerçek modelle ölçülmedi; otomatik testler sohbet modelinin yanıtlarını denetlemez.
-- **Tutarlılık Tara** yalnızca belgenin ilk beş paragrafına bakar.
-- `Ctrl+Shift+I` kısayolu, **AI modu** menüsündeki seçime bakmadan her zaman **Düzelt** kipiyle çalışır.
 - Tarz kuralları düz metin olarak aranır; çekimli biçimleri bulmaz. Profil dosyaları elle yazılır.
 - Katip kendiliğinden kaydetmez; çökme ya da elektrik kesintisinde son kayıttan sonraki değişiklikler kaybolur.
 - Uygulama yalnızca Windows x64'te çalıştırılıp denenmiştir; Windows arm64, macOS ve Linux paketleri derlenmiş, henüz doğrulanmamıştır.
