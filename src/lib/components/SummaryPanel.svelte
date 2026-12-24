@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onDestroy } from 'svelte';
 	import type { Editor } from '@tiptap/core';
 	import HistoryIcon from '@lucide/svelte/icons/history';
 	import LoaderCircleIcon from '@lucide/svelte/icons/loader-circle';
@@ -10,7 +11,7 @@
 	import { ScrollArea } from '$lib/components/ui/scroll-area';
 	import * as Select from '$lib/components/ui/select';
 	import { Textarea } from '$lib/components/ui/textarea';
-	import { collectParagraphs } from '$lib/editor/aiReviewService';
+	import { collectParagraphs, findPhraseRange } from '$lib/editor/aiReviewService';
 	import type { LLMState } from '$lib/stores/aiStore.svelte';
 	import { documentStore } from '$lib/stores/documentStore.svelte';
 	import { reviewStore } from '$lib/stores/reviewStore.svelte';
@@ -25,6 +26,8 @@
 	let { editor, llmState = 'off' }: Props = $props();
 	let generating = $state(false);
 	let checkingConsistency = $state(false);
+	let consistencyProgress = $state({ current: 0, total: 0 });
+	let consistencyStop = false;
 	let checkingTarz = $state(false);
 	let tarzProfiles = $state<string[]>([]);
 	let selectedProfile = $state('varsayilan');
@@ -76,8 +79,18 @@
 		}
 	}
 
+	// Panel kapanırsa süren tarama da durur; yoksa arka planda bütün belgeyi dolaşır.
+	onDestroy(() => {
+		consistencyStop = true;
+	});
+
 	async function handleConsistencyCheck() {
-		if (checkingConsistency || !aiReady) return;
+		if (checkingConsistency) {
+			// İkinci tıklama taramayı durdurur; süren paragraf bitince döngüden çıkılır.
+			consistencyStop = true;
+			return;
+		}
+		if (!aiReady) return;
 		const plotSummary = documentStore.plotSummary;
 		if (!plotSummary) {
 			toastStore.warning('Önce hikaye özeti oluşturun veya yazın.');
@@ -88,9 +101,13 @@
 		if (paragraphs.length === 0) return;
 
 		checkingConsistency = true;
+		consistencyStop = false;
+		consistencyProgress = { current: 0, total: paragraphs.length };
 		let found = 0;
 		try {
-			for (const para of paragraphs.slice(0, 5)) {
+			for (const para of paragraphs) {
+				if (consistencyStop) break;
+				consistencyProgress.current++;
 				const result = await checkConsistency(para.text, plotSummary);
 				if (result && !result.toLowerCase().includes('tutarlı')) {
 					reviewStore.addReview({
@@ -106,8 +123,14 @@
 					found++;
 				}
 			}
+			const { current, total } = consistencyProgress;
+			const kapsam =
+				consistencyStop && current < total
+					? `Tarama durduruldu (${current}/${total} paragraf). `
+					: '';
 			toastStore.info(
-				found > 0 ? `${found} tutarlılık uyarısı bulundu.` : 'Tutarlılık sorunu bulunamadı.'
+				kapsam +
+					(found > 0 ? `${found} tutarlılık uyarısı bulundu.` : 'Tutarlılık sorunu bulunamadı.')
 			);
 		} catch (err) {
 			toastStore.error('Tutarlılık denetimi hatası: ' + errorText(err));
@@ -127,9 +150,14 @@
 			for (const para of paragraphs) {
 				const violations = await checkTarzStyle(selectedProfile, para.text);
 				for (const v of violations ?? []) {
+					// Sözün metindeki yeri: onay yalnızca orayı değiştirir.
+					const yer = findPhraseRange(editor, para.pos, v.original);
+					if (!yer) continue;
 					reviewStore.addReview({
 						paragraphId: para.id,
 						paragraphPos: para.pos,
+						selectionFrom: yer.from,
+						selectionTo: yer.to,
 						summary: v.ruleName || 'Tarz kuralı',
 						original: v.original,
 						improved: v.suggestion,
@@ -226,11 +254,12 @@
 				variant="outline"
 				size="sm"
 				class="w-full text-xs"
-				disabled={checkingConsistency || !aiReady}
+				disabled={!checkingConsistency && !aiReady}
+				title={checkingConsistency ? 'Taramayı durdur' : 'Bütün paragrafları özetle karşılaştırır'}
 				onclick={handleConsistencyCheck}
 			>
 				{#if checkingConsistency}
-					<LoaderCircleIcon class="animate-spin" /> Kontrol ediliyor...
+					<LoaderCircleIcon class="animate-spin" /> Durdur ({consistencyProgress.current}/{consistencyProgress.total})
 				{:else}
 					<SearchIcon /> Tutarlılık Tara
 				{/if}

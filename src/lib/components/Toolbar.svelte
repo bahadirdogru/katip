@@ -58,7 +58,7 @@
 		{ id: 'formal', label: 'Resmileştir', hint: 'Resmî bir üsluba çevirir' }
 	];
 
-	let selectedMode = $state<ImprovementMode>('fix');
+	let selectedMode = $derived(aiStore.mode);
 	let selectedModeLabel = $derived(modes.find((m) => m.id === selectedMode)?.label ?? 'Düzelt');
 
 	let aiReady = $derived(llmState === 'ready');
@@ -398,7 +398,7 @@
 			<DropdownMenu.Group>
 				<DropdownMenu.Label>AI modu</DropdownMenu.Label>
 				<DropdownMenu.RadioGroup
-					bind:value={() => selectedMode, (v) => (selectedMode = v as ImprovementMode)}
+					bind:value={() => selectedMode, (v) => (aiStore.mode = v as ImprovementMode)}
 				>
 					{#each modes as mode (mode.id)}
 						<DropdownMenu.RadioItem value={mode.id} closeOnSelect>

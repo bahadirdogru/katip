@@ -46,7 +46,7 @@
 		saveKitapFile,
 		saveKitapFileAs
 	} from '$lib/editor/kitapFile';
-	import type { LLMState } from '$lib/stores/aiStore.svelte';
+	import { aiStore, type LLMState } from '$lib/stores/aiStore.svelte';
 	import { dilStore } from '$lib/stores/dilStore.svelte';
 	import { fileStore } from '$lib/stores/fileStore.svelte';
 	import { ilkKurulumStore } from '$lib/stores/ilkKurulumStore.svelte';
@@ -246,7 +246,7 @@
 			}
 			if (e.code === 'KeyI' && e.shiftKey) {
 				handled();
-				requestImprovement(editor, { scope: 'paragraph', llmState });
+				requestImprovement(editor, { scope: 'paragraph', mode: aiStore.mode, llmState });
 				return;
 			}
 			if (e.shiftKey && (e.code === 'BracketRight' || e.key === ']' || e.key === '}')) {

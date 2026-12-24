@@ -71,6 +71,17 @@ pub(crate) fn cok_uzun(kelime: &str) -> bool {
     kelime.chars().count() > EN_UZUN_KELIME
 }
 
+/// Kelime, çözümleyicinin sözlüğünde özel ad olarak geçiyor mu ("Zeynep", "Foça")?
+/// Çekimli hâli de sayılır. Yazım denetimi, büyük harfle başlayıp yazım sözlüğünde
+/// bulunmayan kelimeleri buna sorar.
+pub fn ozel_ad_mi(kelime: &str) -> bool {
+    !cok_uzun(kelime)
+        && motor()
+            .analyze(kelime)
+            .iter()
+            .any(|p| p.secondary_pos == akana_core::SecondaryPos::ProperNoun)
+}
+
 /// Kelimeyi hecelerine ayırır ("kitaplarımızdan" → ki-tap-la-rı-mız-dan).
 pub fn hecele(kelime: &str) -> Vec<String> {
     let kelime = temizle(kelime);
@@ -94,6 +105,19 @@ pub fn deasciify(metin: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn ozel_ad_mi_bilinen_adlari_tanir() {
+        for ad in ["Zeynep", "Mehmet", "Ayşe", "Foça", "Bozcaada", "Ankara"] {
+            assert!(ozel_ad_mi(ad), "{ad} özel ad sayılmalı");
+        }
+        // Yanlış yazılmış kelime büyük harfle başlasa da özel ad sayılmaz.
+        for yanlis in [
+            "Herkez", "Yalnış", "Geliyorm", "Kitab", "Guzel", "Yesil", "Igdir",
+        ] {
+            assert!(!ozel_ad_mi(yanlis), "{yanlis} özel ad sayılmamalı");
+        }
+    }
 
     #[test]
     fn hecele_ayirir() {

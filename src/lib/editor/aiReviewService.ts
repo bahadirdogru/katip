@@ -162,6 +162,33 @@ function findFragmentRange(
 	return best;
 }
 
+/**
+ * Tarz kuralının bulduğu sözün paragraftaki yeri. Arka uçtaki kuralla aynı sınırlar aranır
+ * (src-tauri/src/tarz.rs, kalibi_bul): söz harfle başlıyorsa önünde harf olmamalı; birden çok
+ * kelimelik sözün ardında da harf olmamalı. Böylece "Neve benzeri … ve benzeri" paragrafında
+ * ilk düz geçiş değil, kuralın bulduğu yer değişir.
+ */
+export function findPhraseRange(
+	editor: Editor,
+	paragraphPos: number,
+	phrase: string
+): { from: number; to: number } | null {
+	const node = editor.view.state.doc.nodeAt(paragraphPos);
+	if (!node?.isTextblock || !phrase) return null;
+	const text = node.textBetween(0, node.content.size, undefined, '\uFFFC');
+	const harf = (c: string | undefined) => !!c && /\p{L}/u.test(c);
+	const cokKelimeli = /\s/.test(phrase);
+	const karakterler = [...phrase];
+	for (let i = text.indexOf(phrase); i >= 0; i = text.indexOf(phrase, i + 1)) {
+		const once = i > 0 ? [...text.slice(0, i)].pop() : undefined;
+		const sonra = [...text.slice(i + phrase.length)][0];
+		if (harf(karakterler[0]) && harf(once)) continue;
+		if (cokKelimeli && harf(karakterler[karakterler.length - 1]) && harf(sonra)) continue;
+		return { from: paragraphPos + 1 + i, to: paragraphPos + 1 + i + phrase.length };
+	}
+	return null;
+}
+
 export function collectParagraphs(editor: Editor, minLength = 10): ParagraphRef[] {
 	const paragraphs: ParagraphRef[] = [];
 	editor.view.state.doc.descendants((node, pos) => {
@@ -376,6 +403,24 @@ function mappedDiffFrom(editor: Editor, reviewId: string): number | null {
 function locateReview(editor: Editor, review: Review): { from: number; to: number } | null {
 	const { doc } = editor.view.state;
 
+	if (review.kind === 'style') {
+		// Tarz kuralı: söz, kelime sınırlarına bakılarak en yakın paragrafta aranır. Aynı
+		// paragraftaki başka bir kart onaylanıp konumlar kaydıysa da doğru yer bulunur.
+		let best: { from: number; to: number } | null = null;
+		let bestDist = Infinity;
+		doc.descendants((node, pos) => {
+			if (!node.isTextblock) return;
+			const dist = Math.abs(pos - review.paragraphPos);
+			if (dist >= bestDist) return;
+			const yer = findPhraseRange(editor, pos, review.original);
+			if (yer) {
+				best = yer;
+				bestDist = dist;
+			}
+		});
+		return best;
+	}
+
 	if (review.selectionFrom !== undefined && review.selectionTo !== undefined) {
 		const from = mappedDiffFrom(editor, review.id) ?? review.selectionFrom;
 		const to = from + (review.selectionTo - review.selectionFrom);
@@ -436,13 +481,19 @@ function applyReview(editor: Editor, review: Review, improvedText: string): bool
 			toastStore.warning('Paragraf bulunamadı; metin değiştirilmiş olabilir.');
 			return false;
 		}
-		clearReviewDecorations(editor, review.id);
 		const { state } = editor.view;
 		// Aralıktaki metin (dipnot, satır sonu gibi düğümler atlanarak) önerinin aslını
 		// içeriyorsa yalnızca değişen karakterler yazılır: geri kalanın biçimi (kalın, italik),
 		// yorum işareti ve aradaki dipnotlar yerinde kalır.
 		const { duz, konumlar } = metinKonumlari(state.doc, range.from, range.to);
 		const kayma = review.original ? duz.indexOf(review.original) : -1;
+		if (kayma < 0 && review.kind === 'style') {
+			// Tarz kuralı paragrafın içindeki bir sözü hedefler; söz artık yoksa paragrafın
+			// tamamı öneriyle değiştirilmez.
+			toastStore.warning('Söz metinde bulunamadı; metin değiştirilmiş olabilir.');
+			return false;
+		}
+		clearReviewDecorations(editor, review.id);
 		let tr = state.tr;
 		if (kayma >= 0) {
 			const d = degisenBolum(review.original, improvedText);

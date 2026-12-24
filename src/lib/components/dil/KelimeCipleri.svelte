@@ -15,7 +15,9 @@
 	let { kelimeler, etiket, onSec, onDegistir, sinir = 24 }: Props = $props();
 
 	let hepsi = $state(false);
-	let gorunen = $derived(hepsi ? kelimeler : kelimeler.slice(0, sinir));
+	// Çekimlenen öneriler aynı biçime düşebilir; yinelenen anahtar listeyi kilitler.
+	let tekil = $derived([...new Set(kelimeler)]);
+	let gorunen = $derived(hepsi ? tekil : tekil.slice(0, sinir));
 </script>
 
 <ul class="flex flex-wrap gap-1.5" aria-label={etiket}>
@@ -47,12 +49,12 @@
 		</li>
 	{/each}
 </ul>
-{#if kelimeler.length > sinir}
+{#if tekil.length > sinir}
 	<button
 		type="button"
 		class="text-muted-foreground hover:text-foreground mt-2 text-[11px] underline-offset-2 hover:underline"
 		onclick={() => (hepsi = !hepsi)}
 	>
-		{hepsi ? 'daha az' : `daha fazla (${kelimeler.length - sinir})`}
+		{hepsi ? 'daha az' : `daha fazla (${tekil.length - sinir})`}
 	</button>
 {/if}

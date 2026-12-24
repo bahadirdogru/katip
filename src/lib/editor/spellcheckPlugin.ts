@@ -2,7 +2,8 @@ import type { Editor } from '@tiptap/core';
 import type { Node as PMNode } from '@tiptap/pm/model';
 import { Plugin, PluginKey } from '@tiptap/pm/state';
 import { Decoration, DecorationSet, type EditorView } from '@tiptap/pm/view';
-import { isReady, testSpelling, tokenize } from './spellChecker';
+import { dilOzelAdlar } from '$lib/api/dil';
+import { isaretlenmeli, isReady, ozelAdlariSor, testSpelling, tokenize } from './spellChecker';
 
 export const spellPluginKey = new PluginKey<DecorationSet>('spellcheck');
 
@@ -31,7 +32,8 @@ function buildSpellDecorations(doc: PMNode): DecorationSet {
 		const blockStart = pos + 1;
 		for (const token of tokenize(text)) {
 			if (yabanci.some(([from, to]) => token.from < to && token.to > from)) continue;
-			if (!testSpelling(token.word)) {
+			if (token.ek) continue;
+			if (!testSpelling(token.word) && isaretlenmeli(token.word)) {
 				decorations.push(
 					Decoration.inline(blockStart + token.from, blockStart + token.to, {
 						class: 'spell-error',
@@ -53,6 +55,23 @@ export function refreshSpellcheck(editor: Editor) {
 
 export function createSpellcheckPlugin() {
 	let debounceTimer: ReturnType<typeof setTimeout> | null = null;
+	let soruluyor = false;
+
+	// İşaretler hesaplanırken sıraya alınan büyük harfli kelimeleri sorar; yanıt gelince
+	// işaretler yeniden hesaplanır.
+	function ozelAdlariDenetle(view: EditorView) {
+		if (soruluyor) return;
+		soruluyor = true;
+		void ozelAdlariSor(dilOzelAdlar)
+			.then((degisti) => {
+				soruluyor = false;
+				if (!degisti || view.isDestroyed) return;
+				view.dispatch(view.state.tr.setMeta(spellPluginKey, { forceUpdate: true }));
+			})
+			.catch(() => {
+				soruluyor = false;
+			});
+	}
 
 	return new Plugin<DecorationSet>({
 		key: spellPluginKey,
@@ -70,9 +89,11 @@ export function createSpellcheckPlugin() {
 				return decorationSet.map(tr.mapping, tr.doc);
 			}
 		},
-		view() {
+		view(ilk) {
+			ozelAdlariDenetle(ilk);
 			return {
 				update(view: EditorView, prevState) {
+					ozelAdlariDenetle(view);
 					if (!view.state.doc.eq(prevState.doc)) {
 						if (debounceTimer) clearTimeout(debounceTimer);
 						debounceTimer = setTimeout(() => {

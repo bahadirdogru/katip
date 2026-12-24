@@ -71,6 +71,10 @@ export const dilCekimle = (kelime: string, tur?: string) =>
 
 export const dilHecele = (kelime: string) => invoke<string[]>('dil_hecele', { kelime });
 
+/** Kelimelerden hangileri bilinen özel ad (kişi ya da yer); yazım denetimi bunları işaretlemez. */
+export const dilOzelAdlar = (kelimeler: string[]) =>
+	invoke<boolean[]>('dil_ozel_adlar', { kelimeler });
+
 /** ASCII yazılmış Türkçe metni Türkçe karakterlere çevirir (öneri niteliğindedir). */
 export const dilDeasciify = (metin: string) => invoke<string>('dil_deasciify', { metin });
 

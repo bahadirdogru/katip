@@ -112,9 +112,15 @@
 	let siralaniyor = $state(false);
 	/** Gösterilen biçimden sözlük biçimine (çekimlenmiş öneriler için). */
 	let uyarlananlar = $derived(new Map((sirali ?? []).filter((a) => a.bicim).map((a) => [a.bicim!, a.kelime])));
-	let esAnlamlilar = $derived(
-		sirali ? sirali.map((a) => a.bicim ?? a.kelime) : (madde?.esAnlamlilar.map((x) => x.kelime) ?? [])
-	);
+	// Çekimlenince bakılan kelimenin kendisine dönüşen öneri ("vezirler" için "vezirler") ve
+	// aynı biçime düşen yinelemeler gösterilmez.
+	let esAnlamlilar = $derived.by(() => {
+		const hepsi = sirali
+			? sirali.map((a) => a.bicim ?? a.kelime)
+			: (madde?.esAnlamlilar.map((x) => x.kelime) ?? []);
+		const kendisi = sirali && sonuc ? kelimeAnahtari(sonuc.sorgu) : null;
+		return [...new Set(hepsi)].filter((k) => kelimeAnahtari(k) !== kendisi);
+	});
 
 	$effect(() => {
 		const s = sonuc;
@@ -336,8 +342,8 @@
 							</Bolum>
 						{/if}
 
-						{#if madde && madde.esAnlamlilar.length > 0}
-							<Bolum baslik="Eş anlamlılar" sayi={madde.esAnlamlilar.length} bind:acik={acik.es}>
+						{#if madde && esAnlamlilar.length > 0}
+							<Bolum baslik="Eş anlamlılar" sayi={esAnlamlilar.length} bind:acik={acik.es}>
 								<KelimeCipleri
 									etiket="Eş anlamlılar"
 									kelimeler={esAnlamlilar}

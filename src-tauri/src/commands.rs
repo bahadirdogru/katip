@@ -795,6 +795,39 @@ pub async fn dil_cekimle(kelime: String, tur: Option<String>) -> CmdResult<dil::
     blocking(move || dil::cekimle(&kelime, tur.as_deref())).await?
 }
 
+/// Yazım denetimi için: verilen kelimelerden hangileri bilinen özel ad (kişi ya da yer)?
+/// Çözümleyicinin sözlüğüne ve sözlük veritabanındaki özel ad tablosuna bakar.
+#[tauri::command]
+pub async fn dil_ozel_adlar(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    kelimeler: Vec<String>,
+) -> CmdResult<Vec<bool>> {
+    let kelimeler: Vec<String> = kelimeler.into_iter().take(2000).collect();
+    let motorda: Vec<bool> = {
+        let k = kelimeler.clone();
+        blocking(move || k.iter().map(|x| dil::ozel_ad_mi(x)).collect()).await?
+    };
+    // Sözlük açılamazsa yalnızca çözümleyicinin bildiği adlar sayılır.
+    let tabloda = sozluk_ile(&app, &state, move |s| {
+        kelimeler
+            .iter()
+            // Tablo aksansız anahtarla arar ("Guzel" → "Güzel"); yalnızca yazımı aynı olan sayılır.
+            .map(|x| {
+                s.ozel_ad(x)
+                    .map(|v| v.iter().any(|o| dil::kucuk(&o.ad) == dil::kucuk(x)))
+            })
+            .collect::<Result<Vec<bool>, _>>()
+    })
+    .await
+    .unwrap_or_default();
+    Ok(motorda
+        .iter()
+        .enumerate()
+        .map(|(i, m)| *m || tabloda.get(i).copied().unwrap_or(false))
+        .collect())
+}
+
 #[tauri::command]
 pub async fn dil_hecele(kelime: String) -> CmdResult<Vec<String>> {
     blocking(move || dil::hecele(&kelime)).await
@@ -1527,6 +1560,7 @@ katip_commands![
     dil_cozumle,
     dil_cekimle,
     dil_hecele,
+    dil_ozel_adlar,
     dil_deasciify,
     dil_kok_sayimi,
     dil_bolum_olcumleri,
@@ -1640,6 +1674,7 @@ mod tests {
             "save_kitap" => &["filePath", "doc"],
             "load_kitap" => &["filePath"],
             "dil_cozumle" | "dil_hecele" => &["kelime"],
+            "dil_ozel_adlar" => &["kelimeler"],
             "dil_cekimle" => &["kelime", "tur"],
             "dil_deasciify" | "sozluk_metin_istatistigi" => &["metin"],
             "dil_kok_sayimi" => &["metin", "limit"],
@@ -1729,7 +1764,7 @@ mod tests {
                 .collect(),
         );
         assert_eq!(rust_names, ts_names);
-        assert_eq!(rust_names.len(), 9);
+        assert_eq!(rust_names.len(), 10);
     }
 
     #[test]
