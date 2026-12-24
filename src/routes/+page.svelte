@@ -128,7 +128,7 @@
 		let unlistenClose: (() => void) | null = null;
 		let unlistenDrop: (() => void) | null = null;
 		let disposed = false;
-		// Pencereye bırakılan Word, PDF, metin ya da görüntü dosyası içe aktarılır.
+		// Pencereye bırakılan Word, InDesign, PDF, metin ya da görüntü dosyası içe aktarılır.
 		(async () => {
 			try {
 				const { getCurrentWebview } = await import('@tauri-apps/api/webview');

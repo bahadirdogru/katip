@@ -652,6 +652,80 @@ fn disa_aktarma_dosyalari() {
         "bicimli.docx.geri-okunan.html",
         &(geri.html.replace("><", ">\n<") + "\n"),
     );
+
+    // Dışa aktarılan her biçim geri alınabilmeli: InDesign (ICML) ve düz metin.
+    let icml_geri = ice_aktar::ice_aktar(&icml_yolu).unwrap();
+    let txt_geri = ice_aktar::ice_aktar(&txt).unwrap();
+    let kelimeler = || {
+        bloklar
+            .iter()
+            .flat_map(|b| b.parcalar.iter())
+            .flat_map(|p| p.metin.split_whitespace())
+            .filter(|k| k.chars().count() > 3)
+    };
+    for (ad, html) in [("ICML", &icml_geri.html), ("düz metin", &txt_geri.html)] {
+        for kelime in kelimeler() {
+            let kacisli = kelime
+                .replace('&', "&amp;")
+                .replace('<', "&lt;")
+                .replace('>', "&gt;");
+            assert!(
+                html.contains(kelime) || html.contains(&kacisli),
+                "{ad} olarak yazılıp geri okunan metinde «{kelime}» yok"
+            );
+        }
+        assert!(!html.contains('\u{AD}'), "{ad}: yumuşak tire kaldı");
+    }
+    // Word ve ICML'de biçim de geri gelir: dipnot, yabancı söz, alıntı, simge, hiza.
+    let parcalar = || bloklar.iter().flat_map(|b| b.parcalar.iter());
+    let beklenenler = [
+        (parcalar().any(|p| p.dipnot.is_some()), "data-dipnot"),
+        (parcalar().any(|p| p.dil.is_some()), "class=\"yabanci\""),
+        (parcalar().any(|p| p.ust_simge), "<sup>"),
+        (parcalar().any(|p| p.alt_simge), "<sub>"),
+        (bloklar.iter().any(|b| b.alinti), "<blockquote>"),
+        (
+            bloklar.iter().any(|b| b.hiza.as_deref() == Some("right")),
+            "text-align: right",
+        ),
+        (
+            bloklar.iter().any(|b| b.hiza.as_deref() == Some("justify")),
+            "text-align: justify",
+        ),
+    ];
+    for (ad, html) in [("Word", &geri.html), ("ICML", &icml_geri.html)] {
+        for (var, iz) in &beklenenler {
+            assert!(
+                !var || html.contains(iz),
+                "{ad}: geri okunan metinde {iz} yok"
+            );
+        }
+    }
+    // İki biçimden geri okunan belge aynıdır; tek fark ICML'nin yabancı sözün dilini taşımamasıdır.
+    assert_eq!(
+        dilsiz(&geri.html),
+        dilsiz(&icml_geri.html),
+        "Word ve ICML'den geri okunan belgeler farklı"
+    );
+    anlik(
+        "bicimli.icml.geri-okunan.html",
+        &(icml_geri.html.replace("><", ">\n<") + "\n"),
+    );
+}
+
+/// `lang="…"` değerlerini siler.
+fn dilsiz(html: &str) -> String {
+    let mut sonuc = String::with_capacity(html.len());
+    let mut kalan = html;
+    while let Some(i) = kalan.find(" lang=\"") {
+        sonuc.push_str(&kalan[..i]);
+        let son = kalan[i + 7..]
+            .find('"')
+            .map_or(kalan.len(), |j| i + 7 + j + 1);
+        kalan = &kalan[son..];
+    }
+    sonuc.push_str(kalan);
+    sonuc
 }
 
 #[test]

@@ -294,6 +294,22 @@ const BICEMLER: &str = concat!(
     r#"<w:next w:val="Normal"/><w:uiPriority w:val="9"/><w:unhideWhenUsed/><w:qFormat/>"#,
     r#"<w:pPr><w:keepNext/><w:spacing w:before="240" w:after="80"/><w:outlineLvl w:val="1"/></w:pPr>"#,
     r#"<w:rPr><w:b/><w:sz w:val="30"/><w:szCs w:val="30"/></w:rPr></w:style>"#,
+    r#"<w:style w:type="paragraph" w:styleId="Heading3"><w:name w:val="heading 3"/><w:basedOn w:val="Normal"/>"#,
+    r#"<w:next w:val="Normal"/><w:uiPriority w:val="9"/><w:unhideWhenUsed/><w:qFormat/>"#,
+    r#"<w:pPr><w:keepNext/><w:spacing w:before="200" w:after="60"/><w:outlineLvl w:val="2"/></w:pPr>"#,
+    r#"<w:rPr><w:b/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr></w:style>"#,
+    r#"<w:style w:type="paragraph" w:styleId="Heading4"><w:name w:val="heading 4"/><w:basedOn w:val="Normal"/>"#,
+    r#"<w:next w:val="Normal"/><w:uiPriority w:val="9"/><w:unhideWhenUsed/><w:qFormat/>"#,
+    r#"<w:pPr><w:keepNext/><w:spacing w:before="160" w:after="40"/><w:outlineLvl w:val="3"/></w:pPr>"#,
+    r#"<w:rPr><w:b/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
+    r#"<w:style w:type="paragraph" w:styleId="Heading5"><w:name w:val="heading 5"/><w:basedOn w:val="Normal"/>"#,
+    r#"<w:next w:val="Normal"/><w:uiPriority w:val="9"/><w:unhideWhenUsed/><w:qFormat/>"#,
+    r#"<w:pPr><w:keepNext/><w:spacing w:before="120" w:after="40"/><w:outlineLvl w:val="4"/></w:pPr>"#,
+    r#"<w:rPr><w:b/><w:i/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>"#,
+    r#"<w:style w:type="paragraph" w:styleId="Heading6"><w:name w:val="heading 6"/><w:basedOn w:val="Normal"/>"#,
+    r#"<w:next w:val="Normal"/><w:uiPriority w:val="9"/><w:unhideWhenUsed/><w:qFormat/>"#,
+    r#"<w:pPr><w:keepNext/><w:spacing w:before="120" w:after="40"/><w:outlineLvl w:val="5"/></w:pPr>"#,
+    r#"<w:rPr><w:b/><w:i/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:style>"#,
     r#"<w:style w:type="paragraph" w:styleId="Quote"><w:name w:val="Quote"/><w:basedOn w:val="Normal"/>"#,
     r#"<w:next w:val="Normal"/><w:uiPriority w:val="29"/><w:qFormat/>"#,
     r#"<w:pPr><w:ind w:left="567" w:right="567"/></w:pPr><w:rPr><w:i/><w:iCs/></w:rPr></w:style>"#,
@@ -499,10 +515,16 @@ fn belge_ve_dipnotlar(bloklar: &[Blok], hecele: bool) -> (String, Vec<&str>) {
     for blok in bloklar {
         xml.push_str("<w:p>");
         let bicem = match blok.tur {
-            BlokTuru::H1 => Some("Heading1"),
-            BlokTuru::H2 => Some("Heading2"),
             BlokTuru::P if blok.alinti => Some("Quote"),
             BlokTuru::P => None,
+            tur => {
+                let varsayilan = if tur == BlokTuru::H1 { 1 } else { 2 };
+                Some(
+                    [
+                        "Heading1", "Heading2", "Heading3", "Heading4", "Heading5", "Heading6",
+                    ][usize::from(blok.duzey.unwrap_or(varsayilan).clamp(1, 6)) - 1],
+                )
+            }
         };
         let hiza = match (blok.ortali, blok.hiza.as_deref()) {
             (true, _) => Some("center"),

@@ -204,7 +204,7 @@ Parçalar kalın, italik, altı ve üstü çizili bilgisini taşır; satır sonu
 
 ```
 Dosya › İçe aktar / sürükle-bırak → kitapFile.importDocument
-  ├ docx, txt, md → belge_ice_aktar
+  ├ docx, icml, txt, md → belge_ice_aktar (icml: src-tauri/src/icml_oku.rs)
   ├ pdf → belge_ice_aktar → taranmisSayfa > 0 ise sorulur → ocr_ice_aktar
   └ png, jpg, jpeg, tif, tiff, bmp, webp → ocr_ice_aktar
 ocr_ice_aktar (src-tauri/src/ocr/) → model kurulu değilse hata (ön yüz önceden sorup indirir)

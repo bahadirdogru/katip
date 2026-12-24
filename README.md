@@ -124,7 +124,7 @@ Bütün arayüz açık ve koyu temada çalışır; tercih hatırlanır.
 ### Diğer
 
 - **`.kitap` paketleri:** metin, yorumlar, hikâye özeti ve geçmişi tek dosyada aç/kaydet (`Ctrl+O`, `Ctrl+S`); kaydedilmemiş değişiklikle çıkarken onay.
-- **İçe aktarma:** Word (.docx), PDF ve düz metin dosyaları **Dosya › İçe aktar** ile ya da pencereye sürüklenerek açılır. Word'den başlık ve biçimler gelir; PDF'ten yalnızca metin (paragraflar tahminî).
+- **İçe aktarma:** Word (.docx), InDesign (.icml), PDF ve düz metin dosyaları **Dosya › İçe aktar** ile ya da pencereye sürüklenerek açılır. Dışa aktarılan her biçim geri alınabilir; Word ve InDesign'dan başlıklar, biçimler, alıntılar, dipnotlar ve yabancı söz işaretleri gelir; PDF'ten yalnızca metin (paragraflar tahminî).
 - **Metin tanıma (OCR)** (isteğe bağlı, LLM'siz): taranmış PDF'ler ve görüntüler (PNG, JPEG, TIFF, BMP, WebP) aynı menüden metne çevrilir; metni olan PDF sayfaları olduğu gibi alınır. Tesseract 5 uygulamanın içindedir, Türkçe modeli (4,3 MB) bir kez indirilir; sayfalar cihazdan çıkmaz. Sentetik sekiz sayfa görüntüsünde (gerçek tarama değil) karakter hatası %0,94, süre sayfa başına yaklaşık bir saniyeydi (i7-6700). Okunan metin gözden geçirilmelidir.
 - **Bul ve değiştir** (`Ctrl+F`, `Ctrl+H`): düz metin, düzenli ifade ya da bir kelimenin bütün çekimleriyle arama (*ev* → *evler, evimizin*); çekimli değiştirmede yeni kelime eşleşmenin ekleriyle çekimlenir. Türkçe büyük/küçük harf, tam kelime, yalnızca seçimde; hepsini tek adımda değiştirme.
 - **Editör okuması** (LLM'siz): Dil panelinin **Editör** sekmesi bir editörün beş aşamasını toplar: noktalama ve dil bilgisi, devrik cümle / kip tutarsızlığı / yarım kalan yerler, kişi özelliklerinde çelişki ve zaman ifadeleri, hedef okura yabancı kelimeler, bölümler arası üslup farkı.
@@ -191,7 +191,7 @@ Tauri 2
 │   ├── dilbilgisi  LLM'siz dil bilgisi denetimi (crates/katip-dilbilgisi)
 │   ├── cozumleme   kişi/yer, noktalama, duygu (crates/katip-dilbilgisi)
 │   ├── anlam       Bilge-embedding-1B, ayrı llama-server (gömme)
-│   ├── ice_aktar, disa_aktar, icml   docx/pdf/txt içe; docx/icml/txt dışa
+│   ├── ice_aktar, icml_oku, disa_aktar, icml   docx/icml/pdf/txt içe; docx/icml/txt dışa
 │   ├── ocr/        metin tanıma: taranmış PDF ve görüntü (Tesseract, hayro)
 │   └── kitap, tarz, diff, hardware, config
 └── SvelteKit SPA (src/)   Svelte 5 + TypeScript + shadcn-svelte + TipTap

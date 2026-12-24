@@ -103,6 +103,50 @@ test.describe('Dosyalar', () => {
 		}
 	});
 
+	for (const uzanti of ['docx', 'icml'] as const) {
+		test(`${uzanti}: dışa aktarılan belge içe alınınca biçim de geri gelir`, async ({ uyg }) => {
+			await uyg.icerik(BICIMLI());
+			const yol = uyg.ciktiYolu(`bicim.${uzanti}`);
+			await uyg.dosyaYollari(yol);
+			await uyg.dosyaMenusu(/Dışa aktar/);
+			await expect(uyg.sayfa.getByText(`“bicim.${uzanti}” dışa aktarıldı.`)).toBeVisible();
+
+			await uyg.icerik('<p>Boş.</p>');
+			await uyg.onay(true);
+			await uyg.dosyaYollari(yol);
+			await uyg.dosyaMenusu(/İçe aktar/);
+			await expect(uyg.editor).toContainText('Söz uçar, yazı kalır.');
+			const govde = uyg.sayfa.locator('.ProseMirror');
+			await expect(govde.locator('sup.dipnot')).toHaveCount(1);
+			await expect(govde.locator('span.yabanci')).toHaveCount(2);
+			await expect(govde.locator('blockquote')).toHaveCount(1);
+			await expect(govde.locator('h1')).toHaveCount(1);
+			await expect(govde.locator('sub')).toHaveCount(1);
+			await expect(govde.locator('sup:not(.dipnot)')).toHaveCount(1);
+			await expect(govde.locator('[style*="text-align: right"]')).toHaveCount(1);
+			await expect(govde.locator('[style*="text-align: justify"]')).toHaveCount(1);
+		});
+	}
+
+	test('düz metin: dışa aktarılan belge içe alınınca metin geri gelir', async ({ uyg }) => {
+		await uyg.icerik(BICIMLI());
+		const yol = uyg.ciktiYolu('duz.txt');
+		await uyg.dosyaYollari(yol);
+		await uyg.dosyaMenusu(/Dışa aktar/);
+		await expect(uyg.sayfa.getByText('“duz.txt” dışa aktarıldı.')).toBeVisible();
+
+		await uyg.icerik('<p>Boş.</p>');
+		await uyg.onay(true);
+		await uyg.dosyaYollari(yol);
+		await uyg.dosyaMenusu(/İçe aktar/);
+		await expect(uyg.editor).toContainText('Söz uçar, yazı kalır.');
+		const metin = await uyg.metin();
+		expect(metin).not.toContain('\u00AD');
+		for (const parca of ['Biçim Denemesi', 'status quo', 'Alt Başlık', 'İkinci madde']) {
+			expect(metin).toContain(parca);
+		}
+	});
+
 	test('Örnek metin menüden yeniden açılır', async ({ uyg }) => {
 		await uyg.icerik('<p>Geçici.</p>');
 		await uyg.onay(true);

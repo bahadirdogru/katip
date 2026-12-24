@@ -106,7 +106,7 @@ export interface IceAktarilan {
 }
 
 /**
- * Word (.docx), PDF ya da düz metin (.txt, .md) dosyasını içe aktarır. Görüntü dosyaları hata
+ * Word (.docx), InDesign (.icml), PDF ya da düz metin (.txt, .md) dosyasını içe aktarır. Görüntü dosyaları hata
  * verir (metin tanıma ile aktarılır); tümüyle taranmış PDF boş sonuç ve `taranmisSayfa` döner.
  */
 export const belgeIceAktar = (yol: string) => invoke<IceAktarilan>('belge_ice_aktar', { yol });

@@ -27,13 +27,14 @@ import { clearReviewDecorations } from './diffDecorations';
 import { ORNEK_ADI, ornekHtml } from './ornek';
 
 const FILTERS = [{ name: 'Katip Belgesi', extensions: ['kitap'] }];
-const BELGE_UZANTILARI = ['docx', 'pdf', 'txt', 'md'];
+const BELGE_UZANTILARI = ['docx', 'icml', 'pdf', 'txt', 'md'];
 const ICE_AKTARMA_FILTRELERI = [
 	{
-		name: 'Word, PDF, metin ve görüntü',
+		name: 'Word, InDesign, PDF, metin ve görüntü',
 		extensions: [...BELGE_UZANTILARI, ...GORUNTU_UZANTILARI]
 	},
 	{ name: 'Word belgesi', extensions: ['docx'] },
+	{ name: 'InDesign / InCopy (ICML)', extensions: ['icml'] },
 	{ name: 'PDF', extensions: ['pdf'] },
 	{ name: 'Düz metin', extensions: ['txt', 'md'] },
 	{ name: 'Görüntü (metin tanıma)', extensions: GORUNTU_UZANTILARI }
@@ -226,8 +227,8 @@ async function dosyayiOku(yol: string): Promise<IceAktarilan | null> {
 }
 
 /**
- * Word (.docx), PDF, düz metin ya da görüntü dosyasını yeni bir belge olarak içe aktarır;
- * görüntüler ve taranmış PDF sayfaları metin tanıma (OCR) ile okunur.
+ * Word (.docx), InDesign (.icml), PDF, düz metin ya da görüntü dosyasını yeni bir belge olarak
+ * içe aktarır; dışa aktarılan her biçim geri alınabilir. Görüntüler ve taranmış PDF sayfaları metin tanıma (OCR) ile okunur.
  * Özgün dosyaya dokunulmaz; kaydederken .kitap olarak kaydedilir.
  */
 export async function importDocument(editor: Editor, yol?: string): Promise<void> {

@@ -18,6 +18,7 @@ pub mod disa_aktar;
 pub mod hardware;
 pub mod ice_aktar;
 pub mod icml;
+pub mod icml_oku;
 pub mod kitap;
 pub mod llm;
 pub mod ocr;

@@ -1,6 +1,8 @@
-//! Başka biçimlerdeki metni düzenleyiciye almak: Word (.docx), PDF ve düz metin (.txt, .md).
-//! Çıktı, düzenleyicinin anladığı sade HTML'dir (başlık, paragraf, kalın, italik, altı çizili,
-//! üstü çizili, satır sonu). Görüntü, tablo düzeni, dipnot ve sayfa yapısı alınmaz.
+//! Başka biçimlerdeki metni düzenleyiciye almak: Word (.docx), InDesign / InCopy (.icml),
+//! PDF ve düz metin (.txt, .md). Katip'in dışa aktardığı her biçim geri alınabilir.
+//! Çıktı, düzenleyicinin anladığı sade HTML'dir (başlık düzeyleri, paragraf, alıntı, hiza,
+//! kalın, italik, altı ve üstü çizili, üst ve alt simge, yabancı söz, dipnot, satır sonu).
+//! Görüntü, tablo düzeni ve sayfa yapısı alınmaz.
 //! Taranmış PDF sayfaları ve görüntü dosyaları metin tanıma (`ocr` modülü) ile okunur.
 
 use std::collections::HashMap;
@@ -86,6 +88,7 @@ pub fn ice_aktar(yol: &Path) -> Result<IceAktarilan, String> {
     let mut taranmis_sayfa = 0;
     let (html, not) = match uzanti.as_str() {
         "docx" => (docx_html(&veri)?, None),
+        "icml" => (crate::icml_oku::icml_html(&veri)?, None),
         "pdf" => {
             let sayfalar = pdf_oku(&veri)?;
             taranmis_sayfa = sayfalar.iter().filter(|s| s.taranmis).count();
@@ -103,9 +106,9 @@ pub fn ice_aktar(yol: &Path) -> Result<IceAktarilan, String> {
             };
             (html, Some(not))
         }
-        "txt" | "md" | "markdown" | "text" => (duz_metin_html(&metin_coz(&veri)), None),
+        "txt" | "md" | "markdown" | "text" => (duz_metin_html(&tiresiz(&metin_coz(&veri))), None),
         "doc" => return Err("Eski Word biçimi (.doc) desteklenmiyor; dosyayı Word'de .docx olarak kaydedip yeniden deneyin.".into()),
-        _ => return Err("Bu dosya türü desteklenmiyor; Word (.docx), PDF, düz metin (.txt) ya da görüntü seçin.".into()),
+        _ => return Err("Bu dosya türü desteklenmiyor; Word (.docx), InDesign (.icml), PDF, düz metin (.txt) ya da görüntü seçin.".into()),
     };
     let paragraf = paragraf_say(&html);
     if paragraf == 0 {
@@ -477,8 +480,14 @@ fn acik_mi(e: &BytesStart) -> bool {
     )
 }
 
-/// styles.xml: biçem kimliği → başlık düzeyi (1 ya da 2).
-fn baslik_bicemleri(xml: &[u8]) -> HashMap<String, u8> {
+/// `styles.xml`: biçem kimliği → paragraf biçemi (başlık düzeyi 1–6 ya da alıntı).
+#[derive(Clone, Copy, PartialEq)]
+enum Bicem {
+    Baslik(u8),
+    Alinti,
+}
+
+fn paragraf_bicemleri(xml: &[u8]) -> HashMap<String, Bicem> {
     let mut bicemler = HashMap::new();
     let mut okuyucu = Reader::from_reader(xml);
     let mut tampon = Vec::new();
@@ -491,14 +500,16 @@ fn baslik_bicemleri(xml: &[u8]) -> HashMap<String, u8> {
             Ok(Event::Empty(e)) if e.name().as_ref() == "w:name" => {
                 if let (Some(k), Some(ad)) = (kimlik.as_ref(), ozellik(&e, "w:val")) {
                     let ad = ad.to_lowercase();
-                    let duzey = match ad.as_str() {
-                        "title" | "heading 1" => Some(1),
-                        "subtitle" => Some(2),
-                        _ if ad.starts_with("heading ") => Some(2),
-                        _ => None,
+                    let bicem = match ad.as_str() {
+                        "title" => Some(Bicem::Baslik(1)),
+                        "subtitle" => Some(Bicem::Baslik(2)),
+                        "quote" | "intense quote" => Some(Bicem::Alinti),
+                        _ => ad.strip_prefix("heading ").map(|d| {
+                            Bicem::Baslik(d.trim().parse::<u8>().unwrap_or(2).clamp(1, 6))
+                        }),
                     };
-                    if let Some(d) = duzey {
-                        bicemler.insert(k.clone(), d);
+                    if let Some(b) = bicem {
+                        bicemler.insert(k.clone(), b);
                     }
                 }
             }
@@ -511,20 +522,29 @@ fn baslik_bicemleri(xml: &[u8]) -> HashMap<String, u8> {
     bicemler
 }
 
-#[derive(Default, Clone, Copy, PartialEq)]
-struct Bicim {
-    kalin: bool,
-    italik: bool,
-    alti: bool,
-    ustu: bool,
+/// Karakter biçimi. `dil` doluysa söz yabancı dildedir (italik ayrıca yazılmaz).
+#[derive(Default, Clone, PartialEq)]
+pub(crate) struct Bicim {
+    pub kalin: bool,
+    pub italik: bool,
+    pub alti: bool,
+    pub ustu: bool,
+    pub ust_simge: bool,
+    pub alt_simge: bool,
+    pub dil: Option<String>,
 }
 
 impl Bicim {
     fn ac(&self, html: &mut String) {
+        if let Some(dil) = &self.dil {
+            html.push_str("<span class=\"yabanci\" lang=\"");
+            html.push_str(&kacis(dil));
+            html.push_str("\">");
+        }
         if self.kalin {
             html.push_str("<strong>");
         }
-        if self.italik {
+        if self.italik && self.dil.is_none() {
             html.push_str("<em>");
         }
         if self.alti {
@@ -533,67 +553,110 @@ impl Bicim {
         if self.ustu {
             html.push_str("<s>");
         }
+        if self.ust_simge {
+            html.push_str("<sup>");
+        } else if self.alt_simge {
+            html.push_str("<sub>");
+        }
     }
     fn kapat(&self, html: &mut String) {
+        if self.ust_simge {
+            html.push_str("</sup>");
+        } else if self.alt_simge {
+            html.push_str("</sub>");
+        }
         if self.ustu {
             html.push_str("</s>");
         }
         if self.alti {
             html.push_str("</u>");
         }
-        if self.italik {
+        if self.italik && self.dil.is_none() {
             html.push_str("</em>");
         }
         if self.kalin {
             html.push_str("</strong>");
         }
+        if self.dil.is_some() {
+            html.push_str("</span>");
+        }
     }
 }
 
+/// Yabancı sözün dil kodu: "en-US" → "en"; Türkçe ve tanınmayan değerler `None`.
+pub(crate) fn dil_kodu(deger: &str) -> Option<String> {
+    let kod = deger.split(['-', '_']).next().unwrap_or("").to_lowercase();
+    let gecerli = (2..=3).contains(&kod.len()) && kod.chars().all(|c| c.is_ascii_lowercase());
+    (gecerli && kod != "tr").then_some(kod)
+}
+
+pub(crate) enum Icerik {
+    Metin(String),
+    SatirSonu,
+    Dipnot(String),
+}
+
 #[derive(Default)]
-struct Paragraf {
-    bicem: Option<String>,
-    duzey: Option<u8>,
-    ortali: bool,
-    /// (biçim, metin) parçaları; `None` metin satır sonudur.
-    parcalar: Vec<(Bicim, Option<String>)>,
+pub(crate) struct Paragraf {
+    /// Başlık düzeyi (1–6); `None` gövde paragrafıdır.
+    pub duzey: Option<u8>,
+    /// "center", "right" ya da "justify".
+    pub hiza: Option<&'static str>,
+    pub alinti: bool,
+    pub parcalar: Vec<(Bicim, Icerik)>,
 }
 
 impl Paragraf {
-    fn yaz(self, bicemler: &HashMap<String, u8>, html: &mut String) {
-        let bos = self
-            .parcalar
-            .iter()
-            .all(|(_, m)| m.as_deref().is_some_and(|m| m.trim().is_empty()) || m.is_none());
-        if bos {
-            return;
-        }
-        let duzey = self
-            .duzey
-            .or_else(|| self.bicem.as_ref().and_then(|b| bicemler.get(b).copied()));
-        let etiket = match duzey {
-            Some(1) => "h1",
-            Some(_) => "h2",
+    fn bos(&self) -> bool {
+        self.parcalar.iter().all(|(_, i)| match i {
+            Icerik::Metin(m) => m.trim().is_empty(),
+            Icerik::SatirSonu => true,
+            Icerik::Dipnot(_) => false,
+        })
+    }
+
+    fn yaz(&self, html: &mut String) {
+        let etiket = match self.duzey {
+            Some(d) => ["h1", "h2", "h3", "h4", "h5", "h6"][usize::from(d.clamp(1, 6)) - 1],
             None => "p",
         };
         html.push('<');
         html.push_str(etiket);
-        if self.ortali {
-            html.push_str(" style=\"text-align: center\"");
+        if let Some(hiza) = self.hiza {
+            html.push_str(" style=\"text-align: ");
+            html.push_str(hiza);
+            html.push('"');
         }
         html.push('>');
-        // Aynı biçimdeki ardışık parçalar tek etikette birleşir; başlıkta biçim yazılmaz.
+        // Aynı biçimdeki ardışık parçalar tek etikette birleşir; başlıkta kalın, italik gibi
+        // biçimler yazılmaz (yabancı söz işareti kalır).
         let mut onceki = Bicim::default();
-        for (b, m) in &self.parcalar {
-            let b = if etiket == "p" { *b } else { Bicim::default() };
+        for (b, icerik) in &self.parcalar {
+            let b = if etiket == "p" {
+                b.clone()
+            } else {
+                Bicim {
+                    dil: b.dil.clone(),
+                    ..Bicim::default()
+                }
+            };
+            if let Icerik::Dipnot(metin) = icerik {
+                onceki.kapat(html);
+                onceki = Bicim::default();
+                html.push_str("<span data-dipnot role=\"doc-footnote\" class=\"dipnot\">");
+                html.push_str(&kacis(metin.trim()));
+                html.push_str("</span>");
+                continue;
+            }
             if b != onceki {
                 onceki.kapat(html);
                 b.ac(html);
                 onceki = b;
             }
-            match m {
-                Some(m) => html.push_str(&kacis(m)),
-                None => html.push_str("<br>"),
+            match icerik {
+                Icerik::Metin(m) => html.push_str(&kacis(m)),
+                Icerik::SatirSonu => html.push_str("<br>"),
+                Icerik::Dipnot(_) => {}
             }
         }
         onceki.kapat(html);
@@ -603,20 +666,136 @@ impl Paragraf {
     }
 }
 
+/// Paragrafları düzenleyicinin HTML'ine çevirir; boş paragraflar atlanır, art arda gelen
+/// alıntı paragrafları tek `<blockquote>` içinde toplanır.
+pub(crate) fn paragraflar_html(paragraflar: &[Paragraf]) -> String {
+    let mut html = String::new();
+    let mut alintida = false;
+    for p in paragraflar.iter().filter(|p| !p.bos()) {
+        let alinti = p.alinti && p.duzey.is_none();
+        if alinti != alintida {
+            html.push_str(if alinti {
+                "<blockquote>"
+            } else {
+                "</blockquote>"
+            });
+            alintida = alinti;
+        }
+        p.yaz(&mut html);
+    }
+    if alintida {
+        html.push_str("</blockquote>");
+    }
+    html
+}
+
+/// `&amp;` gibi başvuruların karakteri.
+pub(crate) fn basvuru_karakteri(r: &quick_xml::events::BytesRef) -> Option<char> {
+    if r.is_char_ref() {
+        r.resolve_char_ref().ok().flatten()
+    } else {
+        match r.as_ref() {
+            "amp" => Some('&'),
+            "lt" => Some('<'),
+            "gt" => Some('>'),
+            "quot" => Some('"'),
+            "apos" => Some('\''),
+            _ => None,
+        }
+    }
+}
+
+/// Yazılırken eklenen yumuşak tireler (heceleme) metne alınmaz.
+pub(crate) fn tiresiz(metin: &str) -> String {
+    metin.chars().filter(|&c| c != '\u{AD}').collect()
+}
+
+/// `word/footnotes.xml`: dipnot kimliği → metin. Ayırıcı dipnotlar alınmaz.
+fn dipnot_metinleri(xml: &[u8]) -> HashMap<String, String> {
+    let mut dipnotlar = HashMap::new();
+    let mut okuyucu = Reader::from_reader(xml);
+    let mut tampon = Vec::new();
+    let mut gecerli: Option<(String, String)> = None;
+    let mut metinde = false;
+    loop {
+        match okuyucu.read_event_into(&mut tampon) {
+            Ok(Event::Start(e)) => match e.name().as_ref() {
+                "w:footnote" => {
+                    gecerli = match (ozellik(&e, "w:type"), ozellik(&e, "w:id")) {
+                        (None, Some(kimlik)) => Some((kimlik, String::new())),
+                        (Some(tur), Some(kimlik)) if tur == "normal" => {
+                            Some((kimlik, String::new()))
+                        }
+                        _ => None,
+                    };
+                }
+                "w:p" => {
+                    if let Some((_, metin)) = gecerli.as_mut() {
+                        if !metin.is_empty() {
+                            metin.push(' ');
+                        }
+                    }
+                }
+                "w:t" => metinde = true,
+                _ => {}
+            },
+            Ok(Event::Empty(e)) if matches!(e.name().as_ref(), "w:tab" | "w:br") => {
+                if let Some((_, metin)) = gecerli.as_mut() {
+                    metin.push(' ');
+                }
+            }
+            Ok(Event::End(e)) => match e.name().as_ref() {
+                "w:footnote" => {
+                    if let Some((kimlik, metin)) = gecerli.take() {
+                        let metin = tiresiz(&metin)
+                            .split_whitespace()
+                            .collect::<Vec<_>>()
+                            .join(" ");
+                        dipnotlar.insert(kimlik, metin);
+                    }
+                }
+                "w:t" => metinde = false,
+                _ => {}
+            },
+            Ok(Event::Text(t)) if metinde => {
+                if let Some((_, metin)) = gecerli.as_mut() {
+                    metin.push_str(t.as_ref());
+                }
+            }
+            Ok(Event::GeneralRef(r)) if metinde => {
+                if let (Some((_, metin)), Some(ch)) = (gecerli.as_mut(), basvuru_karakteri(&r)) {
+                    metin.push(ch);
+                }
+            }
+            Ok(Event::Eof) | Err(_) => break,
+            _ => {}
+        }
+        tampon.clear();
+    }
+    dipnotlar
+}
+
 fn docx_html(veri: &[u8]) -> Result<String, String> {
     let mut arsiv = zip::ZipArchive::new(std::io::Cursor::new(veri))
         .map_err(|_| "Word dosyası açılamadı (bozuk ya da .docx değil).".to_owned())?;
     let belge = zip_oku(&mut arsiv, "word/document.xml")
         .ok_or("Word dosyasında belge bölümü bulunamadı.")?;
     let bicemler = zip_oku(&mut arsiv, "word/styles.xml")
-        .map(|x| baslik_bicemleri(&x))
+        .map(|x| paragraf_bicemleri(&x))
+        .unwrap_or_default();
+    let dipnotlar = zip_oku(&mut arsiv, "word/footnotes.xml")
+        .map(|x| dipnot_metinleri(&x))
         .unwrap_or_default();
 
     let mut okuyucu = Reader::from_reader(belge.as_slice());
     let mut tampon = Vec::new();
-    let mut html = String::new();
+    let mut paragraflar: Vec<Paragraf> = Vec::new();
     let mut p: Option<Paragraf> = None;
     let mut bicim = Bicim::default();
+    // Yabancı söz, Katip'in yazdığı gibi tanınır: italik + yazım denetimi kapalı (w:noProof).
+    // Yalnızca w:lang'a bakılmaz; Word belgelerinde her çalışmada dil bilgisi bulunabilir.
+    let mut denetimsiz = false;
+    let mut dil: Option<String> = None;
     let mut rpr = false; // w:rPr içinde
     let mut metinde = false; // w:t içinde
     let mut silinmis = 0usize; // w:del içinde (izlenen silme)
@@ -630,8 +809,15 @@ fn docx_html(veri: &[u8]) -> Result<String, String> {
                 match e.name().as_ref() {
                     "w:p" if !bos => p = Some(Paragraf::default()),
                     "w:pStyle" => {
-                        if let Some(p) = p.as_mut() {
-                            p.bicem = ozellik(e, "w:val");
+                        if let (Some(p), Some(b)) = (
+                            p.as_mut(),
+                            ozellik(e, "w:val").and_then(|k| bicemler.get(&k).copied()),
+                        ) {
+                            match b {
+                                // Paragrafın kendi anahat düzeyi biçeminkinden önce gelir.
+                                Bicem::Baslik(d) => p.duzey = p.duzey.or(Some(d)),
+                                Bicem::Alinti => p.alinti = true,
+                            }
                         }
                     }
                     "w:outlineLvl" => {
@@ -640,30 +826,61 @@ fn docx_html(veri: &[u8]) -> Result<String, String> {
                             ozellik(e, "w:val").and_then(|v| v.parse::<u8>().ok()),
                         ) {
                             if d < 9 {
-                                p.duzey = Some(if d == 0 { 1 } else { 2 });
+                                p.duzey = Some((d + 1).min(6));
                             }
                         }
                     }
                     "w:jc" => {
                         if let Some(p) = p.as_mut() {
-                            p.ortali = ozellik(e, "w:val").as_deref() == Some("center");
+                            p.hiza = match ozellik(e, "w:val").as_deref() {
+                                Some("center") => Some("center"),
+                                Some("right" | "end") => Some("right"),
+                                Some("both" | "distribute") => Some("justify"),
+                                _ => None,
+                            };
                         }
                     }
-                    "w:r" if !bos => bicim = Bicim::default(),
+                    "w:r" if !bos => {
+                        bicim = Bicim::default();
+                        denetimsiz = false;
+                        dil = None;
+                    }
                     "w:rPr" if !bos => rpr = true,
                     "w:b" if rpr => bicim.kalin = acik_mi(e),
                     "w:i" if rpr => bicim.italik = acik_mi(e),
                     "w:u" if rpr => bicim.alti = acik_mi(e),
                     "w:strike" | "w:dstrike" if rpr => bicim.ustu = acik_mi(e),
+                    "w:vertAlign" if rpr => {
+                        let deger = ozellik(e, "w:val");
+                        bicim.ust_simge = deger.as_deref() == Some("superscript");
+                        bicim.alt_simge = deger.as_deref() == Some("subscript");
+                    }
+                    "w:noProof" if rpr => denetimsiz = acik_mi(e),
+                    "w:lang" if rpr => {
+                        dil = ozellik(e, "w:val")
+                            .or_else(|| ozellik(e, "w:bidi"))
+                            .and_then(|d| dil_kodu(&d));
+                    }
                     "w:t" if !bos => metinde = true,
                     "w:tab" if !rpr => {
                         if let Some(p) = p.as_mut() {
-                            p.parcalar.push((bicim, Some(" ".into())));
+                            p.parcalar.push((bicim.clone(), Icerik::Metin(" ".into())));
                         }
                     }
                     "w:br" | "w:cr" => {
                         if let Some(p) = p.as_mut() {
-                            p.parcalar.push((bicim, None));
+                            p.parcalar.push((bicim.clone(), Icerik::SatirSonu));
+                        }
+                    }
+                    "w:footnoteReference" if silinmis == 0 => {
+                        if let (Some(p), Some(metin)) = (
+                            p.as_mut(),
+                            ozellik(e, "w:id").and_then(|k| dipnotlar.get(&k)),
+                        ) {
+                            if !metin.is_empty() {
+                                p.parcalar
+                                    .push((Bicim::default(), Icerik::Dipnot(metin.clone())));
+                            }
                         }
                     }
                     "w:del" if !bos => silinmis += 1,
@@ -673,34 +890,29 @@ fn docx_html(veri: &[u8]) -> Result<String, String> {
             Event::End(ref e) => match e.name().as_ref() {
                 "w:p" => {
                     if let Some(bitti) = p.take() {
-                        bitti.yaz(&bicemler, &mut html);
+                        paragraflar.push(bitti);
                     }
                 }
-                "w:rPr" => rpr = false,
+                "w:rPr" => {
+                    rpr = false;
+                    if denetimsiz && bicim.italik {
+                        bicim.dil = Some(dil.take().unwrap_or_else(|| "und".into()));
+                    }
+                }
                 "w:t" => metinde = false,
                 "w:del" => silinmis = silinmis.saturating_sub(1),
                 _ => {}
             },
             Event::Text(ref t) if metinde && silinmis == 0 => {
                 if let Some(p) = p.as_mut() {
-                    p.parcalar.push((bicim, Some(t.as_ref().to_owned())));
+                    p.parcalar
+                        .push((bicim.clone(), Icerik::Metin(tiresiz(t.as_ref()))));
                 }
             }
             Event::GeneralRef(ref r) if metinde && silinmis == 0 => {
-                let ch = if r.is_char_ref() {
-                    r.resolve_char_ref().ok().flatten()
-                } else {
-                    match r.as_ref() {
-                        "amp" => Some('&'),
-                        "lt" => Some('<'),
-                        "gt" => Some('>'),
-                        "quot" => Some('"'),
-                        "apos" => Some('\''),
-                        _ => None,
-                    }
-                };
-                if let (Some(p), Some(ch)) = (p.as_mut(), ch) {
-                    p.parcalar.push((bicim, Some(ch.to_string())));
+                if let (Some(p), Some(ch)) = (p.as_mut(), basvuru_karakteri(r)) {
+                    p.parcalar
+                        .push((bicim.clone(), Icerik::Metin(ch.to_string())));
                 }
             }
             Event::Eof => break,
@@ -708,7 +920,7 @@ fn docx_html(veri: &[u8]) -> Result<String, String> {
         }
         tampon.clear();
     }
-    Ok(html)
+    Ok(paragraflar_html(&paragraflar))
 }
 
 /// Sınamalar için: her sayfası tek bir gri tonlamalı JPEG görüntü olan (metinsiz, taranmış
