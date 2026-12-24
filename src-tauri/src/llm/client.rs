@@ -238,7 +238,9 @@ impl Client {
                 .unwrap_or_default()
         };
         Self {
-            http: build(Duration::from_secs(120)),
+            // İşlemcide saniyede 2–4 token üreten modeller uzun bir paragrafı iki dakikada
+            // bitiremez; istek her an iptal edilebildiği için sınır geniş tutulur.
+            http: build(Duration::from_secs(600)),
             health_http: build(Duration::from_secs(2)),
             endpoint: RwLock::new(endpoint.into()),
             system_prompt: RwLock::new(DEFAULT_SYSTEM_PROMPT.to_owned()),

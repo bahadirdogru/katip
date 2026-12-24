@@ -419,6 +419,14 @@ fn setup_state(
     }
 }
 
+/// Ayarlardaki model yolu boş olmayan bir dosyayı gösteriyor mu?
+fn secili_model_yerinde(model_path: &str) -> bool {
+    !model_path.is_empty()
+        && std::fs::metadata(model_path)
+            .map(|m| m.is_file() && m.len() > 0)
+            .unwrap_or(false)
+}
+
 #[tauri::command]
 pub async fn check_setup_status(state: State<'_, AppState>) -> CmdResult<SetupStatus> {
     let profile = blocking(hardware::get_profile).await?;
@@ -451,6 +459,15 @@ pub async fn check_setup_status(state: State<'_, AppState>) -> CmdResult<SetupSt
 
     // Kurulu bileşenleri ayarlara otomatik işle.
     let config = state.config();
+
+    // Kullanıcının seçili modeli önerilen model olmayabilir: katalogdan çıkarılmış eski bir
+    // model, önerilmeyen bir katalog modeli ya da Hugging Face'ten alınmış bir dosya. Dosya
+    // yerindeyse kurulum tamamdır; yoksa açılışta sunucu başlamaz ve model "kurulu değil" görünür.
+    if !model_installed && secili_model_yerinde(&config.model_path) {
+        model_installed = true;
+        model_path.clone_from(&config.model_path);
+        model_partial_bytes = 0;
+    }
     let fill_binary = llama_installed && config.server_binary.is_empty();
     let fill_model = model_installed && config.model_path.is_empty();
     let fill_threads = config.threads <= 0;
@@ -2113,6 +2130,24 @@ mod tests {
             truncate_preview("İstanbul'un şırıl şırıl"),
             "İstanbul'un şır..."
         );
+    }
+
+    #[test]
+    fn secili_model_dosyasi_kurulu_sayilir() {
+        let tmp = tempfile::tempdir().unwrap();
+        // Katalogda olmayan (ör. 0.7.0'da çıkarılan) bir model dosyası.
+        let eski = tmp.path().join("Turkcell-LLM-7b-v1.Q4_K_M.gguf");
+        std::fs::write(&eski, b"gguf").unwrap();
+        assert!(secili_model_yerinde(&eski.to_string_lossy()));
+
+        let bos = tmp.path().join("bos.gguf");
+        std::fs::write(&bos, b"").unwrap();
+        assert!(!secili_model_yerinde(&bos.to_string_lossy()));
+        assert!(!secili_model_yerinde(
+            &tmp.path().join("yok.gguf").to_string_lossy()
+        ));
+        assert!(!secili_model_yerinde(&tmp.path().to_string_lossy()));
+        assert!(!secili_model_yerinde(""));
     }
 
     #[test]

@@ -12,7 +12,8 @@ use tokio::process::{Child, Command};
 use super::client::health_ok;
 
 const LOG_CAPACITY: usize = 8192;
-const STARTUP_TIMEOUT: Duration = Duration::from_secs(60);
+/// Büyük modeller soğuk diskten bir dakikadan uzun sürede yüklenir (Gemma 4 12B: 64 sn ölçüldü).
+const STARTUP_TIMEOUT: Duration = Duration::from_secs(180);
 const STARTUP_POLL: Duration = Duration::from_secs(2);
 const EXIT_POLL: Duration = Duration::from_millis(200);
 const STOP_TIMEOUT: Duration = Duration::from_secs(5);
@@ -115,7 +116,7 @@ pub fn analyze_server_log(log: &str, exit: &str) -> String {
         || has("out of memory")
         || has("alloc_tensor_range: failed")
     {
-        return "BELLEK_YETERSIZ: Model için yeterli RAM yok. Daha küçük bir model seçin (ör. Qwen2.5-3B ~2 GB veya BitNet-2B ~1 GB).".into();
+        return "BELLEK_YETERSIZ: Model için yeterli RAM yok. Açık programları kapatıp yeniden deneyin ya da daha küçük bir model seçin.".into();
     }
 
     if has("failed to load model") {
@@ -325,8 +326,7 @@ impl Manager {
 
             let mut state = lock(&inner.state);
             if state.generation == generation && state.running {
-                // Go: fmt.Sprintf("Sunucu %v içinde hazır olmadı", 60*time.Second)
-                state.last_error = "Sunucu 1m0s içinde hazır olmadı".into();
+                state.last_error = "Sunucu 3 dakika içinde hazır olmadı".into();
             }
         });
     }
