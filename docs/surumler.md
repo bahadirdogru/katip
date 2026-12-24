@@ -5,16 +5,39 @@ description: Katip sürümlerinde neler değişti; 0.1.0'dan bugüne yenilikler.
 
 # Sürüm notları
 
-Kurulum dosyaları ve her sürümün tam notları [GitHub sürümler sayfasındadır]({{ site.repo }}/releases).
+Son sürüm **v{{ site.version }}**. Kurulum dosyaları ve her sürümün tam notları [GitHub sürümler sayfasındadır]({{ site.repo }}/releases); son sürümün dosyaları [buradadır]({{ site.repo }}/releases/latest).
+
+| Platform | x64 (amd64) | arm64 |
+|----------|-------------|-------|
+| Windows 10/11 | `Katip_{{ site.version }}_x64-setup.exe` | `Katip_{{ site.version }}_arm64-setup.exe` |
+| macOS 13.3+ | `Katip_{{ site.version }}_x64.dmg` (Intel) | `Katip_{{ site.version }}_aarch64.dmg` (Apple Silicon) |
+| Linux | `Katip_{{ site.version }}_amd64.deb`, `Katip-{{ site.version }}-1.x86_64.rpm`, `Katip_{{ site.version }}_amd64.AppImage` | `Katip_{{ site.version }}_arm64.deb`, `Katip-{{ site.version }}-1.aarch64.rpm`, `Katip_{{ site.version }}_aarch64.AppImage` |
+
+Eski sürümlerin dosya adları aynı kalıptadır; yalnızca sürüm numarası değişir. Windows ve macOS paketleri imzalı değildir; kurulum ayrıntıları [Kurulum ve indirme](baslarken.md) sayfasındadır.
+
+0.4.0 ve sonrasını kullananlara Katip yeni sürümü açılışta önerir. 0.3.0 ve öncesinde güncelleyici yoktur; yeni sürüm elle kurulur.
 
 ## 0.7.0
 
 24 Aralık 2026
 
-- **İçe aktarma:** Katip'in dışa aktardığı her biçim geri alınır. InDesign/InCopy (.icml) dosyaları açılır; Word'den dipnotlar, alıntılar, hizalama, üst ve alt simge, yabancı söz işaretleri ve altı düzey başlık gelir. Ayrıntı: [Metin ve proje araçları](kullanim.md#metin-ve-proje-araçları).
-- **Model kataloğu ölçülerek yenilendi:** Trendyol-LLM-8B-T1 ve Gemma 4 12B eklendi; Turkcell-LLM-7b, OpenR1-Qwen-7B-Turkish, Qwen2.5-3B ve BitNet metni bozdukları ya da çalışmadıkları için çıkarıldı. Ayrıntı: [Hangi model](kullanim.md#hangi-model).
+- **İçe aktarma:** Katip'in dışa aktardığı her biçim (.docx, .icml, .txt) **Dosya › İçe aktar** ile ya da pencereye sürüklenerek geri alınır. Ayrıntı: [Metin ve proje araçları](kullanim.md#metin-ve-proje-araçları).
+  - InDesign / InCopy (.icml) dosyaları açılır: başlıklar, kalın, italik, altı ve üstü çizili yazı, üst ve alt simge, hizalama, alıntılar, dipnotlar ve yabancı söz işaretleri gelir.
+  - Word'den (.docx) dipnotlar, alıntılar, hizalama (ortalı, sağa yaslı, iki yana yaslı), üst ve alt simge, yabancı söz işaretleri ve altı düzey başlık da gelir.
+  - Dışa aktarırken eklenen heceleme tireleri geri alınırken atılır; izlenen değişikliklerde silinen metin alınmaz.
+- **Model kataloğu ölçülerek yenilendi:** modeller ilk kez Katip'in kendi düzeltme isteğiyle, 12 örnek paragrafta (toplam 30 hata) denendi. Katalogda iki model kaldı. Ayrıntı: [Hangi model](kullanim.md#hangi-model).
+  - **Trendyol-LLM-8B-T1** (5 GB dosya, 8 GB bellek): varsayılan. 30 hatanın 18'ini düzeltti, hatasız metinlere dokunmadı; 5 örnekte anlamı etkileyen küçük değişiklik yaptı.
+  - **Gemma 4 12B** (7 GB dosya, 16 GB bellek): 14 GB ve üstü bellekte önerilir. 30 hatanın 30'unu düzeltti; 12 örneğin 2'sinde metne gereksiz dokundu.
+  - Turkcell-LLM-7b-v1 (eski varsayılan), Qwen2.5-3B-Instruct, OpenR1-Qwen-7B-Turkish ve BitNet b1.58-2B-4T çıkarıldı: ilk üçü metni değiştirdi ya da düzeltilmiş metin yerine başka şey yazdı, BitNet'i `llama-server` yükleyemedi. Gemma 4 E4B, Kumru-2B ve Turkish-Gemma-9b-T1 de denendi, kataloğa alınmadı.
+  - Küçük model kalmadı. Kalan iki model işlemcide yavaştır: kısa bir paragraf 20–30 saniye sürer.
+  - Çıkarılan modellerden birini kullanıyorsanız dosyanız silinmez ve Katip onu kullanmayı sürdürür; model yalnızca katalog listesinde görünmez. Ölçümün tamamı: [testler/model-olcumu]({{ site.repo }}/blob/main/testler/model-olcumu/README.md).
 - Yapay zekâ sunucusu düşünme kipi kapalı başlar; düşünen modeller artık boş yanıt vermez.
 - Word'e aktarmada 3–6. düzey başlıklar kendi başlık stiliyle yazılır.
+- **Düzeltmeler:**
+  - Ayarlarda seçili modelin dosyası yerindeyse kurulum tamam sayılır. Önceden yalnızca belleğe göre önerilen model aranıyordu; başka model kullananlarda sunucu açılışta başlamıyordu.
+  - Sunucunun açılması için beklenen süre 1 dakikadan 3 dakikaya, bir düzeltme isteğinin süresi 2 dakikadan 10 dakikaya çıkarıldı.
+  - Bellek yetmediğinde gösterilen ileti katalogda olmayan modelleri önermez.
+- **Bilinen sınırlamalar:** iki model de hata yapabilir; önerileri okumadan toplu onaylamayın. Ölçümde yalnızca **Düzelt** kipi denendi. .icml okuyucusu yalnızca Katip'in kendi yazdığı dosyalarla sınandı. Listeler dışa aktarılırken önekli paragrafa çevrildiği için geri alındığında da paragraf olarak gelir; tablo ve resimler aktarılmaz.
 
 [Tam notlar]({{ site.repo }}/releases/tag/v0.7.0)
 
@@ -25,7 +48,9 @@ Kurulum dosyaları ve her sürümün tam notları [GitHub sürümler sayfasında
 - Arama çubuğu açılırken arka planda oluşan hata döngüsü giderildi.
 - Yabancı dil menüsü dil seçilince kapanır.
 - Yeni dipnot eklenince imleç dipnot kutusuna güvenilir biçimde geçer.
-- Her sürüm artık örnek metinlerle ve gerçek uygulamayla yapılan otomatik denetimden geçmeden paketlenmez.
+- **Sürüm denetimi:** paketler artık otomatik denetimden geçmeden derlenmez. Arka uç örnek metinlerle sınanır (noktalama, editör okuması, çekimli arama, Word ve InDesign'a aktarma, `.kitap` kaydetme ve açma); arayüz denetiminde derlenmiş uygulama açılıp kullanıcı gibi kullanılır. Yukarıdaki üç hatayı bu denetim buldu. Arayüz denetimi yalnızca Windows'ta çalışır. Ayrıntı: [testler/README.md]({{ site.repo }}/blob/main/testler/README.md).
+
+Yeni özellik yoktur.
 
 [Tam notlar]({{ site.repo }}/releases/tag/v0.6.1)
 
@@ -33,13 +58,21 @@ Kurulum dosyaları ve her sürümün tam notları [GitHub sürümler sayfasında
 
 21 Aralık 2026
 
-- **Editör okuması:** bir editörün beş aşaması tek sekmede; devrik cümleler, kip tutarsızlığı, yarım kalan yerler, kişi özelliklerinde çelişki, hedef okura yabancı kelimeler, bölümler arası üslup farkı. Ayrıntı: [Editör okuması](kullanim.md#editör-okuması).
-- **Noktalama kuralları:** yanlış yerdeki noktalı virgül, `..` ve bozuk üç nokta gibi hatalar modelsiz bulunur. Ayrıntı: [Noktalama kuralları](kullanim.md#noktalama-kuralları).
-- **Bul ve değiştir:** düz metin, düzenli ifade ve kelimenin bütün çekimleriyle arama. Ayrıntı: [Metin ve proje araçları](kullanim.md#metin-ve-proje-araçları).
-- **Dipnot** ve **yabancı dildeki söz** işareti.
-- **InDesign'a aktarma:** adlı stiller ve gerçek dipnotlarla .icml; Word'e dipnotlar da aktarılır.
+- **Editör okuması** (LLM'siz): Dil panelinin **Editör** sekmesi bir editörün beş aşamasını toplar. Ayrıntı: [Editör okuması](kullanim.md#editör-okuması).
+  1. Noktalama ve dil bilgisi denetimleri.
+  2. Editoryal değerlendirme: devrik cümleler, kip ve kişi geçişleri, yarım kalanlar (kapanmamış tırnak, bitmemiş paragraf, unutulmuş not).
+  3. Hikâye tutarlılığı: kişilerin göz rengi, saç rengi, yaş ve boy bilgisindeki çelişkiler; zaman ifadeleri.
+  4. Seviye uygunluğu: seçilen hedef okura (6–8 yaş, 9–11 yaş, 12–14 yaş, Yetişkin) yabancı kalabilecek kelimeler ve uzun cümleler.
+  5. Üslup birliği: ötekilerden belirgin biçimde ayrılan bölümler.
+- **Noktalama kuralları** (modelsiz): yanlış yerdeki noktalı virgül, `..`, bozuk üç nokta, işaret çevresindeki boşluklar ve üst üste binen işaretler. **Noktalamayı denetle** artık model kurulu olmasa da çalışır. Ayrıntı: [Noktalama kuralları](kullanim.md#noktalama-kuralları).
+- **Bul ve değiştir** (`Ctrl+F`, `Ctrl+H`): düz metin, düzenli ifade ya da kelimenin bütün çekimleriyle arama (*ev* → *evler, evimizin, evde*). Çekimli değiştirmede yeni kelime her eşleşmenin ekleriyle çekimlenir. Türkçeye uygun büyük/küçük harf, tam kelime, yalnızca seçimde; hepsini tek adımda değiştirme ve geri alma. Ayrıntı: [Metin ve proje araçları](kullanim.md#metin-ve-proje-araçları).
+- **Dipnot** (`Ctrl+Alt+F`): metne numara konur, dipnotun metni sayfanın altında yazılır.
+- **Yabancı dildeki söz:** seçili söz diliyle işaretlenir; italik görünür, yazım denetimi ona bakmaz.
+- **InDesign'a aktarma:** **Dosya › Dışa aktar** .icml de yazar. Metin InDesign'da **Yerleştir** ile alınır; paragraflar ve biçimler adlı stillerle (Gövde, Başlık 1…6, Alıntı, Dipnot, Kalın, İtalik, Yabancı), dipnotlar gerçek dipnot olarak gelir.
+- **Word'e aktarma:** dipnotlar, alıntılar, üst ve alt simge, sağa hizalı ve iki yana yaslı paragraflar da aktarılır.
 - **Yazım önerileri** BERTurk kuruluysa cümleye göre sıralanır.
-- `.kitap` dosyalarında içerik artık `content.html` adıyla durur; eski dosyalar açılır.
+- Öneri onaylanınca yalnızca değişen bölüm yeniden yazılır; çevresindeki biçim, yorum işareti ve dipnot korunur. Denetim sürerken metin düzenlenebilir; reddedilen öneri aynı oturumda yeniden çıkmaz.
+- `.kitap` dosyalarında içerik artık `content.html` adıyla durur. Eski dosyalar açılır; 0.6.0 dosyasını eski sürümler de açar, yalnız dipnot ve yabancı söz işaretlerini tanımaz.
 
 [Tam notlar]({{ site.repo }}/releases/tag/v0.6.0)
 
@@ -47,14 +80,15 @@ Kurulum dosyaları ve her sürümün tam notları [GitHub sürümler sayfasında
 
 21 Aralık 2026
 
-- **Metin tanıma (OCR):** taranmış PDF'ler ve görüntüler düzenlenebilir metne çevrilir. Nasıl kullanılır: [Metin tanıma](kullanim.md#metin-tanıma-ocr).
-- **Kişiler ve yerler:** ad dizini, benzer yazılmış adlar ve konuşmacılar. Ayrıntı: [Kişiler ve yerler](kullanim.md#kişiler-ve-yerler).
-- **Noktalama önerisi:** eksik virgül, nokta ve soru işareti. Nasıl kullanılır: [Noktalama önerisi](kullanim.md#noktalama-önerisi).
-- **Duygu akışı:** metin boyunca olumlu ve olumsuz ton. Ayrıntı: [Duygu akışı](kullanim.md#duygu-akışı).
-- **Anlam benzerliği:** benzeyen paragraflar, tekrarlanan sahneler, bölüm benzerliği. Ayrıntı: [Anlam benzerliği](kullanim.md#anlam-benzerliği).
-- **Dışa aktarma:** Word (.docx) ve düz metin; isteğe bağlı heceleme. Ayrıntı: [Metin ve proje araçları](kullanim.md#metin-ve-proje-araçları).
-- **Yazım tutarlılığı** ve yeni üslup uyarıları.
-- **İlk açılış:** LLM gerektirmeyen modeller tek pencereden indirilir.
+- **Metin tanıma (OCR):** taranmış PDF'ler ve görüntüler (PNG, JPEG, TIFF, BMP, WebP) **Dosya › İçe aktar** ile ya da pencereye sürüklenerek düzenlenebilir metne çevrilir. Tesseract 5 uygulamanın içindedir; Türkçe model (4,3 MB) bir kez indirilir, sayfalar bilgisayarınızda okunur. Bir bölümü taranmış PDF'te metni olan sayfalar olduğu gibi alınır. Nasıl kullanılır: [Metin tanıma](kullanim.md#metin-tanıma-ocr).
+- **Kişiler ve yerler:** metindeki kişi, yer ve kurum adlarını geçtikleri yerlerle listeler; benzer yazılmış adları gösterir, adı geçen konuşmacıları replikleriyle eşler. Ayrıntı: [Kişiler ve yerler](kullanim.md#kişiler-ve-yerler).
+- **Noktalama önerisi:** eksik virgül, nokta ve soru işaretlerini düzeltme kartı olarak önerir. Nasıl kullanılır: [Noktalama önerisi](kullanim.md#noktalama-önerisi).
+- **Duygu akışı:** metin boyunca olumlu ve olumsuz tonu grafikle gösterir. Ayrıntı: [Duygu akışı](kullanim.md#duygu-akışı).
+- **Anlam benzerliği** (Bilge modeliyle): benzeyen paragraflar, tekrarlanan sahneler, bölüm benzerliği. Ayrıntı: [Anlam benzerliği](kullanim.md#anlam-benzerliği).
+- **Dışa aktarma:** Word (.docx) ve düz metin (.txt); isteğe bağlı Türkçe heceleme. Ayrıntı: [Metin ve proje araçları](kullanim.md#metin-ve-proje-araçları).
+- **Yazım tutarlılığı** ve yeni üslup uyarıları: aynı sözün metinde farklı yazılmış biçimleri bir arada gösterilir.
+- **İlk açılış:** LLM gerektirmeyen modeller ve `llama-server` tek pencerede listelenir, seçilenler arka planda iner (hepsi yaklaşık 2,9 GB). Sohbet modeli bu listede yoktur; **Ayarlar › Model Merkezi**'nden kurulur. Önceki sürümlerdeki kurulum sihirbazının yerini bu pencere aldı.
+- İlk açılışta örnek metin (*Pembe İncili Kaftan*'dan bir bölüm) açılır.
 
 [Tam notlar]({{ site.repo }}/releases/tag/v0.5.0)
 
@@ -62,11 +96,11 @@ Kurulum dosyaları ve her sürümün tam notları [GitHub sürümler sayfasında
 
 18 Aralık 2026
 
-- **İçe aktarma:** Word (.docx), PDF ve düz metin dosyaları Dosya menüsünden ya da pencereye sürüklenerek açılır. Ayrıntı: [Metin ve proje araçları](kullanim.md#metin-ve-proje-araçları).
-- **Anlamsal arama:** metni kelimeye göre değil anlama göre arar; isteğe bağlı Bilge-embedding-1B modeliyle. Nasıl kullanılır: [Anlamsal arama](kullanim.md#anlamsal-arama).
-- **Cümleye göre eş anlamlı:** öneriler imlecin bulunduğu cümleye uygunluğuna göre sıralanır; isteğe bağlı BERTurk modeliyle. Nasıl kullanılır: [Cümleye göre eş anlamlı](kullanim.md#cümleye-göre-eş-anlamlı).
-- **Otomatik güncelleme:** açılışta yeni sürüm denetlenir, onayınızla kurulur. 0.3.0 ve öncesinden bu sürüme elle geçmek gerekir.
-- **Örnek metin:** Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinden bir bölüm.
+- **İçe aktarma:** Word (.docx), PDF ve düz metin (.txt, .md) dosyaları **Dosya › İçe aktar** ile ya da pencereye sürüklenerek açılır. Word'den başlıklar, kalın, italik, altı ve üstü çizili yazı ve ortalama gelir; PDF'ten yalnızca metin gelir, paragraflar tahminîdir. Ayrıntı: [Metin ve proje araçları](kullanim.md#metin-ve-proje-araçları).
+- **Anlamsal arama** (Dil paneli › Metin): aranan kelimeler geçmese de o konudaki paragrafları bulur. Bilge-embedding-1B modeli (793 MB, bir kez) ve `llama-server` ister; sohbet modeli gerekmez. Nasıl kullanılır: [Anlamsal arama](kullanim.md#anlamsal-arama).
+- **Cümleye göre eş anlamlı:** eş anlamlılar imlecin bulunduğu cümleye en iyi oturandan başlayarak sıralanır ve kelimenin ekleriyle çekimlenir. BERTurk modeli ister (424 MB, bir kez); `llama-server` gerekmez. Nasıl kullanılır: [Cümleye göre eş anlamlı](kullanim.md#cümleye-göre-eş-anlamlı).
+- **Otomatik güncelleme:** Katip açılışta GitHub'daki son sürüme bakar; yeni sürüm varsa sorar, imzasını doğrulayıp kurar. **Ayarlar › Gelişmiş**'ten kapatılabilir. deb ve rpm kurulumunda güncelleme sistem yönetici parolası ister. 0.3.0 ve öncesinden bu sürüme elle geçmek gerekir.
+- **Örnek metin:** **Dosya › Örnek metin**, Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinin ilk iki bölümünü açar.
 
 [Tam notlar]({{ site.repo }}/releases/tag/v0.4.0)
 
@@ -74,7 +108,11 @@ Kurulum dosyaları ve her sürümün tam notları [GitHub sürümler sayfasında
 
 17 Aralık 2026
 
-- **Dil bilgisi denetimi:** LLM gerektirmeyen, isteğe bağlı denetim. Ayrı ve bitişik yazım, *de*, *ki*, *mi* ve birleşik kelime hatalarını cümle içinde bulur. Nasıl kullanılır: [Dil bilgisi denetimi](kullanim.md#dil-bilgisi-denetimi).
+- **Dil bilgisi denetimi:** LLM gerektirmeyen, isteğe bağlı denetim. Ayrı ya da bitişik yazım, ek ve kesme işareti gibi yazım kuralı hatalarını cümle bağlamına bakarak bulur. Nasıl kullanılır: [Dil bilgisi denetimi](kullanim.md#dil-bilgisi-denetimi).
+  - Model **Ayarlar › Model Merkezi**'nden indirilir (GECTurk, 420 MB, bir kez); istenince oradan silinir.
+  - **Düzeltmeler** panelindeki **Dil bilgisini denetle** düğmesi belgenin tamamını tarar.
+  - Her bulgu, kuralının açıklamasıyla ayrı bir karttır; onaylanmadan metin değişmez. Kalın ve italik yazı korunur.
+  - Ayrı yazılmış "-de/-da" ekini birleştirme önerileri (*sen de kalmış* → *sende kalmış*) ayrı bir anahtardadır ve yanlış alarmı artırdığı için varsayılan olarak kapalıdır.
 - **Sözlük:** 53 yeni sözcük, 39 bitişik yazım yanlışı, 176 eş anlam ve 149 zıt anlam çifti.
 
 [Tam notlar]({{ site.repo }}/releases/tag/v0.3.0)
@@ -83,7 +121,15 @@ Kurulum dosyaları ve her sürümün tam notları [GitHub sürümler sayfasında
 
 8 Aralık 2026
 
-- **Metin çözümlemesi:** istatistikler, okunabilirlik, yakın tekrarlar, az bilinen kelimeler, üslup göstergeleri, köken dağılımı ve bölüm karşılaştırması. Ayrıntı: [Metin çözümlemesi](kullanim.md#metin-çözümlemesi).
+**Dil paneli (F7) › Metin** sekmesine metin çözümlemesi eklendi; çevrimdışı çalışır, model gerektirmez. Ayrıntı: [Metin çözümlemesi](kullanim.md#metin-çözümlemesi).
+
+- **İstatistikler:** kelime, harf, cümle, farklı kavram, deyim, atasözü ve birleşik fiil sayısı; tahminî okuma süresi. Deyimler çekimli hâlleriyle de bulunur (*göz attılar* → **göz atmak**).
+- **Okunabilirlik:** Ateşman puanı ve en zor cümleler.
+- **Yakın tekrarlar:** birkaç cümle içinde yinelenen kelimeler; eş anlamlıları metindeki ekleriyle önerilir (*bahçenin* → *bostanın*) ve tek tıkla değiştirilir.
+- **Az bilinen kelimeler:** tanımlarıyla birlikte.
+- **Üslup:** kelime çeşitliliği, edilgen cümle oranı, cümle ritmi, art arda aynı zamanla biten cümleler.
+- **Köken dağılımı** ve başlıklara göre **bölüm karşılaştırması**.
+- Listedeki ögeye tıklayınca metindeki yeri seçilir; yalnızca seçili bölüm de incelenebilir.
 
 [Tam notlar]({{ site.repo }}/releases/tag/v0.2.0)
 
@@ -91,7 +137,10 @@ Kurulum dosyaları ve her sürümün tam notları [GitHub sürümler sayfasında
 
 8 Aralık 2026
 
-- **macOS:** en düşük sürüm macOS 13.3 (Ventura) olarak belirlendi. 0.1.0 paketi macOS 10.15'te açılışta çöküyordu.
+Bakım sürümü; uygulama özellikleri 0.1.0 ile aynıdır.
+
+- **macOS:** en düşük sürüm macOS 13.3 (Ventura) olarak belirlendi ve pakete işlendi. 0.1.0 paketi macOS 10.15'te (Catalina) açılışta çöküyordu; daha eski sürümler desteklenmez.
+- **Belgeler ve site:** sistem gereksinimleri eklendi, indirme tabloları bütün platform paketlerini gösterecek biçimde güncellendi.
 
 [Tam notlar]({{ site.repo }}/releases/tag/v0.1.1)
 
@@ -99,6 +148,14 @@ Kurulum dosyaları ve her sürümün tam notları [GitHub sürümler sayfasında
 
 2 Aralık 2026
 
-- İlk sürüm: dil paneli, kök ve ek çözümleme, çekim tabloları, deyim ve atasözü araması, yazım denetimi, yerel yapay zekâ düzeltme ve `.kitap` paketleri. Windows, macOS ve Linux için x64 ve arm64 paketleri.
+İlk sürüm. Windows, macOS ve Linux için x64 ve arm64 paketleri.
+
+- **Dil paneli (F7):** sözlük, eş ve zıt anlamlılar (tek tıkla metinde değiştirme), kök ve ek çözümleme, çekim tabloları, kelimeyi içeren deyim ve atasözleri, yazım kılavuzu notu.
+- **Deyim ve atasözü araması:** 15 binden fazla deyim, 4 binden fazla atasözü; Türkçe karakter yazmadan da bulur.
+- **Metin araçları:** tekrarlanan kökler, ASCII → Türkçe karakter düzeltme.
+- **Yazım denetimi:** öneriler ve sık yapılan yanlışlar listesi.
+- **Yerel yapay zekâ ile iyileştirme:** paragraf ya da seçim için dört kip, kelime bazlı fark, her değişiklik için ayrı onay ya da ret, toplu tarama.
+- **`.kitap` paketleri:** metin, yorumlar, özet ve geçmiş tek dosyada.
+- **Birleşik sözlük:** 25 etiketli kaynaktan 131 bin madde başı, 232 bin tanım.
 
 [Tam notlar]({{ site.repo }}/releases/tag/v0.1.0)

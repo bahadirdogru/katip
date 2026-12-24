@@ -2,12 +2,12 @@
 layout: landing
 title: Katip
 head_title: Katip · Siz tuşlarsınız, Katip yazar
-description: Çevrimdışı çalışan Türkçe masaüstü metin düzenleyici. Sözlükler ve NLP ile LLM olmadan çalışır; ikinci nesil yerel LLM desteği ekler.
+description: Çevrimdışı çalışan Türkçe masaüstü metin düzenleyici. Sözlük, yazım ve dil bilgisi denetimi, editör okuması, Word ve InDesign aktarımı sohbet modeli olmadan çalışır; yerel yapay zekâ isteğe bağlıdır.
 ---
 <section class="hero" aria-labelledby="h-baslik">
   <p class="badge badge-outline">Çevrimdışı · Tauri 2 · AGPL-3.0</p>
   <h1 id="h-baslik">Siz tuşlarsınız, <span class="grad">Katip yazar.</span></h1>
-  <p class="lede">Katip, çevrimdışı çalışan bir Türkçe masaüstü metin düzenleyicidir. Birinci nesil, sözlükler ve NLP ile LLM olmadan çalışır: tanımlar, eş ve zıt anlamlılar, deyimler, kök ve ek çözümleme, yazım ve dil bilgisi denetimi, metin çözümlemesi. İkinci nesil, cihazda çalışan yerel LLM desteğini ekler. Veriler cihazdan çıkmaz.</p>
+  <p class="lede">Katip, çevrimdışı çalışan bir Türkçe masaüstü metin düzenleyicidir. Sözlük, eş ve zıt anlamlılar, deyimler, kök ve ek çözümleme, yazım, dil bilgisi ve noktalama denetimi, editör okuması ve metin çözümlemesi sohbet modeli (LLM) olmadan çalışır. Word, InDesign, PDF ve taranmış sayfaları açar; Word'e ve InDesign'a aktarır. Cihazda çalışan yapay zekâ düzeltme isteğe bağlıdır. Yazdığınız metin cihazdan çıkmaz.</p>
   <div class="actions">
     <a class="btn" href="{{ '/baslarken.html' | relative_url }}">{% if site.released %}İndir{% else %}Başlarken{% endif %}</a>
     <a class="btn btn-outline" href="{{ '/kullanim.html' | relative_url }}">Neler yapar?</a>
@@ -21,68 +21,136 @@ description: Çevrimdışı çalışan Türkçe masaüstü metin düzenleyici. S
 <section class="section" id="ozellikler" aria-labelledby="h-ozellikler">
   <div class="section-head">
     <h2 id="h-ozellikler">Özellikler</h2>
-    <p>Önce LLM'siz sözlük ve NLP, üstüne yerel LLM desteği.</p>
+    <p>Önce LLM'siz sözlük ve dil araçları, sonra düzenleyicinin kendisi, en üstte isteğe bağlı yerel yapay zekâ. Her birinin ayrıntısı <a href="{{ '/kullanim.html' | relative_url }}">Kullanım</a> sayfasındadır.</p>
   </div>
 
   <h3 class="gen"><span class="badge">1. nesil</span> Sözlükler ve NLP, LLM'siz</h3>
-  <p class="gen-note">İnternet ve model olmadan her zaman hazırdır; yalnızca dil bilgisi denetimi bir kez indirilen küçük bir model ister.</p>
+  <p class="gen-note">Sözlük, yazım denetimi, noktalama kuralları, editör okuması, metin çözümlemesi ve tarz denetimi internet ve model olmadan her zaman hazırdır; editör okumasında yalnızca dil bilgisi denetimi ile kişi özellikleri bölümü küçük model ister. Dil bilgisi denetimi, noktalama önerisi, cümleye göre eş anlamlı, kişiler ve yerler, duygu akışı ve anlamsal arama birer küçük model ister: model bir kez indirilir, işlemcide çalışır, sohbet modeli gerektirmez. İlk açılıştaki <strong>Akıllı özellikleri indir</strong> penceresinden ya da <strong>Ayarlar › Model Merkezi</strong>'nden kurulur.</p>
   <div class="grid">
     <article class="card">
       <h3>Dil paneli (F7)</h3>
-      <p>İmlecin üzerindeki kelime için tanımlar, eş ve zıt anlamlılar (tek tıkla metinde değiştirme), kök ve ekler, çekim tabloları, deyim ve atasözleri, yazım kılavuzu notu.</p>
+      <p>İmlecin üzerindeki kelime için anlamlar ve örnek cümleler, eş ve zıt anlamlılar (tek tıkla metinde değiştirme), kök ve ekler, çekim tabloları, kelimeyi içeren deyim ve atasözleri, yazım kılavuzu notu, söyleyiş ve köken. Beş sekmesi vardır: Kelime, Deyimler, Metin, Editör, Kaynaklar.</p>
     </article>
     <article class="card">
       <h3>Kök ve ek çözümleme</h3>
-      <p>Çekimli kelimeyi köke ve eklere ayırır, heceler, çekim tablolarını üretir.</p>
+      <p>Çekimli kelimeyi köke ve eklere ayırır, heceler; ad ve fiil çekim tablolarını üretir. Tablodaki bir biçime tıklamak onu panoya kopyalar.</p>
     </article>
     <article class="card">
       <h3>Deyim ve atasözü araması</h3>
-      <p>Tam metin arama. Türkçe karakter yazmadan da bulur.</p>
+      <p>15,7 bin deyim ve 4,3 bin atasözünde tam metin arama; Türkçe karakter yazmadan da bulur. Bulunan söz <strong>Metne ekle</strong> ile imlecin olduğu yere yazılır.</p>
     </article>
     <article class="card">
       <h3>Yazım denetimi</h3>
-      <p>Hunspell (WASM), sağ tık önerileri ve sık yapılan yanlışlar listesi. ASCII → Türkçe karakter düzeltme.</p>
+      <p>Hunspell (WASM) hatalı kelimeyi işaretler; sağ tık menüsü öneri verir, sık yapılan yanlışlar başta gelir. Kelime aynı menüden sözlükte aranır ya da kişisel sözlüğe eklenir. <strong>ASCII → Türkçe</strong>, Türkçe karaktersiz yazılmış seçimi düzeltir.</p>
     </article>
     <article class="card">
       <h3>Dil bilgisi denetimi</h3>
-      <p>Ayrı ve bitişik yazılan <em>de</em>, <em>ki</em>, <em>mi</em> ile birleşik kelimeleri cümle içinde denetler. İsteğe bağlı 420 MB'lık model işlemcide çalışır, LLM gerektirmez.</p>
+      <p>Ayrı ve bitişik yazılan <em>de</em>, <em>ki</em>, <em>mi</em> ile birleşik kelimeleri cümle içinde denetler. Her bulgu kuralının açıklamasıyla gelir ve tek tek onaylanır. 420 MB'lık model (GECTurk) bir kez indirilir.</p>
+    </article>
+    <article class="card">
+      <h3>Noktalama denetimi</h3>
+      <p>Kurallar model olmadan çalışır: yan yana iki nokta, yanlış yerdeki noktalı virgül, işaret çevresindeki boşluk hataları. İsteğe bağlı 420 MB'lık model eksik virgül, nokta ve soru işaretini önerir.</p>
+    </article>
+    <article class="card">
+      <h3>Editör okuması</h3>
+      <p>Dil panelinin <strong>Editör</strong> sekmesi beş aşamayı toplar: noktalama ve dil bilgisi, editoryal değerlendirme (devrik cümleler, kip ve kişi geçişleri, yarım kalanlar), hikâye tutarlılığı, hedef okura göre seviye uygunluğu ve bölümler arası üslup birliği.</p>
     </article>
     <article class="card">
       <h3>Metin çözümlemesi</h3>
-      <p>Kelime ve deyim sayıları, okunabilirlik, eş anlamlı önerili yakın tekrarlar, az bilinen kelimeler, üslup göstergeleri ve bölüm karşılaştırması.</p>
+      <p>Kelime, cümle ve deyim sayıları, okuma süresi, Ateşman okunabilirlik puanı, eş anlamlı önerili yakın tekrarlar, az bilinen kelimeler, üslup göstergeleri, köken dağılımı, tekrarlanan kökler ve bölüm karşılaştırması.</p>
+    </article>
+    <article class="card">
+      <h3>Yazım tutarlılığı</h3>
+      <p>Aynı kelimenin metindeki farklı yazılışlarını bulur: şapkalı ve şapkasız, bitişik ve ayrı, özel adda kesmeli ve kesmesiz, büyük ve küçük harfli. Hangisinin doğru olduğuna siz karar verirsiniz.</p>
+    </article>
+    <article class="card">
+      <h3>Anlamsal arama ve anlam benzerliği</h3>
+      <p>Metni kelimeye göre değil anlama göre arar; bir paragrafa benzeyenleri, tekrarlanan sahneleri ve birbirine benzeyen bölümleri bulur. Bilge-embedding-1B modeli (793 MB) ve <code>llama-server</code> ister; sohbet modeli gerekmez.</p>
+    </article>
+    <article class="card">
+      <h3>Kişiler ve yerler</h3>
+      <p>Metindeki kişi, yer ve kurum adlarını geçiş sayılarıyla dizinler; kişilerin repliklerini sayar, birbirine çok benzeyen adları gösterir. 420 MB'lık model ister.</p>
+    </article>
+    <article class="card">
+      <h3>Duygu akışı</h3>
+      <p>Paragrafların olumlu ve olumsuz tonunu tahmin edip kitap boyunca nasıl değiştiğini çizer; en olumlu ve en olumsuz paragrafları listeler. 422 MB'lık model ister.</p>
+    </article>
+    <article class="card">
+      <h3>Tarz denetimi</h3>
+      <p><code>.tarz</code> profilleri, yayınevinin “şunu yazma, bunu yaz” kurallarını tutar. <strong>Özet</strong> panelindeki <strong>Tarz Denetimi</strong> bu kuralları paragraflara uygular ve öneri kartı üretir.</p>
     </article>
   </div>
 
-  <h3 class="gen"><span class="badge">2. nesil</span> Yerel LLM desteği</h3>
-  <p class="gen-note">Cihazda çalışan <code>llama-server</code> ve GGUF modeliyle. İsteğe bağlıdır, sonradan kurulabilir. Arayüz ve akış hazır; bu sürümde gerçek bir modelle uçtan uca denenmemiştir.</p>
+  <h3 class="gen"><span class="badge">Her iki nesilde</span> Düzenleyici ve dosyalar</h3>
+  <div class="grid">
+    <article class="card">
+      <h3>Biçimlendirme</h3>
+      <p>Araç çubuğunda kalın, italik, altı çizili, üstü çizili, vurgulu; sola, ortaya ve sağa hizalama; Başlık 1, Başlık 2 ve madde listesi. Yazarken Markdown da tanınır: <code>**metin**</code>, satır başında <code>#</code> ya da <code>-</code>.</p>
+    </article>
+    <article class="card">
+      <h3>Bul ve değiştir</h3>
+      <p><code>Ctrl+F</code> ve <code>Ctrl+H</code>. Üç arama türü: <strong>Metin</strong>, <strong>Çekimleriyle</strong> (<em>ev</em> → <em>evler, evimiz, evlerinden</em>) ve <strong>Düzenli ifade</strong>. Büyük/küçük harf, tam kelime ve yalnızca seçimde arama seçenekleri vardır.</p>
+    </article>
+    <article class="card">
+      <h3>Dipnot ve yabancı söz</h3>
+      <p>Dipnot (<code>Ctrl+Alt+F</code>) imlece numara koyar, metni sayfanın altındaki listede yazılır. Yabancı dildeki söz diliyle işaretlenir: italik dizilir, yazım denetimi onu atlar.</p>
+    </article>
+    <article class="card">
+      <h3>Yorumlar</h3>
+      <p>Seçili metne yorum eklenir (<code>Ctrl+Alt+C</code>); <strong>Yorumlar</strong> panelinde yanıtlanır ve <strong>Çözüldü yap</strong> ile kapatılır.</p>
+    </article>
+    <article class="card">
+      <h3>İçe aktarma</h3>
+      <p><strong>Dosya › İçe aktar</strong> ya da pencereye sürükleyip bırakmak; Word (.docx), InDesign/InCopy (.icml), PDF ve düz metin (.txt, .md) dosyalarını yeni belge olarak açar. Özgün dosyaya dokunulmaz.</p>
+    </article>
+    <article class="card">
+      <h3>Dışa aktarma: Word ve InDesign</h3>
+      <p>Belge Word (.docx), InDesign/InCopy (.icml) ya da düz metin (.txt) olarak kaydedilir. ICML'de her paragraf adlı bir stille gelir (Gövde, Başlık 1–6, Alıntı, Dipnot); dipnotlar Word'de ve InDesign'da gerçek dipnot olur. <strong>Dışa aktarırken hecele</strong> seçeneği hece sınırlarına yumuşak tire koyar.</p>
+    </article>
+    <article class="card">
+      <h3>Metin tanıma (OCR)</h3>
+      <p>Taranmış PDF'leri ve görüntüleri (PNG, JPEG, TIFF, BMP, WebP) düzenlenebilir metne çevirir. Tesseract uygulamanın içindedir; Türkçe modeli (4,3 MB) bir kez indirilir, sayfalar cihazda okunur.</p>
+    </article>
+    <article class="card">
+      <h3><code>.kitap</code> paketleri</h3>
+      <p>Metin, yorumlar, hikâye özeti, onaylanan değişikliklerin geçmişi, yazı tipi ve yazı boyutu tek dosyada. Gece ve gündüz modu başlıktaki düğmeyle değişir.</p>
+    </article>
+  </div>
+
+  <h3 class="gen"><span class="badge">2. nesil</span> Yerel yapay zekâ</h3>
+  <p class="gen-note">Cihazda çalışan <code>llama-server</code> ve bir GGUF modeliyle. İsteğe bağlıdır, sonradan <strong>Ayarlar</strong>'dan kurulur; kurulmadan da yukarıdaki araçların hepsi çalışır. Öneriler metne siz onaylayınca işlenir.</p>
   <div class="grid">
     <article class="card">
       <h3>Paragraf iyileştirme</h3>
-      <p>Düzelt, kısalt, akıcılaştır, resmileştir. Kelime bazlı fark gösterimi, onay ve red.</p>
+      <p>Dört kip: Düzelt, Kısalt, Akıcılaştır, Resmileştir. <strong>AI İyileştir</strong> (<code>Ctrl+Shift+I</code>) imlecin paragrafını, <strong>Seçimi İyileştir</strong> seçili metni işler. Değişiklik kelime bazlı fark olarak gösterilir; her biri onaylanır ya da reddedilir.</p>
     </article>
     <article class="card">
       <h3>Toplu tarama</h3>
-      <p>Belgedeki bütün paragrafları sırayla denetler; değişiklik bloğu bazında onay veya red.</p>
+      <p><strong>Tümünü Tara</strong> belgedeki paragrafları seçili kiple sırayla işler; tarama durdurulup sürdürülebilir ya da iptal edilebilir. Öneriler <strong>Düzeltmeler</strong> panelinde kart olarak birikir.</p>
     </article>
     <article class="card">
       <h3>Hikâye özeti ve tutarlılık</h3>
-      <p>Metinden özet ve tutarlılık taraması; <code>.tarz</code> yayınevi kural profilleri.</p>
+      <p><strong>Özet</strong> paneline olay örgüsü ve karakter notları yazılır ya da <strong>Otomatik Bağlam Çıkar</strong> ile metinden üretilir; özet, düzeltme isteklerine bağlam olarak eklenir. <strong>Tutarlılık Tara</strong> paragrafları özetle karşılaştırır; şimdilik yalnızca ilk beş paragrafa bakar.</p>
     </article>
   </div>
 
-  <h3 class="gen"><span class="badge">Her iki nesilde</span> Editör</h3>
-  <div class="grid">
-    <article class="card">
-      <h3><code>.kitap</code> paketleri</h3>
-      <p>Metin, yorumlar, özet ve geçmiş tek dosyada. Yorumlar, gece ve gündüz modu, kurulum sihirbazı.</p>
-    </article>
+  <p class="gen-note"><strong>Modeller.</strong> <strong>Ayarlar › Model Merkezi</strong>'ndeki katalogda iki model vardır. İkisi de 0.7.0'dan önce Katip'in kendi düzeltme isteğiyle, 12 örnek paragrafta (toplam 30 hata; 3 paragraf hatasız) ölçüldü.</p>
+  <div class="table-card">
+    <table>
+      <thead><tr><th scope="col">Model</th><th scope="col">Dosya</th><th scope="col">Bellek</th><th scope="col">Ölçümde</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Trendyol-LLM-8B-T1 (varsayılan)</th><td>5 GB</td><td>8 GB; 14 GB'ın altında önerilir</td><td>30 hatanın 18'ini düzeltti; hatasız üç metne dokunmadı, 5 örnekte anlamı etkileyen küçük değişiklik yaptı</td></tr>
+        <tr><th scope="row">Gemma 4 12B</th><td>7 GB</td><td>16 GB; 14 GB ve üstünde önerilir</td><td>30 hatanın 30'unu düzeltti; hatasız üç metinden birine dokundu</td></tr>
+      </tbody>
+    </table>
   </div>
+  <p>İkisi de hata yapabilir ve işlemcide yavaştır: kısa bir paragraf 20–30 saniye sürer. Önerileri okumadan toplu onaylamayın. Ölçüm yalnızca <strong>Düzelt</strong> kipiyle ve betikle yapıldı; öteki kipler ve arayüzden uçtan uca akış gerçek modelle denetlenmedi. Başka bir GGUF modeli Model Merkezi'ndeki <strong>HuggingFace'den İçe Aktar</strong> bölümünden kurulabilir. Ölçümün tamamı: <a href="{{ site.repo }}/blob/main/testler/model-olcumu/README.md">testler/model-olcumu</a>.</p>
 </section>
 
 <section class="section" id="ekran-goruntuleri" aria-labelledby="h-ekran">
   <div class="section-head">
     <h2 id="h-ekran">Ekran görüntüleri</h2>
-    <p>Görüntüler Windows'ta alınmıştır; dil bilgisi, metin çözümlemesi ve ayarlar 0.3.0, ötekiler 0.1.0 sürümündendir. Büyütmek için görsele tıklayın.</p>
+    <p>Görüntüler Windows'ta, 0.7.0 sürümünden alınmıştır. Büyütmek için görsele tıklayın.</p>
   </div>
   <div class="gallery">
     {%- for e in site.data.ekran %}
@@ -105,8 +173,8 @@ description: Çevrimdışı çalışan Türkçe masaüstü metin düzenleyici. S
 <section class="section" id="indir" aria-labelledby="h-indir">
   <div class="section-head">
     <h2 id="h-indir">{% if site.released %}İndir{% else %}Kaynaktan derleyin{% endif %}</h2>
-    <p>Windows, macOS ve Linux için paket sunulur. Şu an yalnızca Windows x64'te çalıştırılıp denenmiştir; diğer paketler derlenmiş, henüz doğrulanmamıştır.</p>
-    <p>Mac için en az <strong>macOS 13.3 (Ventura)</strong> gerekir; daha eski sürümler desteklenmez.</p>
+    <p>Windows, macOS ve Linux için, x64 ve arm64 işlemcilere paket sunulur. Şu an yalnızca Windows x64'te çalıştırılıp denenmiştir; diğer paketler derlenmiş, henüz doğrulanmamıştır.</p>
+    <p>Mac için en az <strong>macOS 13.3 (Ventura)</strong> gerekir; daha eski sürümler desteklenmez. Linux'ta <code>webkit2gtk-4.1</code> gerekir. Windows ve macOS paketleri imzalı değildir; ilk açılışta sistem uyarı gösterebilir.</p>
   </div>
   {%- if site.released %}
   <div class="table-card">
@@ -120,6 +188,7 @@ description: Çevrimdışı çalışan Türkçe masaüstü metin düzenleyici. S
     </table>
   </div>
   <p class="actions"><a class="btn" href="{{ site.repo }}/releases/latest">Son sürüm: v{{ site.version }}</a><a class="btn btn-outline" href="{{ '/surumler.html' | relative_url }}">Sürüm notları</a><a class="btn btn-ghost" href="{{ site.repo }}/releases">Tüm sürümler</a></p>
+  <p>Sözlük, yazım denetimi ve metin çözümlemesi ek indirme istemez. İsteğe bağlı küçük modellerin toplamı yaklaşık 2,9 GB'tır; yapay zekâ düzeltme için 5 ya da 7 GB'lık bir model ve 8 ya da 16 GB bellek önerilir. Katip 0.4.0'dan beri açılışta yeni sürümü denetler ve siz onaylarsanız kurar. Gereksinimlerin tamamı ve kurulum adımları <a href="{{ '/baslarken.html' | relative_url }}">Kurulum ve indirme</a> sayfasındadır.</p>
   {%- else %}
   <p>Henüz yayımlanmış bir sürüm yok. Rust, Node.js 20+ ve Tauri önkoşullarıyla birkaç komutta derlenir; ayrıntı <a href="{{ '/baslarken.html' | relative_url }}#kaynaktan-derleme">Başlarken</a> sayfasında.</p>
   {%- endif %}

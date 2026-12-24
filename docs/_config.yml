@@ -1,7 +1,7 @@
 # katip.bahadirdogru.com: GitHub Pages ("Deploy from a branch", klasör /docs).
 title: Katip
 short_title: Katip
-description: Çevrimdışı çalışan Türkçe masaüstü metin düzenleyici. Sözlükler ve NLP ile LLM olmadan çalışır; ikinci nesil yerel LLM desteği ekler.
+description: Çevrimdışı çalışan Türkçe masaüstü metin düzenleyici. Sözlük, yazım ve dil bilgisi denetimi, editör okuması, Word ve InDesign aktarımı sohbet modeli olmadan çalışır; yerel yapay zekâ isteğe bağlıdır.
 url: https://katip.bahadirdogru.com
 baseurl: ""
 lang: tr
@@ -35,6 +35,7 @@ exclude:
 nav:
   - { title: Başlarken, url: /baslarken.html }
   - { title: Kullanım, url: /kullanim.html }
+  - { title: Sürümler, url: /surumler.html }
   - { title: Veri kaynakları, url: /kaynaklar.html }
   - { title: Mimari, url: /mimari.html }
 

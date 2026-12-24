@@ -1,14 +1,16 @@
 ---
 title: "Veri kaynakları"
-description: "Katip'in dil özellikleri için incelenen Türkçe veri kaynaklarının lisans ve karar tasnifi."
+description: "Katip'in dil özellikleri için incelenen Türkçe veri kaynaklarının ve indirilen modellerin lisans ve karar tasnifi."
 ---
 # Katip — Türkçe Dil Kaynakları Tasnifi
 
-> Bu dosya **Veri kaynakları** — Katip'in LLM gerektirmeyen dil özellikleri (sözlük, eş/zıt anlam, deyim, atasözü, kök bulma, çekim, yazım) için incelenen Türkçe dil kaynaklarının açık tasnifidir. Hangi kaynağın ne içerdiğini, hangi lisansla yayımlandığını ve Katip'te nasıl kullanıldığını (ya da neden kullanılmadığını) gösterir.
+> Bu sayfa, Katip'in LLM gerektirmeyen dil özellikleri (sözlük, eş/zıt anlam, deyim, atasözü, kök bulma, çekim, yazım) için incelenen Türkçe dil kaynaklarının açık tasnifidir. Hangi kaynağın ne içerdiğini, hangi lisansla yayımlandığını ve Katip'te nasıl kullanıldığını (ya da neden kullanılmadığını) gösterir.
 >
-> Tarama tarihi: **1 Aralık 2026**. Lisanslar, kaynağın kendi LICENSE dosyası, veri kartı veya site koşullarından okunmuştur; okunamayanlar "doğrulanmadı" olarak işaretlidir. Bu belge hukuki görüş değildir.
+> Tarama tarihi: **1 Aralık 2026**. Veritabanına giren çevrimiçi kaynaklar 8 Aralık 2026'da indirilmiştir. Lisanslar, kaynağın kendi LICENSE dosyası, veri kartı veya site koşullarından okunmuştur; okunamayanlar "doğrulanmadı" olarak işaretlidir. Bu belge hukuki görüş değildir.
+>
+> İsteğe bağlı yapay zekâ düzeltmesinin sohbet modelleri ve `llama-server` [11. bölümdedir](#11-sohbet-modelleri-ve-llama-server).
 
-Katip **AGPL-3.0** ile yayımlanır. Gömülen her veri kaydı kaynağıyla etiketlenir; her kaynak kendi lisansını korur. Derlenmiş veritabanının kaynak dökümü ve atıf metinleri [`veri/README.md`](https://github.com/bahadirdogru/katip/blob/main/veri/README.md) ve `veri/KAYNAKLAR.json` içindedir.
+Katip **AGPL-3.0** ile yayımlanır. Gömülen her veri kaydı kaynağıyla etiketlenir; her kaynak kendi lisansını korur. Derlenmiş veritabanının kaynak dökümü ve atıf metinleri [`veri/README.md`](https://github.com/bahadirdogru/katip/blob/main/veri/README.md) ve `veri/KAYNAKLAR.json` içindedir. Aynı liste uygulamada da görülür: **Dil** panelindeki **Kaynaklar** sekmesi, veritabanına giren her kaynağın adını, lisansını, atfını ve katkı sayılarını gösterir.
 
 ## Karar anahtarı
 
@@ -18,7 +20,7 @@ Katip **AGPL-3.0** ile yayımlanır. Gömülen her veri kaydı kaynağıyla etik
 | **DERLEME** | Çalışma zamanında değil, derleme/sınama aşamasında kullanılır (sözlük dosyası, sınama verisi, sıklık önceliği). |
 | **BAĞLANTI** | Yararlı ama yeniden dağıtılamaz; yalnızca dış bağlantı olarak anılır, repoya ve uygulamaya alınmaz. |
 | **ALINMADI** | Lisansı yok/uygunsuz, kaynağı telifli bir sözlükten kazınmış ya da çalışma zamanı gereksinimi (JVM, Python, ağır sinir ağı çatısı) Katip'e uymuyor. |
-| **İNDİRİLİR** | Uygulamayla dağıtılmaz; kullanıcı isterse Ayarlar'dan indirir. |
+| **İNDİRİLİR** | Uygulamayla dağıtılmaz; kullanıcı isterse ilk açılış penceresinden ya da Ayarlar'dan indirir. |
 | **ADAY** | Lisansı uygun; ihtiyaç olursa eklenebilir, şimdilik kullanılmıyor. |
 
 Genel ilkeler:
@@ -26,7 +28,7 @@ Genel ilkeler:
 1. **TDK kaynaklı kazıma veriler internetten indirilip gömülmez.** sozluk.gov.tr içeriği "Tüm hakları saklıdır"; ondan kazınan listeler depo lisansı ne derse desin türev risk taşır. **İstisna:** proje sahibinin sağladığı yerel derleme dosyaları (bkz. [10. bölüm](#10-yerel-derleme-dosyaları-veriyerelham)) proje sahibinin kararıyla depoya alınmıştır; bunların kökeni TDK biçimli görünmektedir ve lisans incelemesi proje sahibince sürdürülmektedir.
 2. **Ticari olmayan (NC) lisanslı veriler gömülmez** (ör. UD Turkish-IMST).
 3. **"Aynı lisansla paylaş" (CC BY-SA) veriler** kaynak ve lisans etiketiyle, atıf verilerek gömülür.
-4. **Çalışma zamanında yalnızca Rust (ve web görünümünde WASM/JS) çalışır**; tek istisna, metin tanıma için ikiliye statik bağlanan Tesseract ve Leptonica'dır (C++/C). JVM veya Python gerektiren araçlar doğrudan kullanılmaz, yalnızca verilerinden veya tasarımlarından yararlanılır. Sinir ağları yalnızca isteğe bağlı indirilen modellerdir: saf Rust'ta (candle) çalışan GECTurk ve BERTurk tabanlı modeller ile ayrı bir `llama-server` sürecinde çalışan Bilge-embedding-1B ve Tesseract'ın Türkçe modeli ([5. bölüm](#5-yazım-denetimi-ve-düzeltme)). Hiçbiri uygulamayla dağıtılmaz.
+4. **Çalışma zamanında yalnızca Rust (ve web görünümünde WASM/JS) çalışır**; istisnalar, ikiliye statik bağlanan C/C++ kitaplıklarıdır: metin tanıma için Tesseract ve Leptonica, sözlük veritabanını okumak için SQLite. JVM veya Python gerektiren araçlar doğrudan kullanılmaz, yalnızca verilerinden veya tasarımlarından yararlanılır. Sinir ağları yalnızca isteğe bağlı indirilen modellerdir: saf Rust'ta (candle) çalışan GECTurk ve BERTurk tabanlı modeller, Tesseract'ın Türkçe modeli ([5. bölüm](#5-yazım-denetimi-ve-düzeltme)) ve ayrı bir `llama-server` sürecinde çalışan Bilge-embedding-1B ile sohbet modelleri ([11. bölüm](#11-sohbet-modelleri-ve-llama-server)). Hiçbiri uygulamayla dağıtılmaz; `llama-server` da sonradan indirilir.
 
 ---
 
@@ -51,8 +53,8 @@ Genel ilkeler:
 
 | Kaynak | İçerik | Boyut | Lisans | Karar |
 |--------|--------|-------|--------|-------|
-| KeNet (yukarıda) | Eş anlam kümeleri; zıt anlam, üst/alt kavram ilişkileri | 23 bin+ eş anlam, ~1.900 zıt anlam ilişkisi | CC BY-SA 4.0 | **GÖMÜLÜ** |
-| Vikisözlük (yukarıda) | Madde içi eş/zıt anlam listeleri | — | CC BY-SA 4.0 | **GÖMÜLÜ** |
+| KeNet (yukarıda) | Eş anlam kümeleri; zıt anlam, üst/alt kavram ilişkileri | Veritabanında 78.025 eş anlam, 5.161 zıt anlam çifti | CC BY-SA 4.0 | **GÖMÜLÜ** |
+| Vikisözlük (yukarıda) | Madde içi eş/zıt anlam listeleri | Veritabanında 5.820 eş anlam, 1.099 zıt anlam çifti | CC BY-SA 4.0 | **GÖMÜLÜ** |
 | [agmmnn/turkish-thesaurus-synonyms-antonyms](https://huggingface.co/datasets/agmmnn/turkish-thesaurus-synonyms-antonyms) | Kelime → eş anlamlılar; 1.302 kelimede zıt anlam | 33.587 kelime, 3,1 MB | CC BY-SA 4.0; verinin kökeni belirtilmemiş | **GÖMÜLÜ** (ek kaynak, düşük öncelik, kaynak etiketiyle) |
 | [maidis/mythes-tr](https://github.com/maidis/mythes-tr) | LibreOffice/MyThes eş anlam sözlüğü; ham ilişki dosyaları | 50.950 girdi, 2,2 MB | LGPL-2.1; ilişkiler kısmen TDK sözlüğünden otomatik çıkarılmış, hatalı olduğu belirtiliyor | **GÖMÜLÜ** (yalnızca Vikisözlük kökenli `viki_rels.txt` dosyasından süzülüp elle gözden geçirilen 101 çift; düşük öncelik, kaynak etiketiyle) |
 | [ConceptNet 5.7](https://conceptnet.io/) | Çok dilli anlam ağı; Türkçe eş/zıt anlam kenarları | 475 MB (bütün diller) | CC BY-SA 4.0 | **GÖMÜLÜ** (yalnızca süzülüp elle gözden geçirilen 233 çift; düşük öncelik, kaynak etiketiyle) |
@@ -64,13 +66,14 @@ Genel ilkeler:
 |--------|--------|-------|--------|-------|
 | Vikisözlük kategorileri: *Türkçe deyimler*, *Türkçe atasözleri* | Deyim/atasözü + anlam | ~3.070 deyim, ~2.608 atasözü sayfası | CC BY-SA 4.0 | **GÖMÜLÜ** (ana kaynak) |
 | [Kreb1907/turkish-proverbs-idioms](https://huggingface.co/datasets/Kreb1907/turkish-proverbs-idioms) | 150 atasözü + 100 deyim; Türkçe/İngilizce anlam | 250 satır | CC BY 4.0 | **GÖMÜLÜ** |
-| **Katip'in kendi listeleri** (`veri/yerel/`) | Yayınevinin hazırladığı deyim, atasözü, eş/zıt anlam ve yanlış-doğru listeleri | — | AGPL-3.0 | **GÖMÜLÜ** (en yüksek öncelik) |
+| **Katip'in kendi listeleri** (`veri/yerel/*.tsv`) | Elle yazılan sözlük, deyim, atasözü, eş/zıt anlam ve yanlış-doğru listeleri | Depodaki satırlar şimdilik örnektir: 55 madde, 42 yanlış-doğru çifti, 2 deyim, 2 atasözü | AGPL-3.0 | **GÖMÜLÜ** (en yüksek öncelik) |
+| Yerel derleme dosyaları ([10. bölüm](#10-yerel-derleme-dosyaları-veriyerelham)): `word_data_all.csv`, `sozluk.xml`, `deyimler.sql`, atasözü listeleri | Sözlük dökümlerindeki deyim ve atasözü maddeleri, anlamlarıyla; anlamsız atasözü metinleri | Veritabanındaki 15.750 deyimin 13.306'sı `word_data_all.csv` kaynağını taşır | Belirtilmemiş — incelenecek | **GÖMÜLÜ** (proje sahibinin kararıyla) |
 | [Vikisöz — Türkçe atasözleri](https://tr.wikiquote.org/wiki/Türkçe_atasözleri) | Harf harf atasözü listeleri | — | CC BY-SA 4.0 | **ADAY** |
 | [kelimelen.com/deyimler](https://kelimelen.com/deyimler) | 16.350 deyim/atasözü, TDK anlamlarıyla | yalnızca web | Anlam metinlerinin hakları TDK'ya ait | **BAĞLANTI** |
 | [Kaggle: Turkish Idioms and Proverbs](https://www.kaggle.com/datasets/emreokcular/turkish-idioms-and-proverbs) | Deyim/atasözü + anlam | 2,4 MB | Lisans belirtilmemiş; TDK uç noktasından kazınmış | **ALINMADI** |
 | TS Corpus "Idioms & Proverbs" | 9 bin+ öge, sorgu arayüzü | indirilemez | Lisans yok | **BAĞLANTI** |
 
-Açık lisanslı, kapsamlı bir deyim/atasözü sözlüğü **bulunmuyor**; en büyük açık kaynak Vikisözlük'tür. Bu boşluğu Katip'in kendi listeleri kapatır.
+Açık lisanslı, kapsamlı bir deyim/atasözü sözlüğü **bulunmuyor**; en büyük açık kaynak Vikisözlük'tür. Veritabanındaki deyim ve atasözlerinin çoğu bu yüzden lisansı belirtilmemiş yerel derleme dosyalarından gelir. Katip'in kendi listeleri bu boşluğu kapatmak için ayrılmıştır, ama şimdilik yalnızca örnek satırlar içerir.
 
 ## 4. Biçimbilim: kökler, ekler, çekimler
 
@@ -96,18 +99,18 @@ Açık lisanslı, kapsamlı bir deyim/atasözü sözlüğü **bulunmuyor**; en b
 
 | Kaynak | İçerik | Lisans | Karar |
 |--------|--------|--------|-------|
-| [tdd-ai/hunspell-tr](https://github.com/tdd-ai/hunspell-tr) | Hunspell yazım sözlüğü (75.909 girdi) | MPL-2.0 | **GÖMÜLÜ** (`static/dictionaries/`, hunspell-wasm ile) |
-| [Starlang `turkish_misspellings.txt`](https://github.com/StarlangSoftware/Dictionary) | Yanlış → doğru çiftleri | ~149 bin satır; GPL-3.0 | **GÖMÜLÜ** (nitelik süzgecinden geçirilerek) |
+| [tdd-ai/hunspell-tr](https://github.com/tdd-ai/hunspell-tr) | Hunspell yazım sözlüğü (75.909 girdi) | MPL-2.0 | **GÖMÜLÜ** (`static/dictionaries/tr_TR.aff` ve `tr_TR.dic`; web görünümünde [hunspell-wasm](https://www.npmjs.com/package/hunspell-wasm) ile okunur, onun lisansı LGPL-2.0, GPL-2.0 ya da MPL-1.1'dir) |
+| [Starlang `turkish_misspellings.txt`](https://github.com/StarlangSoftware/Dictionary) | Yanlış → doğru çiftleri | ~149 bin satır; GPL-3.0 | **GÖMÜLÜ** (nitelik süzgecinden geçirilerek; veritabanında 42.054 çift) |
 | [emres/turkish-deasciifier](https://github.com/emres/turkish-deasciifier) | Yüret örüntü tablosu (ASCII → Türkçe karakter) | "Public Domain" beyanı; LICENSE dosyası yok | **ADAY** |
-| [GECTurk `gec-tr-seq-tagger`](https://huggingface.co/GGLab/gec-tr-seq-tagger) ([depo](https://github.com/GGLAB-KU/gecturk)) | 25 yazım kuralını kelime kelime etiketleyen BERT modeli; 440 MB | Model **Apache-2.0**; GitHub deposundaki Python düzeltme kodunun lisansı belirtilmemiş | **İNDİRİLİR** (dil bilgisi denetimi; düzeltme kuralları Katip'te yeniden yazıldı, Python kodu kullanılmadı) |
-| [BERTurk](https://huggingface.co/dbmdz/bert-base-turkish-cased) kelime dağarcığı | GECTurk modelinin girdi sözlüğü (`vocab.txt`) | MIT | **GÖMÜLÜ** (`crates/katip-dilbilgisi/veri/`) |
-| [BERTurk](https://huggingface.co/dbmdz/bert-base-turkish-cased) modeli | Maskeli dil modeli; eş anlamlıları cümleye göre sıralar; 424 MB | MIT | **İNDİRİLİR** (Ayarlar › Model Merkezi; sabit sürüm, SHA-256 ile doğrulanır) |
+| [GECTurk `gec-tr-seq-tagger`](https://huggingface.co/GGLab/gec-tr-seq-tagger) ([depo](https://github.com/GGLAB-KU/gecturk)) | 25 yazım kuralını kelime kelime etiketleyen BERT modeli; 420 MB | Model **Apache-2.0**; GitHub deposundaki Python düzeltme kodunun lisansı belirtilmemiş | **İNDİRİLİR** (dil bilgisi denetimi; Ayarlar › Model Merkezi ya da ilk açılış penceresi; sabit sürüm, SHA-256 ile doğrulanır; düzeltme kuralları Katip'te yeniden yazıldı, Python kodu kullanılmadı) |
+| [BERTurk](https://huggingface.co/dbmdz/bert-base-turkish-cased) kelime dağarcığı | GECTurk ve öteki BERTurk tabanlı modellerin girdi sözlüğü (`vocab.txt`, 32.000 satır) | MIT | **GÖMÜLÜ** (`crates/katip-dilbilgisi/veri/`) |
+| [BERTurk](https://huggingface.co/dbmdz/bert-base-turkish-cased) modeli | Maskeli dil modeli; eş anlamlıları cümleye göre sıralar; 424 MB | MIT | **İNDİRİLİR** (Ayarlar › Model Merkezi ya da ilk açılış penceresi; sabit sürüm, SHA-256 ile doğrulanır) |
 | [akdeniz27/bert-base-turkish-cased-ner](https://huggingface.co/akdeniz27/bert-base-turkish-cased-ner) | Kişi, yer ve kurum adlarını kelime kelime etiketleyen BERT modeli; BERTurk tabanlı, haber metniyle eğitilmiş; ad dizini ve konuşma atfı; 420 MB | MIT | **İNDİRİLİR** (Ayarlar › Model Merkezi ya da ilk açılış penceresi; sabit sürüm, SHA-256 ile doğrulanır; konuşma atfı Katip'te kural tabanlı yazıldı) |
 | [uygarkurt/bert-restore-punctuation-turkish](https://huggingface.co/uygarkurt/bert-restore-punctuation-turkish) | Kelimeden sonra nokta, virgül ya da soru işareti gerekip gerekmediğini etiketleyen BERT modeli; BERTurk tabanlı; noktalama önerisi; 420 MB | MIT | **İNDİRİLİR** (Ayarlar › Model Merkezi ya da ilk açılış penceresi; sabit sürüm, SHA-256 ile doğrulanır) |
 | [emrecan/bert-base-turkish-cased-allnli_tr](https://huggingface.co/emrecan/bert-base-turkish-cased-allnli_tr) | Doğal dil çıkarımı (NLI) modeli; BERTurk tabanlı, Türkçe NLI veri kümeleriyle (nli_tr) eğitilmiş; sıfır atışla duygu tonu (duygu akışı); 422 MB | MIT | **İNDİRİLİR** (Ayarlar › Model Merkezi ya da ilk açılış penceresi; sabit sürüm, SHA-256 ile doğrulanır) |
-| [Bilge-embedding-1B](https://huggingface.co/BILGEM-AI/Bilge-embedding-1B) ([GGUF](https://huggingface.co/risorc/risorc-Bilge-embedding-1B-GGUF)) | TÜBİTAK BİLGEM'in Türkçe gömme modeli; anlamsal arama; Q4_K_M, 793 MB | bilge-community-1.0 ("Bilge ile geliştirilmiştir") | **İNDİRİLİR** (Ayarlar › Model Merkezi; sabit sürüm, SHA-256 ile doğrulanır; `llama-server` ile çalışır) |
+| [Bilge-embedding-1B](https://huggingface.co/BILGEM-AI/Bilge-embedding-1B) ([GGUF](https://huggingface.co/risorc/risorc-Bilge-embedding-1B-GGUF)) | TÜBİTAK BİLGEM'in Türkçe gömme modeli; anlamsal arama; Q4_K_M, 793 MB | bilge-community-1.0 ("Bilge ile geliştirilmiştir") | **İNDİRİLİR** (Ayarlar › Model Merkezi ya da ilk açılış penceresi; topluluk GGUF dönüşümü indirilir; sabit sürüm, SHA-256 ile doğrulanır; `llama-server` ile çalışır) |
 | [Tesseract `tessdata_fast`](https://github.com/tesseract-ocr/tessdata_fast) `tur` | Tesseract 5'in Türkçe metin tanıma (OCR) modeli; taranmış PDF ve görüntüler; 4,3 MB | Apache-2.0 | **İNDİRİLİR** (Ayarlar › Model Merkezi, ilk açılış penceresi ya da ilk kullanım; sabit sürüm, SHA-256 ile doğrulanır; motor [Tesseract](https://github.com/tesseract-ocr/tesseract) ikiliye gömülüdür) |
-| [Vikikaynak: *Pembe İncili Kaftan*](https://tr.wikisource.org/wiki/Pembe_%C4%B0ncili_Kaftan) | Ömer Seyfettin'in hikâyesi; örnek metin olarak ilk iki bölümü | Kamu malı | **GÖMÜLÜ** (`ornekler/`) |
+| [Vikikaynak: *Pembe İncili Kaftan*](https://tr.wikisource.org/wiki/Pembe_%C4%B0ncili_Kaftan) | Ömer Seyfettin'in hikâyesi; örnek metin olarak ilk iki bölümü (yaklaşık 750 kelime) | Kamu malı (yazar 1920'de öldü) | **GÖMÜLÜ** (`ornekler/pembe-incili-kaftan.md`; yapılan değişiklikler `ornekler/README.md` içinde) |
 | [Fixy](https://github.com/Fixy-TR/fixy) | de/da, ki, mi düzeltici sinir ağı modelleri | MIT | **ALINMADI** (Python/Keras; bu iş için GECTurk kullanılıyor) |
 | trspell-10 ([mukayese](https://github.com/alisafaya/mukayese)) | 9.488 yapay yazım hatası çifti | Veri lisansı belirtilmemiş | **ALINMADI** |
 | Starlang TurkishSpellChecker / TurkishDeasciifier | N-gram tabanlı denetleyici | GPL-3.0; veri 65–82 MB | **ALINMADI** (boyut) |
@@ -116,9 +119,9 @@ Açık lisanslı, kapsamlı bir deyim/atasözü sözlüğü **bulunmuyor**; en b
 
 | Kaynak | İçerik | Lisans | Karar |
 |--------|--------|--------|-------|
-| [DerlemTR 2016 — ilk 10.000](https://github.com/ahmetax/trstop) | Yazı dili sıklık listesi | MIT | **GÖMÜLÜ** |
-| [hermitdave/FrequencyWords (tr)](https://github.com/hermitdave/FrequencyWords) | OpenSubtitles 2018 sıklık listesi, 50.000 kelime (sözlükte). Tam listeden (`tr_full.txt`) sözlük maddelerine indirgenmiş kök sıklığı tablosu da uygulamaya gömülüdür (`src-tauri/veri/kok_sikligi.tsv`; DerlemTR yazılı derlem sayılarıyla birleştirilmiştir, aynı lisansla paylaşılır) | İçerik CC BY-SA 4.0 | **GÖMÜLÜ** |
-| [trstop](https://github.com/ahmetax/trstop) | Etkisiz kelimeler (284) | MIT | **GÖMÜLÜ** |
+| [DerlemTR 2016 — ilk 10.000](https://github.com/ahmetax/derlemtr) ([trstop](https://github.com/ahmetax/trstop) deposundaki dosyadan) | Yazı dili sıklık listesi | MIT | **GÖMÜLÜ** |
+| [hermitdave/FrequencyWords (tr)](https://github.com/hermitdave/FrequencyWords) | OpenSubtitles 2018 sıklık listesi, 50.000 kelime (sözlükte). Tam listeden sözlük maddelerine indirgenmiş kök sıklığı tablosu da uygulamaya gömülüdür (`src-tauri/veri/kok_sikligi.tsv`, 35.861 satır; alt yazılarda az geçen kelimeler için DerlemTR'deki yazılı kullanımın onda biri alınmıştır; aynı lisansla paylaşılır). Editör okumasındaki "Yabancı kalabilecek kelimeler" listesi bu tabloya bakar | İçerik CC BY-SA 4.0 | **GÖMÜLÜ** |
+| [trstop](https://github.com/ahmetax/trstop) | Etkisiz kelimeler (kaynakta 284; veritabanında 277) | MIT | **GÖMÜLÜ** |
 | [ooguz/turkce-kufur-karaliste](https://github.com/ooguz/turkce-kufur-karaliste) | Kaba söz listesi (697) | CC BY-SA 4.0 | **ADAY** |
 | [turkish-toxic-language-lexicon](https://github.com/imserhatdemir/turkish-toxic-language-lexicon) | Sınıflandırılmış 628 terim | CC BY 4.0 | **ADAY** |
 | Vikisözlük sıklık listeleri | Wiki sayfaları | CC BY-SA 4.0 | **ADAY** |
@@ -204,12 +207,12 @@ Katip bir metin editörüdür; konuşma verileri kullanılmaz. Başvuru için: [
 
 ## 10. Yerel derleme dosyaları (`veri/yerel/ham/`)
 
-Proje sahibinin elindeki derleme klasöründen alınan dosyalar. **Bu dosyaların lisansı belirtilmemiştir; köken ve lisans incelemesi proje sahibince yapılacaktır.** Aşağıdaki köken notları dosya içeriğine bakılarak yazılmış gözlemlerdir, doğrulanmış bilgi değildir. Her dosya veritabanında ayrı bir kaynak olarak etiketlidir; herhangi biri `sozluk-derle derle --haric <kod>` ile tek adımda çıkarılabilir. Bu kaynakların tümü çıkarıldığında veritabanı yaklaşık 49 MB'tan 37 MB'a iner.
+Proje sahibinin elindeki derleme klasöründen alınan dosyalar. **Bu dosyaların lisansı belirtilmemiştir; köken ve lisans incelemesi proje sahibince yapılacaktır.** Aşağıdaki köken notları dosya içeriğine bakılarak yazılmış gözlemlerdir, doğrulanmış bilgi değildir. Her dosya veritabanında ayrı bir kaynak olarak etiketlidir; uygulamadaki **Kaynaklar** sekmesinde de lisansları "belirtilmemiş" olarak görünür. Herhangi biri `sozluk-derle derle --haric <kod>` ile tek adımda çıkarılabilir. Bu kaynakların tümü çıkarıldığında veritabanı yaklaşık 49 MB'tan 37 MB'a iner.
 
 | Dosya (kaynak kodu) | İçerik | Köken gözlemi | Lisans durumu |
 |---------------------|--------|---------------|---------------|
-| `word_data_all.csv` (`word-data-csv`) | 92.409 madde: tanım, tür, yazarlı örnek cümle, köken, söyleyiş, birleşik sözler, deyim/atasözü bağlantıları | sozluk.gov.tr veri biçimi (alan adları ve yazar atıfları TDK Güncel Türkçe Sözlük ile aynı); [erogluegemen/TDK_Turkish_Words](https://huggingface.co/datasets/erogluegemen/TDK_Turkish_Words) ile aynı sütunlar | Belirtilmemiş — incelenecek |
-| `sozluk.xml` (`sozluk-xml`) | 63.586 madde: tanım, tür, birleşik sözler, deyimler | TDK Güncel Türkçe Sözlük biçiminde eski bir dışa aktarım | Belirtilmemiş — incelenecek |
+| `word_data_all.csv` (`word-data-csv`; depoda `.gz` olarak) | 92.409 satır: tanım, tür, yazarlı örnek cümle, köken, söyleyiş, birleşik sözler, deyim/atasözü bağlantıları | sozluk.gov.tr veri biçimi (alan adları ve yazar atıfları TDK Güncel Türkçe Sözlük ile aynı); [erogluegemen/TDK_Turkish_Words](https://huggingface.co/datasets/erogluegemen/TDK_Turkish_Words) ile aynı sütunlar | Belirtilmemiş — incelenecek |
+| `sozluk.xml` (`sozluk-xml`; depoda `.gz` olarak) | 63.586 madde: tanım, tür, birleşik sözler, deyimler | TDK Güncel Türkçe Sözlük biçiminde eski bir dışa aktarım | Belirtilmemiş — incelenecek |
 | `imla_kilavuzu.txt`, `kelimelistesi.txt`, `Kelime_Listesi.txt` | 63–76 bin kelimelik yazım listeleri (ek ipuçlarıyla) | TDK Yazım Kılavuzu biçimi; `kelimelistesi.txt` boyut ve satır sayısıyla [CanNuhlar/Turkce-Kelime-Listesi](https://github.com/CanNuhlar/Turkce-Kelime-Listesi) ile aynı | Belirtilmemiş — incelenecek |
 | `deyimler.sql` (`deyimler-sql`) | 2.802 deyim, anlam ve örnek cümle | Köken belirtilmemiş; basılı bir deyimler sözlüğünden alınmış görünüyor | Belirtilmemiş — incelenecek |
 | `turkce_sozluk.sql` (`turkce-sozluk-sql`) | 10.535 kelime + ilk anlam (1.379'u boş) | Kemik "Kelime Anlamları" kümesiyle aynı sayı ve aynı boş girdiler | Belirtilmemiş — incelenecek |
@@ -218,16 +221,31 @@ Proje sahibinin elindeki derleme klasöründen alınan dosyalar. **Bu dosyaları
 | `yer_isimleri.txt` (`yer-isimleri`) | İl, ilçe, mahalle ve köy adları (23.228 ayrı ad) | Olgusal idari veri | Belirtilmemiş — incelenecek |
 | `atasozleri.txt`, `DATA.json` | Atasözü metinleri (anlamsız) | Anonim halk sözleri; derleme kökeni belirtilmemiş | Belirtilmemiş — incelenecek |
 | `atasozleri_ham.csv` | 2.501 atasözü sayfası (wikitext) | Vikisözlük | **CC BY-SA 4.0** (Vikisözlük kaynağı altında etiketli) |
+| `yoresel_kelimeler_seed.ts` (`yoresel-kelimeler`) | 99 örnek kayıt: il etiketli 59 yöresel kelime, 40 deyim/atasözü | [erhanmeydan/yoresel-kelimeler](https://github.com/erhanmeydan/yoresel-kelimeler) deposunun örnek kayıtları ([1. bölüm](#1-sözlükler-tanımlar)) | Depo MIT; verinin kökeni ayrıca incelenmeli |
 
 Klasörden **alınmayanlar:** `Sözlük_Kelime_Listesi.txt` (1,14 milyon çekimli biçim; çekimleri biçimbilim motoru üretiyor), `tercihrobotu.sql` (konu dışı), `il_ilce_*` dosyaları (`yer_isimleri.txt` yeterli), birebir kopyalar ve harf harf bölünmüş `a.txt`…`z.txt` dilimleri.
 
-Projenin kendi elle hazırlanan listeleri için ayrı, belgelenmiş TSV biçimleri vardır (`veri/yerel/*.tsv`: sözlük, eş/zıt anlam, deyim, atasözü, yanlış-doğru). Bunlar `katip` kaynağı altında, AGPL-3.0 ile ve en yüksek öncelikle birleştirilir. Üçüncü taraf kaynaklardan süzülen çiftler aynı biçimde ama ayrı klasörlerdedir (`veri/yerel/mythes-tr/`, `veri/yerel/conceptnet/`); kendi kaynakları ve lisanslarıyla etiketlenir.
+Projenin kendi elle hazırlanan listeleri için ayrı, belgelenmiş TSV biçimleri vardır (`veri/yerel/*.tsv`: sözlük, eş/zıt anlam, deyim, atasözü, yanlış-doğru; biçimler `veri/README.md` içinde). Depodaki satırlar örnektir. Bunlar `katip` kaynağı altında, AGPL-3.0 ile ve en yüksek öncelikle birleştirilir. Üçüncü taraf kaynaklardan süzülen çiftler aynı biçimde ama ayrı klasörlerdedir (`veri/yerel/mythes-tr/`, `veri/yerel/conceptnet/`); kendi kaynakları ve lisanslarıyla etiketlenir.
+
+## 11. Sohbet modelleri ve `llama-server`
+
+Yapay zekâ düzeltmesi isteğe bağlıdır. Sohbet modeli ilk açılış penceresinde yoktur; **Ayarlar › Model Merkezi**'nden indirilir. Katalogda, Katip'in kendi düzeltme isteğiyle 12 örnek paragrafta ölçülüp metni bozmadığı görülen iki model durur. Ölçümün tamamı: [`testler/model-olcumu/README.md`](https://github.com/bahadirdogru/katip/blob/main/testler/model-olcumu/README.md).
+
+| Kaynak | İçerik | Boyut | Lisans | Karar |
+|--------|--------|-------|--------|-------|
+| Trendyol-LLM-8B-T1 ([indirilen GGUF dönüşümü](https://huggingface.co/DevQuasar/Trendyol.Trendyol-LLM-8B-T1-GGUF)) | Trendyol'un Qwen3 8B tabanlı Türkçe ve İngilizce modeli; Q4_K_M | ~5,0 GB; 8 GB bellek için | Apache-2.0 (katalog açıklamasına göre) | **İNDİRİLİR** (varsayılan; 14 GB'ın altındaki bellekte önerilir) |
+| Gemma 4 12B ([Google'ın GGUF dosyası](https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf)) | Google'ın çok dilli modeli; QAT q4_0 | ~7,0 GB; 16 GB bellek için | Apache-2.0 (katalog açıklamasına göre) | **İNDİRİLİR** (14 GB ve üstü bellekte önerilir) |
+| [`llama-server`](https://github.com/ggml-org/llama.cpp) | Sohbet modellerini ve Bilge-embedding-1B'yi çalıştıran sunucu; llama.cpp sürümlerinden | — | MIT | **İNDİRİLİR** (Ayarlar › Motor & Sunucu ya da ilk açılış penceresi) |
+| Turkcell-LLM-7b-v1, OpenR1-Qwen-7B-Turkish, Qwen2.5-3B-Instruct, BitNet b1.58-2B-4T | Eski katalog modelleri | — | — | **ALINMADI** (0.7.0'da katalogdan çıkarıldı: ölçümde metni değiştirdi, düşünme metnini çıktıya döktü ya da yüklenemedi) |
+| Gemma 4 E4B, Kumru-2B, Turkish-Gemma-9b-T1 | Denenen öteki modeller | — | — | **ALINMADI** (aynı ölçümde elendi; hiç yayımlanmadı) |
+
+Sohbet modelleri sabit bir sürüme bağlanmaz ve SHA-256 ile doğrulanmaz; dosya, deponun ana dalından indirilir. Model Merkezi'ndeki Hugging Face içe aktarmasıyla kurulan başka bir GGUF modeli bu tasnifin dışındadır; lisansı modelin kendi sayfasından okunmalıdır. Çıkarılan bir modeli önceden indirmiş kullanıcının dosyasına dokunulmaz.
 
 ---
 
 ## Derlenmiş veritabanı (`veri/sozluk.db`)
 
-27 etiketli kaynaktan derlenir; yeniden derleme birebir aynı dosyayı üretir.
+27 etiketli kaynaktan derlenir; yeniden derleme birebir aynı dosyayı üretir. Dosya kurulum paketine girer ve uygulamayla birlikte dağıtılır.
 
 | Ölçü | Sayı |
 |------|------|
@@ -237,9 +255,15 @@ Projenin kendi elle hazırlanan listeleri için ayrı, belgelenmiş TSV biçimle
 | Zıt anlam çifti | 7.219 |
 | Deyim | 15.750 |
 | Atasözü | 4.349 |
+| Birleşik söz | 34.206 |
+| Köken bilgisi olan kelime | 19.666 |
 | Yazım listesi kelimesi | 82.009 |
+| Çekimli biçim → kök eşlemesi | 106.316 |
 | Özel ad | 36.056 (23.228'i yer adı) |
 | Yanlış → doğru çifti | 42.440 |
+| Sıklık kaydı | 50.203 |
+| Etkisiz kelime | 277 |
+| Bulmaca sorusu | 497 |
 | Boyut | 49,2 MB |
 
 Birleştirmede 178.496 birebir ve 19.285 yakın yinelenen tanım, 60.484 yinelenen ilişki çifti ve 32.987 yinelenen deyim/atasözü kaydı tekilleştirilmiştir. Bilinen nitelik sorunları: KeNet ve agmmnn ilişkilerinde gürültü (alakasız eş/zıt anlamlılar), sözlük dökümlerinde deyim/atasözü ayrımının sezgisel yapılması, yazımı az farklı deyim çeşitlemelerinin ayrı kayıt kalması.
@@ -250,20 +274,25 @@ Birleştirmede 178.496 birebir ve 19.285 yakın yinelenen tanım, 60.484 yinelen
 
 | Katip özelliği (LLM'siz) | Kaynaklar |
 |--------------------------|-----------|
-| Sözlük (tanım, örnek) | Katip listeleri → yerel derleme (`word_data_all.csv`, `sozluk.xml`) → KeNet → Vikisözlük → `turkce_sozluk.sql` |
+| Sözlük (tanım, örnek) | Katip listeleri → yerel derleme (`word_data_all.csv`, `sozluk.xml`) → KeNet → Vikisözlük → `turkce_sozluk.sql` → yöresel kelimeler (il etiketiyle) |
+| Köken, söyleyiş | Yerel derleme (`word_data_all.csv`) |
+| Birleşik sözler | Yerel derleme (`word_data_all.csv`, `sozluk.xml`) |
 | Eş anlamlılar / zıt anlamlılar | Katip listeleri → KeNet → Vikisözlük → agmmnn → `bulmaca.sql` → mythes-tr → ConceptNet; cümleye göre sıralama: BERTurk modeli (indirilir) |
-| Deyimler, atasözleri | Katip listeleri → yerel derleme → Vikisözlük → `deyimler.sql` → Kreb1907 → atasözü metin listeleri |
+| Deyimler, atasözleri | Katip listeleri → yerel derleme → Vikisözlük → `deyimler.sql` → Kreb1907 → atasözü metin listeleri → yöresel kelimeler |
 | Yazım kılavuzu, özel adlar | Yerel derleme (yazım listeleri, ad ve yer adı listeleri) |
 | Kök bulma, ek çözümleme, çekim tabloları, heceleme | `akana-core` (Zemberek kök sözlüğü üzerine Rust çözümleyici/üretici) |
-| Yazım denetimi | tdd-ai hunspell-tr |
+| Yazım denetimi | tdd-ai hunspell-tr (hunspell-wasm ile) |
 | Dil bilgisi denetimi | GECTurk modeli (indirilir), BERTurk kelime dağarcığı, `akana-core` doğrulaması |
 | Noktalama önerisi | `uygarkurt/bert-restore-punctuation-turkish` (indirilir), BERTurk kelime dağarcığı |
 | Kişiler ve yerler, konuşma atfı | `akdeniz27/bert-base-turkish-cased-ner` (indirilir), BERTurk kelime dağarcığı; konuşma atfı kural tabanlı |
 | Duygu akışı | `emrecan/bert-base-turkish-cased-allnli_tr` (indirilir), BERTurk kelime dağarcığı |
 | Anlamsal arama, anlam benzerliği | Bilge-embedding-1B (indirilir, `llama-server` ile) |
 | Metin tanıma (OCR) | Tesseract `tessdata_fast` Türkçe modeli (indirilir); düzeltmede `akana-core` |
-| Sık yapılan yanlışlar | Katip listeleri → Starlang |
+| Sık yapılan yanlışlar | Katip listeleri → Vikisözlük → Starlang |
 | Sıklık, etkisiz kelimeler | DerlemTR, FrequencyWords, trstop |
+| Editör okuması: yabancı kalabilecek kelimeler | Gömülü kök sıklığı tablosu (FrequencyWords ve DerlemTR'den türetilmiş) |
+| Örnek metin | Vikikaynak: *Pembe İncili Kaftan* (kamu malı) |
+| Yapay zekâ düzeltme (isteğe bağlı) | Trendyol-LLM-8B-T1 ya da Gemma 4 12B (indirilir, `llama-server` ile) |
 
 Birleştirme sırasında öncelik soldan sağadır: aynı tanım veya ilişki birden çok kaynakta varsa tek kayıt tutulur, tüm kaynakları etiketlenir.
 
@@ -271,11 +300,15 @@ Birleştirme sırasında öncelik soldan sağadır: aynı tanım veya ilişki bi
 
 - **CC BY-SA 4.0** (KeNet, Vikisözlük, agmmnn, FrequencyWords, ConceptNet): kaynak gösterilir; bu kayıtlardan türetilen veri aynı lisansla paylaşılır.
 - **CC BY 4.0** (Kreb1907): kaynak gösterilir.
-- **MIT / Apache-2.0** (DerlemTR, trstop, Zemberek, Google, BERTurk, GECTurk modeli; kişi/yer, noktalama ve duygu modelleri; Tesseract ve Türkçe modeli): telif ve lisans bildirimi korunur.
+- **MIT / Apache-2.0** (DerlemTR, trstop, Zemberek, `akana-core`, BERTurk, GECTurk modeli; kişi/yer, noktalama ve duygu modelleri; Tesseract ve Türkçe modeli; `llama-server`; sohbet modelleri Trendyol-LLM-8B-T1 ve Gemma 4 12B): telif ve lisans bildirimi korunur. Yöresel kelimeler deposu da MIT'tir, ancak örnek kayıtların kökeni ayrıca incelenmelidir.
 - **LGPL-2.1** (mythes-tr): lisans metni ve kaynak belirtilir; değişiklikler `veri/yerel/mythes-tr/` altında açıktır.
 - **bilge-community-1.0** (Bilge-embedding-1B): Apache-2.0 koşullarına ek olarak "Bilge ile geliştirilmiştir" bildirimi ve <https://bilge.gov.tr/license> bağlantısı gösterilir; TÜBİTAK onayı ima edilmez.
 - **GPL-3.0** (Starlang): AGPL-3.0 proje içinde kullanılabilir; lisans metni ve kaynak belirtilir.
 - **MPL-2.0** (hunspell-tr): sözlük dosyaları MPL ile, değişiklikleriyle birlikte erişilebilir tutulur.
 - **AGPL-3.0** (Katip'in kendi listeleri ve kodu).
+- **Kamu malı** (örnek metin: Ömer Seyfettin, *Pembe İncili Kaftan*; SQLite).
+- **Lisansı belirtilmemiş** (`veri/yerel/ham/` altındaki yerel derleme dosyaları, [10. bölüm](#10-yerel-derleme-dosyaları-veriyerelham)): yeniden dağıtım hakkı doğrulanmamıştır; inceleme proje sahibince sürdürülmektedir.
+
+İkiliye gömülen kod ve verilerin bildirimi: [`src-tauri/THIRD_PARTY_NOTICES.md`](https://github.com/bahadirdogru/katip/blob/main/src-tauri/THIRD_PARTY_NOTICES.md).
 
 Bir kaynağın lisansında ya da kökeninde hata görürseniz lütfen bildirin; ilgili kayıtlar kaynak etiketi sayesinde tek adımda çıkarılabilir.

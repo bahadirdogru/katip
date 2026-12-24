@@ -19,7 +19,7 @@ Bu komut sırayla şunları yapar ve sonunda bir özet basar:
 
 Seçenekler: `-- --hizli` (derleme ve arayüz testleri olmadan, birkaç dakika), `-- --derleme-yok` (var olan derlemeyle), `-- --yaz` (anlık görüntüleri yeniden yazar).
 
-Aynı denetim GitHub'da da çalışır ([`.github/workflows/denetim.yml`](../.github/workflows/denetim.yml)): `main`'e her gönderimde ve sürüm etiketi itildiğinde. Sürüm paketleri bu denetim geçmeden derlenmez.
+Aynı denetim GitHub'da da çalışır ([`.github/workflows/denetim.yml`](../.github/workflows/denetim.yml)): `main`'e her gönderimde ve çekme isteklerinde; sürüm etiketi itildiğinde sürüm iş akışı aynı denetimi çağırır. Sürüm paketleri bu denetim geçmeden derlenmez.
 
 ## Klasörler
 

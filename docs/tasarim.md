@@ -4,7 +4,7 @@ description: "Katip arayüzünün felsefesi, tema belirteçleri, bileşen kalıp
 ---
 # Katip — Tasarım ve Stil Rehberi
 
-> Bu dosya **Tasarım rehberi** — arayüz felsefesi, tema belirteçleri, bileşen kullanımı ve etkileşim kalıpları. Teknik mimari: [Mimari](mimari.md). Kurulum: [README](https://github.com/bahadirdogru/katip/blob/main/README.md). AI özeti: [LLM.md](https://github.com/bahadirdogru/katip/blob/main/LLM.md).
+> Bu sayfa arayüzün felsefesini, tema belirteçlerini, bileşen kullanımını ve etkileşim kalıplarını anlatır. Teknik mimari: [Mimari](mimari.md). Kurulum: [Kurulum ve indirme](baslarken.md). AI asistan özeti: [LLM.md](https://github.com/bahadirdogru/katip/blob/main/LLM.md).
 
 ## 1. Tasarım felsefesi
 
@@ -24,7 +24,7 @@ Katip **melez arayüz** hedefler: Word'ün işlevselliği (her zaman erişilebil
 Arayüz **shadcn-svelte** (stil: *vega*, Tailwind 4) üzerine kuruludur. Bileşenler `src/lib/components/ui/` altındadır ve projeye kopyalanmış kaynak koddur.
 
 - Yeni bileşen: `npx shadcn-svelte@latest add <ad>`
-- Kullanılanlar: button, dialog, tabs, tooltip, dropdown-menu, select, input, textarea, switch, slider, progress, scroll-area, separator, badge, card, alert, popover, toggle, sonner (bildirim)
+- Kullanılanlar: button, dialog, tabs, tooltip, dropdown-menu, select, input, label, textarea, switch, slider, progress, scroll-area, separator, badge, card, alert, popover, toggle, toggle-group, sonner (bildirim)
 - İkonlar: `@lucide/svelte`. Emoji ya da satır içi SVG kullanılmaz.
 - Elle yazılmış modal, açılır menü ya da bildirim eklenmez; karşılığı olan shadcn bileşeni kullanılır.
 
@@ -54,12 +54,12 @@ Kurallar:
 
 ## 4. Koyu tema
 
-`mode-watcher` kitaplığı `<html>` öğesine `.dark` sınıfını ekler; tercih `katip-theme` anahtarıyla saklanır. Başlıktaki ay/güneş düğmesi değiştirir. Her yeni bileşen iki temada da denenir.
+`mode-watcher` kitaplığı `<html>` öğesine `.dark` sınıfını ekler; tercih `katip-theme` anahtarıyla saklanır. Varsayılan açık temadır; sistem teması izlenmez. Başlıktaki ay/güneş düğmesi değiştirir (ipucu açık temada **Gece modu**, koyu temada **Gündüz modu**). Her yeni bileşen iki temada da denenir.
 
 ## 5. Tipografi
 
 - Arayüz yazı tipi: **Inter Variable** (`--font-sans`).
-- Editör metni: boyut ve yazı tipi kullanıcı ayarıdır (`settingsStore`; araç çubuğundaki A−/A+ ve Ayarlar → Görünüm); satır yüksekliği 1,8.
+- Editör metni: boyut ve yazı tipi kullanıcı ayarıdır (`settingsStore`; araç çubuğundaki **Metni Küçült** / **Metni Büyüt** düğmeleri ve Ayarlar › Görünüm); satır yüksekliği 1,8. Boyut 10–48 px arasındadır, varsayılan 16 px. Yazı tipi seçenekleri: Sistem (Sans), Inter, Serif (Georgia), Times New Roman, Eş aralıklı (Mono). İkisi de `.kitap` paketine yazılır ve paket açılınca uygulanır.
 - Başlıklar: h1 1,875rem/700, h2 1,5rem/600, h3 1,25rem/600.
 - Arayüz metinleri küçük tutulur: panel içeriği `text-sm`/`text-xs`, alt bilgi ve yardımcı notlar daha küçük.
 
@@ -71,43 +71,58 @@ Kurallar:
 │         panel sekmeleri · tema · ayarlar                   │
 ├────────────────────────────────────────────────────────────┤
 │ Araç çubuğu: boyut · biçim · hizalama · başlık · liste ·   │
-│              yorum · mod · AI İyileştir · Seçimi İyileştir │
-│              · Tümünü Tara  (dar ekranda alt satıra geçer) │
+│              yorum · dipnot · yabancı söz · AI modu ·      │
+│              AI İyileştir · Seçimi İyileştir · Tümünü Tara │
+│              (dar ekranda alt satıra geçer)                │
 ├──────────────────────────────────┬─────────────────────────┤
+│ Bul ve değiştir çubuğu (açıkken) │                         │
 │ Editör: max-w-3xl, px-20 py-8    │ Sağ panel: 18rem        │
 │ (kaydırılan tek alan)            │ (Dil sekmesinde 24rem)  │
+│ Dipnot listesi (metnin altında)  │                         │
 ├──────────────────────────────────┴─────────────────────────┤
-│ Alt bilgi: kelime · karakter · RAM                         │
+│ Alt bilgi: kelime · karakter · RAM · AI aktif ·  sürüm     │
 └────────────────────────────────────────────────────────────┘
 ```
 
-Sağ panel sekmeleri: **Düzeltmeler**, **Yorumlar**, **Özet**, **Dil**. Açık sekmeye yeniden tıklamak paneli kapatır. Sayfa yatay kaymaz; taşan içerik kendi panelinde kayar.
+**Başlık.** Dosya menüsünün ögeleri sırayla: **Aç...**, **İçe aktar (Word, InDesign, PDF, metin, görüntü)...**, **Örnek metin**, **Kaydet**, **Farklı kaydet...**, **Dışa aktar (Word, InDesign, metin)...** ve **Dışa aktarırken hecele** onay ögesi. Belge adının yanındaki `warning` renkli nokta kaydedilmemiş değişiklik olduğunu gösterir. AI durumu düğmesi **AI Hazır**, **Yükleniyor** ya da **AI Kapalı** yazar ve Ayarlar'ı açar.
+
+**Sağ panel.** Sekmeler: **Düzeltmeler**, **Yorumlar**, **Özet**, **Dil**. Düzeltmeler ve Yorumlar sekmeleri açık öge sayısını parantez içinde gösterir. Açık sekmeye yeniden tıklamak paneli kapatır. Sayfa yatay kaymaz; taşan içerik kendi panelinde kayar.
+
+**Alt bilgi.** Solda kelime ve karakter sayısı, "RAM %.. (.. boş)" ve sunucu çalışırken "AI aktif"; sağda "Katip v…" sürüm yazısı.
 
 ## 7. Bileşen kalıpları
 
-**Düzeltme kartı:** özet, kelime bazlı fark, mod ve tür rozeti. Kartın tümünü ya da tek tek değişiklik bloklarını onaylama/reddetme. Sol kenar çizgisi durumu gösterir (bekleyen `info`, onaylanan `success`, reddedilen `muted`, tutarlılık uyarısı `destructive`, tarz kuralı `warning`).
+**Düzeltme kartı:** özet, tür rozeti (Yazım, Anlatım, Stil, Tutarlılık), kaynak etiketi ("Dil bilgisi" ya da "AI önerisi") ve kelime bazlı fark. Kartın tümünü ya da tek tek değişiklik satırlarını onaylama/reddetme. Sol kenar çizgisi durumu gösterir (bekleyen `info`, onaylanan `success`, reddedilen `border`, tutarlılık uyarısı `destructive`, tarz kuralı `warning`); reddedilen kart soluklaşır. Panelin üstünde **Tümünü Onayla**, **Tümünü Reddet**, **Önceki öneri** / **Sonraki öneri** ve **Tamamlananları Temizle** bulunur.
 
 **Editör içi fark:** silinen metin `.diff-delete` (üstü çizili, pastel zemin), eklenen metin `.diff-insert-widget` (altı çizili, pastel zemin). Kartta ve editörde aynı sınıflar kullanılır.
 
-**Dil bilgisi denetimi:** Düzeltmeler panelinin başındadır. Model kurulu değilse Ayarlar'a götüren kısa bir not, kuruluysa denetleme düğmesi ve "-de/-da" anahtarı görünür; denetim sürerken yerini ilerleme çubuğu ve **Durdur** alır. Bulgular aynı düzeltme kartlarını kullanır.
+**Dil bilgisi ve noktalama denetimi:** Düzeltmeler panelinin başındadır. **Noktalamayı denetle** düğmesi ve "TDK'ye göre gereksiz virgülleri de ara" anahtarı her zaman görünür (kurallar model istemez). Dil bilgisi modeli kuruluysa **Dil bilgisini denetle** düğmesi ve "ayrı yazılmış “-de/-da” ekini de ara" anahtarı da görünür. Eksik model için Ayarlar'a götüren kısa bir not çıkar. Denetim sürerken düğmelerin yerini ilerleme çubuğu, yüzde ve **Durdur** alır. Bulgular aynı düzeltme kartlarını kullanır.
 
-**Akış önizlemesi:** AI yanıtı gelirken editörün üzerinde küçük bir kart canlı metni ve **İptal** düğmesini gösterir.
+**Akış önizlemesi:** AI yanıtı gelirken editör alanının altında, ortada küçük bir kart canlı metni ("AI yazıyor..."; metin gelmeden önce "Analiz ediliyor...") ve **İptal** düğmesini gösterir.
 
-**Yazım denetimi:** `.spell-error` dalgalı alt çizgi; sağ tık menüsünde öneriler, "sık yapılan yanlış" düzeltmesi ve "Sözlükte ara".
+**Yazım denetimi:** `.spell-error` dalgalı alt çizgi. Sağ tık menüsünde öneriler ("sık yapılan yanlış" ve bağlam modeli kuruluysa "cümleye en uygun" notlarıyla), **Sözlükte ara**, **Sözlüğe ekle**, **AI ile düzelt** ve **Yoksay** bulunur; doğru yazılmış kelimede yalnızca **Sözlükte ara** çıkar.
 
-**Dil paneli:** alt sekmeler Kelime / Deyimler / Metin / Kaynaklar. Bölümler daraltılabilir ve boşken gizlenir. Eş/zıt anlamlılar tıklanabilir çiplerdir; üzerine gelince "değiştir" görünür. Uzun listeler ilk öğelerle sınırlanır ve "tümünü göster" ile açılır. Sorgu sürerken önceki içerik yerinde kalır.
+**Bul ve değiştir:** editörün üstünde açılan tek satırlık çubuk; değiştirme satırı istenince açılır. Arama türü (Metin, Çekimleriyle, Düzenli ifade), büyük/küçük harf, tam kelime ve seçimde arama seçenekleri aynı çubuktadır. Düğme ipuçları kısayolu gösterir.
 
-**Ayarlar:** tek pencere, beş sekme (Model Merkezi, Motor & Sunucu, Donanım, Görünüm, Gelişmiş). Hata türüne göre renkli uyarı kutuları (`warning` / `destructive`). Durum iletisi alt çubukta.
+**Dipnotlar:** metinde numara, metnin altında ince bir çizgiyle ayrılmış liste; her satırda "Dipnot metni" kutusu ve **Dipnotu sil** düğmesi.
 
-**Kurulum sihirbazı:** tam ekran, ortalanmış, adım göstergeli; her zaman atlanabilir.
+**Dil paneli:** alt sekmeler Kelime / Deyimler / Metin / Editör / Kaynaklar. Bölümler daraltılabilir ve boşken gizlenir. Eş/zıt anlamlılar tıklanabilir çiplerdir; üzerine gelince "değiştir" görünür. Uzun listeler ilk öğelerle sınırlanır ve "tümünü göster" ya da "daha fazla" ile açılır. Sorgu sürerken önceki içerik yerinde kalır.
 
-**Bildirimler:** `svelte-sonner`; kısa, tek cümle, Türkçe.
+**Ayarlar:** tek pencere, beş sekme (Model Merkezi, Motor & Sunucu, Donanım, Görünüm, Gelişmiş). Hata türüne göre renkli uyarı kutuları (`warning` / `destructive`). Durum iletisi alt çubukta, **Kapat** ve **Kaydet** düğmelerinin yanındadır. Görünüm ayarları anında uygulanır; ötekiler **Kaydet** ile yazılır. Model kartlarındaki uygunluk rozetleri: **Sığar**, **Yavaş olabilir**, **Sığmaz**.
+
+**İlk açılış indirmesi:** eski tam ekran kurulum sihirbazı kaldırıldı. Yerinde, ilk açılışta bir kez çıkan **Akıllı özellikleri indir** penceresi vardır: kurulu olmayan ögeler boyutlarıyla ve seçili gelir; düğmeler **Seçilenleri indir (boyut)** ve **Şimdi değil**. İndirme sürerken sol altta küçük bir kart ("Modeller indiriliyor · n/toplam", öge adı, yüzde, ilerleme çubuğu) durur; **Gizle** ile kapatılır, **Bundan sonrakileri indirme** ile sıra durdurulur. Editör bu sırada kullanılabilir.
+
+**Metin tanıma penceresi:** taranmış PDF ya da görüntü okunurken açılan küçük pencere; "Metin tanınıyor · sayfa n/toplam", ilerleme çubuğu ve **Durdur**. İş bitene ya da durdurulana kadar dışına tıklanarak kapatılamaz.
+
+**Bildirimler:** `svelte-sonner`; kısa, tek cümle, Türkçe. Ekranın altında, ortada çıkar.
 
 ## 8. Etkileşim
 
 - Geçişler 150 ms ve altı; abartılı hareket yok.
 - Devre dışı düğmeler soluk görünür; AI düğmeleri sunucu hazır değilken devre dışıdır.
-- Yıkıcı ya da geri alınamaz işler onay ister (model silme, kaydedilmemiş belgeyle dosya açma ya da pencereyi kapatma).
+- Yıkıcı ya da geri alınamaz işler onay ister: model silme; kaydedilmemiş belgeyle dosya açma, örnek metin açma, içe aktarma, pencereyi kapatma ve güncelleme kurma. Onay düğmesi işin adını taşır (**Aç**, **Çık**, **Güncelle**), vazgeçme düğmesi **Vazgeç**'tir.
+- Otomatik kayıt yoktur; kaydedilmemiş değişiklik başlıktaki noktayla gösterilir.
+- Pencereye bırakılan Word, InDesign, PDF, metin ya da görüntü dosyası içe aktarılır.
 - Metni değiştiren her işlem (öneri onayı, eş anlamlıyla değiştirme, ASCII → Türkçe) tek adımda geri alınabilir.
 
 ## 9. Klavye kısayolları
@@ -119,10 +134,21 @@ Sağ panel sekmeleri: **Düzeltmeler**, **Yorumlar**, **Özet**, **Dil**. Açık
 | `Ctrl+Shift+]` / `Ctrl+Shift+[` | Sonraki / önceki öneri |
 | `F7` | Dil panelini imleçteki kelimeyle aç |
 | `Ctrl+O` / `Ctrl+S` / `Ctrl+Shift+S` | Aç / Kaydet / Farklı kaydet |
-| `Ctrl+Alt+C` | Yorum ekle |
-| `Ctrl+Shift+X` | Üstü çizili |
+| `Ctrl+F` / `Ctrl+H` | Bul / Bul ve değiştir |
+| `Ctrl+Alt+C` | Yorum Ekle |
+| `Ctrl+Alt+F` | Dipnot Ekle |
+| `Ctrl+B` / `Ctrl+I` / `Ctrl+U` | Kalın / İtalik / Altı Çizili |
+| `Ctrl+Shift+X` | Üstü Çizili |
+| `Ctrl+Shift+H` | Vurgulu |
+| `Ctrl+Shift+L` / `Ctrl+Shift+E` / `Ctrl+Shift+R` | Sola Hizala / Ortala / Sağa Hizala |
+| `Ctrl+Alt+1` / `Ctrl+Alt+2` | Başlık 1 / Başlık 2 |
+| `Ctrl+Shift+8` | Madde Listesi |
 
-Onay ve red kısayolları, bir pencere, menü ya da form alanı odaktayken çalışmaz.
+Arama çubuğunda: `Enter` sonraki, `Shift+Enter` önceki eşleşme, `Esc` kapatır; değiştirme kutusunda `Enter` geçerli eşleşmeyi, `Ctrl+Enter` hepsini değiştirir. Yorum yanıtında `Ctrl+Enter` yanıtı gönderir.
+
+Onay ve red kısayolları, bir pencere, menü ya da form alanı odaktayken çalışmaz. `F7` Ayarlar ya da bir menü açıkken, `Ctrl+F` ve `Ctrl+H` Ayarlar açıkken çalışmaz. Üstü çizili `Ctrl+Shift+X`'tedir, çünkü `Ctrl+Shift+S` **Farklı kaydet**'tir.
+
+Araç çubuğu ipuçları Markdown yazım kısayollarını da gösterir: `**metin**` kalın, `*metin*` italik, `~~metin~~` üstü çizili, `==metin==` vurgulu; satır başında `# ` Başlık 1, `## ` Başlık 2, `- ` madde listesi.
 
 ## 10. Yeni özellik için denetim listesi
 

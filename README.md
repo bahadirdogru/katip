@@ -7,13 +7,13 @@
 Çevrimdışı çalışan Türkçe masaüstü metin düzenleyici. İki katmanlı dil desteği sunar:
 
 - **1. nesil, LLM'siz dil araçları** (sözlükler ve NLP; her zaman hazır): sözlük, eş/zıt anlamlılar, deyimler, atasözleri, kök ve ek çözümleme, çekim tabloları, yazım kılavuzu, yazım denetimi, yazım tutarlılığı, metin çözümlemesi; isteğe bağlı, işlemcide çalışan küçük modellerle dil bilgisi ve noktalama denetimi, cümleye göre eş anlamlı, kişiler ve yerler, duygu akışı, anlamsal arama, anlam benzerliği ve taranmış sayfalar için metin tanıma (OCR). Bu modeller ilk açılışta birlikte indirilebilir.
-- **2. nesil, yerel AI düzeltme** (LLM desteği; isteğe bağlı): cihazda çalışan `llama-server` + GGUF modelle paragraf iyileştirme, kelime bazlı fark gösterimi ve onay/red akışı.
+- **2. nesil, yerel AI düzeltme** (LLM desteği; isteğe bağlı): cihazda çalışan `llama-server` + GGUF modelle paragraf iyileştirme, kelime bazlı fark gösterimi ve onay/red akışı. Katalogda ölçülerek seçilmiş iki model vardır: Trendyol-LLM-8B-T1 ve Gemma 4 12B.
 
 Veriler cihazdan çıkmaz. Windows, macOS ve Linux için [paket sunulur](https://github.com/bahadirdogru/katip/releases/latest); şu an yalnızca Windows x64'te çalıştırılıp denenmiştir.
 
 ## Özellikler
 
-Görüntüler Windows'ta alınmıştır; dil bilgisi, metin çözümlemesi ve ayarlar 0.3.0, ötekiler 0.1.0 sürümündendir.
+Görüntüler Windows'ta, 0.7.0 sürümünden alınmıştır.
 
 ### 1. Dil paneli: sözlük, eş ve zıt anlamlılar
 
@@ -90,6 +90,7 @@ Aynı paneldeki **Noktalamayı denetle** düğmesi eksik virgülü, eksik noktay
 Cihazda çalışan bir dil modeli paragrafı ya da seçimi düzeltir; öneri, kelime bazlı farkla hem metnin içinde hem sağdaki **Düzeltmeler** panelinde gösterilir.
 
 - Dört mod: **Düzelt**, **Kısalt**, **Akıcılaştır**, **Resmileştir**.
+- **AI İyileştir** imlecin bulunduğu paragrafı, **Seçimi İyileştir** seçili metni işler.
 - Önerinin tümü ya da her değişiklik ayrı ayrı onaylanabilir/reddedilebilir.
 - **Tümünü Tara** belgedeki bütün paragrafları sırayla denetler; duraklatılıp sürdürülebilir.
 - Yanıt gelirken canlı önizleme ve **İptal** düğmesi görünür.
@@ -97,11 +98,20 @@ Cihazda çalışan bir dil modeli paragrafı ya da seçimi düzeltir; öneri, ke
 
 ![Düzeltme önerisi ve fark gösterimi](docs/ekran/01-duzeltme.png)
 
-> Bu görüntüdeki öneri, arayüzü göstermek için elle eklenmiş bir örnektir; görüntü alınırken model kurulu değildi ("AI Kapalı"). Bu sürümde AI akışı gerçek bir modelle uçtan uca denenmemiştir.
+> Bu görüntüdeki öneri, arayüzü göstermek için elle yazılmış bir örnektir; görüntü alınırken sohbet modeli kurulu değildi, sunucu durumu ("AI Hazır") ve modelin yanıtı taklit edildi.
+
+**Hangi model:** katalogda iki sohbet modeli vardır. İkisi de 0.7.0'dan önce Katip'in kendi düzeltme isteği ve indirdiği `llama-server` ile 12 örnek paragrafta (toplam 30 hata) ölçüldü; ölçüm betikle yapıldı ve yalnızca **Düzelt** kipini kapsar ([`testler/model-olcumu`](testler/model-olcumu/README.md)).
+
+| Model | Dosya | Bellek | Ölçümde |
+|-------|-------|--------|---------|
+| **Trendyol-LLM-8B-T1** (varsayılan; 14 GB altı bellekte önerilir) | ~5 GB | 8 GB | 30 hatanın 18'ini düzeltti; hatasız metinlere dokunmadı |
+| **Gemma 4 12B** (14 GB ve üstü bellekte önerilir) | ~7 GB | 16 GB | 30 hatanın 30'unu düzeltti; 12 örneğin 2'sinde metne gereksiz dokundu |
+
+İki model de hata yapabilir ve işlemcide yavaştır (kısa bir paragraf 20–30 saniye); önerileri okumadan toplu onaylamayın. Önceki sürümlerdeki Turkcell-LLM-7b-v1, OpenR1-Qwen-7B-Turkish, Qwen2.5-3B-Instruct ve BitNet metni bozdukları ya da çalışmadıkları için katalogdan çıkarıldı. Arayüzdeki akış ve öteki kipler gerçek modelle otomatik denetlenmez; arayüz testleri sohbet modeli yanıtlarına bakmaz ([`testler/README.md`](testler/README.md)).
 
 ### 8. Model ve sunucu yönetimi
 
-**Ayarlar** penceresinde model kataloğu (donanıma göre "sığar" rozetiyle), HuggingFace'ten GGUF içe aktarma, sunucuyu başlatma/durdurma, sunucu günlüğü, donanım özeti, yazı tipi ve gelişmiş ayarlar bulunur.
+**Ayarlar** penceresinde beş sekme vardır: **Model Merkezi**, **Motor & Sunucu**, **Donanım**, **Görünüm**, **Gelişmiş**. Model kataloğu (donanıma göre **Sığar**, **Yavaş olabilir** ya da **Sığmaz** rozetiyle), HuggingFace'ten GGUF içe aktarma, sunucuyu başlatma/durdurma, sunucu günlüğü, donanım özeti, yazı tipi ve gelişmiş ayarlar buradadır.
 
 ![Ayarlar: model merkezi](docs/ekran/10-ayarlar.png)
 
@@ -117,23 +127,24 @@ Sözlükteki her kaydın kaynağı bellidir. **Kaynaklar** sekmesi her kaynağı
 
 ### 11. Koyu tema
 
-Bütün arayüz açık ve koyu temada çalışır; tercih hatırlanır.
+Bütün arayüz açık ve koyu temada çalışır; başlıktaki **Gece modu** / **Gündüz modu** düğmesiyle değiştirilir, tercih hatırlanır.
 
 ![Koyu tema](docs/ekran/11-koyu-tema.png)
 
 ### Diğer
 
 - **`.kitap` paketleri:** metin, yorumlar, hikâye özeti ve geçmişi tek dosyada aç/kaydet (`Ctrl+O`, `Ctrl+S`); kaydedilmemiş değişiklikle çıkarken onay.
-- **İçe aktarma:** Word (.docx), InDesign (.icml), PDF ve düz metin dosyaları **Dosya › İçe aktar** ile ya da pencereye sürüklenerek açılır. Dışa aktarılan her biçim geri alınabilir; Word ve InDesign'dan başlıklar, biçimler, alıntılar, dipnotlar ve yabancı söz işaretleri gelir; PDF'ten yalnızca metin (paragraflar tahminî).
+- **İçe aktarma:** Word (.docx), InDesign (.icml), PDF ve düz metin (.txt, .md) dosyaları **Dosya › İçe aktar** ile ya da pencereye sürüklenerek açılır. Dışa aktarılan her biçim geri alınabilir; Word ve InDesign'dan başlıklar, biçimler, alıntılar, dipnotlar ve yabancı söz işaretleri gelir; PDF'ten yalnızca metin (paragraflar tahminî).
 - **Metin tanıma (OCR)** (isteğe bağlı, LLM'siz): taranmış PDF'ler ve görüntüler (PNG, JPEG, TIFF, BMP, WebP) aynı menüden metne çevrilir; metni olan PDF sayfaları olduğu gibi alınır. Tesseract 5 uygulamanın içindedir, Türkçe modeli (4,3 MB) bir kez indirilir; sayfalar cihazdan çıkmaz. Sentetik sekiz sayfa görüntüsünde (gerçek tarama değil) karakter hatası %0,94, süre sayfa başına yaklaşık bir saniyeydi (i7-6700). Okunan metin gözden geçirilmelidir.
 - **Bul ve değiştir** (`Ctrl+F`, `Ctrl+H`): düz metin, düzenli ifade ya da bir kelimenin bütün çekimleriyle arama (*ev* → *evler, evimizin*); çekimli değiştirmede yeni kelime eşleşmenin ekleriyle çekimlenir. Türkçe büyük/küçük harf, tam kelime, yalnızca seçimde; hepsini tek adımda değiştirme.
-- **Editör okuması** (LLM'siz): Dil panelinin **Editör** sekmesi bir editörün beş aşamasını toplar: noktalama ve dil bilgisi, devrik cümle / kip tutarsızlığı / yarım kalan yerler, kişi özelliklerinde çelişki ve zaman ifadeleri, hedef okura yabancı kelimeler, bölümler arası üslup farkı.
+- **Editör okuması** (LLM'siz): Dil panelinin **Editör** sekmesi bir editörün beş aşamasını toplar: noktalama ve dil bilgisi, devrik cümleler / kip ve kişi geçişleri / yarım kalanlar, kişi özelliklerinde çelişki ve zaman ifadeleri, hedef okura (6–8 yaş, 9–11 yaş, 12–14 yaş, Yetişkin) yabancı kalabilecek kelimeler ve uzun cümleler, bölümler arası üslup farkı.
 - **Noktalama kuralları** (modelsiz): yanlış yerdeki noktalı virgül, `..`, bozuk üç nokta, işaret çevresindeki boşluklar.
 - **Dipnot** (`Ctrl+Alt+F`) ve **yabancı dildeki söz** işareti; ikisi de Word'e ve InDesign'a aktarılır.
 - **InDesign'a aktarma:** .icml dosyası adlı paragraf ve karakter stilleriyle (Gövde, Başlık 1…6, Alıntı, Dipnot, Kalın, İtalik, Yabancı) ve gerçek dipnotlarla gelir; InDesign'da **Yerleştir** ile alınır.
 - **Dışa aktarma:** **Dosya › Dışa aktar (Word, InDesign, metin)...** belgeyi .docx, .icml ya da .txt olarak kaydeder; başlıklar ve biçimler korunur. **Dışa aktarırken hecele** (varsayılan açık) Türkçe hece kurallarıyla yumuşak tire koyar; altı harften kısa kelimeler, kısaltmalar, sayılar ve adresler hecelenmez.
 - **Yorumlar:** metne bağlı, çıktıya yansımayan notlar (`Ctrl+Alt+C`).
-- **Hikâye özeti, tutarlılık taraması ve `.tarz` profilleri:** yayınevi yazım kurallarına göre denetim.
+- **Hikâye özeti ve tutarlılık taraması:** **Özet** panelinde özet elle yazılır ya da **Otomatik Bağlam Çıkar** ile modele çıkarttırılır; **Tutarlılık Tara** paragrafları özetle karşılaştırır. İkisi de yapay zekâ sunucusu ister; tutarlılık taraması yalnızca ilk beş paragrafa bakar.
+- **`.tarz` profilleri:** aynı paneldeki **Tarz Denetimi** yayınevi yazım kurallarını paragraflara uygular; LLM gerektirmez.
 
 ## Sistem gereksinimleri
 
@@ -178,7 +189,7 @@ AI düzeltme isteğe bağlıdır ve ilk açılışta indirilmez: GGUF sohbet mod
 
 Katip açılışta GitHub'daki son sürüme bakar ve yeni sürüm varsa güncellemeyi önerir; onaylarsanız imzası doğrulanmış paketi kurup yeniden açılır. Bu denetim Ayarlar › Gelişmiş'ten kapatılabilir. Metniniz hiçbir zaman gönderilmez.
 
-Katip ilk açılışta (sonraki sürümden itibaren) örnek bir metinle gelir; aynı metin **Dosya › Örnek metin** ile yeniden açılır: Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinden kamu malı bir bölüm ([`ornekler/`](ornekler/README.md)).
+Katip ilk açılışta örnek bir metinle gelir; aynı metin **Dosya › Örnek metin** ile yeniden açılır: Ömer Seyfettin'in *Pembe İncili Kaftan* hikâyesinden kamu malı bir bölüm ([`ornekler/`](ornekler/README.md)).
 
 ## Mimari (kısa)
 

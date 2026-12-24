@@ -8,7 +8,7 @@ Sekiz model denendi; ikisi katalogda kaldı, altısı çıkarıldı.
 
 | Model | Karar | Tek cümleyle neden |
 |---|---|---|
-| Gemma 4 12B | kaldı; 14 GB ve üstü bellekte önerilir | 30 hatanın 30'unu düzeltti; metne en az dokunan model oldu (üç örnekte istenmeyen değişiklik) |
+| Gemma 4 12B | kaldı; 14 GB ve üstü bellekte önerilir | 30 hatanın 30'unu düzeltti; metne en az dokunan model oldu (üç örnekte istenmeyen değişiklik; ikisi metni bozdu, biri zararsız) |
 | Trendyol-LLM-8B-T1 | kaldı; varsayılan, 14 GB altında önerilir | Hatasız metinlere dokunmadı; hataların bir kısmını kaçırdı, birkaç yerde sözcük değiştirdi |
 | Turkcell-LLM-7b-v1 | çıkarıldı (eski varsayılan) | Çıktısı temiz görünüyor ama 12 örneğin 10'unda içeriği değiştirdi |
 | Qwen2.5-3B-Instruct | çıkarıldı | Hataların çoğunu bıraktı; hatasız metinde anlam değiştirdi, bir örnekte anlamsız tekrar döngüsüne girdi |
