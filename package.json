@@ -12,6 +12,7 @@
     "test:arka": "cargo test --release --manifest-path src-tauri/Cargo.toml",
     "test:derle": "node tools/arayuz-derle.mjs",
     "test:arayuz": "playwright test -c testler/arayuz",
+    "ekran": "playwright test -c tools/ekran",
     "surum-denetimi": "node tools/surum-denetimi.mjs",
     "tauri": "tauri"
   },
