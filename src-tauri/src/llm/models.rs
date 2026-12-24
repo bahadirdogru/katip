@@ -37,7 +37,7 @@ pub struct ModelInfo {
     pub family_id: &'static str,
 }
 
-pub const MODEL_CATALOG: [ModelInfo; 4] = [
+pub const MODEL_CATALOG: [ModelInfo; 8] = [
     ModelInfo {
         id: "turkcell-7b-q4km",
         name: "Turkcell-LLM-7b-v1",
@@ -104,6 +104,74 @@ pub const MODEL_CATALOG: [ModelInfo; 4] = [
         recommended_quant: "",
         quant_tier: "small",
         family_id: "bitnet-2b",
+    },
+    ModelInfo {
+        id: "trendyol-8b-t1-q4km",
+        name: "Trendyol-LLM-8B-T1",
+        description:
+            "Trendyol'un Qwen3 8B tabanlı Türkçe ve İngilizce modeli. İşlemcide yavaştır. Apache-2.0.",
+        size_label: "~5.0 GB",
+        size_bytes: 5_027_783_584,
+        filename: "Trendyol.Trendyol-LLM-8B-T1.Q4_K_M.gguf",
+        url: "https://huggingface.co/DevQuasar/Trendyol.Trendyol-LLM-8B-T1-GGUF/resolve/main/Trendyol.Trendyol-LLM-8B-T1.Q4_K_M.gguf",
+        language: "Türkçe",
+        min_ram: "8 GB",
+        is_default: false,
+        fit_status: "",
+        recommended_quant: "",
+        quant_tier: "balanced",
+        family_id: "trendyol-8b-t1",
+    },
+    ModelInfo {
+        id: "gemma4-12b-qat-q4",
+        name: "Gemma 4 12B",
+        description:
+            "Google'ın çok dilli modeli; 16 GB belleğe sığan en güçlü genel seçenek. Apache-2.0.",
+        size_label: "~7.0 GB",
+        size_bytes: 6_975_879_296,
+        filename: "gemma-4-12b-it-qat-q4_0.gguf",
+        url: "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf/resolve/main/gemma-4-12b-it-qat-q4_0.gguf",
+        language: "Çok dilli",
+        min_ram: "16 GB",
+        is_default: false,
+        fit_status: "",
+        recommended_quant: "",
+        quant_tier: "balanced",
+        family_id: "gemma4-12b",
+    },
+    ModelInfo {
+        id: "gemma4-e4b-q4km",
+        name: "Gemma 4 E4B",
+        description:
+            "Google'ın çok dilli orta boy modeli; 8 GB bellekli bilgisayarlar için. Apache-2.0.",
+        size_label: "~5.0 GB",
+        size_bytes: 4_977_171_584,
+        filename: "gemma-4-E4B-it-Q4_K_M.gguf",
+        url: "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q4_K_M.gguf",
+        language: "Çok dilli",
+        min_ram: "8 GB",
+        is_default: false,
+        fit_status: "",
+        recommended_quant: "",
+        quant_tier: "balanced",
+        family_id: "gemma4-e4b",
+    },
+    ModelInfo {
+        id: "kumru-2b-q4km",
+        name: "Kumru-2B",
+        description:
+            "VNGRS'nin sıfırdan Türkçe eğittiği küçük model. Hızlıdır; uzun ve karmaşık talimatlarda zayıf kalabilir. Apache-2.0.",
+        size_label: "~1.5 GB",
+        size_bytes: 1_458_558_528,
+        filename: "kumru-2b-Q4_K_M.gguf",
+        url: "https://huggingface.co/icecubetr/Kumru-2B-GGUF/resolve/main/kumru-2b-Q4_K_M.gguf",
+        language: "Türkçe",
+        min_ram: "4 GB",
+        is_default: false,
+        fit_status: "",
+        recommended_quant: "",
+        quant_tier: "small",
+        family_id: "kumru-2b",
     },
 ];
 
@@ -204,13 +272,26 @@ mod tests {
                 "turkcell-7b-q4km",
                 "openr1-qwen-7b-tr-q4km",
                 "qwen25-3b-q4km",
-                "bitnet-2b-4t"
+                "bitnet-2b-4t",
+                "trendyol-8b-t1-q4km",
+                "gemma4-12b-qat-q4",
+                "gemma4-e4b-q4km",
+                "kumru-2b-q4km"
             ]
         );
         let sizes: Vec<_> = MODEL_CATALOG.iter().map(|m| m.size_bytes).collect();
         assert_eq!(
             sizes,
-            [4_787_937_536, 4_683_218_944, 2_058_000_000, 1_187_801_280]
+            [
+                4_787_937_536,
+                4_683_218_944,
+                2_058_000_000,
+                1_187_801_280,
+                5_027_783_584,
+                6_975_879_296,
+                4_977_171_584,
+                1_458_558_528
+            ]
         );
         for m in &MODEL_CATALOG {
             assert!(m.url.starts_with("https://huggingface.co/"));

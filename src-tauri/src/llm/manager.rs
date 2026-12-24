@@ -79,6 +79,10 @@ pub fn build_args(cfg: &ServerConfig) -> Vec<String> {
         cfg.ctx_size.to_string(),
         "-t".to_string(),
         cfg.threads.to_string(),
+        // Düşünen modeller (Qwen3 tabanlılar, ör. Trendyol-LLM-8B-T1) düşünmeye ayrılan
+        // belirteçleri tüketip boş yanıt döndürebiliyor; düzeltme işinde düşünme kapatılır.
+        "--reasoning-budget".to_string(),
+        "0".to_string(),
     ];
     if cfg.gpu_layers != 0 {
         let ngl = if cfg.gpu_layers < 0 {
@@ -444,6 +448,8 @@ mod tests {
                 "4096",
                 "-t",
                 "6",
+                "--reasoning-budget",
+                "0",
                 "-ngl",
                 "999"
             ]
@@ -452,13 +458,13 @@ mod tests {
             gpu_layers: 0,
             ..cfg()
         };
-        assert_eq!(build_args(&cpu).len(), 10);
+        assert_eq!(build_args(&cpu).len(), 12);
         assert!(!build_args(&cpu).contains(&"-ngl".to_string()));
         let partial = ServerConfig {
             gpu_layers: 20,
             ..cfg()
         };
-        assert_eq!(build_args(&partial)[10..], ["-ngl", "20"]);
+        assert_eq!(build_args(&partial)[12..], ["-ngl", "20"]);
     }
 
     #[test]
