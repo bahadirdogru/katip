@@ -7,6 +7,17 @@ description: Katip sürümlerinde neler değişti; 0.1.0'dan bugüne yenilikler.
 
 Kurulum dosyaları ve her sürümün tam notları [GitHub sürümler sayfasındadır]({{ site.repo }}/releases).
 
+## 0.7.0
+
+24 Aralık 2026
+
+- **İçe aktarma:** Katip'in dışa aktardığı her biçim geri alınır. InDesign/InCopy (.icml) dosyaları açılır; Word'den dipnotlar, alıntılar, hizalama, üst ve alt simge, yabancı söz işaretleri ve altı düzey başlık gelir. Ayrıntı: [Metin ve proje araçları](kullanim.md#metin-ve-proje-araçları).
+- **Model kataloğu ölçülerek yenilendi:** Trendyol-LLM-8B-T1 ve Gemma 4 12B eklendi; Turkcell-LLM-7b, OpenR1-Qwen-7B-Turkish, Qwen2.5-3B ve BitNet metni bozdukları ya da çalışmadıkları için çıkarıldı. Ayrıntı: [Hangi model](kullanim.md#hangi-model).
+- Yapay zekâ sunucusu düşünme kipi kapalı başlar; düşünen modeller artık boş yanıt vermez.
+- Word'e aktarmada 3–6. düzey başlıklar kendi başlık stiliyle yazılır.
+
+[Tam notlar]({{ site.repo }}/releases/tag/v0.7.0)
+
 ## 0.6.1
 
 23 Aralık 2026
