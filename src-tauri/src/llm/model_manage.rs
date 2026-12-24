@@ -254,14 +254,14 @@ mod tests {
     #[test]
     fn delete_model_removes_file_and_part() {
         let tmp = tempfile::tempdir().unwrap();
-        let file = tmp.path().join("ggml-model-i2_s.gguf");
+        let file = tmp.path().join("gemma-4-12b-it-qat-q4_0.gguf");
         std::fs::write(&file, "x").unwrap();
         std::fs::write(part_path(&file), "x").unwrap();
-        delete_model_in(tmp.path(), "bitnet-2b-4t").unwrap();
+        delete_model_in(tmp.path(), "gemma4-12b-qat-q4").unwrap();
         assert!(!file.exists());
         assert!(!part_path(&file).exists());
         // Olmayan dosyayı silmek hata değildir.
-        delete_model_in(tmp.path(), "bitnet-2b-4t").unwrap();
+        delete_model_in(tmp.path(), "gemma4-12b-qat-q4").unwrap();
         assert_eq!(
             delete_model_in(tmp.path(), "yok").unwrap_err(),
             "model bulunamadı: yok"

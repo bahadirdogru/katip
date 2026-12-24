@@ -229,14 +229,16 @@ pub fn compute_fit_status(model_size_bytes: i64, profile: &Profile) -> &'static 
     "fits"
 }
 
+/// Katalogda küçük model yoktur: denenen küçük modeller metni bozduğu için çıkarıldı.
+/// Belleği az olan bilgisayarda öneri yine en küçük katalog modelidir; sığıp sığmadığını
+/// `compute_fit_status` ayrıca bildirir.
 pub fn recommended_model_id(profile: &Profile) -> &'static str {
     let total_gb = profile.total_ram_bytes as f64 / GIB as f64;
-    if total_gb < 6.0 {
-        "bitnet-2b-4t"
-    } else if total_gb < 10.0 {
-        "qwen25-3b-q4km"
+    // 16 GB'lik bilgisayarlar 15 GB dolayında bellek bildirir.
+    if total_gb < 14.0 {
+        "trendyol-8b-t1-q4km"
     } else {
-        "turkcell-7b-q4km"
+        "gemma4-12b-qat-q4"
     }
 }
 
@@ -303,12 +305,12 @@ mod tests {
             total_ram_bytes: 4 * GIB,
             ..Profile::default()
         };
-        assert_eq!(recommended_model_id(&low), "bitnet-2b-4t");
+        assert_eq!(recommended_model_id(&low), "trendyol-8b-t1-q4km");
         let high = Profile {
             total_ram_bytes: 32 * GIB,
             ..Profile::default()
         };
-        assert_eq!(recommended_model_id(&high), "turkcell-7b-q4km");
+        assert_eq!(recommended_model_id(&high), "gemma4-12b-qat-q4");
     }
 
     #[test]
@@ -362,7 +364,12 @@ mod tests {
             total_ram_bytes: 8 * GIB,
             ..Profile::default()
         };
-        assert_eq!(recommended_model_id(&mid), "qwen25-3b-q4km");
+        assert_eq!(recommended_model_id(&mid), "trendyol-8b-t1-q4km");
+        let on_alti = Profile {
+            total_ram_bytes: 15 * GIB + GIB / 2,
+            ..Profile::default()
+        };
+        assert_eq!(recommended_model_id(&on_alti), "gemma4-12b-qat-q4");
     }
 
     #[test]

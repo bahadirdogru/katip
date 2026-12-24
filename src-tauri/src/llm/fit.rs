@@ -30,16 +30,15 @@ mod tests {
             total_ram_bytes: 4 * GIB,
             ..Profile::default()
         });
-        assert_eq!(status_of(&low, "turkcell-7b-q4km"), "wont_fit");
-        assert_eq!(status_of(&low, "qwen25-3b-q4km"), "fits");
-        assert_eq!(status_of(&low, "bitnet-2b-4t"), "fits");
+        assert_eq!(status_of(&low, "trendyol-8b-t1-q4km"), "wont_fit");
+        assert_eq!(status_of(&low, "gemma4-12b-qat-q4"), "wont_fit");
 
         let mid = enrich_catalog_with_fit(&Profile {
             total_ram_bytes: 8 * GIB,
             ..Profile::default()
         });
-        assert_eq!(status_of(&mid, "turkcell-7b-q4km"), "may_be_slow");
-        assert_eq!(status_of(&mid, "openr1-qwen-7b-tr-q4km"), "may_be_slow");
+        assert_eq!(status_of(&mid, "trendyol-8b-t1-q4km"), "may_be_slow");
+        assert_eq!(status_of(&mid, "gemma4-12b-qat-q4"), "wont_fit");
 
         let high = enrich_catalog_with_fit(&Profile {
             total_ram_bytes: 32 * GIB,
