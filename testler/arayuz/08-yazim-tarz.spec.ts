@@ -15,11 +15,28 @@ test.describe('Yazım denetimi ve tarz kuralları', () => {
 		await expect(hata).toHaveText(['Herkez']);
 	});
 
-	test('özel ad sorgusu yanlış yazımı özel ad saymaz', async ({ uyg }) => {
-		const yanit = await uyg.komut<boolean[]>('dil_ozel_adlar', {
-			kelimeler: ['Zeynep', 'Foça', 'Herkez', 'Yalnış']
+	test('düzeltme işaretli kelimeler ve kısaltmalar işaretlenmez; derlemden gelen yanlışlar işaretlenir', async ({
+		uyg
+	}) => {
+		await uyg.icerik(
+			'<p>Rüzgârda uçan kâğıt hâlâ orada; TDK ve TBMM vb. kurumlar çevrimiçi. Buyuk komsu konuşdu, birgün farkettim.</p>'
+		);
+		const hata = uyg.sayfa.locator('.ProseMirror .spell-error');
+		await expect(hata).toHaveText(['Buyuk', 'komsu', 'konuşdu', 'birgün', 'farkettim'], {
+			timeout: 30_000
 		});
-		expect(yanit).toEqual([true, true, false, false]);
+	});
+
+	test('yazım kararı ve önerisi arka uçtan gelir', async ({ uyg }) => {
+		const karar = await uyg.komut<boolean[]>('dil_yazim_denetle', {
+			kelimeler: ['Zeynep', 'Foça', 'hikâye', 'TDK', 'Herkez', 'Yalnış', 'buyuk', 'farkettim']
+		});
+		expect(karar).toEqual([true, true, true, true, false, false, false, false]);
+		expect(await uyg.komut<string | null>('dil_yazim_onerisi', { kelime: 'farkettim' })).toBe(
+			'fark ettim'
+		);
+		expect(await uyg.komut<string | null>('dil_yazim_onerisi', { kelime: 'cicek' })).toBe('çiçek');
+		expect(await uyg.komut<string | null>('dil_yazim_onerisi', { kelime: 'kitap' })).toBeNull();
 	});
 
 	test('tarz kuralı onaylanınca yalnızca kuralın bulduğu söz değişir', async ({ uyg }) => {

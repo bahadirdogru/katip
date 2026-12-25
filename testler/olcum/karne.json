@@ -55,28 +55,43 @@
 			"deger": 1
 		},
 		"yazim.yakalama": {
-			"deger": 0.9563,
-			"pay": 153,
+			"deger": 0.9938,
+			"pay": 159,
 			"payda": 160
 		},
 		"yazim.kabul": {
-			"deger": 0.9818,
-			"pay": 216,
-			"payda": 220
+			"deger": 1,
+			"pay": 250,
+			"payda": 250
 		},
 		"yazim.oneri": {
-			"deger": 0.8837,
-			"pay": 114,
-			"payda": 129
+			"deger": 0.9748,
+			"pay": 155,
+			"payda": 159
+		},
+		"yazim.sinama.yakalama": {
+			"deger": 0.9125,
+			"pay": 73,
+			"payda": 80
+		},
+		"yazim.sinama.kabul": {
+			"deger": 1,
+			"pay": 120,
+			"payda": 120
+		},
+		"yazim.sinama.oneri": {
+			"deger": 0.9041,
+			"pay": 66,
+			"payda": 73
 		},
 		"yazim.cumle.yakalama": {
-			"deger": 0.9545,
-			"pay": 21,
+			"deger": 1,
+			"pay": 22,
 			"payda": 22
 		},
 		"yazim.cumle.alarmsiz": {
-			"deger": 0.95,
-			"pay": 38,
+			"deger": 1,
+			"pay": 40,
 			"payda": 40
 		},
 		"yazim.ozel_ad": {
@@ -85,8 +100,8 @@
 			"payda": 22
 		},
 		"yazim.kisaltma": {
-			"deger": 0.5,
-			"pay": 4,
+			"deger": 1,
+			"pay": 8,
 			"payda": 8
 		},
 		"model.dilbilgisi.duzeltme": {
@@ -182,16 +197,16 @@
 			"payda": 2
 		},
 		"test.arkauc": {
-			"deger": 334
+			"deger": 341
 		},
 		"test.arayuz": {
-			"deger": 39
+			"deger": 40
 		},
 		"test.ornek_cumle": {
 			"deger": 400
 		},
 		"arayuz.gecen": {
-			"deger": 38
+			"deger": 39
 		},
 		"arayuz.basarisiz": {
 			"deger": 0
@@ -213,9 +228,9 @@
 			"deger": 8
 		},
 		"komut.testli": {
-			"deger": 0.8667,
-			"pay": 78,
-			"payda": 90
+			"deger": 0.8681,
+			"pay": 79,
+			"payda": 91
 		}
 	}
 }

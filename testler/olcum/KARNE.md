@@ -33,13 +33,16 @@ Bu dosyayı `npm run olcum -- --yaz` yazar; elle düzenlenmez. Ölçülerin anla
 
 | Ölçü | Değer | Sınır | Hedef |
 |---|---|---|---|
-| İşaretlenen yanlış kelime (sözlük) | %95,6 (153/160) | ≥ %95 | %99 |
-| Kabul edilen doğru kelime (sözlük) | %98,2 (216/220) | ≥ %98 | %100 |
-| Doğrusu ilk beş öneride | %88,4 (114/129) | ≥ %88 | %95 |
-| Gerçek pencerede işaretlenen yanlış kelime | %95,5 (21/22) | ≥ %95 | %98 |
-| Gerçek pencerede yanlış uyarısız cümle | %95 (38/40) | ≥ %95 | %98 |
+| İşaretlenen yanlış kelime | %99,4 (159/160) | ≥ %99 | %100 |
+| Kabul edilen doğru kelime (özel adlar ve kısaltmalarla) | %100 (250/250) | ≥ %100 | %100 |
+| Doğrusu sağ tık önerilerinde | %97,5 (155/159) | ≥ %97 | %99 |
+| Sınama kümesi: işaretlenen yanlış kelime | %91,3 (73/80) | ≥ %91 | %98 |
+| Sınama kümesi: kabul edilen doğru kelime | %100 (120/120) | ≥ %100 | %100 |
+| Sınama kümesi: doğrusu sağ tık önerilerinde | %90,4 (66/73) | ≥ %90 | %95 |
+| Gerçek pencerede işaretlenen yanlış kelime | %100 (22/22) | ≥ %100 | %100 |
+| Gerçek pencerede yanlış uyarısız cümle | %100 (40/40) | ≥ %100 | %100 |
 | Gerçek pencerede işaretlenmeyen özel ad | %100 (22/22) | ≥ %100 | %100 |
-| Gerçek pencerede işaretlenmeyen kısaltma | %50 (4/8) | ≥ %50 | %100 |
+| Gerçek pencerede işaretlenmeyen kısaltma | %100 (8/8) | ≥ %100 | %100 |
 
 ## İndirilen modeller
 
@@ -75,16 +78,16 @@ Bu dosyayı `npm run olcum -- --yaz` yazar; elle düzenlenmez. Ölçülerin anla
 
 | Ölçü | Değer | Sınır | Hedef |
 |---|---|---|---|
-| Arka uç testi (Rust) | 334 | ≥ 334 |  |
-| Arayüz testi (gerçek pencere) | 39 | ≥ 39 |  |
+| Arka uç testi (Rust) | 341 | ≥ 341 |  |
+| Arayüz testi (gerçek pencere) | 40 | ≥ 40 |  |
 | Noktalama örnek cümlesi | 400 | ≥ 400 |  |
-| Geçen arayüz testi | 38 | ≥ 38 |  |
+| Geçen arayüz testi | 39 | ≥ 39 |  |
 | Başarısız arayüz testi | 0 | ≤ 0 | 0 |
 | Atlanan arayüz testi (model ister) | 2 | ≤ 2 | 0 |
 | Testi olan özellik | %78,9 (41/52) | ≥ %78 | %100 |
 | Gerçek pencerede sınanan özellik | %32,7 (17/52) | ≥ %32 | %60 |
 | Hiç testi olmayan özellik | 8 | ≤ 8 | 0 |
-| Testli bir özelliğe bağlı komut | %86,7 (78/90) | ≥ %86 | %100 |
+| Testli bir özelliğe bağlı komut | %86,8 (79/91) | ≥ %86 | %100 |
 
 ## Hız ve boyut
 

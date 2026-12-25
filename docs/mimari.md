@@ -24,7 +24,7 @@ Katip, bireysel yazar ve editörün metne odaklanmasını hedefleyen, tamamen ç
 | **Tesseract 5 + tessdata_fast** (metin tanıma; `tesseract-rs`, statik bağlı) | Türkçe modeli 4,3 MB, işlemcide sayfa başına ~1 sn; sistemde kurulu Tesseract ya da ek DLL gerekmez. Bedeli: C++ derlemesi (CMake) |
 | **hayro** (PDF sayfası çizimi) | Taranmış sayfaları saf Rust'ta görüntüye çevirir; PDFium gibi ek bir ikili gerekmez |
 | **SQLite** (`veri/sozluk.db`) | Tek dosya, salt okunur, indeksli ve tam metin aramalı; bellek yüklemez |
-| **hunspell-wasm + hunspell-tr** | Yazım denetimi web görünümünde; yalnızca büyük harfle başlayıp sözlükte bulunmayan kelimeler özel ad mı diye arka uca sorulur (`dil_ozel_adlar`) |
+| **akana-core + hunspell-wasm** (yazım denetimi) | Kelimenin doğru yazılıp yazılmadığına arka uç karar verir (`dil_yazim_denetle`: çözümleyici, bilinen yanlışlar listesi, sözlükteki özel ad tablosu); böylece düzeltme işaretli yazımlar, kısaltmalar ve özel adlar işaretlenmez. Web görünümündeki hunspell sözlüğü önerileri üretir; arka uç geçersiz önerileri süzer ve kendi önerisini ekler (`dil_yazim_onerisi`) |
 
 ## 3. Sistem
 
@@ -80,7 +80,7 @@ Katip, bireysel yazar ve editörün metne odaklanmasını hedefleyen, tamamen ç
 | Sohbet modelleri | `get_model_catalog`, `get_installed_models`, `download_model`, `get_model_download_progress`, `select_model`, `delete_model`, `get_disk_usage`, `list_hugging_face_gguf`, `download_hugging_face_model` |
 | Donanım | `get_hardware_profile`, `refresh_hardware_profile`, `get_system_monitor` |
 | Dosya | `save_kitap`, `load_kitap`, `belge_ice_aktar`, `belge_disa_aktar`, `ocr_ice_aktar`, `ocr_iptal` |
-| Biçimbilim ve metin | `dil_cozumle`, `dil_cekimle`, `dil_hecele`, `dil_ozel_adlar`, `dil_deasciify`, `dil_kok_sayimi`, `dil_bolum_olcumleri`, `dil_kok_bicimleri`, `dil_uyarla`, `dil_editor_degerlendir`, `noktalama_kurallari` |
+| Biçimbilim ve metin | `dil_cozumle`, `dil_cekimle`, `dil_hecele`, `dil_yazim_denetle`, `dil_yazim_onerisi`, `dil_deasciify`, `dil_kok_sayimi`, `dil_bolum_olcumleri`, `dil_kok_bicimleri`, `dil_uyarla`, `dil_editor_degerlendir`, `noktalama_kurallari` |
 | Sözlük | `sozluk_ara`, `sozluk_onerile`, `sozluk_es_anlamlilar`, `sozluk_zit_anlamlilar`, `sozluk_deyim_ara`, `sozluk_rastgele_atasozu`, `sozluk_kaynaklar`, `sozluk_istatistik`, `sozluk_yanlis_yazim`, `sozluk_yazim`, `sozluk_ozel_ad`, `sozluk_bulmaca_ara`, `sozluk_etkisiz_kelimeler`, `sozluk_metin_istatistigi` |
 | Dil bilgisi ve bağlam modelleri | `dilbilgisi_durumu`, `dilbilgisi_indir`, `dilbilgisi_indirme_durumu`, `dilbilgisi_sil`, `dilbilgisi_denetle`; `baglam_durumu`, `baglam_indir`, `baglam_indirme_durumu`, `baglam_sil`, `baglam_sirala` |
 | Küçük modeller | `kucuk_model_durumu`, `kucuk_model_indir`, `kucuk_model_indirme_durumu`, `kucuk_model_sil`; `adlar_tara`, `adlar_dizini`, `noktalama_denetle`, `duygu_tara` |

@@ -2,8 +2,8 @@ import type { Editor } from '@tiptap/core';
 import type { Node as PMNode } from '@tiptap/pm/model';
 import { Plugin, PluginKey } from '@tiptap/pm/state';
 import { Decoration, DecorationSet, type EditorView } from '@tiptap/pm/view';
-import { dilOzelAdlar } from '$lib/api/dil';
-import { isaretlenmeli, isReady, ozelAdlariSor, testSpelling, tokenize } from './spellChecker';
+import { dilYazimDenetle, YAZIM_SORGU_SINIRI } from '$lib/api/dil';
+import { isReady, kararlariSor, tokenize, yanlisMi } from './spellChecker';
 
 export const spellPluginKey = new PluginKey<DecorationSet>('spellcheck');
 
@@ -33,7 +33,7 @@ function buildSpellDecorations(doc: PMNode): DecorationSet {
 		for (const token of tokenize(text)) {
 			if (yabanci.some(([from, to]) => token.from < to && token.to > from)) continue;
 			if (token.ek) continue;
-			if (!testSpelling(token.word) && isaretlenmeli(token.word)) {
+			if (yanlisMi(token.word)) {
 				decorations.push(
 					Decoration.inline(blockStart + token.from, blockStart + token.to, {
 						class: 'spell-error',
@@ -57,12 +57,13 @@ export function createSpellcheckPlugin() {
 	let debounceTimer: ReturnType<typeof setTimeout> | null = null;
 	let soruluyor = false;
 
-	// İşaretler hesaplanırken sıraya alınan büyük harfli kelimeleri sorar; yanıt gelince
-	// işaretler yeniden hesaplanır.
-	function ozelAdlariDenetle(view: EditorView) {
+	// İşaretler hesaplanırken sıraya alınan kelimelerin kararını sorar; yanıt gelince işaretler
+	// yeniden hesaplanır. Uzun metinde sıra birkaç çağrıda boşalır: her yanıtın ardından gelen
+	// güncelleme sıradakileri sorar.
+	function kararlariDenetle(view: EditorView) {
 		if (soruluyor) return;
 		soruluyor = true;
-		void ozelAdlariSor(dilOzelAdlar)
+		void kararlariSor(dilYazimDenetle, YAZIM_SORGU_SINIRI)
 			.then((degisti) => {
 				soruluyor = false;
 				if (!degisti || view.isDestroyed) return;
@@ -90,10 +91,10 @@ export function createSpellcheckPlugin() {
 			}
 		},
 		view(ilk) {
-			ozelAdlariDenetle(ilk);
+			kararlariDenetle(ilk);
 			return {
 				update(view: EditorView, prevState) {
-					ozelAdlariDenetle(view);
+					kararlariDenetle(view);
 					if (!view.state.doc.eq(prevState.doc)) {
 						if (debounceTimer) clearTimeout(debounceTimer);
 						debounceTimer = setTimeout(() => {

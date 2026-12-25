@@ -32,7 +32,7 @@ test.describe('Ölçüm', () => {
 			uyg.sayfa.$$eval('.ProseMirror > p', (ps) =>
 				ps.map((p) => [...p.querySelectorAll('.spell-error')].map((e) => e.textContent ?? ''))
 			);
-		// Sözlük yüklenir, ardından özel ad yanıtları gelir: işaretler üç saniye değişmeyene dek beklenir.
+		// Sözlük yüklenir, ardından yazım kararları arka uçtan gelir: işaretler üç saniye değişmeyene dek beklenir.
 		await expect(uyg.sayfa.locator('.ProseMirror .spell-error').first()).toBeVisible({
 			timeout: 60_000
 		});

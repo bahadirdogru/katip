@@ -2,9 +2,9 @@
 	// Editörün sağ tık menüsü: yazım önerileri (yanlış yazılmış kelimede) ve "Sözlükte ara".
 	import BookOpenIcon from '@lucide/svelte/icons/book-open';
 	import SparklesIcon from '@lucide/svelte/icons/sparkles';
-	import { sozlukYanlisYazim } from '$lib/api';
+	import { dilYazimDenetle, dilYazimOnerisi, sozlukYanlisYazim } from '$lib/api';
 	import { buyukHarfiKoru } from '$lib/editor/kelime';
-	import { addWord, getSuggestions } from '$lib/editor/spellChecker';
+	import { addWord, getSuggestions, kullanicininKelimesi } from '$lib/editor/spellChecker';
 	import { baglamStore } from '$lib/stores/baglamStore.svelte';
 	import { DIL_KISAYOLU, dilStore } from '$lib/stores/dilStore.svelte';
 
@@ -59,7 +59,65 @@
 		};
 	});
 
-	let adaylar = $derived(misspelled ? getSuggestions(word, ADAY) : []);
+	/** Öneriyi kelimenin yazıldığı gibi büyütür: "BUYUK" → "BÜYÜK", "Buyuk" → "Büyük". */
+	function yazimiKoru(ozgun: string, yeni: string): string {
+		const tumuBuyuk = ozgun.length > 1 && ozgun === ozgun.toLocaleUpperCase('tr-TR');
+		return tumuBuyuk ? yeni.toLocaleUpperCase('tr-TR') : buyukHarfiKoru(ozgun, yeni);
+	}
+
+	/** Arka ucun önerisi: bilinen yanlışın doğrusu ya da Türkçe harfli biçim ("ogrenci"). */
+	let arkaUcOnerisi = $state<string | null>(null);
+
+	$effect(() => {
+		const kelime = word;
+		arkaUcOnerisi = null;
+		if (!misspelled || !dilStore.masaustu) return;
+		let gecerli = true;
+		dilYazimOnerisi(kelime)
+			.then((o) => {
+				if (gecerli && o) arkaUcOnerisi = yazimiKoru(kelime, o);
+			})
+			.catch(() => {});
+		return () => {
+			gecerli = false;
+		};
+	});
+
+	/** Sözlüğün (hunspell) önerileri; içinde geçersiz biçimler de bulunabilir ("cic ek"). */
+	let hamAdaylar = $derived(
+		misspelled ? getSuggestions(word, ADAY).filter((a) => a !== word) : []
+	);
+	/** Arka ucun doğru saydığı öneriler; yanıt gelene dek `null` (öneri gösterilmez). */
+	let suzulmus = $state.raw<string[] | null>(null);
+
+	$effect(() => {
+		const liste = hamAdaylar;
+		suzulmus = null;
+		if (liste.length === 0 || !dilStore.masaustu) return;
+		let gecerli = true;
+		const parcalar = [...new Set(liste.flatMap((a) => a.split(/[\s-]+/)).filter(Boolean))];
+		dilYazimDenetle(parcalar)
+			.then((yanit) => {
+				if (!gecerli) return;
+				const dogru = new Set(parcalar.filter((p, i) => yanit[i] || kullanicininKelimesi(p)));
+				suzulmus = liste.filter((a) =>
+					a
+						.split(/[\s-]+/)
+						.filter(Boolean)
+						.every((p) => dogru.has(p))
+				);
+			})
+			.catch(() => {
+				if (gecerli) suzulmus = liste;
+			});
+		return () => {
+			gecerli = false;
+		};
+	});
+
+	let adaylar = $derived(dilStore.masaustu ? (suzulmus ?? []) : hamAdaylar);
+	/** Öneriler arka uçtan bekleniyor: bu sırada "Öneri bulunamadı" yazılmaz. */
+	let bekleniyor = $derived(dilStore.masaustu && hamAdaylar.length > 0 && suzulmus === null);
 	/** Bağlam modeli (BERTurk) kuruluysa adayların cümleye göre sırası */
 	let sirali = $state.raw<string[] | null>(null);
 
@@ -81,7 +139,9 @@
 	});
 
 	let suggestions = $derived(
-		(sirali ?? adaylar).filter((s) => s !== bilinenDogru).slice(0, GORUNEN_ONERI)
+		[...(arkaUcOnerisi ? [arkaUcOnerisi] : []), ...(sirali ?? adaylar)]
+			.filter((s, i, liste) => s !== bilinenDogru && liste.indexOf(s) === i)
+			.slice(0, GORUNEN_ONERI)
 	);
 
 	function handleAddToDictionary() {
@@ -111,14 +171,14 @@
 			{#each suggestions as suggestion, i (suggestion)}
 				<button class="spell-popup-item" role="menuitem" onclick={() => onReplace(suggestion)}>
 					{suggestion}
-					{#if sirali && i === 0}
+					{#if sirali && suggestion === sirali[0]}
 						<span class="spell-popup-note">cümleye en uygun</span>
 					{/if}
 				</button>
 			{/each}
 		</div>
 		<div class="spell-popup-divider"></div>
-	{:else if misspelled}
+	{:else if misspelled && !bekleniyor}
 		<div class="spell-popup-empty">Öneri bulunamadı</div>
 		<div class="spell-popup-divider"></div>
 	{/if}

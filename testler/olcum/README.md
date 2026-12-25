@@ -60,7 +60,7 @@ Modeller depoda olmadığı için (toplam 3 GB; sohbet modelleri 5–7 GB) `mode
 
 **Noktalama kuralları, editör okuması, çekim.** [`src-tauri/tests/ornek_metinler.rs`](../../src-tauri/tests/ornek_metinler.rs), `testler/metinler/` altındaki örnekleri kurallardan geçirir ve saydıklarını yazar: 152 yanlış ve 248 doğru noktalama örneği, üç editör okuması metni, dört çekim örneği, örnek kitap. "Bilinen kaçak" işaretli örnekler paydada kalır; karne bu yüzden kuralların bugünkü gücünü gösterir, testin geçip geçmediğini değil.
 
-**Yazım denetimi.** [`veri/yazim.json`](veri/yazim.json): 160 yanlış yazım (doğrusuyla), 250 doğru kelime (çoğu çok ekli; 22'si özel ad, 8'i kısaltma), 40 cümle. Yanlışlar ve 220 doğru kelime sözlükten (hunspell) doğrudan geçirilir. Cümleler, özel adlar ve kısaltmalar gerçek pencerede ölçülür, çünkü uygulamanın davranışı yalnızca sözlük değildir: kesmeden sonraki ek ayrı denetlenmez, büyük harfli bilinmeyen kelime arka uca "özel ad mı?" diye sorulur.
+**Yazım denetimi.** Karar arka uçtadır (`src-tauri/src/dil/yazim.rs`: çözümleyici, bilinen yanlışlar listesi, özel ad tablosu); arayüzdeki hunspell sözlüğü yalnızca öneri üretir. İki küme vardır. [`veri/yazim.json`](veri/yazim.json): 160 yanlış yazım (doğrusuyla), 250 doğru kelime (çoğu çok ekli; 22'si özel ad, 8'i kısaltma), 40 cümle. Bilinen yanlışlar listesi bu kümenin kaçırılan örneklerine bakılarak yazıldı; bu yüzden buradaki oran görülmemiş metindeki başarıyı göstermez, yalnızca gerilemeyi yakalar. [`veri/yazim-sinama.json`](veri/yazim-sinama.json): kurallara ve ilk kümeye bakılmadan yazılmış 80 yanlış, 120 doğru kelime; genelleme bu kümeyle ölçülür ve **bu kümeye bakılarak kural yazılmaz** (kaçırdıkları düzeltilecekse örnek ilk kümeye de eklenir, sınama kümesi yenilenir). Kelimeler `yazim_olcumu.rs` testinde karardan geçer; cümleler, özel adlar ve kısaltmalar ayrıca gerçek pencerede ölçülür (kesmeden sonraki ek ayrı denetlenmez, kararlar arka uçtan sonradan gelir). Öneri ölçüsü, sağ tık menüsünün gösterdiği listeyi (sözlük tablosundaki doğru, arka ucun önerisi, hunspell adayları) yeniden kurar; menünün geçersiz adayları atan süzgeci ölçümde yoktur, bu yüzden ölçü çoğu örnekte gerçek menüden kötümserdir.
 
 **İndirilen modeller.** Her model, arayüzün çağırdığı sarmalayıcıyla (süzgeçleri dâhil) çalıştırılır:
 
@@ -136,14 +136,29 @@ Yeni örnek eklemek oranı düşürebilir; bu bir gerileme değil, ölçümün i
 
 İlk karne, testlerin bugüne dek göstermediği açıkları sayıya döktü. Hepsi `ayrinti/` dökümlerinden okunabilir.
 
-- **Sözlük düzeltme işaretli yazımı yanlış sayıyor:** *rüzgâr*, *kâğıt*, *hikâye*, *hâlâ* ve *büyükanne* işaretleniyor. Öte yandan *ambülans*, *metod*, *müsade*, *hakında*, *konuşdu* ve Türkçe harfsiz *buyuk*, *komsu* kabul ediliyor.
-- **Türkçe harfsiz yazımda öneri zayıf:** *ogrenci*, *gunes*, *cicek* için doğrusu ilk beş öneride yok.
+- **Sözlük düzeltme işaretli yazımı yanlış sayıyordu:** *rüzgâr*, *kâğıt*, *hikâye*, *hâlâ* ve *büyükanne* işaretleniyor; *ambülans*, *metod*, *müsade*, *hakında*, *konuşdu* ve Türkçe harfsiz *buyuk*, *komsu* kabul ediliyordu. Kısaltmalar (*TDK*, *TBMM*, *vb.*) yanlış diye işaretleniyordu. **Düzeltildi** (aşağıda).
+- **Türkçe harfsiz yazımda öneri zayıftı:** *ogrenci*, *gunes*, *cicek* için doğrusu ilk beş öneride yoktu. **Düzeltildi.**
 - **Dil bilgisi modeli eğitildiği türlerde tam:** bitişik yazılan *de/da*, *ki*, *mi*, *ya da* ve ünlü daralmasında 35 örneğin 35'i düzeliyor, 60 doğru cümlenin hiçbirine dokunulmuyor; ayrı yazılmış bulunma eki seçeneği açıkken 6 örneğin 6'sı düzeliyor ve doğru cümlelerde yanlış uyarı çıkmıyor. Kesme işareti, özel ad büyük harfi ve düzeltme işareti türlerinde ise 20 örneğin 1'i yakalanıyor; bunlar modelin kapsamında değil.
 - **Kişi dizini unvanı atıyor, lakabı ad sanabiliyor:** 44 kişinin 29'u unvanıyla tam bulunuyor; 13'ünde unvan düşüyor (*Hasan Efendi* → *Hasan*), ikisi kaçıyor (*Topal Hüsnü* → *Topal*). Cins isim olarak geçen *Gül* kişi sayıldı.
 - **Duygu modeli düz cümleyi olumlu okuyor:** yön 60 cümlenin 60'ında doğru, ama 30 nötr cümlenin 7'si olumlu çıkıyor (*Türkçede sekiz ünlü harf vardır.* → +0,75).
 - **Noktalama önerisi az ama yerinde:** silinen 92 virgülün 29'unu geri öneriyor; önerdiklerinin hepsi doğru yerde, özgün metinde hiç fazladan öneri yok.
 
-Bunlar bu çalışmada düzeltilmedi; karne onları artık her sürümde gösterecek.
+Yazım dışındakiler düzeltilmedi; karne onları her sürümde gösterir.
+
+### Yazım denetiminin düzeltilmesi
+
+Yazım kararı arayüzdeki hunspell sözlüğünden alınıp uygulamanın Türkçe çözümleyicisine (akana-core) bağlandı. Gerekçe ölçümdür: çözümleyici 250 doğru kelimenin 250'sini kabul etti; depodaki metinlerin 7.064 ayrı kelimesinde hunspell'in işaretleyip çözümleyicinin kabul ettiği 199 kelimenin neredeyse hepsi doğruydu (*hikâye*, *hâlâ*, *TDK*, *çevrimiçi*, *önbelleğini*), hunspell'in kabul edip çözümleyicinin reddettiği 87 kelimenin çoğu ise derlemden gelen gürültüydü (*buyuk*, *genc*, *haric*).
+
+| Ölçü | Önce | Sonra |
+|---|---|---|
+| İlk küme: işaretlenen yanlış | 153/160 | 159/160 |
+| İlk küme: kabul edilen doğru | 216/220 (özel ad ve kısaltma hariç) | 250/250 |
+| Sınama kümesi: işaretlenen yanlış | ölçülmedi | 73/80 |
+| Sınama kümesi: kabul edilen doğru | ölçülmedi | 120/120 |
+
+Sınama kümesinde kaçanlar çözümleyicinin kök sözlüğünde madde olarak duran yaygın yanlışlardır: *sarmısak*, *eksersiz*, *müdahele*, *çiklet*, *karnıbahar*, *züccaciye*, *dersane*. İlk kümede kaçan *tesbih* bilerek bırakıldı: *makina*, *meyva*, *ızdırap*, *mütevazi* ve *tesbih* sözlüklerde ayrı madde olarak da geçtiği için yanlış sayılmaz.
+
+İnceleme sırasında vazgeçilenler: sözlük veritabanındaki yanlış yazım tablosu karara sokulmadı (içinde *dışişleri*, *kamelya*, *avut* gibi doğru kelimeler var; tablo yalnızca menüde öneri verir). Düzeltme işareti konmamış yazım (*hikaye*) yanlış sayılmaz.
 
 ## Kapsamadıkları
 

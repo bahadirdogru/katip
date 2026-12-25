@@ -46,13 +46,6 @@ export function isReady(): boolean {
 	return hunspell !== null;
 }
 
-export function testSpelling(word: string): boolean {
-	if (!hunspell) return true;
-	if (word.length < 2) return true;
-	if (/^\d+$/.test(word)) return true;
-	return hunspell.testSpelling(word);
-}
-
 export function getSuggestions(word: string, max = 5): string[] {
 	if (!hunspell) return [];
 	try {
@@ -66,6 +59,7 @@ export function getSuggestions(word: string, max = 5): string[] {
 export function addWord(word: string): void {
 	if (!hunspell) return;
 	hunspell.addWord(word);
+	(kullaniciKelimeleri ??= new Set(loadUserWords())).add(word);
 	const words = loadUserWords();
 	if (!words.includes(word)) {
 		words.push(word);
@@ -83,44 +77,55 @@ export interface SpellToken {
 
 const HARF = new RegExp(TURKISH_WORD_SOURCE.replace('+', ''));
 const KESME = "'’ʼ‘";
-const BUYUK_HARF = /^[A-ZÇĞİÖŞÜÂÎÛ]/;
-
-// Büyük harfle başlayıp yazım sözlüğünde bulunmayan kelimeler arka uca sorulur: bilinen
-// özel adlar ("Zeynep", "Bozcaada") işaretlenmez. Yanıt gelene dek kelime işaretlenmez.
-const ozelAdlar = new Map<string, boolean>();
+// Yazım kararını arka uç verir (çözümleyici ve sözlük tabloları; `dil_yazim_denetle`):
+// "hikâye", "TDK", "Bozcaada" doğrudur, "buyuk" yanlıştır. Kararı henüz gelmemiş kelime
+// sıraya alınır ve o ana dek işaretlenmez. Arka uç yoksa (tarayıcıda geliştirme) hunspell
+// sözlüğü tek başına karar verir; hunspell ayrıca önerileri üretir.
+const kararlar = new Map<string, boolean>();
 const sorulacak = new Set<string>();
+let arkaUcYok = false;
+let kullaniciKelimeleri: Set<string> | null = null;
 
 /**
- * Yazımı sözlükte bulunmayan kelime işaretlensin mi? Büyük harfle başlayan kelime için
- * özel ad yanıtı henüz yoksa kelime sıraya alınır ve şimdilik işaretlenmez.
+ * Kelime kullanıcının sözlüğünde mi? Küçük harfle eklenen kelimenin cümle başındaki ve
+ * tümü büyük harfli yazımı da sayılır.
  */
-export function isaretlenmeli(word: string): boolean {
-	if (!BUYUK_HARF.test(word)) return true;
-	const bilinen = ozelAdlar.get(word);
-	if (bilinen === undefined) {
+export function kullanicininKelimesi(word: string): boolean {
+	kullaniciKelimeleri ??= new Set(loadUserWords());
+	return kullaniciKelimeleri.has(word) || kullaniciKelimeleri.has(word.toLocaleLowerCase('tr-TR'));
+}
+
+/** Kelime yanlış yazılmış diye işaretlensin mi? */
+export function yanlisMi(word: string): boolean {
+	if (word.length < 2) return false;
+	if (kullanicininKelimesi(word)) return false;
+	if (arkaUcYok) return hunspell !== null && !hunspell.testSpelling(word);
+	const karar = kararlar.get(word);
+	if (karar === undefined) {
 		sorulacak.add(word);
 		return false;
 	}
-	return !bilinen;
+	return !karar;
 }
 
 /**
- * Sıradaki kelimeleri arka uca sorar. Yeni yanıt geldiyse `true` döner (işaretler yeniden
- * hesaplanmalıdır). Sorgu başarısız olursa kelimeler özel ad sayılmaz.
+ * Sıradaki kelimelerin kararını arka uçtan ister (çağrı başına en çok `sinir` kelime; kalanı
+ * sonraki çağrıya kalır). Yeni karar geldiyse `true` döner: işaretler yeniden hesaplanmalıdır.
+ * Arka uca ulaşılamazsa bundan sonra hunspell sözlüğü kullanılır.
  */
-export async function ozelAdlariSor(
-	sor: (kelimeler: string[]) => Promise<boolean[]>
+export async function kararlariSor(
+	sor: (kelimeler: string[]) => Promise<boolean[]>,
+	sinir: number
 ): Promise<boolean> {
-	if (sorulacak.size === 0) return false;
-	const kelimeler = [...sorulacak];
-	sorulacak.clear();
-	let yanit: boolean[] = [];
+	if (arkaUcYok || sorulacak.size === 0) return false;
+	const kelimeler = [...sorulacak].slice(0, sinir);
+	for (const k of kelimeler) sorulacak.delete(k);
 	try {
-		yanit = await sor(kelimeler);
+		const yanit = await sor(kelimeler);
+		kelimeler.forEach((k, i) => kararlar.set(k, yanit[i] === true));
 	} catch {
-		// arka uç yok ya da sözlük açılamadı
+		arkaUcYok = true;
 	}
-	kelimeler.forEach((k, i) => ozelAdlar.set(k, yanit[i] === true));
 	return true;
 }
 

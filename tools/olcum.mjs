@@ -362,55 +362,51 @@ function ozellikHaritasi() {
 // Yazım denetimi: sözlük (hunspell) kelime kümesinden geçirilir
 // ---------------------------------------------------------------------------------------------
 
+/**
+ * Öneri ölçüsü: işaretlenen her yanlış için doğrusu, sağ tık menüsünde görünen önerilerin
+ * içinde mi? Menü (SpellSuggestion.svelte) önce sözlük tablosundaki doğruyu, sonra arka ucun
+ * önerisini, sonra arayüzdeki sözlüğün (hunspell) önerilerini gösterir. Arka ucun payı
+ * `yazim_olcumu.rs` testinden gelir; yazım kararının kendisini de o test ölçer.
+ */
 async function yazimOlc() {
-	const kume = okuJson('testler', 'olcum', 'veri', 'yazim.json');
+	// Karar bu çalıştırmada ölçülmediyse eski dosyadan öneri ölçüsü çıkarılmaz.
+	if (typeof ham['yazim.yanlis'] !== 'number') return;
 	const { createHunspellFromStrings } = await import('hunspell-wasm');
 	const h = await createHunspellFromStrings(
 		readFileSync(yol('static', 'dictionaries', 'tr_TR.aff'), 'utf8'),
 		readFileSync(yol('static', 'dictionaries', 'tr_TR.dic'), 'utf8')
 	);
-	// Uygulamadaki `testSpelling` ile aynı kural (src/lib/editor/spellChecker.ts).
-	// Kelime, uygulamadaki gibi harf dizilerine bölünür ("vb." → "vb"); hepsi sözlükte olmalı.
-	const HARFLER = /[a-zA-ZçÇğĞıİöÖşŞüÜâÂîÎûÛ]+/g;
-	const dogruMu = (kelime) =>
-		(kelime.match(HARFLER) ?? []).every(
-			(k) => k.length < 2 || /^\d+$/.test(k) || h.testSpelling(k)
-		);
-	const ayrinti = [];
-	// Yanlış kelimeler: tek kelimelik olanlar sözlükte bulunmamalı.
-	const yanlis = kume.yanlis.filter((o) => !/\s/.test(o.yanlis));
-	let isaretlenen = 0;
-	let oneride = 0;
-	let onerilebilir = 0;
-	for (const o of yanlis) {
-		if (dogruMu(o.yanlis)) {
-			ayrinti.push(`KAÇAK (yanlış kelime kabul edildi) [${o.tur}] ${o.yanlis} → ${o.dogru}`);
-			continue;
+	const GORUNEN = 5; // SpellSuggestion.svelte: GORUNEN_ONERI
+	const ADAY = 12; // SpellSuggestion.svelte: ADAY
+	// Menü, sözlüğün adaylarını arka uca sorup geçersizleri de atar; o süzgeç burada yoktur.
+	// Bu yüzden ölçü çoğu örnekte gerçek menüden kötümserdir.
+	const olc = (dosyaAdi, onEk) => {
+		const dosya = join(CIKTI, 'ayrinti', `${dosyaAdi}-oneri.tsv`);
+		if (!existsSync(dosya)) return;
+		const ayrinti = [];
+		let oneride = 0;
+		let toplam = 0;
+		for (const satir of readFileSync(dosya, 'utf8').split('\n')) {
+			if (!satir.trim()) continue;
+			const [tur, yanlis, dogru, arkaUc, tablo] = satir.split('\t');
+			toplam++;
+			const adaylar = h
+				.getSpellingSuggestions(yanlis)
+				.slice(0, ADAY)
+				.filter((o) => o !== yanlis);
+			const liste = [...(arkaUc ? [arkaUc] : []), ...adaylar]
+				.filter((o, i, l) => o !== tablo && l.indexOf(o) === i)
+				.slice(0, GORUNEN);
+			const gorunen = [...(tablo ? [tablo] : []), ...liste];
+			if (gorunen.includes(dogru)) oneride++;
+			else ayrinti.push(`ÖNERİ YOK [${tur}] ${yanlis} → ${dogru} (çıkan: ${gorunen.join(', ')})`);
 		}
-		isaretlenen++;
-		if (/\s/.test(o.dogru)) continue; // iki kelimelik doğru biçim öneri listesinde aranmaz
-		onerilebilir++;
-		const oneriler = h.getSpellingSuggestions(o.yanlis).slice(0, 5);
-		if (oneriler.includes(o.dogru)) oneride++;
-		else
-			ayrinti.push(`ÖNERİ YOK [${o.tur}] ${o.yanlis} → ${o.dogru} (çıkan: ${oneriler.join(', ')})`);
-	}
-	// Doğru kelimeler: özel adlar sözlüğe değil arka uca sorulur; burada ölçülmez (arayüz ölçer).
-	// Kısaltmalar da öyle: büyük harfli bilinmeyen kelime uygulamada önce arka uca sorulur.
-	const dogru = kume.dogru.filter((o) => o.tur !== 'ozel-ad' && o.tur !== 'kisaltma');
-	let kabul = 0;
-	for (const o of dogru) {
-		if (dogruMu(o.kelime)) kabul++;
-		else ayrinti.push(`YANLIŞ ALARM (doğru kelime işaretlendi) [${o.tur}] ${o.kelime}`);
-	}
-	ham['yazim.yanlis'] = yanlis.length;
-	ham['yazim.yanlis_isaretlenen'] = isaretlenen;
-	ham['yazim.onerilebilir'] = onerilebilir;
-	ham['yazim.oneride_dogru'] = oneride;
-	ham['yazim.dogru'] = dogru.length;
-	ham['yazim.dogru_kabul'] = kabul;
-	mkdirSync(join(CIKTI, 'ayrinti'), { recursive: true });
-	writeFileSync(join(CIKTI, 'ayrinti', 'yazim.txt'), ayrinti.join('\n') + '\n');
+		ham[`${onEk}.onerilebilir`] = toplam;
+		ham[`${onEk}.oneride_dogru`] = oneride;
+		writeFileSync(join(CIKTI, 'ayrinti', `${dosyaAdi}-oneri.txt`), ayrinti.join('\n') + '\n');
+	};
+	olc('yazim', 'yazim');
+	olc('yazim-sinama', 'yazim.sinama');
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -598,10 +594,10 @@ async function main() {
 	}
 	testSayilari();
 	ozellikHaritasi();
-	await yazimOlc();
 	sohbetModelleri();
 	modelKatmani();
 	calistirmaSayilari();
+	await yazimOlc();
 
 	// Dondurulan karne eksiksiz olmalı: --dondur arayüz katmanını da ister.
 	const tam = secenek.has('--tam') || secenek.has('--dondur');

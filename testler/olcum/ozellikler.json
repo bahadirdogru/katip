@@ -489,7 +489,8 @@
 			"ad": "Yazım denetimi ve sağ tık önerileri",
 			"belge": "Dil araçları: 1. nesil, LLM'siz",
 			"komutlar": [
-				"dil_ozel_adlar",
+				"dil_yazim_denetle",
+				"dil_yazim_onerisi",
 				"sozluk_yanlis_yazim"
 			],
 			"testler": [
@@ -503,7 +504,7 @@
 				},
 				{
 					"dosya": "testler/arayuz/08-yazim-tarz.spec.ts",
-					"ad": "özel ad sorgusu yanlış yazımı özel ad saymaz"
+					"ad": "yazım kararı ve önerisi arka uçtan gelir"
 				},
 				{
 					"dosya": "testler/arayuz/03-dipnot-yabanci.spec.ts",
@@ -524,10 +525,26 @@
 				{
 					"dosya": "testler/arayuz/09-olcum.spec.ts",
 					"ad": "yazım denetimi örnek cümlelerde ve özel adlarda ölçülür"
+				},
+				{
+					"dosya": "testler/arayuz/08-yazim-tarz.spec.ts",
+					"ad": "düzeltme işaretli kelimeler ve kısaltmalar işaretlenmez; derlemden gelen yanlışlar işaretlenir"
+				},
+				{
+					"dosya": "src-tauri/src/dil/yazim.rs",
+					"ad": "bilinen_yanlislar_listesi_canli"
+				},
+				{
+					"dosya": "src-tauri/src/dil/yazim.rs",
+					"ad": "oneri_verir"
+				},
+				{
+					"dosya": "src-tauri/tests/yazim_olcumu.rs",
+					"ad": "yazim_karari"
 				}
 			],
 			"duzey": "arayuz",
-			"bosluk": "Yanlışı kaçırma ve doğruyu yanlış işaretleme oranı etiketli kümeyle ölçülür (testler/olcum/veri/yazim.json: sözlükten 160 yanlış ve 220 doğru kelime; gerçek pencerede 40 cümle, özel adlar ve kısaltmalar). Ölçülmeyenler: 'sık yapılan yanlış' etiketi, öneri sıralaması, sözlüğe kelime ekleme ve kullanıcı sözlüğünün sonraki oturumda kalması."
+			"bosluk": "Yanlışı kaçırma ve doğruyu yanlış işaretleme oranı etiketli kümeyle ölçülür (testler/olcum/veri/yazim.json: 160 yanlış ve 250 doğru kelime arka uçtaki karardan geçer; gerçek pencerede 40 cümle, özel adlar ve kısaltmalar). Ölçülmeyenler: sağ tık menüsündeki geçersiz öneri süzgeci, öneri sıralaması, sözlüğe kelime ekleme ve kullanıcı sözlüğünün sonraki oturumda kalması."
 		},
 		{
 			"kimlik": "kaynaklar-sekmesi",

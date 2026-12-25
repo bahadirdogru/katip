@@ -71,9 +71,16 @@ export const dilCekimle = (kelime: string, tur?: string) =>
 
 export const dilHecele = (kelime: string) => invoke<string[]>('dil_hecele', { kelime });
 
-/** Kelimelerden hangileri bilinen özel ad (kişi ya da yer); yazım denetimi bunları işaretlemez. */
-export const dilOzelAdlar = (kelimeler: string[]) =>
-	invoke<boolean[]>('dil_ozel_adlar', { kelimeler });
+/** Bir çağrıda sorulabilecek en çok kelime (arka uçtaki sınırla aynı). */
+export const YAZIM_SORGU_SINIRI = 2000;
+
+/** Yazım denetimi: kelimelerden hangileri doğru yazılmış (çözümleyici ve sözlük tabloları). */
+export const dilYazimDenetle = (kelimeler: string[]) =>
+	invoke<boolean[]>('dil_yazim_denetle', { kelimeler });
+
+/** Yanlış yazılmış kelime için arka ucun önerisi ("farkettim" → "fark ettim"); yoksa `null`. */
+export const dilYazimOnerisi = (kelime: string) =>
+	invoke<string | null>('dil_yazim_onerisi', { kelime });
 
 /** ASCII yazılmış Türkçe metni Türkçe karakterlere çevirir (öneri niteliğindedir). */
 export const dilDeasciify = (metin: string) => invoke<string>('dil_deasciify', { metin });

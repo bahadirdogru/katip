@@ -144,37 +144,73 @@
 		{
 			"kimlik": "yazim.yakalama",
 			"alan": "Yazım denetimi",
-			"ad": "İşaretlenen yanlış kelime (sözlük)",
+			"ad": "İşaretlenen yanlış kelime",
 			"katman": "denetim",
 			"pay": "yazim.yanlis_isaretlenen",
 			"payda": "yazim.yanlis",
 			"bicim": "oran",
 			"yon": "yuksek",
-			"sinir": 0.95,
-			"hedef": 0.99
+			"sinir": 0.99,
+			"hedef": 1
 		},
 		{
 			"kimlik": "yazim.kabul",
 			"alan": "Yazım denetimi",
-			"ad": "Kabul edilen doğru kelime (sözlük)",
+			"ad": "Kabul edilen doğru kelime (özel adlar ve kısaltmalarla)",
 			"katman": "denetim",
 			"pay": "yazim.dogru_kabul",
 			"payda": "yazim.dogru",
 			"bicim": "oran",
 			"yon": "yuksek",
-			"sinir": 0.98,
+			"sinir": 1,
 			"hedef": 1
 		},
 		{
 			"kimlik": "yazim.oneri",
 			"alan": "Yazım denetimi",
-			"ad": "Doğrusu ilk beş öneride",
+			"ad": "Doğrusu sağ tık önerilerinde",
 			"katman": "denetim",
 			"pay": "yazim.oneride_dogru",
 			"payda": "yazim.onerilebilir",
 			"bicim": "oran",
 			"yon": "yuksek",
-			"sinir": 0.88,
+			"sinir": 0.97,
+			"hedef": 0.99
+		},
+		{
+			"kimlik": "yazim.sinama.yakalama",
+			"alan": "Yazım denetimi",
+			"ad": "Sınama kümesi: işaretlenen yanlış kelime",
+			"katman": "denetim",
+			"pay": "yazim.sinama.yanlis_isaretlenen",
+			"payda": "yazim.sinama.yanlis",
+			"bicim": "oran",
+			"yon": "yuksek",
+			"sinir": 0.91,
+			"hedef": 0.98
+		},
+		{
+			"kimlik": "yazim.sinama.kabul",
+			"alan": "Yazım denetimi",
+			"ad": "Sınama kümesi: kabul edilen doğru kelime",
+			"katman": "denetim",
+			"pay": "yazim.sinama.dogru_kabul",
+			"payda": "yazim.sinama.dogru",
+			"bicim": "oran",
+			"yon": "yuksek",
+			"sinir": 1,
+			"hedef": 1
+		},
+		{
+			"kimlik": "yazim.sinama.oneri",
+			"alan": "Yazım denetimi",
+			"ad": "Sınama kümesi: doğrusu sağ tık önerilerinde",
+			"katman": "denetim",
+			"pay": "yazim.sinama.oneride_dogru",
+			"payda": "yazim.sinama.onerilebilir",
+			"bicim": "oran",
+			"yon": "yuksek",
+			"sinir": 0.9,
 			"hedef": 0.95
 		},
 		{
@@ -186,8 +222,8 @@
 			"payda": "yazim.cumle.isaretlenmeli",
 			"bicim": "oran",
 			"yon": "yuksek",
-			"sinir": 0.95,
-			"hedef": 0.98
+			"sinir": 1,
+			"hedef": 1
 		},
 		{
 			"kimlik": "yazim.cumle.alarmsiz",
@@ -198,8 +234,8 @@
 			"payda": "yazim.cumle.ornek",
 			"bicim": "oran",
 			"yon": "yuksek",
-			"sinir": 0.95,
-			"hedef": 0.98
+			"sinir": 1,
+			"hedef": 1
 		},
 		{
 			"kimlik": "yazim.ozel_ad",
@@ -222,7 +258,7 @@
 			"payda": "yazim.kisaltma",
 			"bicim": "oran",
 			"yon": "yuksek",
-			"sinir": 0.5,
+			"sinir": 1,
 			"hedef": 1
 		},
 		{
@@ -469,7 +505,7 @@
 			"deger": "test.arkauc",
 			"bicim": "sayi",
 			"yon": "yuksek",
-			"sinir": 334
+			"sinir": 341
 		},
 		{
 			"kimlik": "test.arayuz",
@@ -479,7 +515,7 @@
 			"deger": "test.arayuz",
 			"bicim": "sayi",
 			"yon": "yuksek",
-			"sinir": 39
+			"sinir": 40
 		},
 		{
 			"kimlik": "test.ornek_cumle",
@@ -499,7 +535,7 @@
 			"deger": "arayuz.gecen",
 			"bicim": "sayi",
 			"yon": "yuksek",
-			"sinir": 38
+			"sinir": 39
 		},
 		{
 			"kimlik": "arayuz.basarisiz",

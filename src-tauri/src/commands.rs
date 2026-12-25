@@ -795,37 +795,54 @@ pub async fn dil_cekimle(kelime: String, tur: Option<String>) -> CmdResult<dil::
     blocking(move || dil::cekimle(&kelime, tur.as_deref())).await?
 }
 
-/// Yazım denetimi için: verilen kelimelerden hangileri bilinen özel ad (kişi ya da yer)?
-/// Çözümleyicinin sözlüğüne ve sözlük veritabanındaki özel ad tablosuna bakar.
+/// Yazım denetiminin bir çağrıda sorabileceği en çok kelime; arayüz daha uzun listeyi böler.
+const YAZIM_SORGU_SINIRI: usize = 2000;
+
+/// Yazım denetimi: verilen kelimelerden hangileri doğru yazılmış? Karar çözümleyiciye ve
+/// sözlük veritabanındaki özel ad tablosuna dayanır (`dil::yazim`).
 #[tauri::command]
-pub async fn dil_ozel_adlar(
+pub async fn dil_yazim_denetle(
     app: AppHandle,
     state: State<'_, AppState>,
     kelimeler: Vec<String>,
 ) -> CmdResult<Vec<bool>> {
-    let kelimeler: Vec<String> = kelimeler.into_iter().take(2000).collect();
-    let motorda: Vec<bool> = {
-        let k = kelimeler.clone();
-        blocking(move || k.iter().map(|x| dil::ozel_ad_mi(x)).collect()).await?
-    };
-    // Sözlük açılamazsa yalnızca çözümleyicinin bildiği adlar sayılır.
+    let kelimeler: Vec<String> = kelimeler.into_iter().take(YAZIM_SORGU_SINIRI).collect();
+    // Çözümleme sözlük kilidi tutulmadan yapılır; sözlüğe yalnızca çözümleyicinin tanımadığı
+    // kelimeler için (özel ad tablosu) bakılır.
+    let (kelimeler, mut kararlar) = blocking(move || {
+        let kararlar: Vec<bool> = kelimeler.iter().map(|k| dil::yazim::gecerli(k)).collect();
+        (kelimeler, kararlar)
+    })
+    .await?;
+    let sorulacak: Vec<(usize, String)> = kelimeler
+        .into_iter()
+        .enumerate()
+        .filter(|(i, _)| !kararlar[*i])
+        .collect();
+    if sorulacak.is_empty() {
+        return Ok(kararlar);
+    }
+    // Sözlük açılamazsa yalnızca çözümleyicinin kararı geçerlidir.
     let tabloda = sozluk_ile(&app, &state, move |s| {
-        kelimeler
-            .iter()
-            // Tablo aksansız anahtarla arar ("Guzel" → "Güzel"); yalnızca yazımı aynı olan sayılır.
-            .map(|x| {
-                s.ozel_ad(x)
-                    .map(|v| v.iter().any(|o| dil::kucuk(&o.ad) == dil::kucuk(x)))
-            })
-            .collect::<Result<Vec<bool>, _>>()
+        Ok(sorulacak
+            .into_iter()
+            .filter(|(_, k)| dil::yazim::ozel_ad_tabloda(k, s))
+            .map(|(i, _)| i)
+            .collect::<Vec<usize>>())
     })
     .await
     .unwrap_or_default();
-    Ok(motorda
-        .iter()
-        .enumerate()
-        .map(|(i, m)| *m || tabloda.get(i).copied().unwrap_or(false))
-        .collect())
+    for i in tabloda {
+        kararlar[i] = true;
+    }
+    Ok(kararlar)
+}
+
+/// Yanlış yazılmış kelime için arka ucun önerisi (bilinen yanlışın doğrusu ya da Türkçe
+/// harfleri yerine konmuş biçim); yoksa `null`.
+#[tauri::command]
+pub async fn dil_yazim_onerisi(kelime: String) -> CmdResult<Option<String>> {
+    blocking(move || dil::yazim::oneri(&kelime)).await
 }
 
 #[tauri::command]
@@ -1560,7 +1577,8 @@ katip_commands![
     dil_cozumle,
     dil_cekimle,
     dil_hecele,
-    dil_ozel_adlar,
+    dil_yazim_denetle,
+    dil_yazim_onerisi,
     dil_deasciify,
     dil_kok_sayimi,
     dil_bolum_olcumleri,
@@ -1673,8 +1691,8 @@ mod tests {
             "download_hugging_face_model" => &["repoId", "filename"],
             "save_kitap" => &["filePath", "doc"],
             "load_kitap" => &["filePath"],
-            "dil_cozumle" | "dil_hecele" => &["kelime"],
-            "dil_ozel_adlar" => &["kelimeler"],
+            "dil_cozumle" | "dil_hecele" | "dil_yazim_onerisi" => &["kelime"],
+            "dil_yazim_denetle" => &["kelimeler"],
             "dil_cekimle" => &["kelime", "tur"],
             "dil_deasciify" | "sozluk_metin_istatistigi" => &["metin"],
             "dil_kok_sayimi" => &["metin", "limit"],
@@ -1764,7 +1782,7 @@ mod tests {
                 .collect(),
         );
         assert_eq!(rust_names, ts_names);
-        assert_eq!(rust_names.len(), 10);
+        assert_eq!(rust_names.len(), 11);
     }
 
     #[test]

@@ -15,6 +15,7 @@ mod noktalama;
 mod sayim;
 mod tutarlilik;
 mod uslup;
+pub mod yazim;
 
 use std::sync::OnceLock;
 
@@ -72,8 +73,7 @@ pub(crate) fn cok_uzun(kelime: &str) -> bool {
 }
 
 /// Kelime, çözümleyicinin sözlüğünde özel ad olarak geçiyor mu ("Zeynep", "Foça")?
-/// Çekimli hâli de sayılır. Yazım denetimi, büyük harfle başlayıp yazım sözlüğünde
-/// bulunmayan kelimeleri buna sorar.
+/// Çekimli hâli de sayılır.
 pub fn ozel_ad_mi(kelime: &str) -> bool {
     !cok_uzun(kelime)
         && motor()
