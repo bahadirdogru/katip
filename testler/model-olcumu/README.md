@@ -135,4 +135,12 @@ python testler/model-olcumu/puan.py    # sayar, puan.json'a yazar
 
 Python 3, `curl` ve bir `llama-server` gerekir. Sunucunun yolu `KATIP_LLAMA_SERVER` ile verilir; verilmezse Windows'ta Katip'in indirdiği sunucu, öteki sistemlerde `PATH`'teki `llama-server` kullanılır. `KATIP_OLCUM_DIZINI` indirme klasörünü, `KATIP_OLCUM_IS_PARCACIGI` iş parçacığı sayısını (varsayılan 6) değiştirir. Yedi model için toplam 30 GB indirilir; indirme dışında ölçüm yaklaşık bir saat sürer. Dosyalar sırayla silindiği için aynı anda en çok 7 GB disk gerekir. `olcum.json` içinde kaydı tam olan model atlanır; yeniden ölçmek için kaydını silin.
 
-Kataloğa yeni bir model eklemeden önce: adresini ve boyutunu `olc.py` içindeki `MODELLER` listesine ekleyin, ölçün, **yanıtları okuyun** ve sonucu bu dosyaya yazın. Bu ölçüm sürüm denetiminin (`npm run surum-denetimi`) parçası değildir; 30 GB indirme gerektirdiği için elle çalıştırılır.
+Kataloğa yeni bir model eklemeden önce: adresini ve boyutunu `olc.py` içindeki `MODELLER` listesine ekleyin, ölçün, **yanıtları okuyun**, hakem sayımını [`hakem.json`](hakem.json) içine işleyin ve sonucu bu dosyaya yazın.
+
+Ölçümün kendisi 30 GB indirme gerektirdiği için elle çalıştırılır; ama sonucu sürüm kapısının parçasıdır. Sürüm denetimi (`npm run surum-denetimi`) şunlara bakar ve biri tutmazsa durur:
+
+- Katalogdaki (`src-tauri/src/llm/models.rs`) her modelin adresi ve boyutu `olc.py` listesinde aynen vardır ve [`puan.json`](puan.json) ile `hakem.json` içinde kaydı bulunur.
+- Kayıt şu eşikleri tutar: hataların en az yarısı düzelmiş, üç hatasız metinden en az ikisi aynen korunmuş, boş yanıt ve biçimi bozuk örnek yok, metne zarar veren ve doğruluğu yetersiz örnek beşi geçmiyor. Bu eşikler yukarıdaki tabloda yalnızca Gemma 4 12B ve Trendyol-LLM-8B-T1 için tutar. Eşikler: [`../olcum/hedefler.json`](../olcum/hedefler.json), `sohbetModeli`.
+- Düzeltme istemi ve kip ekleri ölçümden beri değişmemiştir (özeti [`kayit.json`](kayit.json) içinde durur). Değiştiyse katalogdaki modeller yeniden ölçülür.
+
+Ayrıntı: [`../olcum/README.md`](../olcum/README.md).

@@ -5,16 +5,20 @@
 //   npm run surum-denetimi -- --hizli       derleme ve arayüz testleri olmadan
 //   npm run surum-denetimi -- --derleme-yok var olan derlemeyle arayüz testleri
 //   npm run surum-denetimi -- --yaz         anlık görüntüleri (testler/beklenen) yeniden yazar
+//   npm run surum-denetimi -- --dondur      hepsi; geçerse bu sürümün karnesini saklar (testler/olcum/surumler)
+//
+// `--yaz` karneyi yeniden yazmaz: ölçülerdeki değişiklik ayrıca okunup `npm run olcum -- --yaz`
+// ile onaylanır (testler/olcum/README.md).
 //
 // Adımlar sırayla çalışır; biri başarısız olsa da ötekiler denenir ve sonunda özet basılır.
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const DEPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const secenek = new Set(process.argv.slice(2));
-const bilinen = ['--hizli', '--derleme-yok', '--yaz'];
+const bilinen = ['--hizli', '--derleme-yok', '--yaz', '--dondur'];
 for (const s of secenek) {
 	if (!bilinen.includes(s)) {
 		console.error(`Bilinmeyen seçenek: ${s}\nGeçerli seçenekler: ${bilinen.join(', ')}`);
@@ -82,6 +86,20 @@ function calistir(komut, argumanlar, dizin = DEPO) {
 }
 
 const TAURI = join(DEPO, 'src-tauri');
+
+// Testlerin yazdığı ölçüm dosyaları her denetimde baştan üretilir: eski bir çalıştırmanın
+// sayısı karneye karışmasın. Model ölçümü (model-*.json) ayrı çalıştırılır, ona dokunulmaz.
+const OLCUM_CIKTISI = join(TAURI, 'target', 'e2e', 'olcum');
+if (existsSync(OLCUM_CIKTISI)) {
+	for (const ad of readdirSync(OLCUM_CIKTISI)) {
+		if (ad.endsWith('.json') && !ad.startsWith('model-')) rmSync(join(OLCUM_CIKTISI, ad));
+	}
+}
+const tamOlcum = !hizli && process.platform === 'win32';
+if (secenek.has('--dondur') && !tamOlcum) {
+	console.error('--dondur tam denetim ister (Windows; --hizli olmadan).');
+	process.exit(2);
+}
 const adimlar = [
 	{ ad: 'Sürüm numaraları', is: surumNumaralari },
 	{ ad: 'Arayüz tür denetimi (svelte-check)', is: () => calistir('npm', ['run', 'check']) },
@@ -94,6 +112,12 @@ const adimlar = [
 	{
 		ad: 'Arka uç testleri (birim + örnek metinler)',
 		is: () => calistir('cargo', ['test', '--release'], TAURI)
+	},
+	{
+		ad: 'Kitaplık testleri (crates)',
+		is: () =>
+			calistir('cargo', ['test', '--release'], join(DEPO, 'crates', 'katip-sozluk')) &&
+			calistir('cargo', ['test', '--release'], join(DEPO, 'crates', 'katip-dilbilgisi'))
 	},
 	{
 		ad: 'Uygulama derlemesi',
@@ -117,6 +141,17 @@ if (secenek.has('--yaz') && !hizli && process.platform === 'win32') {
 		is: () => calistir('cargo', ['test', '--release', '--test', 'ornek_metinler'], TAURI)
 	});
 }
+
+// Karne en sonda çıkar: testlerin yazdığı sayılar hedeflerle karşılaştırılır (testler/olcum).
+adimlar.push({
+	ad: 'Ölçüm ve hedefler (karne)',
+	is: () =>
+		calistir('node', [
+			'tools/olcum.mjs',
+			...(tamOlcum ? ['--tam'] : []),
+			...(secenek.has('--dondur') ? ['--dondur'] : [])
+		])
+});
 
 const sonuclar = [];
 for (const adim of adimlar) {

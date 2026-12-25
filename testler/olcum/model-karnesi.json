@@ -1,0 +1,83 @@
+{
+	"aciklama": "İndirilen (LLM olmayan) modellerin son ölçümü. `npm run olcum:model -- <dizin>` yazar; elle düzenlenmez. Kod, model dosyası ya da ölçüm kümesi değişirse sürüm kapısı yeniden ölçüm ister.",
+	"surum": "0.7.1",
+	"tarih": "2026-12-25",
+	"kod": "1a8b10a3892c0b29697fb36b43cc959e49cfcf6d81bd42709e0685798794af19",
+	"modeller": {
+		"dilbilgisi": {
+			"model": "7946f2feb1e8fb3b7be28385916b7492e3a9eaf5e19a69f79bba271ae6870a94",
+			"kume": "8948241d14ddace4b6a748968fa06d5f4f1f63d2f889cb6fc47c48fca58968f4",
+			"sayilar": {
+				"model.dilbilgisi.ayri_de": 6,
+				"model.dilbilgisi.ayri_de_duzelen": 6,
+				"model.dilbilgisi.ayri_de_yanlis_alarm": 0,
+				"model.dilbilgisi.dogru": 60,
+				"model.dilbilgisi.dokunulmayan": 30,
+				"model.dilbilgisi.duzelen": 44,
+				"model.dilbilgisi.hatali": 74,
+				"model.dilbilgisi.yanlis_alarm": 0,
+				"model.dilbilgisi.yanlis_duzeltme": 0,
+				"sure.model.dilbilgisi_ms": 15003
+			}
+		},
+		"noktalama": {
+			"model": "c44184c34c50a01bd8546c232bcb33152b378a4c0d8355d13ae8a66f53aa0c70",
+			"kume": "99bc14dbaccbecc2bb2fd7567974d6658d55ea00dfb276b03b224c125ab2940e",
+			"sayilar": {
+				"model.noktalama.asil_metinde_oneri": 0,
+				"model.noktalama.geri_bulunan_virgul": 29,
+				"model.noktalama.kelime": 800,
+				"model.noktalama.silinen_virgul": 92,
+				"model.noktalama.virgul_onerisi": 29,
+				"sure.model.noktalama_ms": 12788
+			}
+		},
+		"varlik": {
+			"model": "be2bc35fe98f7ff09534c58487ac1b526e040f23b644013a3e67f85f062c3711",
+			"kume": "bd5c3408cd5503928da9046dfa2969928d1e59653bbf9412cacfdc7ca73b7a05",
+			"sayilar": {
+				"model.varlik.kisi": 44,
+				"model.varlik.kisi_bulunan": 42,
+				"model.varlik.kisi_fazladan": 2,
+				"model.varlik.kisi_tam": 29,
+				"model.varlik.kurum_fazladan": 0,
+				"model.varlik.yer": 56,
+				"model.varlik.yer_bulunan": 54,
+				"model.varlik.yer_fazladan": 0,
+				"model.varlik.yer_tam": 54,
+				"sure.model.varlik_ms": 10771
+			}
+		},
+		"duygu": {
+			"model": "910605b7229d2e9a54de062f5a289ffd11d2e28a4b61e4568dde0c66c7c9ed3d",
+			"kume": "bd5c3408cd5503928da9046dfa2969928d1e59653bbf9412cacfdc7ca73b7a05",
+			"sayilar": {
+				"model.duygu.kutuplu": 60,
+				"model.duygu.notr": 30,
+				"model.duygu.notr_dogru": 23,
+				"model.duygu.yon_dogru": 60,
+				"sure.model.duygu_ms": 17711
+			}
+		},
+		"baglam": {
+			"model": "18e29c6c61a046ab18fa48aeec3dce1285b09c5648d9ba68da1474940b9a9fcd",
+			"kume": "ee4c69b5f8478d95373f5e1dae4d01fbc650a077269dc5f402722ed81e8f1ae1",
+			"sayilar": {
+				"model.baglam.ilk_sirada": 44,
+				"model.baglam.ornek": 50,
+				"model.baglam.verilen_sirada_ilk": 13,
+				"sure.model.baglam_ms": 9476
+			}
+		},
+		"anlam": {
+			"model": "3bdb03d08c290aec27792c3be34548d450be2e6a4dd148549de8f0864210fdd2",
+			"kume": "ee4c69b5f8478d95373f5e1dae4d01fbc650a077269dc5f402722ed81e8f1ae1",
+			"sayilar": {
+				"model.anlam.ilk_sirada": 39,
+				"model.anlam.ilk_ucte": 40,
+				"model.anlam.sorgu": 40,
+				"sure.model.anlam_ms": 26799
+			}
+		}
+	}
+}

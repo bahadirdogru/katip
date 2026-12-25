@@ -1,0 +1,221 @@
+{
+	"aciklama": "Kayıtlı karne: kesin ölçülerin son onaylanan değerleri. `npm run olcum -- --yaz` yazar; elle düzenlenmez. Tanımlar ve sınırlar: hedefler.json.",
+	"surum": "0.7.1",
+	"olcumler": {
+		"kural.noktalama.yakalama": {
+			"deger": 0.6118,
+			"pay": 93,
+			"payda": 152
+		},
+		"kural.noktalama.temiz": {
+			"deger": 0.9234,
+			"pay": 229,
+			"payda": 248
+		},
+		"kural.noktalama.kitap": {
+			"deger": 5
+		},
+		"editor.editoryal.bulma": {
+			"deger": 0.95,
+			"pay": 19,
+			"payda": 20
+		},
+		"editor.editoryal.alarm": {
+			"deger": 0
+		},
+		"editor.tutarlilik.bulma": {
+			"deger": 1,
+			"pay": 3,
+			"payda": 3
+		},
+		"editor.tutarlilik.ozellik": {
+			"deger": 1,
+			"pay": 6,
+			"payda": 6
+		},
+		"editor.seviye.bulma": {
+			"deger": 1,
+			"pay": 5,
+			"payda": 5
+		},
+		"editor.seviye.alarm": {
+			"deger": 0
+		},
+		"cekim.bicim": {
+			"deger": 1,
+			"pay": 17,
+			"payda": 17
+		},
+		"cekim.uyarlama": {
+			"deger": 1,
+			"pay": 17,
+			"payda": 17
+		},
+		"cekim.yanlis_bicim": {
+			"deger": 1
+		},
+		"yazim.yakalama": {
+			"deger": 0.9563,
+			"pay": 153,
+			"payda": 160
+		},
+		"yazim.kabul": {
+			"deger": 0.9818,
+			"pay": 216,
+			"payda": 220
+		},
+		"yazim.oneri": {
+			"deger": 0.8837,
+			"pay": 114,
+			"payda": 129
+		},
+		"yazim.cumle.yakalama": {
+			"deger": 0.9545,
+			"pay": 21,
+			"payda": 22
+		},
+		"yazim.cumle.alarmsiz": {
+			"deger": 0.95,
+			"pay": 38,
+			"payda": 40
+		},
+		"yazim.ozel_ad": {
+			"deger": 1,
+			"pay": 22,
+			"payda": 22
+		},
+		"yazim.kisaltma": {
+			"deger": 0.5,
+			"pay": 4,
+			"payda": 8
+		},
+		"model.dilbilgisi.duzeltme": {
+			"deger": 0.5946,
+			"pay": 44,
+			"payda": 74
+		},
+		"model.dilbilgisi.yanlis_duzeltme": {
+			"deger": 0,
+			"pay": 0,
+			"payda": 74
+		},
+		"model.dilbilgisi.alarm": {
+			"deger": 0,
+			"pay": 0,
+			"payda": 60
+		},
+		"model.dilbilgisi.ayri_de": {
+			"deger": 1,
+			"pay": 6,
+			"payda": 6
+		},
+		"model.dilbilgisi.ayri_de_alarm": {
+			"deger": 0,
+			"pay": 0,
+			"payda": 60
+		},
+		"model.noktalama.geri": {
+			"deger": 0.3152,
+			"pay": 29,
+			"payda": 92
+		},
+		"model.noktalama.kesinlik": {
+			"deger": 1,
+			"pay": 29,
+			"payda": 29
+		},
+		"model.noktalama.fazladan": {
+			"deger": 0
+		},
+		"model.varlik.kisi": {
+			"deger": 0.9545,
+			"pay": 42,
+			"payda": 44
+		},
+		"model.varlik.kisi_tam": {
+			"deger": 0.6591,
+			"pay": 29,
+			"payda": 44
+		},
+		"model.varlik.kisi_fazladan": {
+			"deger": 2
+		},
+		"model.varlik.yer": {
+			"deger": 0.9643,
+			"pay": 54,
+			"payda": 56
+		},
+		"model.varlik.yer_fazladan": {
+			"deger": 0
+		},
+		"model.varlik.kurum_fazladan": {
+			"deger": 0
+		},
+		"model.duygu.yon": {
+			"deger": 1,
+			"pay": 60,
+			"payda": 60
+		},
+		"model.duygu.notr": {
+			"deger": 0.7667,
+			"pay": 23,
+			"payda": 30
+		},
+		"model.baglam.ilk": {
+			"deger": 0.88,
+			"pay": 44,
+			"payda": 50
+		},
+		"model.anlam.ilk": {
+			"deger": 0.975,
+			"pay": 39,
+			"payda": 40
+		},
+		"model.anlam.ilk_uc": {
+			"deger": 1,
+			"pay": 40,
+			"payda": 40
+		},
+		"llm.katalog": {
+			"deger": 1,
+			"pay": 2,
+			"payda": 2
+		},
+		"test.arkauc": {
+			"deger": 334
+		},
+		"test.arayuz": {
+			"deger": 39
+		},
+		"test.ornek_cumle": {
+			"deger": 400
+		},
+		"arayuz.gecen": {
+			"deger": 38
+		},
+		"arayuz.basarisiz": {
+			"deger": 0
+		},
+		"arayuz.atlanan": {
+			"deger": 2
+		},
+		"ozellik.testli": {
+			"deger": 0.7885,
+			"pay": 41,
+			"payda": 52
+		},
+		"ozellik.arayuz": {
+			"deger": 0.3269,
+			"pay": 17,
+			"payda": 52
+		},
+		"ozellik.testsiz": {
+			"deger": 8
+		},
+		"komut.testli": {
+			"deger": 0.8667,
+			"pay": 78,
+			"payda": 90
+		}
+	}
+}

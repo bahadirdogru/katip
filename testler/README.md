@@ -14,10 +14,14 @@ Bu komut sırayla şunları yapar ve sonunda bir özet basar:
 | Tür denetimi | Arayüz kodu (`svelte-check`) |
 | Rust biçimi ve uyarıları | `cargo fmt --check`, `cargo clippy -D warnings` |
 | Arka uç testleri | Birim testleri ve bu klasördeki örnek metinler |
+| Kitaplık testleri | `crates/` altındaki sözlük ve dil bilgisi kitaplıklarının kendi testleri |
 | Uygulama derlemesi | Kurulum paketi olmadan gerçek uygulama |
 | Arayüz testleri | Derlenen uygulama açılır, gerçek pencere üzerinden denenir |
+| Ölçüm ve hedefler (karne) | Testlerin ölçtüğü sayılar alt sınırlarla, kayıtlı karneyle ve son sürümle karşılaştırılır; özellik haritası ve model kayıtları denetlenir |
 
-Seçenekler: `-- --hizli` (derleme ve arayüz testleri olmadan, birkaç dakika), `-- --derleme-yok` (var olan derlemeyle), `-- --yaz` (anlık görüntüleri yeniden yazar).
+Testler "bozuldu mu?" sorusunu yanıtlar; karne "ne kadar iyi, geçen sürümden kötü mü?" sorusunu. Ölçüler, sınırlar, kapı kuralları ve yeni özellik, yeni model, yeni sürüm için izlenecek adımlar: [`olcum/README.md`](olcum/README.md). Güncel sayılar: [`olcum/KARNE.md`](olcum/KARNE.md).
+
+Seçenekler: `-- --hizli` (derleme ve arayüz testleri olmadan, birkaç dakika), `-- --derleme-yok` (var olan derlemeyle), `-- --yaz` (anlık görüntüleri yeniden yazar; karneye dokunmaz, ölçülerdeki değişiklik `npm run olcum -- --yaz` ile ayrıca onaylanır), `-- --dondur` (tam denetim geçerse bu sürümün karnesini `olcum/surumler/` altına saklar).
 
 Aynı denetim GitHub'da da çalışır ([`.github/workflows/denetim.yml`](../.github/workflows/denetim.yml)): `main`'e her gönderimde ve çekme isteklerinde; sürüm etiketi itildiğinde sürüm iş akışı aynı denetimi çağırır. Sürüm paketleri bu denetim geçmeden derlenmez.
 
@@ -28,6 +32,7 @@ testler/
   metinler/   Örnek metinler ve elle yazılmış beklentiler
   beklenen/   Anlık görüntüler: çıktının tamamı (kendiliğinden yazılır, git'te tutulur)
   arayuz/     Uygulamayı süren testler (Playwright)
+  olcum/      Karne: ölçüler, hedefler, özellik haritası, etiketli ölçüm kümeleri
   model-olcumu/  Katalogdaki sohbet modellerinin ölçümü (elle çalıştırılır; bkz. aşağıda)
 src-tauri/tests/ornek_metinler.rs   Örnek metinleri arka uçtan geçiren test
 ```
@@ -98,8 +103,8 @@ Kendi veri dizininizi değil, bir kopyasını verin.
 
 - Arayüz testleri yalnızca Windows'ta çalışır (WebView2). Linux ve macOS'te arayüz aynı koddur ama orada pencere sürülemez; o platformlarda arka uç testleri çalışır.
 - Dosyaların InDesign ve Microsoft Word'de nasıl göründüğü denetlenmez; yalnızca içerikleri karşılaştırılır.
-- Yapay zekâ (sohbet modeli) yanıtları ve model indirme denetlenmez.
+- Yapay zekâ (sohbet modeli) yanıtları ve model indirme her denetimde çalıştırılmaz. Modeller ayrıca ölçülür ve denetim, katalogdaki her modelin geçerli bir ölçüm kaydı olduğuna bakar ([`olcum/README.md`](olcum/README.md)).
 
 ## Model ölçümü
 
-Yapay zekâ düzeltme kataloğundaki modeller sürüm denetiminin dışında, ayrıca ölçülür: her model Katip'in gerçek düzeltme isteğiyle 12 örnek paragraftan geçirilir ve yanıtlar okunur. Hangi modelin neden katalogda olduğu, hangilerinden neden vazgeçildiği ve ham yanıtlar [`model-olcumu/README.md`](model-olcumu/README.md) dosyasındadır. 30 GB indirme gerektirdiği için elle çalıştırılır; kataloğa model eklemeden önce yapılması gerekir.
+Yapay zekâ düzeltme kataloğundaki modeller sürüm denetiminin dışında, ayrıca ölçülür: her model Katip'in gerçek düzeltme isteğiyle 12 örnek paragraftan geçirilir ve yanıtlar okunur. Hangi modelin neden katalogda olduğu, hangilerinden neden vazgeçildiği ve ham yanıtlar [`model-olcumu/README.md`](model-olcumu/README.md) dosyasındadır. 30 GB indirme gerektirdiği için elle çalıştırılır. Kataloğa model eklemeden önce yapılması zorunludur: sürüm denetimi, katalogdaki her modelin ölçülmüş olduğunu ve eşikleri tuttuğunu denetler ([`olcum/README.md`](olcum/README.md)).

@@ -1,0 +1,247 @@
+{
+  "aciklama": "Katip kalite ölçümü için altın standart; iki küme içerir. Dil modeli tarafından hazırlandı, 25 Aralık 2026; bir editörce denetlenmedi (ikinci bir dil modeli geçişiyle gözden geçirildi; tartışmalı yazımlı 'Kapalıçarşı', çoğul biçimli 'Toroslar' ve semt/cami belirsizliği taşıyan 'Beyazıt' örnekleri çıkarıldı). Etiketler aracın çıktısına göre değil, Türkçe yazım ve dil bilgisine (TDK Yazım Kılavuzu) göre konmuştur; metinlerin tümü özgündür. (1) 'varlik': ad tanımanın (kişi ve yer adları) ölçümü için 30 kurgu paragrafı. 'kisiler' ve 'yerler' listelerinde paragrafta geçen her ayrı varlık bir kez, yalın (eksiz, kesmeden önceki) biçimde ve metindeki ilk geçiş sırasıyla yer alır. Etiketleme kuralı: addan sonra gelen unvan (Efendi, Hanım, Bey, Ağa, Usta, Çavuş, Kaptan) ve addan önce gelen lakap ya da unvan (Kör, Topal, Deli, Hacı) adın parçasıdır; iyelik eki almış akrabalık sözü ('Nuri dayım') ve küçük harfli sıfat ('küçük Hamdi') adın parçası değildir; 'köyü', 'ili' gibi küçük harfle yazılan tür sözleri yer adına katılmaz ('Karapınar köyü' -> 'Karapınar'), büyük harfle yazılan Dağı, Gölü, Okyanusu katılır ('Ağrı Dağı'). Tek başına geçen unvan ('Usta', 'Çavuş', 'Kaptan', 'ağa') ayrı varlık sayılmaz. Paragraflarda bilerek kurum adı, hayvan adı, ulus/dil adı ve -lı ekiyle türemiş yer sıfatı kullanılmamıştır; aracın 'kurum' türünde bulduğu her şey bu kümede yanlış bulgudur. 25-30. paragraflarda hiç özel ad yoktur (yalnızca cümle başı büyük harfler; beklenen çıktı boş). 21-24. paragraflarda Deniz, Gül, Yıldız, Umut sözcükleri cins isim olarak geçer ve listelere girmez; bu paragraflarda ayrıca birer gerçek kişi ve yer adı vardır. (2) 'duygu': duygu tonunun ölçümü için 90 tek cümle; 30 olumlu, 30 olumsuz, 30 nötr (nötr: duygu bildirmeyen, bilgi veren düz cümleler). İroni ve karışık duygu yoktur. Araç ton değerini -1 (olumsuz) ile +1 (olumlu) arasında sürekli bir sayı olarak verir ve kendi içinde olumlu/olumsuz/nötr etiketi ya da eşiği tanımlamaz; etikete çevirme eşiğini ölçüm betiği seçmelidir (aracın birim testindeki beklenti: olumlu > 0,5; olumsuz < -0,5; nötr için mutlak değer < 0,3).",
+  "varlik": [
+    {
+      "metin": "Zeynep, sabah ezanından önce uyanıp pencereyi açtı. Foça'nın dar sokakları henüz uykudaydı; yalnızca Hasan Efendi'nin fırınından ekmek kokusu geliyordu. Annesi mutfakta çay demliyor, bir yandan da İzmir'e gidecek sepeti hazırlıyordu. Zeynep şalını omzuna atıp merdivenlerden indi.",
+      "kisiler": ["Zeynep", "Hasan Efendi"],
+      "yerler": ["Foça", "İzmir"]
+    },
+    {
+      "metin": "Kör Ali o kış köyden hiç çıkmadı. Kızılırmak donmuş, karşı yakadaki Avanos'a giden yol kapanmıştı. Akşamları kahvede oturur, Hacı Mehmet Ağa'nın anlattığı eski hikâyeleri dinlerdi. Bir gece ağa sözünü yarıda kesip ona döndü: \"Sen de bir şey anlat bakalım.\" O da başını eğdi, sustu.",
+      "kisiler": ["Kör Ali", "Hacı Mehmet Ağa"],
+      "yerler": ["Kızılırmak", "Avanos"]
+    },
+    {
+      "metin": "Tren Erzurum'dan çıktığında kar yeniden başlamıştı. Cemal, kompartımanın buğulu camını koluyla sildi; Palandöken'in etekleri görünmüyordu. Karşısında oturan yaşlı kadın, Sarıkamış'ta inecek oğlundan söz ediyordu. Cemal onu dinler gibi yaptı, aklı İstanbul'da bıraktığı mektuptaydı.",
+      "kisiler": ["Cemal"],
+      "yerler": ["Erzurum", "Palandöken", "Sarıkamış", "İstanbul"]
+    },
+    {
+      "metin": "Nuri dayım her yaz bizi Ayvalık'a götürürdü. Cunda'ya geçen eski köprünün başında durur, karşıdaki Midilli'yi gösterirdi. \"Deden oradan geldi,\" derdi, \"bir sandık, bir de yorganla.\" Ben o zamanlar Yunanistan'ın nerede olduğunu bile bilmezdim.",
+      "kisiler": ["Nuri"],
+      "yerler": ["Ayvalık", "Cunda", "Midilli", "Yunanistan"]
+    },
+    {
+      "metin": "Fatma Hanım, konağın alt katındaki odayı Şerife'ye vermişti. Şerife, Bolu'nun bir dağ köyünden gelmiş, şehri ilk kez görmüştü. Akşamları pencereden Haliç'e bakar, vapurların ışıklarını sayardı. Hanımı onu çağırdığında irkilir, önlüğünü düzeltip koşardı.",
+      "kisiler": ["Fatma Hanım", "Şerife"],
+      "yerler": ["Bolu", "Haliç"]
+    },
+    {
+      "metin": "Topal Hüsnü'nün dükkânı Kemeraltı'nın en kuytu köşesindeydi. İçeride eski saatler, kırık gramofonlar, sararmış fotoğraflar dururdu. Bir gün kapıdan içeri Eleni girdi; elinde kadife bir kutu vardı. Kutuyu tezgâha bıraktı, içinden Selanik'ten kalma köstekli bir saat çıkardı.",
+      "kisiler": ["Topal Hüsnü", "Eleni"],
+      "yerler": ["Kemeraltı", "Selanik"]
+    },
+    {
+      "metin": "Ağrı Dağı'nın zirvesi o sabah bulutların üstündeydi. Memo, sürüsünü Doğubayazıt'a doğru indirirken arkasına dönüp uzun uzun baktı. Babası bu dağın ardında İran'ın başladığını söylerdi. Köpeği havlayınca koyunlar dere yatağına saptı.",
+      "kisiler": ["Memo"],
+      "yerler": ["Ağrı Dağı", "Doğubayazıt", "İran"]
+    },
+    {
+      "metin": "Mektup Halep'ten gelmişti. Emine zarfı açmaya korktu, önce komşusu Hatice'ye götürdü. Hatice kâğıdı ışığa tuttu, dudaklarını kıpırdatarak okudu: Mustafa sağdı, Şam'daki hastanede yatıyordu. Emine olduğu yere çöktü, ağlamaya başladı.",
+      "kisiler": ["Emine", "Hatice", "Mustafa"],
+      "yerler": ["Halep", "Şam"]
+    },
+    {
+      "metin": "Yusuf Usta kayığını Tirebolu'da kıyıya çektiğinde güneş batmak üzereydi. Oğlu İsmail ağları topluyor, bir yandan da Giresun'daki okulunu anlatıyordu. Karadeniz o akşam durgundu; martılar bile susmuştu. Usta, oğlunun sözünü kesmeden dinledi.",
+      "kisiler": ["Yusuf Usta", "İsmail"],
+      "yerler": ["Tirebolu", "Giresun", "Karadeniz"]
+    },
+    {
+      "metin": "Kervan Tebriz'den yola çıkalı kırk gün olmuştu. Rüstem Ağa, Van Gölü'nün kıyısında konaklama emri verdi. Develer çöktü, ateşler yakıldı. Kervanın genç kâtibi Davut, defterine o günün hesabını yazarken uzakta Süphan'ın karlı tepesini gördü. Bitlis'e varmalarına üç gün kalmıştı.",
+      "kisiler": ["Rüstem Ağa", "Davut"],
+      "yerler": ["Tebriz", "Van Gölü", "Süphan", "Bitlis"]
+    },
+    {
+      "metin": "Leyla, Paris'ten döndüğünde mahallede kimse onu tanıyamadı. Saçlarını kestirmiş, sesi bile değişmişti. Beyoğlu'ndaki eski eve yerleşti, piyanosunu pencerenin önüne koydurdu. Nadide Hanım her akşam çaya geliyor, ona Fransa'yı soruyordu.",
+      "kisiler": ["Leyla", "Nadide Hanım"],
+      "yerler": ["Paris", "Beyoğlu", "Fransa"]
+    },
+    {
+      "metin": "Deli Dursun, Fırat'ın kıyısında bir kulübede yaşardı. Köylüler ondan çekinir, çocuklar arkasından taş atardı. Yalnızca Kemal Bey onunla konuşur, ona Malatya'dan tütün getirirdi. Bir bahar sabahı kulübe boş bulundu; kapının önünde bir çift çarık duruyordu.",
+      "kisiler": ["Deli Dursun", "Kemal Bey"],
+      "yerler": ["Fırat", "Malatya"]
+    },
+    {
+      "metin": "Karapınar köyüne elektrik o yıl geldi. Rıza Efendi ilk ampulü kahvenin tavanına astırdı. Kadınlar pencerelerden bakıyor, çocuklar direklerin dibinde oynuyordu. Ertesi hafta Konya'dan bir memur geldi, sayaçları mühürledi. Rıza Efendi'nin karısı Sultan ise gaz lambasını bir türlü kaldırmadı.",
+      "kisiler": ["Rıza Efendi", "Sultan"],
+      "yerler": ["Karapınar", "Konya"]
+    },
+    {
+      "metin": "Ohannes Usta gümüşü döverken çırağı Aram körüğü çekerdi. Atölye Üsküdar'da, iskeleye inen yokuşun başındaydı; öğle vakti aşağıdan vapur düdükleri duyulurdu. Aram bir gün Venedik'e gidip oradaki ustaları görmek istediğini söyledi. Usta güldü, çekici elinden bırakmadı.",
+      "kisiler": ["Ohannes Usta", "Aram"],
+      "yerler": ["Üsküdar", "Venedik"]
+    },
+    {
+      "metin": "Elif telefonu kapattığında otobüs Bozüyük'ü çoktan geçmişti. Camın ötesinde Sakarya, ay ışığında ince bir şerit gibi parlıyordu. Ankara'ya vardığında onu Burak karşılayacaktı. Elif başını cama yasladı, gözlerini kapadı.",
+      "kisiler": ["Elif", "Burak"],
+      "yerler": ["Bozüyük", "Sakarya", "Ankara"]
+    },
+    {
+      "metin": "Hüseyin Çavuş, Çanakkale'den döndüğünde köyde onu tanıyan kalmamıştı. Evinin yerinde yeller esiyordu. Komşusu Arif onu sofrasına aldı, Gelibolu'da kalanları sordu. Çavuş uzun süre konuşmadı; sonra yalnızca Seyit'in adını andı.",
+      "kisiler": ["Hüseyin Çavuş", "Arif", "Seyit"],
+      "yerler": ["Çanakkale", "Gelibolu"]
+    },
+    {
+      "metin": "Nermin Aksoy dosyayı masaya bıraktı. Müvekkili Orhan Tekin, Bursa'daki fabrikayı satmak istemiyordu; kardeşi ise çoktan Almanya'ya yerleşmişti. Avukat pencereden Uludağ'a baktı, bir süre düşündü. Sonra telefonu kaldırıp müvekkilini aradı.",
+      "kisiler": ["Nermin Aksoy", "Orhan Tekin"],
+      "yerler": ["Bursa", "Almanya", "Uludağ"]
+    },
+    {
+      "metin": "Kadir, göçü yaylaya çıkarırken Göksu'yu sığ yerinden geçti. Arkasından gelen Döndü, kucağındaki bebeği sıkıca sarmıştı. Mut'a inip un almaları gerekiyordu, ama yol çamurdu. Kadir katırın yularını çekti, yokuşa vurdu.",
+      "kisiler": ["Kadir", "Döndü"],
+      "yerler": ["Göksu", "Mut"]
+    },
+    {
+      "metin": "Sevim Hanım'ın oğlu yıllar önce Kanada'ya gitmişti. Her bayram bir kart gönderir, kartın arkasına Toronto'nun karlı sokaklarını anlatırdı. Sevim Hanım kartları bir bisküvi kutusunda saklardı. Komşusu Remzi Bey bir gün ona haritada Atlas Okyanusu'nu gösterdi; kadın, o kadar suyun ötesinde bir oğlu olduğuna inanamadı.",
+      "kisiler": ["Sevim Hanım", "Remzi Bey"],
+      "yerler": ["Kanada", "Toronto", "Atlas Okyanusu"]
+    },
+    {
+      "metin": "Bekir Kaptan dümeni Bozcaada'ya çevirdiğinde rüzgâr sertleşmişti. Tayfalardan Salih halatları bağlıyor, küçük Hamdi ise ambarın kapağına tutunmuş titriyordu. Ege'nin bu mevsimde şakası olmazdı. Kaptan piposunu söndürdü, ufka baktı.",
+      "kisiler": ["Bekir Kaptan", "Salih", "Hamdi"],
+      "yerler": ["Bozcaada", "Ege"]
+    },
+    {
+      "metin": "Deniz o sabah çarşaf gibiydi. Kemal oltasını attı, mantarın suda kıpırdamasını bekledi. Datça'nın koyları bu saatte bomboş olurdu. Denizin üstünde tek bir kayık bile yoktu.",
+      "kisiler": ["Kemal"],
+      "yerler": ["Datça"]
+    },
+    {
+      "metin": "Gül bu yıl erken açmıştı. Saadet Hanım her sabah bahçeye iner, kuruyan yaprakları tek tek ayıklardı. Isparta'dan getirttiği fidanlar duvarın dibinde boy vermişti. Gülün kokusu akşamüstü bütün sokağa yayılırdı.",
+      "kisiler": ["Saadet Hanım"],
+      "yerler": ["Isparta"]
+    },
+    {
+      "metin": "Yıldız kaydı, çocuklar hep birden bağırdı. İbrahim dilek tutmayı unuttu, gözünü gökten ayıramadı. Kaçkar'ın yaylasında geceler böyle olurdu; yıldızlar, elini uzatsan tutacakmışsın gibi yakındı. Yıldızın bıraktığı ince çizgi bir an sonra silindi.",
+      "kisiler": ["İbrahim"],
+      "yerler": ["Kaçkar"]
+    },
+    {
+      "metin": "Umut, insanı en karanlık günde bile ayakta tutar. Meryem bunu Sivas'taki o uzun kışta öğrenmişti. Kocasından aylarca haber gelmemiş, kömür bitmiş, çocuklar hastalanmıştı. Umudunu yitirmedi; her sabah sobayı yeniden yaktı.",
+      "kisiler": ["Meryem"],
+      "yerler": ["Sivas"]
+    },
+    {
+      "metin": "Yaşlı adam bastonuna dayanarak yokuşu çıktı. Kapının önünde bir kedi uyuyordu. Çocuklar sokağın başında top oynuyor, seslerinden pencereler zangırdıyordu. Adam durdu, soluklandı, sonra anahtarını aradı.",
+      "kisiler": [],
+      "yerler": []
+    },
+    {
+      "metin": "Akşam olunca kasabanın ışıkları birer birer yandı. Fırıncı kepengini indirdi, bekçi düdüğünü çaldı. Kadınlar balkonlardan çamaşırları topladı. Uzakta bir köpek havladı, sonra her şey sustu.",
+      "kisiler": [],
+      "yerler": []
+    },
+    {
+      "metin": "Öğretmen tahtaya bir soru yazdı. Sınıfta çıt çıkmıyordu. Arka sıradaki kız parmak kaldırdı, ama cevabı bilmediğini anlayınca elini indirdi. Zil çaldığında herkes rahat bir nefes aldı.",
+      "kisiler": [],
+      "yerler": []
+    },
+    {
+      "metin": "Rüzgâr bütün gece dinmedi. Sabaha karşı çatıdan bir kiremit düştü, avluda paramparça oldu. Kadın yorganı başına çekti, çocuğunu kendine doğru sardı. Gün ağarırken horozlar ötmeye başladı.",
+      "kisiler": [],
+      "yerler": []
+    },
+    {
+      "metin": "Kitapçı dükkânı çoktan kapanmıştı. Vitrinde tozlu birkaç roman ile solmuş bir takvim duruyordu. Genç adam camdan içeri baktı, cebindeki kâğıdı yokladı. Yarın yeniden gelmeye karar verip köprüye doğru yürüdü.",
+      "kisiler": [],
+      "yerler": []
+    },
+    {
+      "metin": "Bahar o yıl geç geldi. Kar ancak nisanın sonunda kalktı, dereler taştı. Köylüler tarlaya inemedi, tohumluk ambarda bekledi. Çiçek açan ilk ağaç, mezarlığın yanındaki yabani erikti. Büyükler bunu hayra yordu.",
+      "kisiler": [],
+      "yerler": []
+    }
+  ],
+  "duygu": [
+    {"cumle": "Bugün hayatımın en güzel günüydü.", "ton": "olumlu"},
+    {"cumle": "Sınavı kazandığını öğrenince sevinçten havalara uçtu.", "ton": "olumlu"},
+    {"cumle": "Yıllar sonra kardeşine kavuşmanın mutluluğuyla gözleri parladı.", "ton": "olumlu"},
+    {"cumle": "Bahçedeki çiçekler açmış, her yer mis gibi kokuyordu.", "ton": "olumlu"},
+    {"cumle": "Çocuklar kahkahalarla gülerek kumsalda koşuşuyordu.", "ton": "olumlu"},
+    {"cumle": "Yemek o kadar lezzetliydi ki herkes aşçıya teşekkür etti.", "ton": "olumlu"},
+    {"cumle": "Yeni evimizi çok sevdik, içimiz huzurla doldu.", "ton": "olumlu"},
+    {"cumle": "Öğretmeni onu bütün sınıfın önünde övdü, çocuk gururla gülümsedi.", "ton": "olumlu"},
+    {"cumle": "Uzun bir hastalıktan sonra tamamen iyileşti, ailesi çok sevindi.", "ton": "olumlu"},
+    {"cumle": "Bu kitap beni öyle mutlu etti ki bitmesini hiç istemedim.", "ton": "olumlu"},
+    {"cumle": "Dostlarıyla geçirdiği o akşam, ömrünün en tatlı hatırası oldu.", "ton": "olumlu"},
+    {"cumle": "Bebeğin ilk gülüşü bütün evi neşeye boğdu.", "ton": "olumlu"},
+    {"cumle": "Sabah güneşi odaya dolunca içi umutla ve sevinçle doldu.", "ton": "olumlu"},
+    {"cumle": "Takımımız harika oynadı ve şampiyon oldu; hepimiz coşkuyla kutladık.", "ton": "olumlu"},
+    {"cumle": "Annesinin sıcak kucağında kendini güvende ve mutlu hissetti.", "ton": "olumlu"},
+    {"cumle": "Düğün çok güzel geçti, herkes eğlendi ve gönülden güldü.", "ton": "olumlu"},
+    {"cumle": "Aldığım hediyeye bayıldım, çok teşekkür ederim.", "ton": "olumlu"},
+    {"cumle": "İşe kabul edildiğini duyunca sevinçle annesine sarıldı.", "ton": "olumlu"},
+    {"cumle": "Tatil harikaydı; deniz tertemiz, insanlar güler yüzlüydü.", "ton": "olumlu"},
+    {"cumle": "Köyün insanları bizi sevgiyle ve güler yüzle karşıladı.", "ton": "olumlu"},
+    {"cumle": "Bu başarıyla hepimiz gurur duyuyoruz, emeği geçenleri kutluyoruz.", "ton": "olumlu"},
+    {"cumle": "Dedesinin anlattığı masalları dinlemek ona büyük keyif verirdi.", "ton": "olumlu"},
+    {"cumle": "Yağmurdan sonra çıkan gökkuşağını görünce çocuklar sevinçle el çırptı.", "ton": "olumlu"},
+    {"cumle": "Sonunda hayalindeki işe kavuştu, her sabah mutlulukla uyanıyor.", "ton": "olumlu"},
+    {"cumle": "Konser muhteşemdi, salondan büyük bir keyifle ayrıldık.", "ton": "olumlu"},
+    {"cumle": "Arkadaşının güzel sözleri içini ısıttı, yüzünde bir gülümseme belirdi.", "ton": "olumlu"},
+    {"cumle": "Bayram sabahı ev neşeyle ve kahkahayla dolup taştı.", "ton": "olumlu"},
+    {"cumle": "Doktor iyi haberi verince herkes rahatladı ve sevinçle birbirine sarıldı.", "ton": "olumlu"},
+    {"cumle": "Bu şehri çok seviyorum, burada yaşamak bana mutluluk veriyor.", "ton": "olumlu"},
+    {"cumle": "Küçük kız yeni bisikletine binerken sevinçten gülüyordu.", "ton": "olumlu"},
+    {"cumle": "Babasının ölüm haberini alınca yıkıldı, günlerce ağladı.", "ton": "olumsuz"},
+    {"cumle": "Evleri yangında kül oldu, aile sokakta kaldı.", "ton": "olumsuz"},
+    {"cumle": "İşini kaybettiği için çok üzgündü, geceleri uyuyamıyordu.", "ton": "olumsuz"},
+    {"cumle": "Bu yemek berbattı, bir lokma bile yiyemedim.", "ton": "olumsuz"},
+    {"cumle": "Yalnızlık içini kemiriyor, her geçen gün daha da mutsuz oluyordu.", "ton": "olumsuz"},
+    {"cumle": "Arkadaşının ihaneti onu derinden yaraladı.", "ton": "olumsuz"},
+    {"cumle": "Hastalık ağırlaştı, doktorlar umut kalmadığını söyledi.", "ton": "olumsuz"},
+    {"cumle": "Çocuk korkudan titriyor, hıçkıra hıçkıra ağlıyordu.", "ton": "olumsuz"},
+    {"cumle": "Sınavdan kötü not alınca büyük bir hayal kırıklığına uğradı.", "ton": "olumsuz"},
+    {"cumle": "Savaş köyü yakıp yıkmış, geride yalnızca acı bırakmıştı.", "ton": "olumsuz"},
+    {"cumle": "Otel pisti, personel kabaydı; tatilimiz mahvoldu.", "ton": "olumsuz"},
+    {"cumle": "Kaza haberini duyunca dizlerinin bağı çözüldü, feryat etti.", "ton": "olumsuz"},
+    {"cumle": "Yaptığı hatadan ötürü derin bir pişmanlık ve utanç duyuyordu.", "ton": "olumsuz"},
+    {"cumle": "Kimse ona yardım etmedi; çaresizlik içinde kıvrandı.", "ton": "olumsuz"},
+    {"cumle": "Bu film çok kötüydü, zamanıma yazık oldu.", "ton": "olumsuz"},
+    {"cumle": "Köpeğini kaybeden çocuk günlerce yemek yemedi, hep ağladı.", "ton": "olumsuz"},
+    {"cumle": "Öfkeyle bağırdı, kapıyı çarpıp nefret dolu sözler söyledi.", "ton": "olumsuz"},
+    {"cumle": "Kuraklık yüzünden ekinler kurudu, köylüler açlıkla boğuştu.", "ton": "olumsuz"},
+    {"cumle": "Yıllarca emek verdiği dükkânı kapatmak zorunda kalınca içi kan ağladı.", "ton": "olumsuz"},
+    {"cumle": "Karanlık sokakta yapayalnız kalmıştı; dehşet içindeydi.", "ton": "olumsuz"},
+    {"cumle": "Oğlundan aylardır haber alamayan kadın kederinden eriyip gitti.", "ton": "olumsuz"},
+    {"cumle": "Hizmet rezaletti, bir daha asla buraya gelmeyeceğim.", "ton": "olumsuz"},
+    {"cumle": "Depremde evini ve sevdiklerini yitiren adam yıkıntıların başında ağlıyordu.", "ton": "olumsuz"},
+    {"cumle": "Haksız yere suçlanmak onu çok kırdı, günlerce kimseyle konuşmadı.", "ton": "olumsuz"},
+    {"cumle": "Soğuk ve açlık çocukları perişan etmişti.", "ton": "olumsuz"},
+    {"cumle": "Mektubu okuyunca yüzü soldu, acı içinde gözyaşlarına boğuldu.", "ton": "olumsuz"},
+    {"cumle": "Bütün çabaları boşa gitti; kendini değersiz ve yenilmiş hissediyordu.", "ton": "olumsuz"},
+    {"cumle": "Kavga büyüdü, kardeşler birbirine küstü ve aile dağıldı.", "ton": "olumsuz"},
+    {"cumle": "Bu acıya dayanamıyorum, içim paramparça.", "ton": "olumsuz"},
+    {"cumle": "Hırsızlar evi soymuş, yaşlı kadını korku ve üzüntü içinde bırakmıştı.", "ton": "olumsuz"},
+    {"cumle": "Otobüs her sabah yedide duraktan kalkar.", "ton": "notr"},
+    {"cumle": "Toplantı salı günü saat on dörtte yapılacak.", "ton": "notr"},
+    {"cumle": "Su, deniz seviyesinde yüz derecede kaynar.", "ton": "notr"},
+    {"cumle": "Kitap üç yüz yirmi sayfadan oluşuyor.", "ton": "notr"},
+    {"cumle": "Ankara, Türkiye'nin başkentidir.", "ton": "notr"},
+    {"cumle": "Masanın üzerinde bir defter ile iki kalem duruyor.", "ton": "notr"},
+    {"cumle": "Kütüphane hafta içi dokuzdan beşe kadar açıktır.", "ton": "notr"},
+    {"cumle": "Adam ceketini giydi ve kapıyı kapattı.", "ton": "notr"},
+    {"cumle": "Rapor dört bölümden ve bir ekten oluşmaktadır.", "ton": "notr"},
+    {"cumle": "Köprünün uzunluğu yaklaşık bir kilometredir.", "ton": "notr"},
+    {"cumle": "Dükkân caddenin sol tarafında, eczanenin yanındadır.", "ton": "notr"},
+    {"cumle": "Bir yıl on iki aydan oluşur.", "ton": "notr"},
+    {"cumle": "Kadın çantasından anahtarı çıkarıp kilide soktu.", "ton": "notr"},
+    {"cumle": "Fatura her ayın on beşinde gönderilir.", "ton": "notr"},
+    {"cumle": "Sınıfta yirmi dört öğrenci var.", "ton": "notr"},
+    {"cumle": "Uçak İzmir'e saat on birde inecek.", "ton": "notr"},
+    {"cumle": "Dosyayı bilgisayarın masaüstüne kaydetti.", "ton": "notr"},
+    {"cumle": "Nehir kasabayı ikiye böler ve güneye doğru akar.", "ton": "notr"},
+    {"cumle": "Türkçede sekiz ünlü harf vardır.", "ton": "notr"},
+    {"cumle": "Memur evrakı imzalayıp dosyaya koydu.", "ton": "notr"},
+    {"cumle": "Bina beş katlıdır ve asansörü vardır.", "ton": "notr"},
+    {"cumle": "Çay, kaynar suda yaklaşık on beş dakika demlenir.", "ton": "notr"},
+    {"cumle": "Başvurular gelecek ayın sonuna kadar kabul edilecek.", "ton": "notr"},
+    {"cumle": "Öğrenci defterine tarihi ve dersin adını yazdı.", "ton": "notr"},
+    {"cumle": "Ay, Dünya'nın çevresinde döner.", "ton": "notr"},
+    {"cumle": "Paket iki kilo ağırlığında ve kare biçimindedir.", "ton": "notr"},
+    {"cumle": "Kasabada bir ilkokul, bir sağlık ocağı ve bir postane bulunur.", "ton": "notr"},
+    {"cumle": "Şoför arabayı garaja çekti ve motoru durdurdu.", "ton": "notr"},
+    {"cumle": "Sözlükte kelimeler alfabe sırasına göre dizilir.", "ton": "notr"},
+    {"cumle": "Pencere avluya, kapı ise sokağa bakıyor.", "ton": "notr"}
+  ]
+}

@@ -92,6 +92,25 @@ fn anlik(ad: &str, cikti: &str) {
     );
 }
 
+/// Ölçülen sayıları `src-tauri/target/e2e/olcum/<ad>.json` dosyasına yazar. `tools/olcum.mjs`
+/// bu dosyaları toplar, hedeflerle (`testler/olcum/hedefler.json`) karşılaştırır ve karneyi
+/// çıkarır. Her test kendi dosyasını yazar; testler aynı anda koştuğu için ortak dosya yoktur.
+/// Sayılar doğrulamadan (assert) önce yazılır: test kalsa da ölçüm görünür.
+fn olcum(ad: &str, sayilar: &[(&str, f64)]) {
+    let yol = depo()
+        .join("src-tauri")
+        .join("target")
+        .join("e2e")
+        .join("olcum")
+        .join(format!("{ad}.json"));
+    std::fs::create_dir_all(yol.parent().unwrap()).unwrap();
+    let nesne: serde_json::Map<String, serde_json::Value> = sayilar
+        .iter()
+        .map(|(k, v)| ((*k).to_owned(), serde_json::json!(v)))
+        .collect();
+    std::fs::write(&yol, serde_json::to_string_pretty(&nesne).unwrap() + "\n").unwrap();
+}
+
 // ---------------------------------------------------------------------------------------------
 // Noktalama kuralları
 // ---------------------------------------------------------------------------------------------
@@ -216,6 +235,32 @@ fn noktalama_ornekleri() {
         dogru.len()
     );
     println!("{karne}");
+    let say = |s: &[(Isaret, String)], i: Isaret| s.iter().filter(|(x, _)| *x == i).count() as f64;
+    olcum(
+        "noktalama",
+        &[
+            ("noktalama.yanlis.ornek", yanlis.len() as f64),
+            ("noktalama.yanlis.yakalanan", yakalanan as f64),
+            (
+                "noktalama.yanlis.yakalanan_virgul_acik",
+                acik.iter().filter(|b| !b.is_empty()).count() as f64,
+            ),
+            (
+                "noktalama.yanlis.bilinen_kacak",
+                say(&yanlis, Isaret::Bilinen),
+            ),
+            ("noktalama.dogru.ornek", dogru.len() as f64),
+            ("noktalama.dogru.temiz", temiz as f64),
+            (
+                "noktalama.dogru.bilinen_alarm",
+                say(&dogru, Isaret::Bilinen),
+            ),
+            (
+                "noktalama.dogru.alarm_virgul_acik",
+                d_acik.iter().filter(|b| !b.is_empty()).count() as f64,
+            ),
+        ],
+    );
     assert!(
         sorunlar.is_empty(),
         "Noktalama örneklerinde {} sorun:\n  {}\n{karne}",
@@ -303,15 +348,37 @@ struct EditorBeklentisi {
     ozelliksiz: Vec<String>,
 }
 
-fn liste_denetle(ad: &str, liste: &Liste, bulunan: &[String], sorunlar: &mut Vec<String>) {
+/// Editör okuması ölçümü: beklenen bulgulardan kaçı çıktı, doğru cümlelerden kaçı uyarıldı.
+#[derive(Debug, Default)]
+struct ListeSayimi {
+    /// `bulunmali` + `bilinenKacak`: çıkması gereken bulgu sayısı.
+    beklenen: usize,
+    bulunan: usize,
+    /// `bulunmamali`: uyarılmaması gereken örnek sayısı.
+    temiz_ornek: usize,
+    yanlis_alarm: usize,
+}
+
+fn liste_denetle(
+    ad: &str,
+    liste: &Liste,
+    bulunan: &[String],
+    sorunlar: &mut Vec<String>,
+    sayim: &mut ListeSayimi,
+) {
     let var = |parca: &str| bulunan.iter().any(|b| b.contains(parca));
+    sayim.beklenen += liste.bulunmali.len() + liste.bilinen_kacak.len();
+    sayim.temiz_ornek += liste.bulunmamali.len();
     for p in &liste.bulunmali {
-        if !var(p) {
+        if var(p) {
+            sayim.bulunan += 1;
+        } else {
             sorunlar.push(format!("{ad}: KAÇAK (bulunmadı): {p}"));
         }
     }
     for p in &liste.bilinen_kacak {
         if var(p) {
+            sayim.bulunan += 1;
             sorunlar.push(format!(
                 "{ad}: İYİLEŞME (artık bulunuyor; bilinenKacak'tan bulunmali'ya taşıyın): {p}"
             ));
@@ -319,6 +386,7 @@ fn liste_denetle(ad: &str, liste: &Liste, bulunan: &[String], sorunlar: &mut Vec
     }
     for p in &liste.bulunmamali {
         if var(p) {
+            sayim.yanlis_alarm += 1;
             sorunlar.push(format!("{ad}: YANLIŞ ALARM: {p}"));
         }
     }
@@ -335,6 +403,7 @@ fn editor_metni(ad: &str) {
         .unwrap_or_else(|e| panic!("{ad}: değerlendirme hatası: {e}"));
 
     let mut sorunlar = Vec::new();
+    let mut sayim = ListeSayimi::default();
     let topla = |sec: &dyn Fn(&dil::BolumRaporu) -> Vec<String>| -> Vec<String> {
         rapor.bolumler.iter().flat_map(sec).collect()
     };
@@ -349,17 +418,37 @@ fn editor_metni(ad: &str) {
     let zaman = topla(&|b| b.zaman_ifadeleri.iter().map(|y| y.metin.clone()).collect());
     let uzun = topla(&|b| b.uzun_cumleler.iter().map(|y| y.metin.clone()).collect());
     let kelimeler: Vec<String> = rapor.kelimeler.iter().map(|k| k.kelime.clone()).collect();
-    liste_denetle("devrik", &beklenti.devrik, &devrik, &mut sorunlar);
-    liste_denetle("kip", &beklenti.kip, &kip, &mut sorunlar);
-    liste_denetle("yarım", &beklenti.yarim, &yarim, &mut sorunlar);
+    liste_denetle(
+        "devrik",
+        &beklenti.devrik,
+        &devrik,
+        &mut sorunlar,
+        &mut sayim,
+    );
+    liste_denetle("kip", &beklenti.kip, &kip, &mut sorunlar, &mut sayim);
+    liste_denetle("yarım", &beklenti.yarim, &yarim, &mut sorunlar, &mut sayim);
     liste_denetle(
         "zaman ifadesi",
         &beklenti.zaman_ifadeleri,
         &zaman,
         &mut sorunlar,
+        &mut sayim,
     );
-    liste_denetle("uzun cümle", &beklenti.uzun_cumleler, &uzun, &mut sorunlar);
-    liste_denetle("kelime", &beklenti.kelimeler, &kelimeler, &mut sorunlar);
+    liste_denetle(
+        "uzun cümle",
+        &beklenti.uzun_cumleler,
+        &uzun,
+        &mut sorunlar,
+        &mut sayim,
+    );
+    liste_denetle(
+        "kelime",
+        &beklenti.kelimeler,
+        &kelimeler,
+        &mut sorunlar,
+        &mut sayim,
+    );
+    let mut ozellik_dogru = 0;
     for o in &beklenti.ozellikler {
         match rapor
             .ozellikler
@@ -379,7 +468,7 @@ fn editor_metni(ad: &str) {
                     .collect::<Vec<_>>()
                     .join(", ")
             )),
-            _ => {}
+            _ => ozellik_dogru += 1,
         }
     }
     for kisi in &beklenti.ozelliksiz {
@@ -387,6 +476,26 @@ fn editor_metni(ad: &str) {
             sorunlar.push(format!("özellik: {kisi} için özellik çıkmamalıydı"));
         }
     }
+    let a = |k: &str| format!("editor.{ad}.{k}");
+    let adlar = [
+        a("beklenen"),
+        a("bulunan"),
+        a("temiz_ornek"),
+        a("yanlis_alarm"),
+        a("ozellik"),
+        a("ozellik_dogru"),
+    ];
+    olcum(
+        &format!("editor-{ad}"),
+        &[
+            (&adlar[0], sayim.beklenen as f64),
+            (&adlar[1], sayim.bulunan as f64),
+            (&adlar[2], sayim.temiz_ornek as f64),
+            (&adlar[3], sayim.yanlis_alarm as f64),
+            (&adlar[4], beklenti.ozellikler.len() as f64),
+            (&adlar[5], f64::from(ozellik_dogru)),
+        ],
+    );
     assert!(
         sorunlar.is_empty(),
         "{ad}.md için {} sorun:\n  {}",
@@ -423,7 +532,9 @@ fn ornek_kitap() {
         .iter()
         .flat_map(|b| b.metin.lines().map(str::to_owned))
         .collect();
+    let bas = std::time::Instant::now();
     let bulgular = dil::noktalama_kurallari(&paragraflar, false);
+    let noktalama_ms = bas.elapsed().as_secs_f64() * 1000.0;
     let mut dokum = String::new();
     let mut sayi = 0;
     for (p, b) in paragraflar.iter().zip(&bulgular) {
@@ -439,7 +550,19 @@ fn ornek_kitap() {
             paragraflar.len()
         ),
     );
-    let rapor = dil::editor_degerlendir(&sozluk(), &girdiler, &[], Okur::Yetiskin).unwrap();
+    let sozluk = sozluk();
+    let bas = std::time::Instant::now();
+    let rapor = dil::editor_degerlendir(&sozluk, &girdiler, &[], Okur::Yetiskin).unwrap();
+    let editor_ms = bas.elapsed().as_secs_f64() * 1000.0;
+    olcum(
+        "kitap",
+        &[
+            ("kitap.paragraf", paragraflar.len() as f64),
+            ("kitap.noktalama_onerisi", sayi as f64),
+            ("sure.kitap_noktalama_ms", noktalama_ms.round()),
+            ("sure.kitap_editor_ms", editor_ms.round()),
+        ],
+    );
     anlik(
         "pembe-incili-kaftan.editor.json",
         &(serde_json::to_string_pretty(&rapor).unwrap() + "\n"),
@@ -475,6 +598,8 @@ fn cekimli_arama_ve_degistirme() {
         .unwrap_or_else(|e| panic!("cekim.json okunamadı: {e}"));
     let mut sorunlar = Vec::new();
     let mut dokum = String::new();
+    let (mut bicim, mut bicim_bulunan, mut uyarlama, mut uyarlama_dogru) = (0, 0, 0, 0);
+    let (mut bicim_degil, mut yanlis_bicim) = (0, 0);
     for o in &ornekler {
         let sonuc = dil::kok_bicimleri(&o.metin, &o.kelime);
         if sonuc.kok.as_deref() != Some(o.kok.as_str()) {
@@ -484,17 +609,25 @@ fn cekimli_arama_ve_degistirme() {
             ));
         }
         let bulunan: BTreeSet<&str> = sonuc.bicimler.iter().map(String::as_str).collect();
+        bicim += o.bicimler.len();
+        // Payda beklenen çekimlerin tamamıdır: bulunamayan biçim uyarlanamamış sayılır.
+        uyarlama += o.uyarlanan.len();
+        bicim_degil += o.bicim_degil.len() + o.bilinen_yanlis_bicim.len();
         for b in &o.bicimler {
-            if !bulunan.contains(b.as_str()) {
+            if bulunan.contains(b.as_str()) {
+                bicim_bulunan += 1;
+            } else {
                 sorunlar.push(format!("{}: biçim bulunmadı: {b}", o.kelime));
             }
         }
         for b in &o.bicim_degil {
             if bulunan.contains(b.as_str()) {
+                yanlis_bicim += 1;
                 sorunlar.push(format!("{}: yanlış biçim sayıldı: {b}", o.kelime));
             }
         }
         for b in &o.bilinen_yanlis_bicim {
+            yanlis_bicim += usize::from(bulunan.contains(b.as_str()));
             if !bulunan.contains(b.as_str()) {
                 sorunlar.push(format!(
                     "{}: İYİLEŞME (artık biçim sayılmıyor; bilinenYanlisBicim'den bicimDegil'e taşıyın): {b}",
@@ -514,6 +647,7 @@ fn cekimli_arama_ve_degistirme() {
                 yeni.as_deref().unwrap_or("(üretilemedi)")
             );
             if let Some(beklenen) = o.uyarlanan.get(b) {
+                uyarlama_dogru += usize::from(yeni.as_deref() == Some(beklenen.as_str()));
                 if yeni.as_deref() != Some(beklenen.as_str()) {
                     sorunlar.push(format!(
                         "{} → {}: {b} için {beklenen} bekleniyordu, {:?} çıktı",
@@ -531,6 +665,17 @@ fn cekimli_arama_ve_degistirme() {
             }
         }
     }
+    olcum(
+        "cekim",
+        &[
+            ("cekim.bicim", bicim as f64),
+            ("cekim.bicim_bulunan", bicim_bulunan as f64),
+            ("cekim.bicim_degil", bicim_degil as f64),
+            ("cekim.yanlis_bicim", yanlis_bicim as f64),
+            ("cekim.uyarlama", uyarlama as f64),
+            ("cekim.uyarlama_dogru", uyarlama_dogru as f64),
+        ],
+    );
     assert!(
         sorunlar.is_empty(),
         "Çekim örneklerinde {} sorun:\n  {}",

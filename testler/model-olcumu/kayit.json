@@ -1,0 +1,5 @@
+{
+	"aciklama": "Sohbet modeli ölçümünün (olcum.json, puan.json, hakem.json) hangi istemle yapıldığının kaydı. \"istem\", DEFAULT_SYSTEM_PROMPT ve kip eklerinin özetidir; kod değişirse sürüm kapısı yeniden ölçüm ister. Ölçüm 24 Aralık 2026'da yapıldı; istem o günden beri değişmedi.",
+	"tarih": "2026-12-24",
+	"istem": "e5570dbe09c70e63ad4bb37e5abfd5a7b3ea1ce66b6e8a485b42140379480390"
+}

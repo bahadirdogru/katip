@@ -1,0 +1,467 @@
+{
+  "aciklama": "Katip dil bilgisi denetimi (katip-dilbilgisi; GECTurk dizi etiketleyicisi + kural kodu) için kalite ölçüm kümesi. 'hatali': her biri TEK bir yazım/dil bilgisi hatası içeren 80 cümle; 'beklenen', girdinin yalnızca o hatası düzeltilmiş hâlidir, başka fark yoktur. 'dogru': hatasız 60 cümle (yanlış alarm ölçümü; doğru yazılmış de/da, ki, mi, bulunma eki, bitişik yazılan ki'ler, özel adlara gelen kesmeli ekler, diyalog cümleleri gibi tuzaklar). Etiketleme kuralı: etiketler aracın çıktısına göre değil, TDK Yazım Kılavuzu'na göre konmuştur; küme aracın geçmesi için ayarlanmamıştır. Tür adları: de-da-baglac-bitisik, de-da-ek-ayri (Katip'te varsayılan olarak kapalı olan 6. kural), ki-baglac-bitisik, ki-ayri-yazilmis (kalıplaşmış ki ve -ki eki), mi-bitisik, ya-da-bitisik, kesme-isareti, buyuk-harf, birlesik-fiil, birlesik-kelime, unlu-daralmasi, duzeltme-isareti. Cümleler özgündür; alıntı içermez. Dil modeli tarafından hazırlandı, 25 Aralık 2026; bir editörce denetlenmedi (ikinci bir dil modeli geçişiyle gözden geçirildi: iki okunuşlu dört hatalı örnek değiştirildi, iki diyalog cümlesinin noktalaması TDK biçimine çekildi).",
+  "hatali": [
+    {
+      "girdi": "Annem pazara giderken bende peşine takıldım.",
+      "beklenen": "Annem pazara giderken ben de peşine takıldım.",
+      "tur": "de-da-baglac-bitisik"
+    },
+    {
+      "girdi": "Kapıyı çaldım, kimse açmayınca pencereyede vurdum.",
+      "beklenen": "Kapıyı çaldım, kimse açmayınca pencereye de vurdum.",
+      "tur": "de-da-baglac-bitisik"
+    },
+    {
+      "girdi": "Yağmur dindi, az sonra rüzgârın seside kesildi.",
+      "beklenen": "Yağmur dindi, az sonra rüzgârın sesi de kesildi.",
+      "tur": "de-da-baglac-bitisik"
+    },
+    {
+      "girdi": "Babamda o akşam bizimle sofraya oturdu.",
+      "beklenen": "Babam da o akşam bizimle sofraya oturdu.",
+      "tur": "de-da-baglac-bitisik"
+    },
+    {
+      "girdi": "Kitabı okudumda pek bir şey anlamadım.",
+      "beklenen": "Kitabı okudum da pek bir şey anlamadım.",
+      "tur": "de-da-baglac-bitisik"
+    },
+    {
+      "girdi": "İstesede bu saatten sonra geri dönemezdi.",
+      "beklenen": "İstese de bu saatten sonra geri dönemezdi.",
+      "tur": "de-da-baglac-bitisik"
+    },
+    {
+      "girdi": "Çay demlendi, simitlerde fırından yeni çıktı.",
+      "beklenen": "Çay demlendi, simitler de fırından yeni çıktı.",
+      "tur": "de-da-baglac-bitisik"
+    },
+    {
+      "girdi": "Dedem hiç konuşmadı, bizde bir şey sormadık.",
+      "beklenen": "Dedem hiç konuşmadı, biz de bir şey sormadık.",
+      "tur": "de-da-baglac-bitisik"
+    },
+    {
+      "girdi": "Anahtarları mutfak masasının üstün de unutmuşum.",
+      "beklenen": "Anahtarları mutfak masasının üstünde unutmuşum.",
+      "tur": "de-da-ek-ayri"
+    },
+    {
+      "girdi": "Çocuklar bütün yaz bahçe de oynadı.",
+      "beklenen": "Çocuklar bütün yaz bahçede oynadı.",
+      "tur": "de-da-ek-ayri"
+    },
+    {
+      "girdi": "Kitabın son sayfasın da küçük bir not vardı.",
+      "beklenen": "Kitabın son sayfasında küçük bir not vardı.",
+      "tur": "de-da-ek-ayri"
+    },
+    {
+      "girdi": "Vapur iskeleye yanaştığın da güneş batmak üzereydi.",
+      "beklenen": "Vapur iskeleye yanaştığında güneş batmak üzereydi.",
+      "tur": "de-da-ek-ayri"
+    },
+    {
+      "girdi": "Aradığın defter ben de değil, Selin'de.",
+      "beklenen": "Aradığın defter bende değil, Selin'de.",
+      "tur": "de-da-ek-ayri"
+    },
+    {
+      "girdi": "Eski evin bodrumun da paslı bir sandık bulduk.",
+      "beklenen": "Eski evin bodrumunda paslı bir sandık bulduk.",
+      "tur": "de-da-ek-ayri"
+    },
+    {
+      "girdi": "Öyle yorulmuşumki ayakkabılarımı çıkarmadan uyumuşum.",
+      "beklenen": "Öyle yorulmuşum ki ayakkabılarımı çıkarmadan uyumuşum.",
+      "tur": "ki-baglac-bitisik"
+    },
+    {
+      "girdi": "Baktımki ışıklar sönmüş, sessizce geri döndüm.",
+      "beklenen": "Baktım ki ışıklar sönmüş, sessizce geri döndüm.",
+      "tur": "ki-baglac-bitisik"
+    },
+    {
+      "girdi": "Biliyorumki bu mektubu hiç okumayacaksın.",
+      "beklenen": "Biliyorum ki bu mektubu hiç okumayacaksın.",
+      "tur": "ki-baglac-bitisik"
+    },
+    {
+      "girdi": "Bir de ne göreyimki bütün çiçekler kurumuş.",
+      "beklenen": "Bir de ne göreyim ki bütün çiçekler kurumuş.",
+      "tur": "ki-baglac-bitisik"
+    },
+    {
+      "girdi": "Sen gelmedinki seninle konuşalım.",
+      "beklenen": "Sen gelmedin ki seninle konuşalım.",
+      "tur": "ki-baglac-bitisik"
+    },
+    {
+      "girdi": "Demekki tren bu istasyonda durmuyormuş.",
+      "beklenen": "Demek ki tren bu istasyonda durmuyormuş.",
+      "tur": "ki-baglac-bitisik"
+    },
+    {
+      "girdi": "Hava o kadar soğuktuki göl bir gecede buz tuttu.",
+      "beklenen": "Hava o kadar soğuktu ki göl bir gecede buz tuttu.",
+      "tur": "ki-baglac-bitisik"
+    },
+    {
+      "girdi": "Bel ki yarın hava açar, yürüyüşe çıkarız.",
+      "beklenen": "Belki yarın hava açar, yürüyüşe çıkarız.",
+      "tur": "ki-ayri-yazilmis"
+    },
+    {
+      "girdi": "Erken yattım, çün kü sabah yola çıkacaktım.",
+      "beklenen": "Erken yattım, çünkü sabah yola çıkacaktım.",
+      "tur": "ki-ayri-yazilmis"
+    },
+    {
+      "girdi": "Çok çalışmıştı, oysa ki sınavdan yine düşük not aldı.",
+      "beklenen": "Çok çalışmıştı, oysaki sınavdan yine düşük not aldı.",
+      "tur": "ki-ayri-yazilmis"
+    },
+    {
+      "girdi": "Ona güvenmiştim, hâlbu ki beni çoktan unutmuş.",
+      "beklenen": "Ona güvenmiştim, hâlbuki beni çoktan unutmuş.",
+      "tur": "ki-ayri-yazilmis"
+    },
+    {
+      "girdi": "Masada ki bardakları kim topladı?",
+      "beklenen": "Masadaki bardakları kim topladı?",
+      "tur": "ki-ayri-yazilmis"
+    },
+    {
+      "girdi": "Dün kü toplantıda söylediklerini düşündüm.",
+      "beklenen": "Dünkü toplantıda söylediklerini düşündüm.",
+      "tur": "ki-ayri-yazilmis"
+    },
+    {
+      "girdi": "Akşam yemeğe gelecekmisin?",
+      "beklenen": "Akşam yemeğe gelecek misin?",
+      "tur": "mi-bitisik"
+    },
+    {
+      "girdi": "Mektubu postaya verdinmi?",
+      "beklenen": "Mektubu postaya verdin mi?",
+      "tur": "mi-bitisik"
+    },
+    {
+      "girdi": "Dışarıda kar yağıyormu?",
+      "beklenen": "Dışarıda kar yağıyor mu?",
+      "tur": "mi-bitisik"
+    },
+    {
+      "girdi": "Güzelmi güzel bir bahçesi vardı.",
+      "beklenen": "Güzel mi güzel bir bahçesi vardı.",
+      "tur": "mi-bitisik"
+    },
+    {
+      "girdi": "Sence bu yol köye çıkarmı?",
+      "beklenen": "Sence bu yol köye çıkar mı?",
+      "tur": "mi-bitisik"
+    },
+    {
+      "girdi": "Onu son gördüğümde hasta mıydı, yorgunmuydu, anlayamadım.",
+      "beklenen": "Onu son gördüğümde hasta mıydı, yorgun muydu, anlayamadım.",
+      "tur": "mi-bitisik"
+    },
+    {
+      "girdi": "Sahi, siz de İzmirlimisiniz?",
+      "beklenen": "Sahi, siz de İzmirli misiniz?",
+      "tur": "mi-bitisik"
+    },
+    {
+      "girdi": "Kapıyı kilitlemeyi unuttummu acaba?",
+      "beklenen": "Kapıyı kilitlemeyi unuttum mu acaba?",
+      "tur": "mi-bitisik"
+    },
+    {
+      "girdi": "Çay yada kahve içer misiniz?",
+      "beklenen": "Çay ya da kahve içer misiniz?",
+      "tur": "ya-da-bitisik"
+    },
+    {
+      "girdi": "Yarın yada öbür gün yola çıkarız.",
+      "beklenen": "Yarın ya da öbür gün yola çıkarız.",
+      "tur": "ya-da-bitisik"
+    },
+    {
+      "girdi": "Ya gelirsin yada bir daha aramam.",
+      "beklenen": "Ya gelirsin ya da bir daha aramam.",
+      "tur": "ya-da-bitisik"
+    },
+    {
+      "girdi": "Mektubu elden verin yada postaya atın.",
+      "beklenen": "Mektubu elden verin ya da postaya atın.",
+      "tur": "ya-da-bitisik"
+    },
+    {
+      "girdi": "Onu çarşıda yada kahvede bulursun.",
+      "beklenen": "Onu çarşıda ya da kahvede bulursun.",
+      "tur": "ya-da-bitisik"
+    },
+    {
+      "girdi": "Bu işi ben yaparım yada kimse yapmaz.",
+      "beklenen": "Bu işi ben yaparım ya da kimse yapmaz.",
+      "tur": "ya-da-bitisik"
+    },
+    {
+      "girdi": "Ayşenin kedisi yine çatıya çıkmış.",
+      "beklenen": "Ayşe'nin kedisi yine çatıya çıkmış.",
+      "tur": "kesme-isareti"
+    },
+    {
+      "girdi": "Geçen yaz Ankaraya taşındık.",
+      "beklenen": "Geçen yaz Ankara'ya taşındık.",
+      "tur": "kesme-isareti"
+    },
+    {
+      "girdi": "Okul 1987de açılmış.",
+      "beklenen": "Okul 1987'de açılmış.",
+      "tur": "kesme-isareti"
+    },
+    {
+      "girdi": "Kitap'ları rafa dizdim.",
+      "beklenen": "Kitapları rafa dizdim.",
+      "tur": "kesme-isareti"
+    },
+    {
+      "girdi": "Annem'in elleri hep lavanta kokardı.",
+      "beklenen": "Annemin elleri hep lavanta kokardı.",
+      "tur": "kesme-isareti"
+    },
+    {
+      "girdi": "Mehmet Beyin dükkânı köşedeydi.",
+      "beklenen": "Mehmet Bey'in dükkânı köşedeydi.",
+      "tur": "kesme-isareti"
+    },
+    {
+      "girdi": "Tren saat 7de kalkıyor.",
+      "beklenen": "Tren saat 7'de kalkıyor.",
+      "tur": "kesme-isareti"
+    },
+    {
+      "girdi": "İstanbul'lu bir aileyle komşu olduk.",
+      "beklenen": "İstanbullu bir aileyle komşu olduk.",
+      "tur": "kesme-isareti"
+    },
+    {
+      "girdi": "sabah erkenden yola koyulduk.",
+      "beklenen": "Sabah erkenden yola koyulduk.",
+      "tur": "buyuk-harf"
+    },
+    {
+      "girdi": "Yazın ege kıyılarını dolaştık.",
+      "beklenen": "Yazın Ege kıyılarını dolaştık.",
+      "tur": "buyuk-harf"
+    },
+    {
+      "girdi": "Dükkânı 3 mayıs 1998'de açmıştı.",
+      "beklenen": "Dükkânı 3 Mayıs 1998'de açmıştı.",
+      "tur": "buyuk-harf"
+    },
+    {
+      "girdi": "Kapıyı açan zeynep'ti.",
+      "beklenen": "Kapıyı açan Zeynep'ti.",
+      "tur": "buyuk-harf"
+    },
+    {
+      "girdi": "Kitabı bitirdim. şimdi yenisine başlayacağım.",
+      "beklenen": "Kitabı bitirdim. Şimdi yenisine başlayacağım.",
+      "tur": "buyuk-harf"
+    },
+    {
+      "girdi": "Babam gençliğinde fransızca öğrenmiş.",
+      "beklenen": "Babam gençliğinde Fransızca öğrenmiş.",
+      "tur": "buyuk-harf"
+    },
+    {
+      "girdi": "Bana yardımetmek için erkenden gelmişti.",
+      "beklenen": "Bana yardım etmek için erkenden gelmişti.",
+      "tur": "birlesik-fiil"
+    },
+    {
+      "girdi": "Geldiğini hiç farketmedim.",
+      "beklenen": "Geldiğini hiç fark etmedim.",
+      "tur": "birlesik-fiil"
+    },
+    {
+      "girdi": "Sırtımda bir ürperti his ettim.",
+      "beklenen": "Sırtımda bir ürperti hissettim.",
+      "tur": "birlesik-fiil"
+    },
+    {
+      "girdi": "Bütün gece sabır etti.",
+      "beklenen": "Bütün gece sabretti.",
+      "tur": "birlesik-fiil"
+    },
+    {
+      "girdi": "Yaşlı adam torununu af etti.",
+      "beklenen": "Yaşlı adam torununu affetti.",
+      "tur": "birlesik-fiil"
+    },
+    {
+      "girdi": "Yardımın için teşekkürederim.",
+      "beklenen": "Yardımın için teşekkür ederim.",
+      "tur": "birlesik-fiil"
+    },
+    {
+      "girdi": "Arkasından öylece baka kaldım.",
+      "beklenen": "Arkasından öylece bakakaldım.",
+      "tur": "birlesik-fiil"
+    },
+    {
+      "girdi": "Herşey bir anda değişti.",
+      "beklenen": "Her şey bir anda değişti.",
+      "tur": "birlesik-kelime"
+    },
+    {
+      "girdi": "Sana birşey söylemem gerek.",
+      "beklenen": "Sana bir şey söylemem gerek.",
+      "tur": "birlesik-kelime"
+    },
+    {
+      "girdi": "Bir kaç gün sonra mektup geldi.",
+      "beklenen": "Birkaç gün sonra mektup geldi.",
+      "tur": "birlesik-kelime"
+    },
+    {
+      "girdi": "Hiç bir açıklama yapmadan çıkıp gitti.",
+      "beklenen": "Hiçbir açıklama yapmadan çıkıp gitti.",
+      "tur": "birlesik-kelime"
+    },
+    {
+      "girdi": "Pekçok kişi konseri ayakta izledi.",
+      "beklenen": "Pek çok kişi konseri ayakta izledi.",
+      "tur": "birlesik-kelime"
+    },
+    {
+      "girdi": "Bir çok öğrenci sınava geç kaldı.",
+      "beklenen": "Birçok öğrenci sınava geç kaldı.",
+      "tur": "birlesik-kelime"
+    },
+    {
+      "girdi": "Yarın toplantıya gelmiyeceğim.",
+      "beklenen": "Yarın toplantıya gelmeyeceğim.",
+      "tur": "unlu-daralmasi"
+    },
+    {
+      "girdi": "Film saat sekizde başlıyacak.",
+      "beklenen": "Film saat sekizde başlayacak.",
+      "tur": "unlu-daralmasi"
+    },
+    {
+      "girdi": "Kapıda bekliyen adamı tanıdın mı?",
+      "beklenen": "Kapıda bekleyen adamı tanıdın mı?",
+      "tur": "unlu-daralmasi"
+    },
+    {
+      "girdi": "Bunu kimseye söylemiyeceğine söz ver.",
+      "beklenen": "Bunu kimseye söylemeyeceğine söz ver.",
+      "tur": "unlu-daralmasi"
+    },
+    {
+      "girdi": "Sabaha kadar ağlıyan bebek sonunda uyudu.",
+      "beklenen": "Sabaha kadar ağlayan bebek sonunda uyudu.",
+      "tur": "unlu-daralmasi"
+    },
+    {
+      "girdi": "Onu bir daha aramıyacağım.",
+      "beklenen": "Onu bir daha aramayacağım.",
+      "tur": "unlu-daralmasi"
+    },
+    {
+      "girdi": "Saat gece yarısını geçti, hala uyuyamadım.",
+      "beklenen": "Saat gece yarısını geçti, hâlâ uyuyamadım.",
+      "tur": "duzeltme-isareti"
+    },
+    {
+      "girdi": "Çekmecede sararmış bir kağıt buldum.",
+      "beklenen": "Çekmecede sararmış bir kâğıt buldum.",
+      "tur": "duzeltme-isareti"
+    },
+    {
+      "girdi": "Ninem her akşam bize bir hikaye anlatırdı.",
+      "beklenen": "Ninem her akşam bize bir hikâye anlatırdı.",
+      "tur": "duzeltme-isareti"
+    },
+    {
+      "girdi": "Rüzgar bütün gece pencereleri sarstı.",
+      "beklenen": "Rüzgâr bütün gece pencereleri sarstı.",
+      "tur": "duzeltme-isareti"
+    },
+    {
+      "girdi": "Köşedeki dükkan yıllardır kapalı.",
+      "beklenen": "Köşedeki dükkân yıllardır kapalı.",
+      "tur": "duzeltme-isareti"
+    },
+    {
+      "girdi": "Yazar, mekan olarak küçük bir sahil kasabasını seçmiş.",
+      "beklenen": "Yazar, mekân olarak küçük bir sahil kasabasını seçmiş.",
+      "tur": "duzeltme-isareti"
+    }
+  ],
+  "dogru": [
+    "Ben de seninle geleyim, yolda konuşuruz.",
+    "Sende kalan kitabı yarın getirir misin?",
+    "Evde de okulda da hep aynı şeyi söylerdi.",
+    "Ne aradı ne de sordu.",
+    "Gitsen de olur, gitmesen de.",
+    "Bahçede, dut ağacının altında bir de eski bir kuyu vardı.",
+    "Okudu da adam mı oldu sanki?",
+    "Kardeşim de ben de o yaz yüzmeyi öğrendik.",
+    "Akşam olunca sokakta kimse kalmazdı.",
+    "Mektubu çekmecede, eski fotoğrafların arasında buldum.",
+    "Üç yıl önce bu masada oturmuş, aynı şeyleri konuşmuştuk.",
+    "İşte tam o sırada kapı çalındı.",
+    "Ayakta durmaktan dizlerim tutmuyor.",
+    "Çocuk yaşta babasını kaybetmişti.",
+    "O kadar güldük ki gözlerimizden yaş geldi.",
+    "Bir baktım ki herkes gitmiş.",
+    "Öyle bir yağmur yağdı ki sokaklar dereye döndü.",
+    "Sen ki beni en iyi tanıyan insansın, bunu nasıl söylersin?",
+    "Görmedim ki anlatayım.",
+    "Belki bu akşam uğrarım, belki de yarına kalır.",
+    "Erken kalktım çünkü ilk vapura yetişmem gerekiyordu.",
+    "Sanki yıllardır buradaymış gibi rahattı.",
+    "Hâlbuki ona defalarca haber göndermiştim.",
+    "Mademki gelmeyeceksin, bari bir telefon et.",
+    "Oysaki her şey ne güzel başlamıştı.",
+    "Meğerki kendisi vazgeçmiş olsun, bu işi o yapacak.",
+    "Duvardaki saat yıllar önce durmuştu.",
+    "Yarınki sınav için bütün gece çalıştı.",
+    "Benimki eskidi, seninkini ödünç alabilir miyim?",
+    "Sokaktaki çocukların sesi odaya kadar geliyordu.",
+    "Sen de mi buradaydın?",
+    "Bu yolu daha önce yürümüş müydünüz?",
+    "Gelir misin, gelmez misin, artık bir karar ver.",
+    "Yağmur mu yağıyor, yoksa bana mı öyle geliyor?",
+    "Sıcak mı sıcak bir temmuz günüydü.",
+    "Sen gelince mi başlayacağız?",
+    "Kapıyı kilitledin mi, emin misin?",
+    "Ayşe'nin defteri Ali'de kalmış.",
+    "Trabzon'dan gelen otobüs sabaha karşı İstanbul'a vardı.",
+    "Zeynep Hanım'ın mektubu 12 Nisan 1954'te yazılmıştı.",
+    "Ankaralı bir ressamla tanıştım.",
+    "Van Gölü'nün suyu o sabah dümdüzdü.",
+    "Türkiye'nin en uzun nehri Kızılırmak'tır.",
+    "Dedem 1932'de Selanik'te doğmuş.",
+    "Hasan Bey'e selam söyle.",
+    "— Sen de gelecek misin?",
+    "— Bilmem ki, daha karar vermedim.",
+    "Elif pencereden dışarı bakarak “Belki de haklısın.” dedi.",
+    "— Çayı sen mi demledin?",
+    "— Yok, bende değil; Murat'ta olmalı.",
+    "Yaşlı kadın “Madem buradasın, otur da bir çay iç.” dedi.",
+    "— Ya da hiç gitmeyelim, ne dersin?",
+    "Her şey yolunda gidiyor, merak etme.",
+    "Bir şey söyleyecek oldu, sonra vazgeçti.",
+    "Birkaç gün sonra hiçbir şey olmamış gibi geri döndü.",
+    "Onu affettiğimi söyledim ama içimdeki kırgınlığı hissetmiş olmalı.",
+    "Geldiğini fark edince ayağa kalkıp teşekkür etti.",
+    "Salı günü pazara, cuma günü de çarşıya giderdik.",
+    "Hâlâ aynı evde oturuyorlar; halası da üst katta kalıyor.",
+    "Ya bu deveyi güdeceksin ya bu diyardan gideceksin."
+  ]
+}

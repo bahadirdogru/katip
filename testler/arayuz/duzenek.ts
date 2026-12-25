@@ -28,6 +28,16 @@ export const BEKLENEN = join(DEPO, 'testler', 'beklenen');
 /** Anlık görüntüler yeniden yazılsın mı (arka uç testiyle aynı değişken) */
 export const YAZ = !!process.env.KATIP_BEKLENEN_YAZ && process.env.KATIP_BEKLENEN_YAZ !== '0';
 
+/** Ölçülen sayıların yazıldığı klasör; `tools/olcum.mjs` buradan toplar. */
+export const OLCUM_CIKTISI = join(DEPO, 'src-tauri', 'target', 'e2e', 'olcum');
+
+/** Ölçülen sayıları `<ad>.json` olarak yazar (anahtar → sayı). Eşikler hedefler.json'dadır. */
+export function olcumYaz(ad: string, sayilar: Record<string, number>, ayrinti?: string): void {
+	mkdirSync(join(OLCUM_CIKTISI, 'ayrinti'), { recursive: true });
+	writeFileSync(join(OLCUM_CIKTISI, `${ad}.json`), JSON.stringify(sayilar, null, '\t') + '\n');
+	if (ayrinti !== undefined) writeFileSync(join(OLCUM_CIKTISI, 'ayrinti', `${ad}.txt`), ayrinti);
+}
+
 export function metinOku(ad: string): string {
 	return readFileSync(join(METINLER, ad), 'utf8').replace(/\r\n/g, '\n');
 }
@@ -384,6 +394,7 @@ export const test = temel.extend<{ uyg: Uygulama }, { calisan: Calisan }>({
 			mkdirSync(veri, { recursive: true });
 			mkdirSync(cikti);
 			const kapi = 0;
+			const acilis = Date.now();
 			const surec = spawn(exe, [], {
 				env: {
 					...process.env,
@@ -418,6 +429,12 @@ export const test = temel.extend<{ uyg: Uygulama }, { calisan: Calisan }>({
 					.toBe(true);
 				const sayfa = bul()!;
 				await sayfa.locator('.ProseMirror').first().waitFor({ timeout: 60_000 });
+				// Açılış süresi: sürecin başlatılmasından yazı alanının görünmesine kadar.
+				// `arayuz.modelli`: testler model dizinle çalıştıysa sayıları karneye girmez.
+				olcumYaz('arayuz-acilis', {
+					'sure.acilis_ms': Date.now() - acilis,
+					'arayuz.modelli': process.env.KATIP_E2E_VERI ? 1 : 0
+				});
 				const uygulama = new Uygulama(sayfa, cikti, veri);
 				await uygulama.aracKur();
 				// İlk açılış sorusu açılış işleri bitince gelir; testler onun durumunu bilerek başlasın.

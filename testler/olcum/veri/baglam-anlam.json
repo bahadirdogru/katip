@@ -1,0 +1,761 @@
+{
+  "aciklama": "Bağlam ve anlam ölçüm kümesi (altın standart). 'baglam': bağlama göre öneri sıralamasını ölçer; 'once' + aday + 'sonra' bir cümle oluşturur, 'adaylar' yazımca birbirine yakın gerçek Türkçe kelimelerdir (cümledeki çekime uygun biçimde) ve cümlenin anlamına yalnızca 'beklenen' uyar; başarı ölçütü 'beklenen' adayın ilk sırada puanlanmasıdır. 'anlam': anlamsal aramayı ölçer; 'paragraflar' özgün kurgu sahneleridir, her sorgu hedef paragrafı kelimelerini tekrar etmeden (eş anlamlı ya da dolaylı anlatımla) tarif eder, 'beklenen' doğru paragrafın 0 tabanlı sırasıdır ve her sorgunun tek doğru paragrafı vardır. Etiketleme kuralı: etiketler aracın çıktısına göre değil, Türkçenin anlam ve dil bilgisine (TDK Yazım Kılavuzu ve Güncel Türkçe Sözlük) göre konmuştur. Bütün metinler bu küme için yazılmıştır; alıntı içermez. Dil modeli tarafından hazırlandı, 25 Aralık 2026; bir editörce denetlenmedi.",
+  "baglam": [
+    {
+      "once": "Mektubu yazmak için çekmeceden bir ",
+      "sonra": " çıkardı, ucunu mürekkebe batırdı.",
+      "adaylar": [
+        "kelam",
+        "kalem",
+        "kale",
+        "kalım"
+      ],
+      "beklenen": "kalem"
+    },
+    {
+      "once": "Düşman askerleri sabaha karşı ",
+      "sonra": " surlarına merdiven dayadı.",
+      "adaylar": [
+        "kalenin",
+        "kalemin",
+        "kelamın",
+        "kilimin"
+      ],
+      "beklenen": "kalenin"
+    },
+    {
+      "once": "Yaşlı kadın sandıktan çıkardığı el dokuması ",
+      "sonra": " yere serdi.",
+      "adaylar": [
+        "kelimeyi",
+        "kalemi",
+        "kilidi",
+        "kilimi"
+      ],
+      "beklenen": "kilimi"
+    },
+    {
+      "once": "Kapıyı açamadı, çünkü anahtar ",
+      "sonra": " içinde kırılmıştı.",
+      "adaylar": [
+        "kilimin",
+        "kelimenin",
+        "kilidin",
+        "kalemin"
+      ],
+      "beklenen": "kilidin"
+    },
+    {
+      "once": "Çocuk, annesinin pişirdiği sıcak ",
+      "sonra": " kaşık kaşık içti.",
+      "adaylar": [
+        "çorabı",
+        "çorbayı",
+        "çarpıyı",
+        "çobanı"
+      ],
+      "beklenen": "çorbayı"
+    },
+    {
+      "once": "Kışın ayakları üşümesin diye yün ",
+      "sonra": " giydi.",
+      "adaylar": [
+        "çorap",
+        "çorba",
+        "çorak",
+        "çırak"
+      ],
+      "beklenen": "çorap"
+    },
+    {
+      "once": "Gemi, fırtına dinince ",
+      "sonra": " demir attı.",
+      "adaylar": [
+        "limonda",
+        "lisanda",
+        "lambada",
+        "limanda"
+      ],
+      "beklenen": "limanda"
+    },
+    {
+      "once": "Salataya biraz zeytinyağı döktü, üstüne de yarım ",
+      "sonra": " sıktı.",
+      "adaylar": [
+        "liman",
+        "lisan",
+        "limon",
+        "roman"
+      ],
+      "beklenen": "limon"
+    },
+    {
+      "once": "Öğretmen tahtaya yazdığı soruyu ",
+      "sonra": " sildi.",
+      "adaylar": [
+        "süngüyle",
+        "süngerle",
+        "sürgüyle",
+        "sürüyle"
+      ],
+      "beklenen": "süngerle"
+    },
+    {
+      "once": "Kütüphaneden ödünç aldığı ",
+      "sonra": " bir gecede okuyup bitirdi.",
+      "adaylar": [
+        "romanı",
+        "limanı",
+        "zamanı",
+        "dumanı"
+      ],
+      "beklenen": "romanı"
+    },
+    {
+      "once": "Bacadan çıkan ",
+      "sonra": " gökyüzüne doğru kıvrılarak yükseliyordu.",
+      "adaylar": [
+        "düşman",
+        "derman",
+        "roman",
+        "duman"
+      ],
+      "beklenen": "duman"
+    },
+    {
+      "once": "Hasta çocuğun ateşi düşmeyince hemen ",
+      "sonra": " çağırdılar.",
+      "adaylar": [
+        "hakemi",
+        "hâkimi",
+        "hekimi",
+        "hakkını"
+      ],
+      "beklenen": "hekimi"
+    },
+    {
+      "once": "Mahkemede ",
+      "sonra": " tokmağı vurup duruşmaya ara verdi.",
+      "adaylar": [
+        "hakem",
+        "hâkim",
+        "hekim",
+        "hakir"
+      ],
+      "beklenen": "hâkim"
+    },
+    {
+      "once": "Bahçedeki ağacın dalına bir ",
+      "sonra": " konmuş, ötüyordu.",
+      "adaylar": [
+        "kuş",
+        "kış",
+        "koç",
+        "kaş"
+      ],
+      "beklenen": "kuş"
+    },
+    {
+      "once": "Bu yıl ",
+      "sonra": " erken geldi, kasımda kar yağdı.",
+      "adaylar": [
+        "kuş",
+        "kaş",
+        "kuşak",
+        "kış"
+      ],
+      "beklenen": "kış"
+    },
+    {
+      "once": "Ekmeği fırından yeni almıştı, hâlâ ",
+      "sonra": " ve çıtır çıtırdı.",
+      "adaylar": [
+        "sıçan",
+        "saçak",
+        "sıcak",
+        "sucuk"
+      ],
+      "beklenen": "sıcak"
+    },
+    {
+      "once": "Yağmurdan kaçıp bir dükkânın ",
+      "sonra": " altına sığındılar.",
+      "adaylar": [
+        "sıcağının",
+        "saçağının",
+        "sokağının",
+        "sucuğunun"
+      ],
+      "beklenen": "saçağının"
+    },
+    {
+      "once": "Çiftçi tarlayı sürmek için öküzleri ",
+      "sonra": " koştu.",
+      "adaylar": [
+        "sabana",
+        "sabaha",
+        "sabuna",
+        "savana"
+      ],
+      "beklenen": "sabana"
+    },
+    {
+      "once": "Ellerini ",
+      "sonra": " iyice köpürtüp yıkadı.",
+      "adaylar": [
+        "sabanla",
+        "sabahla",
+        "sahanla",
+        "sabunla"
+      ],
+      "beklenen": "sabunla"
+    },
+    {
+      "once": "Terzi, kumaşı kesmek için ",
+      "sonra": " eline aldı.",
+      "adaylar": [
+        "makamı",
+        "masayı",
+        "makası",
+        "maskeyi"
+      ],
+      "beklenen": "makası"
+    },
+    {
+      "once": "Soyguncular tanınmamak için yüzlerine ",
+      "sonra": " takmışlardı.",
+      "adaylar": [
+        "makas",
+        "maske",
+        "masa",
+        "mesken"
+      ],
+      "beklenen": "maske"
+    },
+    {
+      "once": "Akşam yemeği için ",
+      "sonra": " dört tabak, dört çatal koydu.",
+      "adaylar": [
+        "masaya",
+        "maskeye",
+        "maşaya",
+        "mayaya"
+      ],
+      "beklenen": "masaya"
+    },
+    {
+      "once": "Gece yarısı uzaklardan bir köpek ",
+      "sonra": " duyuldu.",
+      "adaylar": [
+        "havlusu",
+        "havalesi",
+        "havası",
+        "havlaması"
+      ],
+      "beklenen": "havlaması"
+    },
+    {
+      "once": "Tavşan, bahçedeki ",
+      "sonra": " kemirirken yakalandı.",
+      "adaylar": [
+        "havuzları",
+        "havluları",
+        "havuçları",
+        "avuçları"
+      ],
+      "beklenen": "havuçları"
+    },
+    {
+      "once": "Çocuklar yazın bahçedeki ",
+      "sonra": " yüzerek serinliyordu.",
+      "adaylar": [
+        "havuçta",
+        "havuzda",
+        "havluda",
+        "havanda"
+      ],
+      "beklenen": "havuzda"
+    },
+    {
+      "once": "Hırsız, işlediği ",
+      "sonra": " mahkemede itiraf etti.",
+      "adaylar": [
+        "suçu",
+        "suyu",
+        "sütü",
+        "saçı"
+      ],
+      "beklenen": "suçu"
+    },
+    {
+      "once": "Sütü kaynatmak için tencereyi ",
+      "sonra": " koydu.",
+      "adaylar": [
+        "uçağa",
+        "otağa",
+        "ortağa",
+        "ocağa"
+      ],
+      "beklenen": "ocağa"
+    },
+    {
+      "once": "Yolcular pasaport kontrolünden geçip ",
+      "sonra": " bindiler.",
+      "adaylar": [
+        "ocağa",
+        "uçuruma",
+        "uçağa",
+        "uçurtmaya"
+      ],
+      "beklenen": "uçağa"
+    },
+    {
+      "once": "Dedem her sabah gazetesini okurken ",
+      "sonra": " takardı.",
+      "adaylar": [
+        "gözlemini",
+        "gözlüğünü",
+        "gözyaşını",
+        "gözcüsünü"
+      ],
+      "beklenen": "gözlüğünü"
+    },
+    {
+      "once": "Balıkçı, sabah erkenden ",
+      "sonra": " denize attı.",
+      "adaylar": [
+        "ağını",
+        "ağzını",
+        "ağrısını",
+        "ağıdını"
+      ],
+      "beklenen": "ağını"
+    },
+    {
+      "once": "Bebek acıkınca ",
+      "sonra": " açıp ağlamaya başlardı.",
+      "adaylar": [
+        "ağını",
+        "ağacını",
+        "ağasını",
+        "ağzını"
+      ],
+      "beklenen": "ağzını"
+    },
+    {
+      "once": "Yaşlı çınar ",
+      "sonra": " gölgesinde köylüler dinleniyordu.",
+      "adaylar": [
+        "ağının",
+        "ağzının",
+        "ağacının",
+        "ağasının"
+      ],
+      "beklenen": "ağacının"
+    },
+    {
+      "once": "Annesi ona yatmadan önce bir ",
+      "sonra": " anlatırdı.",
+      "adaylar": [
+        "masa",
+        "masal",
+        "masaj",
+        "mısra"
+      ],
+      "beklenen": "masal"
+    },
+    {
+      "once": "Şair, şiirinin son ",
+      "sonra": " bir türlü tamamlayamıyordu.",
+      "adaylar": [
+        "dizesini",
+        "dizisini",
+        "dizini",
+        "düzenini"
+      ],
+      "beklenen": "dizesini"
+    },
+    {
+      "once": "Yorulunca ",
+      "sonra": " üstüne çöküp soluklandı.",
+      "adaylar": [
+        "dişlerinin",
+        "dizelerinin",
+        "dizginlerinin",
+        "dizlerinin"
+      ],
+      "beklenen": "dizlerinin"
+    },
+    {
+      "once": "Dişçi, çürüyen ",
+      "sonra": " çekmek zorunda kaldı.",
+      "adaylar": [
+        "dizi",
+        "dili",
+        "dişi",
+        "dışı"
+      ],
+      "beklenen": "dişi"
+    },
+    {
+      "once": "Kaptan, rotayı belirlemek için ",
+      "sonra": " açıp masaya yaydı.",
+      "adaylar": [
+        "harabeyi",
+        "haritayı",
+        "hareketi",
+        "hatırayı"
+      ],
+      "beklenen": "haritayı"
+    },
+    {
+      "once": "Eski hanın yerinde şimdi yalnızca bir ",
+      "sonra": " duruyordu; duvarları yıkılmış, çatısı çökmüştü.",
+      "adaylar": [
+        "harabe",
+        "harita",
+        "hareket",
+        "hararet"
+      ],
+      "beklenen": "harabe"
+    },
+    {
+      "once": "Asker, gece boyunca kışlanın kapısında ",
+      "sonra": " tuttu.",
+      "adaylar": [
+        "nimet",
+        "nispet",
+        "nebat",
+        "nöbet"
+      ],
+      "beklenen": "nöbet"
+    },
+    {
+      "once": "Gelin, yazmasının kenarına iğneyle ince bir ",
+      "sonra": " işliyordu.",
+      "adaylar": [
+        "oyun",
+        "oy",
+        "oya",
+        "ova"
+      ],
+      "beklenen": "oya"
+    },
+    {
+      "once": "Seçimde her yurttaş sandığa gidip ",
+      "sonra": " kullandı.",
+      "adaylar": [
+        "oyasını",
+        "oyunu",
+        "ovasını",
+        "odasını"
+      ],
+      "beklenen": "oyunu"
+    },
+    {
+      "once": "Denizin ortasındaki küçük ",
+      "sonra": " yalnızca kayıkla gidilebiliyordu.",
+      "adaylar": [
+        "adaya",
+        "odaya",
+        "ovaya",
+        "ataya"
+      ],
+      "beklenen": "adaya"
+    },
+    {
+      "once": "Pazarcı, domatesleri ",
+      "sonra": " tartıp torbaya koydu.",
+      "adaylar": [
+        "terlikte",
+        "terbiyede",
+        "teranede",
+        "terazide"
+      ],
+      "beklenen": "terazide"
+    },
+    {
+      "once": "Kuyudan su çekmek için ipin ucuna bir ",
+      "sonra": " bağladı.",
+      "adaylar": [
+        "kovan",
+        "kovuk",
+        "kova",
+        "kavga"
+      ],
+      "beklenen": "kova"
+    },
+    {
+      "once": "Yazın en sevdiği meyve, buz gibi soğutulmuş ",
+      "sonra": " dilimleriydi.",
+      "adaylar": [
+        "kovan",
+        "kavun",
+        "kavim",
+        "kanun"
+      ],
+      "beklenen": "kavun"
+    },
+    {
+      "once": "Meclis, yeni ",
+      "sonra": " oy çokluğuyla kabul etti.",
+      "adaylar": [
+        "kanunu",
+        "kavunu",
+        "kavmi",
+        "kanadı"
+      ],
+      "beklenen": "kanunu"
+    },
+    {
+      "once": "Yaralı kuş, kırık ",
+      "sonra": " sürükleyerek çalılığa saklandı.",
+      "adaylar": [
+        "kanununu",
+        "kanalını",
+        "kenarını",
+        "kanadını"
+      ],
+      "beklenen": "kanadını"
+    },
+    {
+      "once": "Rüzgâr esince gemi ",
+      "sonra": " açıp yola koyuldu.",
+      "adaylar": [
+        "yelelerini",
+        "yeleklerini",
+        "yelkenlerini",
+        "yelpazelerini"
+      ],
+      "beklenen": "yelkenlerini"
+    },
+    {
+      "once": "At şahlanınca uzun ",
+      "sonra": " rüzgârda savruldu.",
+      "adaylar": [
+        "yelkeni",
+        "yelesi",
+        "yeleği",
+        "yelpazesi"
+      ],
+      "beklenen": "yelesi"
+    },
+    {
+      "once": "Sıcaktan bunalan kadın, elindeki ",
+      "sonra": " sallayarak serinlemeye çalışıyordu.",
+      "adaylar": [
+        "yelpazeyi",
+        "yelkeni",
+        "yeleyi",
+        "yelkovanı"
+      ],
+      "beklenen": "yelpazeyi"
+    }
+  ],
+  "anlam": {
+    "paragraflar": [
+      "Nermin, zarfı açmadan sobanın kapağını kaldırdı. Kâğıt önce kenarlarından karardı, sonra kıvrılıp küle döndü. Kimden geldiğini biliyordu; içinde ne yazdığını merak bile etmedi.",
+      "Halil mektubu üç kez yazıp yırttı. Dördüncüsünü katlayıp ceketinin iç cebine koydu ve postaneye yürüdü. Pulu yapıştırırken eli titriyordu.",
+      "Gece yarısı rüzgâr damdaki kiremitleri söktü. Dalgalar iskeleyi aşıp balıkçı barakalarına kadar geldi. Sabah kıyıda iki kayığın yalnızca tahtaları kalmıştı.",
+      "Motor, burnun açığında birden sustu. Halil kürekleri taktı ama akıntı onu enginlere sürüklüyordu. Karanlık çökerken uzaktaki fenerin ışığını gördü ve ona doğru asıldı.",
+      "Davulcu avluya girince çocuklar peşine takıldı. Gelin kırmızı duvağının altında başını eğmiş oturuyordu; damat ise terden sırılsıklam, halayın başındaydı. Sofralar gece yarısına kadar kalkmadı.",
+      "Tabutu dört kişi omuzladı; yağmur ince ince yağıyordu. Mezarlığa çıkan yokuşta kimse konuşmadı. İmam duayı bitirince kadınlar uzaktan, servilerin altından baktılar.",
+      "Ebe sabaha karşı geldi, kapıda kollarını sıvadı. \"Su kaynasın\" dedi yalnızca. Güneş doğarken evin içinde ince bir ağlama duyuldu; Zehra'nın bir oğlu olmuştu.",
+      "Yeni öğretmen sınıfa girdiğinde sobanın yanmadığını gördü. Çocukların yarısının ayağında lastik pabuç vardı, defteri olan ise üç kişiydi. Tahtaya adını yazdı ve en arka sıradaki çocuğa gülümsedi.",
+      "Karneler dağıtıldığında Murat kâğıdı katlayıp cebine soktu. Matematikten kalmıştı; babasına nasıl söyleyeceğini bilmiyordu. Eve giden yolu bilerek uzattı.",
+      "Pazar yeri sabahın altısında kurulmuştu. Domatesçi sesi kısılana kadar bağırıyor, peynirci tezgâhına gelen her kadına tattırıyordu. Nermin filesini doldurdu ama parası yalnızca yarısına yetti.",
+      "Doktor Sami filmi ışığa tuttu, uzun süre baktı. \"Ciğerde bir gölge var\" dedi sonunda. Kemal Usta şapkasını elinde evirip çevirdi, hiçbir şey sormadı.",
+      "Koridordaki saat üçü gösteriyordu; ameliyat iki saattir sürüyordu. Zehra bankta oturmuş, tespihinin tanelerini sayıyordu. Kapı her açıldığında ayağa fırlıyordu.",
+      "Tren düdüğünü çaldığında Halil pencereden sarkıp el salladı. Annesi peronda, başörtüsünün ucuyla gözlerini siliyordu. Vagonlar kıvrılıp gözden kayboluncaya kadar yerinden kıpırdamadı.",
+      "Haydarpaşa'da indiğinde elinde tahta bir bavul, cebinde bir adres vardı. Kalabalık onu merdivenlerden aşağı sürükledi. Denizi ve karşı yakadaki minareleri ilk kez görüyordu.",
+      "Kahvede tavla şakırtısı birden kesildi. Muhtar ile Kemal Usta su arkı yüzünden birbirine girmişti; sandalyeler devrildi. Araya girenler ikisini zor ayırdı.",
+      "Buğday o yıl bele kadar çıkmıştı. Orakçılar gün doğmadan tarlaya girdi, öğle sıcağında söğütlerin altında ayran içtiler. Akşam harman yerinde başak yığınları tepe gibiydi.",
+      "Üç aydır tek damla düşmemişti. Toprak yarılmış, kuyuların dibi görünmüştü. Köylüler cuma günü tepeye çıkıp yağmur duasına durdular.",
+      "Alevler önce Rıza'nın samanlığından yükseldi. Rüzgâr kıvılcımları ahşap evlerin çatısına taşıdı; kovalar elden ele geçti ama yetmedi. Sabaha aşağı mahalleden geriye kararmış bacalar kaldı.",
+      "Dere bir gecede yatağından taştı. Çamurlu su köprüyü götürdü, aşağı mahalledeki bodrumlara doldu. Sabah insanlar damlarda kurtarılmayı bekliyordu.",
+      "Kuyumcunun kepengi gece zorlanmıştı. Vitrindeki bilezikler gitmiş, kasa ise yerinden bile oynamamıştı. Komiser yerdeki çamurlu ayak izine eğilip uzun uzun baktı.",
+      "Komiser lambayı adamın yüzüne çevirdi. \"Salı gecesi neredeydin?\" diye sordu üçüncü kez. Rıza gözlerini masadaki sigara paketinden ayırmadan hep aynı cevabı verdi: \"Evdeydim.\"",
+      "Hâkim kararı okurken salonda çıt çıkmıyordu. \"Beraatine\" sözü duyulunca arka sıradan bir kadın çığlık attı. Rıza kelepçeli ellerine bakakaldı.",
+      "Zehra'yı ilk kez çeşme başında gördü. Testisini doldururken saçının bir tutamı yazmasından dışarı kaymıştı. Kemal o gün eve su götürmeyi unuttu.",
+      "Görücüler perşembe akşamı geldi. Zehra kahveleri tepsiyle getirirken elleri titriyordu; damat adayının fincanına tuz koymayı da unutmadı. Babası \"Allah'ın emriyle\" sözünü duyunca başını öne eğdi.",
+      "Kışlada ilk sabah borazanla uyandılar. Saçları sıfıra vurulmuş, üzerlerine bol gelen üniformalar verilmişti. Çavuş sıranın önünde bir aşağı bir yukarı yürüyüp isimleri okudu.",
+      "Siperde çamur dizlerine çıkıyordu. Top sesleri kesildiğinde bile kulakları uğulduyordu. Halil göğüs cebindeki fotoğrafı çıkarıp bakar, sonra yine yerine koyardı.",
+      "Evin kapısını kilitlemediler; dönmeyeceklerini biliyorlardı. Yorganlar, bakır kazan ve dedenin saati kağnıya yüklendi. Köyün son evi görünmez olunca nine arkasına bir kez daha baktı.",
+      "Ağları şafakta çektiler. Hamsi o kadar çoktu ki kayığın küpeştesi suya değiyordu. Kemal Usta ilk kasayı her zamanki gibi dul komşusuna ayırdı.",
+      "Çırak körüğü çekerken usta kızgın demiri örsün üstüne yatırdı. Her çekiç darbesinde kıvılcımlar önlüğüne sıçrıyordu. Nal biçimini alınca su dolu tekneye daldırdı; buhar dükkânı doldurdu.",
+      "Çocuklar tepede uçurtma uçuruyordu. Murat'ınki en yükseğe çıkmıştı ki ipi koptu; kâğıt kuyruk rüzgârda savrularak mezarlık duvarının ötesine düştü. Kimse gidip almaya cesaret edemedi.",
+      "Tipi yolu kapatmıştı; otobüs geçidin altında kaldı. Yolcular battaniyelere sarınıp motorun sıcaklığına sokuldular. Şoför, sabaha kadar kimse uyumasın diye türkü söyletti.",
+      "Bayram sabahı çocuklar yeni ayakkabılarıyla kapı kapı dolaştı. Ceplerinde şeker, avuçlarında bozuk para vardı. Nine her gelene mendil dağıttı ve elini öptürdü.",
+      "Tefeci defterini açtı, parmağıyla bir satırı gösterdi. \"Faiziyle dört yüz ediyor\" dedi. Kemal Usta ya kayığı satacak ya da tarlayı verecekti.",
+      "Murat lambanın fitilini kısıp yorganın altında okumaya devam etti. Kitabı öğretmen vermişti; içinde denizaltılar ve bilinmeyen adalar vardı. Horozlar öterken son sayfayı çevirdi.",
+      "Fotoğrafçı siyah örtünün altına girdi. Aile kıpırdamadan duruyordu; dede ortada, torunlar yerde bağdaş kurmuştu. Magnezyum parlayınca en küçükleri ağlamaya başladı.",
+      "Sandık okulun bahçesine kuruldu. Muhtar adayları kahvenin iki ayrı köşesinde oturup gelen gideni saydılar. Akşam oylar okunduğunda fark yalnızca yedi pusulaydı.",
+      "Kurtlar o kış ağıllara kadar indi. Çoban köpeği Karabaş ikisini boğdu ama kendisi de boynundan yaralandı. Halil'in babası yarayı katranla kapatıp hayvanı ahıra aldı.",
+      "Âşık sazını dizine yasladı, gözlerini kapadı. İlk telde kahve sustu; türkü, gurbette ölen bir evladı anlatıyordu. Bitirdiğinde kimse çay istemedi.",
+      "Nermin rüyasında annesini gördü; kadın eski evin avlusunda çamaşır asıyordu. Seslenmek istedi, sesi çıkmadı. Uyandığında yastığı ıslaktı.",
+      "Saatçi Agop büyütecini gözüne yerleştirdi. Dükkânındaki yüz saatin hiçbiri aynı zamanı göstermiyordu; o ise yalnızca kendi cep saatine güvenirdi. Müşteri gelmeyen günlerde çarkları yağlayıp kendi kendine konuşurdu."
+    ],
+    "sorgular": [
+      {
+        "sorgu": "acemi erlerin tıraş edilip giydirildiği askerlik başlangıcı",
+        "beklenen": 24
+      },
+      {
+        "sorgu": "delikanlının genç kıza pınarın yanında vurulması",
+        "beklenen": 22
+      },
+      {
+        "sorgu": "kar yüzünden dağ başında mahsur kalan aracın içindekilerin geceyi geçirmesi",
+        "beklenen": 30
+      },
+      {
+        "sorgu": "sürüyü yırtıcılara karşı savunan itin aldığı darbe ve bakımı",
+        "beklenen": 36
+      },
+      {
+        "sorgu": "bol avla dönen balıkçının muhtaç birine pay vermesi",
+        "beklenen": 27
+      },
+      {
+        "sorgu": "kadının uykusunda anasına rastlayıp gözyaşı dökmesi",
+        "beklenen": 38
+      },
+      {
+        "sorgu": "evlenme töreninde çalgı ve eğlence",
+        "beklenen": 4
+      },
+      {
+        "sorgu": "cephede hendekte bekleyen erin sevdiğinin resmiyle avunması",
+        "beklenen": 25
+      },
+      {
+        "sorgu": "taşralı gencin büyük kente ayak bastığı an",
+        "beklenen": 13
+      },
+      {
+        "sorgu": "adamın defalarca baştan başladığı yazıyı sonunda gönderdiği bölüm",
+        "beklenen": 1
+      },
+      {
+        "sorgu": "susuzluktan kavrulan arazi ve halkın gökten yardım dilemesi",
+        "beklenen": 16
+      },
+      {
+        "sorgu": "akarsuyun kabarıp yerleşimi bastığı sel felaketi",
+        "beklenen": 18
+      },
+      {
+        "sorgu": "yangının tahta yapıları sarıp bir semti yok ettiği gece",
+        "beklenen": 17
+      },
+      {
+        "sorgu": "ölünün toprağa verilmek üzere götürüldüğü sessiz yürüyüş",
+        "beklenen": 5
+      },
+      {
+        "sorgu": "oğlan tarafının kız istemek için yaptığı ziyaret",
+        "beklenen": 23
+      },
+      {
+        "sorgu": "yakını bıçak altındayken dışarıda kaygıyla bekleyen kadın",
+        "beklenen": 11
+      },
+      {
+        "sorgu": "başarısız olan oğlanın ailesine bunu açıklamaktan korkması",
+        "beklenen": 8
+      },
+      {
+        "sorgu": "istasyonda oğlunu uğurlayan kadının ağlaması",
+        "beklenen": 12
+      },
+      {
+        "sorgu": "köy yöneticisinin çok az bir üstünlükle belirlendiği seçim",
+        "beklenen": 35
+      },
+      {
+        "sorgu": "hekimin röntgeni inceleyip kötü haberi verdiği an",
+        "beklenen": 10
+      },
+      {
+        "sorgu": "bereketli geçen ekin biçme günleri",
+        "beklenen": 15
+      },
+      {
+        "sorgu": "sanığın aklandığının açıklandığı duruşma",
+        "beklenen": 21
+      },
+      {
+        "sorgu": "göğe salınan oyuncağın bağından kurtulup ürkütücü bir yere inmesi",
+        "beklenen": 29
+      },
+      {
+        "sorgu": "bütün hane halkının topluca poz verdiği an",
+        "beklenen": 34
+      },
+      {
+        "sorgu": "oğlanın gizlice sabaha dek macera romanını bitirmesi",
+        "beklenen": 33
+      },
+      {
+        "sorgu": "sebze meyve satılan kalabalık yerde kadının bütçesini aşan alışveriş",
+        "beklenen": 9
+      },
+      {
+        "sorgu": "denizde makinesi bozulan adamın karaya dönmeye çalışması",
+        "beklenen": 3
+      },
+      {
+        "sorgu": "kötü havanın sahildeki tekneleri parçaladığı fırtına",
+        "beklenen": 2
+      },
+      {
+        "sorgu": "altın satan dükkânın soyulması ve polisin ipucu araması",
+        "beklenen": 19
+      },
+      {
+        "sorgu": "kadının gelen mektuba bakmadan onu ateşe verdiği sahne",
+        "beklenen": 0
+      },
+      {
+        "sorgu": "vakit ölçen aletleri onaran yalnız zanaatkâr",
+        "beklenen": 39
+      },
+      {
+        "sorgu": "atölyede madenin dövülerek şekillendirilmesi",
+        "beklenen": 28
+      },
+      {
+        "sorgu": "dinî kutlama gününde küçüklerin ev ev gezip harçlık toplaması",
+        "beklenen": 31
+      },
+      {
+        "sorgu": "ailenin eşyalarını toplayıp yurdunu temelli terk etmesi",
+        "beklenen": 26
+      },
+      {
+        "sorgu": "erkeklerin oturduğu mekânda sulama meselesinden patlak veren kavga",
+        "beklenen": 14
+      },
+      {
+        "sorgu": "bebeğin dünyaya gelişi",
+        "beklenen": 6
+      },
+      {
+        "sorgu": "ozanın çalıp söylediği hüzünlü ezginin dinleyenleri etkilemesi",
+        "beklenen": 37
+      },
+      {
+        "sorgu": "alacaklının hesabı çıkarıp borçluyu mülkünden vazgeçmeye zorlaması",
+        "beklenen": 32
+      },
+      {
+        "sorgu": "zanlının karakolda sorgulanırken ısrarla yinelediği yanıt",
+        "beklenen": 20
+      },
+      {
+        "sorgu": "göreve başlayan hocanın yoksul dersliğiyle tanışması",
+        "beklenen": 7
+      }
+    ]
+  }
+}

@@ -3,13 +3,16 @@ name: Denetim
 # Katip'in kendini sınadığı iş akışı (ayrıntı: testler/README.md).
 # - Arka uç: birim testleri ve örnek metinler (testler/metinler) Linux ve Windows'ta.
 # - Arayüz: derlenmiş uygulama Windows'ta açılır, gerçek pencere üzerinden denenir.
+# - Karne: iki işin sonunda ölçüler hedeflerle karşılaştırılır (testler/olcum/README.md).
 # main'e her gönderimde ve çekme isteklerinde çalışır; sürüm paketleri (release.yml) bu
 # denetim geçmeden derlenmez.
 
 on:
   push:
     branches: [main]
-    paths-ignore: ['docs/**', '*.md', 'ornekler/README.md']
+    # Belgeler denetimi tetiklemez; kullanım kılavuzu hariç: başlıkları özellik haritasıyla
+    # karşılaştırılır (testler/olcum/README.md, 4. kural).
+    paths: ['**', '!docs/**', '!*.md', '!ornekler/README.md', 'docs/kullanim.md']
   pull_request:
   workflow_call:
   workflow_dispatch:
@@ -56,7 +59,9 @@ jobs:
       # Arayüz derlenir: Tauri derlemesi ön yüz dosyalarını (build/) arar.
       - run: npm run build
 
-      - name: Sürüm numaraları, tür denetimi, biçim, uyarılar, testler
+      # Son adım karnedir: ölçüler hedeflerle, kayıtlı karneyle ve son sürümle karşılaştırılır
+      # (testler/olcum/README.md). Tablo bu çalıştırmanın özet sayfasına da yazılır.
+      - name: Sürüm numaraları, tür denetimi, biçim, uyarılar, testler, karne
         run: node tools/surum-denetimi.mjs --hizli
 
   arayuz:
@@ -79,6 +84,11 @@ jobs:
 
       - run: npm ci
 
+      # Önbellekten eski bir çalıştırmanın ölçüm dosyası gelmesin.
+      - name: Eski ölçüm dosyalarını sil
+        shell: bash
+        run: rm -rf src-tauri/target/e2e/olcum
+
       - name: Arka uç testleri
         working-directory: src-tauri
         run: cargo test --release
@@ -89,6 +99,23 @@ jobs:
 
       - name: Arayüz testleri
         run: npm run test:arayuz
+
+      # Arayüz katmanıyla birlikte tam karne: gerçek pencerede yazım ölçümü, geçen ve atlanan
+      # test sayıları, açılış süresi, uygulama boyutu.
+      - name: Ölçüm ve hedefler (karne)
+        run: node tools/olcum.mjs --tam
+
+      - name: Karneyi sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: karne
+          retention-days: 90
+          if-no-files-found: ignore
+          path: |
+            src-tauri/target/e2e/olcum/karne.md
+            src-tauri/target/e2e/olcum/*.json
+            src-tauri/target/e2e/olcum/ayrinti
 
       - name: Raporu sakla
         if: failure()

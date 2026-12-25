@@ -1,0 +1,2011 @@
+{
+	"aciklama": "Katip yazım denetimi (hunspell tr_TR + Katip'in kendi süzgeçleri) için ölçüm kümesi. 'yanlis': tek kelimelik yazım yanlışları ve doğruları; denetim bunları işaretlemelidir (tür 'bitisik-ayri' olanların doğrusu boşlukla ayrı yazılır). 'dogru': doğru yazılmış kelimeler; denetim bunları işaretlememelidir (yanlış alarm ölçümü). 'cumleler': tam cümleler; 'isaretlenmeli' o cümlede işaretlenmesi gereken kelimeleri metindeki hâliyle verir, boşsa cümlede hata yoktur. Etiketleme kuralı: etiketler aracın çıktısına göre değil, Türkçe yazım ve dil bilgisine (TDK Yazım Kılavuzu ve Güncel Türkçe Sözlük) göre konmuştur; hunspell çalıştırılıp küme ona göre ayarlanmamıştır. Düzeltme işaretli biçimler (rüzgâr, kâğıt, hikâye, hâlâ) TDK yazımıyla verilmiştir. 'dogru' listesinde kesme işaretli üç özel ad (Ankara'dan, Zeynep'in, İstanbul'un) tek kayıt olarak durur; 'vb.', 'Dr.', 'Prof.' kısaltmaları TDK yazımıyla noktalı, 'km', 'kg' ve büyük harfli kuruluş kısaltmaları noktasız verilmiştir (ölçüm bu kayıtları tokenize ederek denetlemelidir). Metinler özgündür; iki cümle Ömer Seyfettin'in kamu malı 'Pembe İncili Kaftan' öyküsünün kişi ve ortamına gönderme yapar. Dil modeli tarafından hazırlandı, 25 Aralık 2026; bir editörce denetlenmedi. İkinci bir dil modeli geçişiyle denetlendi (25 Aralık 2026): TDK'nin yazımını yakın zamanda değiştirdiği ya da sözlükte başka anlamla yer alabilen tartışmalı kayıtlar (ünvan, mütevazi, penbe, rasgele, raslantı, önyargı, özgeçmiş, akşamüstü) çıkarıldı; TDK'ye göre ayrı yazılan 'ateş böceği' doğru listesinden silindi. Özel adlar listesi, yazım sözlüğünde bulunmayan adları da içerecek biçimde genişletildi (Bozcaada, Foça, Elif, Hüseyin, Kapadokya, Üsküdar ve kesmeli biçimleri): bu adların işaretlenmemesi uygulamanın özel ad sorgusuna bağlıdır. Özel adlar ve kısaltmalar sözlük ölçümüne girmez; gerçek pencerede ölçülür.",
+	"yanlis": [
+		{
+			"yanlis": "herkez",
+			"dogru": "herkes",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "yanlız",
+			"dogru": "yalnız",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "yalnış",
+			"dogru": "yanlış",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "şöför",
+			"dogru": "şoför",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "klavuz",
+			"dogru": "kılavuz",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "süpriz",
+			"dogru": "sürpriz",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "orjinal",
+			"dogru": "orijinal",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "eksoz",
+			"dogru": "egzoz",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "eşortman",
+			"dogru": "eşofman",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "insiyatif",
+			"dogru": "inisiyatif",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "döküman",
+			"dogru": "doküman",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "kareografi",
+			"dogru": "koreografi",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "labaratuvar",
+			"dogru": "laboratuvar",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "pantalon",
+			"dogru": "pantolon",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "traş",
+			"dogru": "tıraş",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "antreman",
+			"dogru": "antrenman",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "ambülans",
+			"dogru": "ambulans",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "aksesuvar",
+			"dogru": "aksesuar",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "dinazor",
+			"dogru": "dinozor",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "fasülye",
+			"dogru": "fasulye",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "kapşon",
+			"dogru": "kapüşon",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "mahsül",
+			"dogru": "mahsul",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "mahçup",
+			"dogru": "mahcup",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "pardesü",
+			"dogru": "pardösü",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "proğram",
+			"dogru": "program",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "restorant",
+			"dogru": "restoran",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "sandöviç",
+			"dogru": "sandviç",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "sezeryan",
+			"dogru": "sezaryen",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "şarz",
+			"dogru": "şarj",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "tesbih",
+			"dogru": "tespih",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "tesbit",
+			"dogru": "tespit",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "ultimatom",
+			"dogru": "ültimatom",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "vejeteryan",
+			"dogru": "vejetaryen",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "yanlızca",
+			"dogru": "yalnızca",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "zerafet",
+			"dogru": "zarafet",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "çarşanba",
+			"dogru": "çarşamba",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "perşenbe",
+			"dogru": "perşembe",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "mütahit",
+			"dogru": "müteahhit",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "acaip",
+			"dogru": "acayip",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "apdest",
+			"dogru": "abdest",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "asvalt",
+			"dogru": "asfalt",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "bağzı",
+			"dogru": "bazı",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "çünki",
+			"dogru": "çünkü",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "metod",
+			"dogru": "metot",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "nisbet",
+			"dogru": "nispet",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "gitdi",
+			"dogru": "gitti",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "kitapda",
+			"dogru": "kitapta",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "muhattap",
+			"dogru": "muhatap",
+			"tur": "harf-fazla"
+		},
+		{
+			"yanlis": "entellektüel",
+			"dogru": "entelektüel",
+			"tur": "harf-fazla"
+		},
+		{
+			"yanlis": "kollektif",
+			"dogru": "kolektif",
+			"tur": "harf-fazla"
+		},
+		{
+			"yanlis": "allerji",
+			"dogru": "alerji",
+			"tur": "harf-fazla"
+		},
+		{
+			"yanlis": "elektirik",
+			"dogru": "elektrik",
+			"tur": "harf-fazla"
+		},
+		{
+			"yanlis": "espiri",
+			"dogru": "espri",
+			"tur": "harf-fazla"
+		},
+		{
+			"yanlis": "pisikoloji",
+			"dogru": "psikoloji",
+			"tur": "harf-fazla"
+		},
+		{
+			"yanlis": "motorsiklet",
+			"dogru": "motosiklet",
+			"tur": "harf-fazla"
+		},
+		{
+			"yanlis": "mozayik",
+			"dogru": "mozaik",
+			"tur": "harf-fazla"
+		},
+		{
+			"yanlis": "kıravat",
+			"dogru": "kravat",
+			"tur": "harf-fazla"
+		},
+		{
+			"yanlis": "millimetre",
+			"dogru": "milimetre",
+			"tur": "harf-fazla"
+		},
+		{
+			"yanlis": "tellefon",
+			"dogru": "telefon",
+			"tur": "harf-fazla"
+		},
+		{
+			"yanlis": "appartman",
+			"dogru": "apartman",
+			"tur": "harf-fazla"
+		},
+		{
+			"yanlis": "ressim",
+			"dogru": "resim",
+			"tur": "harf-fazla"
+		},
+		{
+			"yanlis": "sabbah",
+			"dogru": "sabah",
+			"tur": "harf-fazla"
+		},
+		{
+			"yanlis": "sokkak",
+			"dogru": "sokak",
+			"tur": "harf-fazla"
+		},
+		{
+			"yanlis": "pencerre",
+			"dogru": "pencere",
+			"tur": "harf-fazla"
+		},
+		{
+			"yanlis": "geliyyor",
+			"dogru": "geliyor",
+			"tur": "harf-fazla"
+		},
+		{
+			"yanlis": "bilgissayar",
+			"dogru": "bilgisayar",
+			"tur": "harf-fazla"
+		},
+		{
+			"yanlis": "öğretmmen",
+			"dogru": "öğretmen",
+			"tur": "harf-fazla"
+		},
+		{
+			"yanlis": "müsade",
+			"dogru": "müsaade",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "direksyon",
+			"dogru": "direksiyon",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "gardrop",
+			"dogru": "gardırop",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "hakkaten",
+			"dogru": "hakikaten",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "laboratuar",
+			"dogru": "laboratuvar",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "hopörlör",
+			"dogru": "hoparlör",
+			"tur": "yaygin"
+		},
+		{
+			"yanlis": "malesef",
+			"dogru": "maalesef",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "klüp",
+			"dogru": "kulüp",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "ayakabı",
+			"dogru": "ayakkabı",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "tenefüs",
+			"dogru": "teneffüs",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "zatüre",
+			"dogru": "zatürre",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "dikat",
+			"dogru": "dikkat",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "hakında",
+			"dogru": "hakkında",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "evelki",
+			"dogru": "evvelki",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "mükemel",
+			"dogru": "mükemmel",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "teşekür",
+			"dogru": "teşekkür",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "hisetmek",
+			"dogru": "hissetmek",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "afetmek",
+			"dogru": "affetmek",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "zanetmek",
+			"dogru": "zannetmek",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "redetmek",
+			"dogru": "reddetmek",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "gazte",
+			"dogru": "gazete",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "çalışyor",
+			"dogru": "çalışıyor",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "kütüphne",
+			"dogru": "kütüphane",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "arkadşlar",
+			"dogru": "arkadaşlar",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "öğretmn",
+			"dogru": "öğretmen",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "teferuat",
+			"dogru": "teferruat",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "tasaruf",
+			"dogru": "tasarruf",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "sıhat",
+			"dogru": "sıhhat",
+			"tur": "harf-eksik"
+		},
+		{
+			"yanlis": "kirbit",
+			"dogru": "kibrit",
+			"tur": "harf-yer"
+		},
+		{
+			"yanlis": "körpü",
+			"dogru": "köprü",
+			"tur": "harf-yer"
+		},
+		{
+			"yanlis": "tercübe",
+			"dogru": "tecrübe",
+			"tur": "harf-yer"
+		},
+		{
+			"yanlis": "enstürman",
+			"dogru": "enstrüman",
+			"tur": "harf-yer"
+		},
+		{
+			"yanlis": "şartel",
+			"dogru": "şalter",
+			"tur": "harf-yer"
+		},
+		{
+			"yanlis": "kiprik",
+			"dogru": "kirpik",
+			"tur": "harf-yer"
+		},
+		{
+			"yanlis": "torpak",
+			"dogru": "toprak",
+			"tur": "harf-yer"
+		},
+		{
+			"yanlis": "yarpak",
+			"dogru": "yaprak",
+			"tur": "harf-yer"
+		},
+		{
+			"yanlis": "öğernci",
+			"dogru": "öğrenci",
+			"tur": "harf-yer"
+		},
+		{
+			"yanlis": "badrak",
+			"dogru": "bardak",
+			"tur": "harf-yer"
+		},
+		{
+			"yanlis": "merdvien",
+			"dogru": "merdiven",
+			"tur": "harf-yer"
+		},
+		{
+			"yanlis": "geilyor",
+			"dogru": "geliyor",
+			"tur": "harf-yer"
+		},
+		{
+			"yanlis": "kiatp",
+			"dogru": "kitap",
+			"tur": "harf-yer"
+		},
+		{
+			"yanlis": "pecnere",
+			"dogru": "pencere",
+			"tur": "harf-yer"
+		},
+		{
+			"yanlis": "deinz",
+			"dogru": "deniz",
+			"tur": "harf-yer"
+		},
+		{
+			"yanlis": "mekutp",
+			"dogru": "mektup",
+			"tur": "harf-yer"
+		},
+		{
+			"yanlis": "yağmru",
+			"dogru": "yağmur",
+			"tur": "harf-yer"
+		},
+		{
+			"yanlis": "şeihr",
+			"dogru": "şehir",
+			"tur": "harf-yer"
+		},
+		{
+			"yanlis": "kelmie",
+			"dogru": "kelime",
+			"tur": "harf-yer"
+		},
+		{
+			"yanlis": "melmeket",
+			"dogru": "memleket",
+			"tur": "harf-yer"
+		},
+		{
+			"yanlis": "guzel",
+			"dogru": "güzel",
+			"tur": "ascii"
+		},
+		{
+			"yanlis": "cocuk",
+			"dogru": "çocuk",
+			"tur": "ascii"
+		},
+		{
+			"yanlis": "ogrenci",
+			"dogru": "öğrenci",
+			"tur": "ascii"
+		},
+		{
+			"yanlis": "goruyorum",
+			"dogru": "görüyorum",
+			"tur": "ascii"
+		},
+		{
+			"yanlis": "soyledi",
+			"dogru": "söyledi",
+			"tur": "ascii"
+		},
+		{
+			"yanlis": "dusunce",
+			"dogru": "düşünce",
+			"tur": "ascii"
+		},
+		{
+			"yanlis": "yagmur",
+			"dogru": "yağmur",
+			"tur": "ascii"
+		},
+		{
+			"yanlis": "agac",
+			"dogru": "ağaç",
+			"tur": "ascii"
+		},
+		{
+			"yanlis": "cicek",
+			"dogru": "çiçek",
+			"tur": "ascii"
+		},
+		{
+			"yanlis": "gunes",
+			"dogru": "güneş",
+			"tur": "ascii"
+		},
+		{
+			"yanlis": "kopru",
+			"dogru": "köprü",
+			"tur": "ascii"
+		},
+		{
+			"yanlis": "ogretmen",
+			"dogru": "öğretmen",
+			"tur": "ascii"
+		},
+		{
+			"yanlis": "universite",
+			"dogru": "üniversite",
+			"tur": "ascii"
+		},
+		{
+			"yanlis": "gozluk",
+			"dogru": "gözlük",
+			"tur": "ascii"
+		},
+		{
+			"yanlis": "calisiyor",
+			"dogru": "çalışıyor",
+			"tur": "ascii"
+		},
+		{
+			"yanlis": "kucuk",
+			"dogru": "küçük",
+			"tur": "ascii"
+		},
+		{
+			"yanlis": "buyuk",
+			"dogru": "büyük",
+			"tur": "ascii"
+		},
+		{
+			"yanlis": "yesil",
+			"dogru": "yeşil",
+			"tur": "ascii"
+		},
+		{
+			"yanlis": "komsu",
+			"dogru": "komşu",
+			"tur": "ascii"
+		},
+		{
+			"yanlis": "yildiz",
+			"dogru": "yıldız",
+			"tur": "ascii"
+		},
+		{
+			"yanlis": "birşey",
+			"dogru": "bir şey",
+			"tur": "bitisik-ayri"
+		},
+		{
+			"yanlis": "herşey",
+			"dogru": "her şey",
+			"tur": "bitisik-ayri"
+		},
+		{
+			"yanlis": "hiçbirşey",
+			"dogru": "hiçbir şey",
+			"tur": "bitisik-ayri"
+		},
+		{
+			"yanlis": "birgün",
+			"dogru": "bir gün",
+			"tur": "bitisik-ayri"
+		},
+		{
+			"yanlis": "herzaman",
+			"dogru": "her zaman",
+			"tur": "bitisik-ayri"
+		},
+		{
+			"yanlis": "pekçok",
+			"dogru": "pek çok",
+			"tur": "bitisik-ayri"
+		},
+		{
+			"yanlis": "hergün",
+			"dogru": "her gün",
+			"tur": "bitisik-ayri"
+		},
+		{
+			"yanlis": "heryer",
+			"dogru": "her yer",
+			"tur": "bitisik-ayri"
+		},
+		{
+			"yanlis": "hiçkimse",
+			"dogru": "hiç kimse",
+			"tur": "bitisik-ayri"
+		},
+		{
+			"yanlis": "farketmek",
+			"dogru": "fark etmek",
+			"tur": "bitisik-ayri"
+		},
+		{
+			"yanlis": "tabiki",
+			"dogru": "tabii ki",
+			"tur": "bitisik-ayri"
+		},
+		{
+			"yanlis": "şuan",
+			"dogru": "şu an",
+			"tur": "bitisik-ayri"
+		},
+		{
+			"yanlis": "hoşçakal",
+			"dogru": "hoşça kal",
+			"tur": "bitisik-ayri"
+		},
+		{
+			"yanlis": "arasıra",
+			"dogru": "ara sıra",
+			"tur": "bitisik-ayri"
+		},
+		{
+			"yanlis": "herhangibir",
+			"dogru": "herhangi bir",
+			"tur": "bitisik-ayri"
+		},
+		{
+			"yanlis": "birarada",
+			"dogru": "bir arada",
+			"tur": "bitisik-ayri"
+		},
+		{
+			"yanlis": "birdaha",
+			"dogru": "bir daha",
+			"tur": "bitisik-ayri"
+		},
+		{
+			"yanlis": "yanısıra",
+			"dogru": "yanı sıra",
+			"tur": "bitisik-ayri"
+		},
+		{
+			"yanlis": "başbaşa",
+			"dogru": "baş başa",
+			"tur": "bitisik-ayri"
+		},
+		{
+			"yanlis": "üstüste",
+			"dogru": "üst üste",
+			"tur": "bitisik-ayri"
+		},
+		{
+			"yanlis": "terketmek",
+			"dogru": "terk etmek",
+			"tur": "bitisik-ayri"
+		},
+		{
+			"yanlis": "hoşgeldiniz",
+			"dogru": "hoş geldiniz",
+			"tur": "bitisik-ayri"
+		},
+		{
+			"yanlis": "arkaplan",
+			"dogru": "arka plan",
+			"tur": "bitisik-ayri"
+		},
+		{
+			"yanlis": "herbiri",
+			"dogru": "her biri",
+			"tur": "bitisik-ayri"
+		},
+		{
+			"yanlis": "hiçbirzaman",
+			"dogru": "hiçbir zaman",
+			"tur": "bitisik-ayri"
+		}
+	],
+	"dogru": [
+		{
+			"kelime": "evlerimizdekilerden",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "gelemeyeceklermiş",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "kitaplarımızdan",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "arkadaşlarınızla",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "gördüklerimizi",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "söyleyemediklerim",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "yapabileceğimizi",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "anlatamayacağım",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "bekletilmeyecek",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "çocukluğumdaki",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "konuşulanlardan",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "gidemeyenlerin",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "bilmediklerimizden",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "okuyabilirdiniz",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "yazdırılmıştı",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "unutamadıklarımız",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "sevindirebilirsin",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "düşünmeliydik",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "görüşebilecektik",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "bakışlarındaki",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "gözlerindeki",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "yüreğimdeki",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "ellerinizden",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "pencerelerinden",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "sokaklarında",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "odasındakiler",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "komşularımızın",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "öğretmenlerimize",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "dinleyenlere",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "gelmeyeceğini",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "bulunamamıştı",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "karşılaştırıldığında",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "uyandırılmadan",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "koşuşturuyorlardı",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "anlaşılamıyordu",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "tanıştırılacaksınız",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "gülümsüyordu",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "beklemekteydi",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "döndüğünde",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "vardığımızda",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "susmaksızın",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "yürüdükçe",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "ağladıkça",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "söylemeliyim",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "gitmeliydiniz",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "alabilseydim",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "verseydiniz",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "kalsaydık",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "istemezdim",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "duymamıştım",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "anlamıyorsunuz",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "götürmüşler",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "bıraktırmadı",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "yaptırdıklarını",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "kırılmışlardı",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "sevilmediğini",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "yorulmuşsundur",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "bitirebildiniz",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "başlayacaktık",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "dayanamıyorum",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "inanamadılar",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "kitabımın",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "kalbimde",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "çocuğunu",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "ayağının",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "burnundan",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "ağzındaki",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "gönlümüzce",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "oğlunun",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "şehrimize",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "ömrünce",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "vaktinde",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "aklımdan",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "sabrımız",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "fikrinizi",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "hakkımızı",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "affettiler",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "hissediyorum",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "reddedildi",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "zannediyordum",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "kaybolmuştu",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "seyrediyorduk",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "denizlerdeki",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "dağlarından",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "köylülerle",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "yolculuğumuzun",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "mutluluğunu",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "güzelliğine",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "yalnızlığımda",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "sessizliğin",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "karanlığında",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "çalışkanlığıyla",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "öğrencilerinkinden",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "sizinkiler",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "bugünkü",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "yarınki",
+			"tur": "cekimli"
+		},
+		{
+			"kelime": "yağmur",
+			"tur": "yalin"
+		},
+		{
+			"kelime": "yalnız",
+			"tur": "yalin"
+		},
+		{
+			"kelime": "yanlış",
+			"tur": "yalin"
+		},
+		{
+			"kelime": "herkes",
+			"tur": "yalin"
+		},
+		{
+			"kelime": "kirpik",
+			"tur": "yalin"
+		},
+		{
+			"kelime": "kibrit",
+			"tur": "yalin"
+		},
+		{
+			"kelime": "köprü",
+			"tur": "yalin"
+		},
+		{
+			"kelime": "yaprak",
+			"tur": "yalin"
+		},
+		{
+			"kelime": "merdiven",
+			"tur": "yalin"
+		},
+		{
+			"kelime": "çember",
+			"tur": "yalin"
+		},
+		{
+			"kelime": "pembe",
+			"tur": "yalin"
+		},
+		{
+			"kelime": "perşembe",
+			"tur": "yalin"
+		},
+		{
+			"kelime": "çarşamba",
+			"tur": "yalin"
+		},
+		{
+			"kelime": "değil",
+			"tur": "yalin"
+		},
+		{
+			"kelime": "çünkü",
+			"tur": "yalin"
+		},
+		{
+			"kelime": "kılavuz",
+			"tur": "yalin"
+		},
+		{
+			"kelime": "tıraş",
+			"tur": "yalin"
+		},
+		{
+			"kelime": "rüzgâr",
+			"tur": "yalin"
+		},
+		{
+			"kelime": "kâğıt",
+			"tur": "yalin"
+		},
+		{
+			"kelime": "hikâye",
+			"tur": "yalin"
+		},
+		{
+			"kelime": "kitaplık",
+			"tur": "turemis"
+		},
+		{
+			"kelime": "yolculuk",
+			"tur": "turemis"
+		},
+		{
+			"kelime": "güzellik",
+			"tur": "turemis"
+		},
+		{
+			"kelime": "çalışkan",
+			"tur": "turemis"
+		},
+		{
+			"kelime": "sevinç",
+			"tur": "turemis"
+		},
+		{
+			"kelime": "okuyucu",
+			"tur": "turemis"
+		},
+		{
+			"kelime": "anlayış",
+			"tur": "turemis"
+		},
+		{
+			"kelime": "sessizlik",
+			"tur": "turemis"
+		},
+		{
+			"kelime": "sözlük",
+			"tur": "turemis"
+		},
+		{
+			"kelime": "başlangıç",
+			"tur": "turemis"
+		},
+		{
+			"kelime": "bilinç",
+			"tur": "turemis"
+		},
+		{
+			"kelime": "duygusal",
+			"tur": "turemis"
+		},
+		{
+			"kelime": "toplumsal",
+			"tur": "turemis"
+		},
+		{
+			"kelime": "gereksiz",
+			"tur": "turemis"
+		},
+		{
+			"kelime": "sonsuzluk",
+			"tur": "turemis"
+		},
+		{
+			"kelime": "özgürlük",
+			"tur": "turemis"
+		},
+		{
+			"kelime": "çevirmen",
+			"tur": "turemis"
+		},
+		{
+			"kelime": "eleştirmen",
+			"tur": "turemis"
+		},
+		{
+			"kelime": "yorgunluk",
+			"tur": "turemis"
+		},
+		{
+			"kelime": "korkusuz",
+			"tur": "turemis"
+		},
+		{
+			"kelime": "bağımsızlık",
+			"tur": "turemis"
+		},
+		{
+			"kelime": "tutarlılık",
+			"tur": "turemis"
+		},
+		{
+			"kelime": "unutkan",
+			"tur": "turemis"
+		},
+		{
+			"kelime": "çekingen",
+			"tur": "turemis"
+		},
+		{
+			"kelime": "gökyüzü",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "yeryüzü",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "hanımeli",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "aslanağzı",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "kuşburnu",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "büyükanne",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "kayınvalide",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "ilkbahar",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "sonbahar",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "dedikodu",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "gecekondu",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "vurdumduymaz",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "mirasyedi",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "uyurgezer",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "akarsu",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "anayasa",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "atasözü",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "öngörü",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "içgüdü",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "hoşgörü",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "sağduyu",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "uluslararası",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "rastgele",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "vazgeçmek",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "kahverengi",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "açıkgöz",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "denizaltı",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "bilirkişi",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "bilgisayar",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "cumhurbaşkanı",
+			"tur": "birlesik"
+		},
+		{
+			"kelime": "divanhane",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "kaftan",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "sadrazam",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "kethüda",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "şehzade",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "yeniçeri",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "sipahi",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "kervansaray",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "müderris",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "tellal",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "silahtar",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "peştamal",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "şadırvan",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "sebil",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "imaret",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "bedesten",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "selamlık",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "mütebessim",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "müteessir",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "nazenin",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "biçare",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "sefaret",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "tebessüm",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "iltifat",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "ihtişam",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "debdebe",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "kavuk",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "sorguç",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "istirham",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "mağrur",
+			"tur": "eski-dil"
+		},
+		{
+			"kelime": "Ankara",
+			"tur": "ozel-ad"
+		},
+		{
+			"kelime": "İstanbul",
+			"tur": "ozel-ad"
+		},
+		{
+			"kelime": "Zeynep",
+			"tur": "ozel-ad"
+		},
+		{
+			"kelime": "Mehmet",
+			"tur": "ozel-ad"
+		},
+		{
+			"kelime": "Ayşe",
+			"tur": "ozel-ad"
+		},
+		{
+			"kelime": "Türkiye",
+			"tur": "ozel-ad"
+		},
+		{
+			"kelime": "Karadeniz",
+			"tur": "ozel-ad"
+		},
+		{
+			"kelime": "Erzurum",
+			"tur": "ozel-ad"
+		},
+		{
+			"kelime": "Kızılırmak",
+			"tur": "ozel-ad"
+		},
+		{
+			"kelime": "Ankara'dan",
+			"tur": "ozel-ad"
+		},
+		{
+			"kelime": "Zeynep'in",
+			"tur": "ozel-ad"
+		},
+		{
+			"kelime": "İstanbul'un",
+			"tur": "ozel-ad"
+		},
+		{
+			"kelime": "şoför",
+			"tur": "yabanci-yerlesik"
+		},
+		{
+			"kelime": "sürpriz",
+			"tur": "yabanci-yerlesik"
+		},
+		{
+			"kelime": "orijinal",
+			"tur": "yabanci-yerlesik"
+		},
+		{
+			"kelime": "egzoz",
+			"tur": "yabanci-yerlesik"
+		},
+		{
+			"kelime": "eşofman",
+			"tur": "yabanci-yerlesik"
+		},
+		{
+			"kelime": "inisiyatif",
+			"tur": "yabanci-yerlesik"
+		},
+		{
+			"kelime": "doküman",
+			"tur": "yabanci-yerlesik"
+		},
+		{
+			"kelime": "laboratuvar",
+			"tur": "yabanci-yerlesik"
+		},
+		{
+			"kelime": "antrenman",
+			"tur": "yabanci-yerlesik"
+		},
+		{
+			"kelime": "kapüşon",
+			"tur": "yabanci-yerlesik"
+		},
+		{
+			"kelime": "pardösü",
+			"tur": "yabanci-yerlesik"
+		},
+		{
+			"kelime": "sezaryen",
+			"tur": "yabanci-yerlesik"
+		},
+		{
+			"kelime": "ültimatom",
+			"tur": "yabanci-yerlesik"
+		},
+		{
+			"kelime": "vejetaryen",
+			"tur": "yabanci-yerlesik"
+		},
+		{
+			"kelime": "psikoloji",
+			"tur": "yabanci-yerlesik"
+		},
+		{
+			"kelime": "entelektüel",
+			"tur": "yabanci-yerlesik"
+		},
+		{
+			"kelime": "kolektif",
+			"tur": "yabanci-yerlesik"
+		},
+		{
+			"kelime": "koreografi",
+			"tur": "yabanci-yerlesik"
+		},
+		{
+			"kelime": "motosiklet",
+			"tur": "yabanci-yerlesik"
+		},
+		{
+			"kelime": "tramvay",
+			"tur": "yabanci-yerlesik"
+		},
+		{
+			"kelime": "TDK",
+			"tur": "kisaltma"
+		},
+		{
+			"kelime": "TBMM",
+			"tur": "kisaltma"
+		},
+		{
+			"kelime": "TRT",
+			"tur": "kisaltma"
+		},
+		{
+			"kelime": "vb.",
+			"tur": "kisaltma"
+		},
+		{
+			"kelime": "Dr.",
+			"tur": "kisaltma"
+		},
+		{
+			"kelime": "Prof.",
+			"tur": "kisaltma"
+		},
+		{
+			"kelime": "km",
+			"tur": "kisaltma"
+		},
+		{
+			"kelime": "kg",
+			"tur": "kisaltma"
+		},
+		{
+			"kelime": "Bozcaada",
+			"tur": "ozel-ad"
+		},
+		{
+			"kelime": "Foça",
+			"tur": "ozel-ad"
+		},
+		{
+			"kelime": "Bozcaada'nın",
+			"tur": "ozel-ad"
+		},
+		{
+			"kelime": "Foça'ya",
+			"tur": "ozel-ad"
+		},
+		{
+			"kelime": "Elif",
+			"tur": "ozel-ad"
+		},
+		{
+			"kelime": "Hüseyin",
+			"tur": "ozel-ad"
+		},
+		{
+			"kelime": "Kapadokya",
+			"tur": "ozel-ad"
+		},
+		{
+			"kelime": "Üsküdar",
+			"tur": "ozel-ad"
+		},
+		{
+			"kelime": "Elif'in",
+			"tur": "ozel-ad"
+		},
+		{
+			"kelime": "Üsküdar'dan",
+			"tur": "ozel-ad"
+		}
+	],
+	"cumleler": [
+		{
+			"metin": "Zeynep'in annesi sabah erkenden Ankara'dan yola çıkmıştı.",
+			"isaretlenmeli": []
+		},
+		{
+			"metin": "Herkez toplantıya zamanında geldi.",
+			"isaretlenmeli": [
+				"Herkez"
+			]
+		},
+		{
+			"metin": "Divanhanenin kapısında bekleyen kethüda, elçinin geldiğini haber verdi.",
+			"isaretlenmeli": []
+		},
+		{
+			"metin": "Zeynep'in söylediği birşey aklımdan çıkmıyor.",
+			"isaretlenmeli": [
+				"birşey"
+			]
+		},
+		{
+			"metin": "Yağmur dindiğinde bahçedeki hanımelinin kokusu bütün sokağa yayıldı.",
+			"isaretlenmeli": []
+		},
+		{
+			"metin": "Ankara'dan gelen misafirler yanlız bir gece kalacak.",
+			"isaretlenmeli": [
+				"yanlız"
+			]
+		},
+		{
+			"metin": "Herkes susmuş, yalnız duvardaki saatin sesi duyuluyordu.",
+			"isaretlenmeli": []
+		},
+		{
+			"metin": "Otobüsün şöförü yolcuları Kadıköy'de indirdi.",
+			"isaretlenmeli": [
+				"şöförü"
+			]
+		},
+		{
+			"metin": "Mehmet Bey, İstanbul'a döndüğünde eski konağı tanıyamadı.",
+			"isaretlenmeli": []
+		},
+		{
+			"metin": "Bu süpriz karşısında ne diyeceğini bilemedi.",
+			"isaretlenmeli": [
+				"süpriz"
+			]
+		},
+		{
+			"metin": "Kitaplarımızdan birkaçını kütüphaneye bağışlamaya karar verdik.",
+			"isaretlenmeli": []
+		},
+		{
+			"metin": "O kitapda anlatılan olaylar gerçek değilmiş.",
+			"isaretlenmeli": [
+				"kitapda"
+			]
+		},
+		{
+			"metin": "Sadrazam, pembe incili kaftanı giyecek adamı uzun süre düşündü.",
+			"isaretlenmeli": []
+		},
+		{
+			"metin": "Mehmet'in yaptığı yanlışlığı kimse farketmedi.",
+			"isaretlenmeli": [
+				"farketmedi"
+			]
+		},
+		{
+			"metin": "Bugün hiçbir şey yolunda gitmedi, ama yarın her şey düzelebilir.",
+			"isaretlenmeli": []
+		},
+		{
+			"metin": "Herşey yolunda gidiyor gibiydi, ama içimde bir sıkıntı vardı.",
+			"isaretlenmeli": [
+				"Herşey"
+			]
+		},
+		{
+			"metin": "Çocukluğumdaki o küçük kasabayı hâlâ rüyalarımda görüyorum.",
+			"isaretlenmeli": []
+		},
+		{
+			"metin": "Sadrazam, elçiye gönderilecek adamı bulmak için vezirleriyle uzun uzun konuşdu.",
+			"isaretlenmeli": [
+				"konuşdu"
+			]
+		},
+		{
+			"metin": "Öğretmenlerimize teşekkür etmeyi unutmamalıydık.",
+			"isaretlenmeli": []
+		},
+		{
+			"metin": "Maalesef orjinal belgeyi bulamadık, elimizde yalnızca bir kopyası var.",
+			"isaretlenmeli": [
+				"orjinal"
+			]
+		},
+		{
+			"metin": "Ayşe'nin getirdiği sütlaç, büyükannemin yaptıklarından bile güzeldi.",
+			"isaretlenmeli": []
+		},
+		{
+			"metin": "İzmir'deki labaratuvar sonuçları perşenbe günü açıklayacak.",
+			"isaretlenmeli": [
+				"labaratuvar",
+				"perşenbe"
+			]
+		},
+		{
+			"metin": "Tren Erzurum'a vardığında her yer karla kaplıydı.",
+			"isaretlenmeli": []
+		},
+		{
+			"metin": "Çocuklar bahçede oynarken yagmur başladı.",
+			"isaretlenmeli": [
+				"yagmur"
+			]
+		},
+		{
+			"metin": "Toplantıya katılamayacağını söyleyince herkes şaşırdı.",
+			"isaretlenmeli": []
+		},
+		{
+			"metin": "Ayşe'nin kardeşi üniversitede pisikoloji okuyor.",
+			"isaretlenmeli": [
+				"pisikoloji"
+			]
+		},
+		{
+			"metin": "Türkiye'nin dört bir yanından gelen öğrenciler aynı salonda buluştu.",
+			"isaretlenmeli": []
+		},
+		{
+			"metin": "Dün akşam eve dönerken çok guzel bir şarkı duydum.",
+			"isaretlenmeli": [
+				"guzel"
+			]
+		},
+		{
+			"metin": "Yazar, son romanında yalnızlığı ve pişmanlığı anlatıyor.",
+			"isaretlenmeli": []
+		},
+		{
+			"metin": "Fatma Hanım'ın komşusu hergün aynı saatte pencereyi açardı.",
+			"isaretlenmeli": [
+				"hergün"
+			]
+		},
+		{
+			"metin": "Akşama doğru kıyıya indik; deniz çarşaf gibiydi.",
+			"isaretlenmeli": []
+		},
+		{
+			"metin": "Erzurum'un kışı serttir; insanın kiprikleri bile buz tutar.",
+			"isaretlenmeli": [
+				"kiprikleri"
+			]
+		},
+		{
+			"metin": "Doktor, hastanın tahlil sonuçlarını laboratuvardan bekliyordu.",
+			"isaretlenmeli": []
+		},
+		{
+			"metin": "Tabiki geleceğim, hiçbirşey beni alıkoyamaz.",
+			"isaretlenmeli": [
+				"Tabiki",
+				"hiçbirşey"
+			]
+		},
+		{
+			"metin": "Karadeniz'in hırçın dalgaları küçük tekneyi bir o yana bir bu yana savuruyordu.",
+			"isaretlenmeli": []
+		},
+		{
+			"metin": "Arkadaşlarımla hafta sonu pikniğe gitmeyi düşünyoruz.",
+			"isaretlenmeli": [
+				"düşünyoruz"
+			]
+		},
+		{
+			"metin": "Ne yazık ki orijinal belgeler yangında kaybolmuş.",
+			"isaretlenmeli": []
+		},
+		{
+			"metin": "Muhsin Çelebi, sarayın debdebesine aldırış etmeyen mağrur bir adamdı; fakat bu teklifi redetmedi.",
+			"isaretlenmeli": [
+				"redetmedi"
+			]
+		},
+		{
+			"metin": "Şehzade, hocasının sözlerini dikkatle dinledi ve tebessüm etti.",
+			"isaretlenmeli": []
+		},
+		{
+			"metin": "İstanbul'un eski sokaklarında dolaşırken bir sahafta ilginç bir döküman buldum.",
+			"isaretlenmeli": [
+				"döküman"
+			]
+		}
+	]
+}

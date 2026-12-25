@@ -1,0 +1,2186 @@
+{
+	"aciklama": "Katip özellik–test haritası. Ne ölçer: kullanıcının gördüğü her özelliğin (docs/kullanim.md) ve 90 Tauri komutunun (src-tauri/src/commands.rs, katip_commands![]) hangi otomatik testlerle doğrulandığını ve testlerin neyi kapsamadığını gösterir. Etiketleme kuralı: (1) her komut tam olarak bir özelliğin 'komutlar' listesindedir; komutu olmayan, yalnızca arayüzde yaşayan özellikler de yer alır. (2) 'testler' yalnızca o özelliğin davranışını gerçekten doğrulayan testleri içerir; 'ad' değeri 'dosya' içinde aynen geçer (Playwright test başlığı ya da Rust fn adı; '${uzanti}: …' başlığı dosyada şablon olarak durur ve docx ile icml için iki test üretir). Bir test birden çok özelliği doğruluyorsa her birinde yinelenir. (3) 'duzey' en güçlü kanıttır: arayuz = özelliğin kendisini model gerektirmeden gerçek pencerede deneyen test (testler/arayuz, Playwright) var; arayüzü olan bir özellikte, arayüze dokunmadan yalnızca komutu pencere içinden çağıran test düzeyi yükseltmez; arkauc = model ya da ortam değişkeni gerektirmeden çalışan yalnızca Rust testi var; modelli = yalnızca model/ortam değişkeni verilince çalışan test var; yok = test yok. Listede modelle çalışan testler de bulunabilir; bunlar 'bosluk' alanında belirtilir ve düzeyi yükseltmez. (4) 'belge' docs/kullanim.md içindeki ## ya da ### başlığının metnidir; kılavuzda kendi başlığı olmayan özelliklerde anlatıldığı en yakın başlık, hiç anlatılmıyorsa null yazılır. (5) 'bosluk' kılavuzda anlatılan davranışlardan testlerin kapsamadıklarını sayar; test kodu ve kılavuz okunarak yazılmıştır, testler çalıştırılmamıştır. Sayılmayanlar: yalnızca döküm yazan ya da #[ignore] işaretli testler, tools/sozluk-derle testleri ile sözlük dosyasının yazılmasını sınayan testler (veri hattı; ör. api.rs yazim_belirlenimli_ve_sema_denetimi, sema.rs tur_cozumleme), birkaç özelliğin ortak yardımcılarını sınayan testler (katip-sozluk metin.rs ve derle.rs, katip-dilbilgisi parcala.rs, dil/mod.rs içindeki küçük harf ve temizleme) ve src-tauri/tests/model_olcumu.rs (KATIP_OLCUM_VERI verilince etiketli kümeleri modellerden geçirip sayı yazar, eşik denetlemez; 'bosluk' alanlarındaki 'ölçülmez' sözü sürüm denetiminde çalışan testler içindir). Gerçek sözlükle çalışan testler (commands.rs sozluk_gercek_veritabani_ve_json_sekilleri, dil/istatistik.rs) veri/sozluk.db yoksa bir şey sınamadan geçer; dosya depoda durur. Düzeyler testin var olduğunu gösterir, özelliğin dil bakımından doğru sonuç verdiğini değil; doğruluk ölçümleri testler/olcum/veri altındaki etiketli kümelerle yapılır. Hazırlayan: dil modeli tarafından hazırlandı, 25 Aralık 2026; ikinci bir dil modeli geçişiyle test gövdeleri okunarak gözden geçirildi; bir editörce denetlenmedi.",
+	"ozellikOlmayanBasliklar": [
+		"Metin ve proje araçları",
+		"Bilinen sınırlamalar"
+	],
+	"ozellikler": [
+		{
+			"kimlik": "pencere-duzeni",
+			"ad": "Pencere düzeni (başlık, sekmeler, alt durum çubuğu)",
+			"belge": "Pencere düzeni",
+			"komutlar": [],
+			"testler": [
+				{
+					"dosya": "testler/arayuz/01-acilis.spec.ts",
+					"ad": "sürüm numarası paketle aynıdır"
+				},
+				{
+					"dosya": "testler/arayuz/01-acilis.spec.ts",
+					"ad": "klavyeyle yazılan metin editöre girer ve sayılır"
+				}
+			],
+			"duzey": "arayuz",
+			"bosluk": "Yalnızca alt çubuktaki sürüm ve kelime sayısı denetlenir. Karakter sayısı, bellek göstergesi, AI durum göstergesi (AI Hazır/Yükleniyor/AI Kapalı), dosya adındaki turuncu nokta, sekme adlarındaki sayılar ve açık sekmeye yeniden tıklayınca panelin kapanması sınanmıyor."
+		},
+		{
+			"kimlik": "tema",
+			"ad": "Gece modu / Gündüz modu",
+			"belge": "Pencere düzeni",
+			"komutlar": [],
+			"testler": [],
+			"duzey": "yok",
+			"bosluk": "Tema düğmesi, koyu görünüm ve seçimin hatırlanması için test yok."
+		},
+		{
+			"kimlik": "ilk-acilis",
+			"ad": "İlk açılış penceresi (Akıllı özellikleri indir)",
+			"belge": null,
+			"komutlar": [],
+			"testler": [
+				{
+					"dosya": "testler/arayuz/01-acilis.spec.ts",
+					"ad": "ilk açılışta örnek metin ve indirme sorusu gelir"
+				}
+			],
+			"duzey": "arayuz",
+			"bosluk": "Pencerenin görünmesi ve 'Şimdi değil' ile kapanması sınanır. Seçilen modellerin sırayla indirilmesi, yarım kalan sıranın sonraki açılışta sürmesi ve pencerenin yalnızca bir kez sorulması sınanmıyor."
+		},
+		{
+			"kimlik": "yazma",
+			"ad": "Metin yazma",
+			"belge": "Yazma ve biçimlendirme",
+			"komutlar": [],
+			"testler": [
+				{
+					"dosya": "testler/arayuz/01-acilis.spec.ts",
+					"ad": "klavyeyle yazılan metin editöre girer ve sayılır"
+				}
+			],
+			"duzey": "arayuz",
+			"bosluk": "Yalnızca düz yazı yazma ve kelime sayımı. Boş belgedeki 'Yazmaya başlayın...' yazısı, geri al/yinele, pano işlemleri sınanmıyor."
+		},
+		{
+			"kimlik": "bicimlendirme",
+			"ad": "Biçimlendirme (kalın, italik, başlık, hizalama, liste, vurgu)",
+			"belge": "Yazma ve biçimlendirme",
+			"komutlar": [],
+			"testler": [],
+			"duzey": "yok",
+			"bosluk": "Araç çubuğu düğmeleri, biçim kısayolları (Ctrl+B/I/U, Ctrl+Shift+X/H/L/E/R, Ctrl+Alt+1/2, Ctrl+Shift+8) ve yazarken Markdown işaretleri için test yok. Dosya testleri biçimli HTML'i doğrudan yükler; biçimi kullanıcı eylemiyle üretmez."
+		},
+		{
+			"kimlik": "yazi-boyutu-ve-tipi",
+			"ad": "Yazı boyutu ve yazı tipi",
+			"belge": "Yazma ve biçimlendirme",
+			"komutlar": [],
+			"testler": [],
+			"duzey": "yok",
+			"bosluk": "Metni Küçült/Büyüt düğmeleri, 10–48 piksel sınırı, Ayarlar › Görünüm'deki yazı tipi seçimi, Varsayılana dön ve bunların .kitap dosyasına yazılıp geri gelmesi için arayüz testi yok."
+		},
+		{
+			"kimlik": "yorumlar",
+			"ad": "Yorumlar",
+			"belge": "Yorumlar",
+			"komutlar": [],
+			"testler": [],
+			"duzey": "yok",
+			"bosluk": "Yorum ekleme (Ctrl+Alt+C), seçim yokken uyarı, yanıt yazma, Çözüldü yap ve yorumların dışa aktarıma girmemesi sınanmıyor. Yalnızca .kitap paketinin comments.json dosyasını taşıdığı arka uçta denetlenir (kitap.rs)."
+		},
+		{
+			"kimlik": "dipnot",
+			"ad": "Dipnot",
+			"belge": "Dipnot",
+			"komutlar": [],
+			"testler": [
+				{
+					"dosya": "testler/arayuz/03-dipnot-yabanci.spec.ts",
+					"ad": "Ctrl+Alt+F dipnot ekler, metni listede yazılır, numaralar sıralıdır"
+				}
+			],
+			"duzey": "arayuz",
+			"bosluk": "Numaraya tıklayınca listeye, listeden metne gitme sınanmıyor. Dipnot metninin dil denetimlerine girmemesi yalnızca kelime sayımı üzerinden denetlenir."
+		},
+		{
+			"kimlik": "yabanci-soz",
+			"ad": "Yabancı dildeki söz",
+			"belge": "Yabancı dildeki söz",
+			"komutlar": [],
+			"testler": [
+				{
+					"dosya": "testler/arayuz/03-dipnot-yabanci.spec.ts",
+					"ad": "yabancı söz diliyle işaretlenir, kaydedilen HTML’de dil kodu durur"
+				},
+				{
+					"dosya": "testler/arayuz/03-dipnot-yabanci.spec.ts",
+					"ad": "yazım denetimi yabancı söze bakmaz, yanlış Türkçe kelimeyi işaretler"
+				},
+				{
+					"dosya": "testler/arayuz/03-dipnot-yabanci.spec.ts",
+					"ad": "Word’den yapıştırılan dil etiketi bütün metni yabancı yapmaz"
+				}
+			],
+			"duzey": "arayuz",
+			"bosluk": "On dilden yalnızca Latince seçimi denenir; işaretli sözde başka dil seçerek dili değiştirme sınanmıyor."
+		},
+		{
+			"kimlik": "bul-degistir",
+			"ad": "Bul ve değiştir",
+			"belge": "Bul ve değiştir",
+			"komutlar": [
+				"dil_kok_bicimleri",
+				"dil_uyarla"
+			],
+			"testler": [
+				{
+					"dosya": "testler/arayuz/02-bul-degistir.spec.ts",
+					"ad": "Ctrl+F çubuğu açar, eşleşmeler sayılır ve vurgulanır, Esc kapatır"
+				},
+				{
+					"dosya": "testler/arayuz/02-bul-degistir.spec.ts",
+					"ad": "Türkçe büyük-küçük harf: ıssız, ISSIZ ile de eşleşir"
+				},
+				{
+					"dosya": "testler/arayuz/02-bul-degistir.spec.ts",
+					"ad": "tam kelime: \"ev\" yalnızca kendisiyle eşleşir"
+				},
+				{
+					"dosya": "testler/arayuz/02-bul-degistir.spec.ts",
+					"ad": "çekimleriyle: ev → konut ekleri korur, dipnot kalır, tek adımda geri alınır"
+				},
+				{
+					"dosya": "testler/arayuz/02-bul-degistir.spec.ts",
+					"ad": "çekimli arama belge değişmedikçe yeniden çalışmaz"
+				},
+				{
+					"dosya": "testler/arayuz/02-bul-degistir.spec.ts",
+					"ad": "Değiştir sıradaki eşleşmeye geçer (ev → evcik aynı yeri yinelemez)"
+				},
+				{
+					"dosya": "testler/arayuz/02-bul-degistir.spec.ts",
+					"ad": "düzenli ifade: gruplarla değiştirir, geçersiz ifade eşleşme vermez"
+				},
+				{
+					"dosya": "testler/arayuz/02-bul-degistir.spec.ts",
+					"ad": "düzenli ifade dipnotun üstünden eşleşmez (dipnot silinmez)"
+				},
+				{
+					"dosya": "testler/arayuz/02-bul-degistir.spec.ts",
+					"ad": "seçimde: yalnızca seçili bölümde arar ve değiştirir"
+				},
+				{
+					"dosya": "testler/arayuz/01-acilis.spec.ts",
+					"ad": "arka uç yanıt verir ve veri dizini testin dizinidir"
+				},
+				{
+					"dosya": "testler/arayuz/06-sozluk.spec.ts",
+					"ad": "çekimli kelimenin kökü ve ekleri çözümlenir"
+				},
+				{
+					"dosya": "src-tauri/tests/ornek_metinler.rs",
+					"ad": "cekimli_arama_ve_degistirme"
+				},
+				{
+					"dosya": "src-tauri/src/dil/sayim.rs",
+					"ad": "kokun_butun_bicimleri"
+				},
+				{
+					"dosya": "src-tauri/src/dil/uslup.rs",
+					"ad": "eklerle_uyarlar"
+				}
+			],
+			"duzey": "arayuz",
+			"bosluk": "Enter/Shift+Enter ile eşleşmeler arasında gezinme, ok düğmeleri, değiştirmeden önceki eski/yeni önizleme, açılışta seçili metnin arama kutusuna yazılması ve 'değiştir…' bağlantısı sınanmıyor. Çekimli değiştirme arayüzde yalnızca ad çekimiyle (ev → konut) denenir; fiil çekimi (gelmek → geldi) yalnızca arka uç örneklerindedir."
+		},
+		{
+			"kimlik": "duzeltmeler-paneli",
+			"ad": "Düzeltmeler paneli (öneri kartları, onay ve ret)",
+			"belge": "Düzeltmeler paneli",
+			"komutlar": [],
+			"testler": [
+				{
+					"dosya": "testler/arayuz/04-denetim-editor.spec.ts",
+					"ad": "kurallar modelsiz çalışır; öneriler onaylanınca dipnot ve biçim korunur"
+				},
+				{
+					"dosya": "testler/arayuz/04-denetim-editor.spec.ts",
+					"ad": "reddedilen öneri aynı oturumda yeniden çıkmaz"
+				},
+				{
+					"dosya": "testler/arayuz/08-yazim-tarz.spec.ts",
+					"ad": "tarz kuralı onaylanınca yalnızca kuralın bulduğu söz değişir"
+				},
+				{
+					"dosya": "src-tauri/src/diff.rs",
+					"ad": "single_word_replacement_with_turkish_chars"
+				},
+				{
+					"dosya": "src-tauri/src/diff.rs",
+					"ad": "word_granularity_never_splits_words"
+				},
+				{
+					"dosya": "src-tauri/src/diff.rs",
+					"ad": "whitespace_differences_are_preserved_exactly"
+				},
+				{
+					"dosya": "src-tauri/src/diff.rs",
+					"ad": "invariant_holds_for_many_turkish_pairs"
+				},
+				{
+					"dosya": "src-tauri/src/diff.rs",
+					"ad": "identical_text_is_single_equal_chunk"
+				},
+				{
+					"dosya": "src-tauri/src/diff.rs",
+					"ad": "empty_inputs"
+				},
+				{
+					"dosya": "src-tauri/src/diff.rs",
+					"ad": "insertion_and_deletion_in_the_middle"
+				},
+				{
+					"dosya": "src-tauri/src/diff.rs",
+					"ad": "trailing_word_removed_or_added"
+				},
+				{
+					"dosya": "src-tauri/src/diff.rs",
+					"ad": "serializes_to_contract_shape"
+				}
+			],
+			"duzey": "arayuz",
+			"bosluk": "Yalnızca Tümünü Onayla ve Tümünü Reddet denenir. Tek kartı ya da kart içindeki tek değişikliği onaylama/reddetme, Ctrl+Enter ve Esc kısayolları, Önceki/Sonraki öneri gezinmesi, karta tıklayınca metne gitme, Tamamlananları Temizle ve AI önerisi kartlarının onayı sınanmıyor."
+		},
+		{
+			"kimlik": "sozluk-arama",
+			"ad": "Kelime sekmesi: sözlük araması ve anlamlar (F7)",
+			"belge": "Kelime sekmesi",
+			"komutlar": [
+				"sozluk_ara",
+				"sozluk_onerile",
+				"sozluk_yazim",
+				"sozluk_ozel_ad"
+			],
+			"testler": [
+				{
+					"dosya": "testler/arayuz/06-sozluk.spec.ts",
+					"ad": "F7 imleçteki kelimeyi Dil panelinde açar; sözlük anlamı gelir"
+				},
+				{
+					"dosya": "crates/katip-sozluk/tests/api.rs",
+					"ad": "ara_tanimlari_birlestirir_ve_siralar"
+				},
+				{
+					"dosya": "crates/katip-sozluk/tests/api.rs",
+					"ad": "ara_benzer_tanimlari_ve_turleri_ayirir"
+				},
+				{
+					"dosya": "crates/katip-sozluk/tests/api.rs",
+					"ad": "ara_aksansiz_buyuk_harfli_ve_cekimli_sorgular"
+				},
+				{
+					"dosya": "crates/katip-sozluk/tests/api.rs",
+					"ad": "onerile_on_ek_ve_siklik_sirasi"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "sozluk_gercek_veritabani_ve_json_sekilleri"
+				},
+				{
+					"dosya": "crates/katip-sozluk/tests/api.rs",
+					"ad": "yerel_kaynak_turleri"
+				},
+				{
+					"dosya": "src-tauri/src/sozluk.rs",
+					"ad": "eksik_dosya_turkce_hata_verir_ve_yeniden_denenir"
+				},
+				{
+					"dosya": "src-tauri/src/sozluk.rs",
+					"ad": "aday_yollar_kaynak_dizinini_one_alir"
+				}
+			],
+			"duzey": "arayuz",
+			"bosluk": "Arayüzde yalnızca F7 ile bir kelimenin (kitap) tanımının geldiği denetlenir. Yazdıkça öneri listesi, Geri/İleri, İmleci izle, 'Şu da olabilir', Sık yapılan yazım yanlışı kutusu ve 'düzelt', Yazım bölümü (kılavuz, söyleyiş, köken, Karıştırmayın, Özel ad, sıklık), Birleşik sözler ve TDK'da aç bağlantısı arayüzde sınanmıyor. Tanımların dil bakımından doğruluğu ölçülmez."
+		},
+		{
+			"kimlik": "es-zit-anlamlilar",
+			"ad": "Eş anlamlılar ve zıt anlamlılar",
+			"belge": "Kelime sekmesi",
+			"komutlar": [
+				"sozluk_es_anlamlilar",
+				"sozluk_zit_anlamlilar"
+			],
+			"testler": [
+				{
+					"dosya": "crates/katip-sozluk/tests/api.rs",
+					"ad": "es_ve_zit_anlamlilar_simetrik_ve_kaynakli"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "sozluk_gercek_veritabani_ve_json_sekilleri"
+				}
+			],
+			"duzey": "arkauc",
+			"bosluk": "Arayüz testi yok: listeye tıklayınca sözlükte açma ve değiştir simgesiyle metindeki kelimeyi değiştirme sınanmıyor. Eş/zıt anlam verisinin doğruluğu (gürültü oranı) ölçülmez; test küçük bir deneme veritabanıyla simetriyi ve kaynak etiketini denetler."
+		},
+		{
+			"kimlik": "kok-ve-ekler",
+			"ad": "Kök ve ekler, heceleme",
+			"belge": "Kelime sekmesi",
+			"komutlar": [
+				"dil_cozumle",
+				"dil_hecele"
+			],
+			"testler": [
+				{
+					"dosya": "src-tauri/src/dil/cozumle.rs",
+					"ad": "kitaplarimizdan"
+				},
+				{
+					"dosya": "src-tauri/src/dil/cozumle.rs",
+					"ad": "kokler_sozluk_bicimiyle"
+				},
+				{
+					"dosya": "src-tauri/src/dil/cozumle.rs",
+					"ad": "noktalama_ve_tipografik_kesme"
+				},
+				{
+					"dosya": "src-tauri/src/dil/cozumle.rs",
+					"ad": "turetme_ekleri_gorunur"
+				},
+				{
+					"dosya": "src-tauri/src/dil/cozumle.rs",
+					"ad": "fiil_ve_ek_fiil_baglami"
+				},
+				{
+					"dosya": "src-tauri/src/dil/cozumle.rs",
+					"ad": "gelin_birden_cok_koke_cozulur"
+				},
+				{
+					"dosya": "src-tauri/src/dil/cozumle.rs",
+					"ad": "ayni_cozum_yinelenmez_ve_sinirlidir"
+				},
+				{
+					"dosya": "src-tauri/src/dil/cozumle.rs",
+					"ad": "bilinmeyen_kelime"
+				},
+				{
+					"dosya": "src-tauri/src/dil/cozumle.rs",
+					"ad": "json_sekli_sozlesmeyle_ayni"
+				},
+				{
+					"dosya": "src-tauri/src/dil/etiket.rs",
+					"ad": "cozumleyicinin_her_etiketinin_aciklamasi_var"
+				},
+				{
+					"dosya": "src-tauri/src/dil/etiket.rs",
+					"ad": "baglama_gore_adlandirma"
+				},
+				{
+					"dosya": "src-tauri/src/dil/mod.rs",
+					"ad": "hecele_ayirir"
+				},
+				{
+					"dosya": "src-tauri/src/dil/mod.rs",
+					"ad": "saglamlik_panik_yok"
+				},
+				{
+					"dosya": "src-tauri/src/dil/etiket.rs",
+					"ad": "tabloda_yinelenen_anahtar_yok"
+				},
+				{
+					"dosya": "src-tauri/src/dil/etiket.rs",
+					"ad": "tur_adlari"
+				},
+				{
+					"dosya": "src-tauri/src/dil/cozumle.rs",
+					"ad": "sinamalardaki_her_etiketin_aciklamasi_var"
+				}
+			],
+			"duzey": "arkauc",
+			"bosluk": "Arayüzde Kök ve ekler bölümünün gösterimi, 'diğer çözümlemeler' ve tahminî kök sınanmıyor. Çözümleme doğruluğu geniş bir etiketli kelime kümesiyle ölçülmez; birim testleri birkaç onluk örnekle sınırlıdır. dil_hecele komutunu arayüzden çağıran yer bulunamadı (heceler dil_cozumle yanıtıyla gelir)."
+		},
+		{
+			"kimlik": "cekim-tablolari",
+			"ad": "Çekim tabloları",
+			"belge": "Kelime sekmesi",
+			"komutlar": [
+				"dil_cekimle"
+			],
+			"testler": [
+				{
+					"dosya": "src-tauri/src/dil/cekim.rs",
+					"ad": "ad_hal_ekleri"
+				},
+				{
+					"dosya": "src-tauri/src/dil/cekim.rs",
+					"ad": "ad_ses_olaylari"
+				},
+				{
+					"dosya": "src-tauri/src/dil/cekim.rs",
+					"ad": "cekimli_bicimden_koke_gider"
+				},
+				{
+					"dosya": "src-tauri/src/dil/cekim.rs",
+					"ad": "sifat_sayi_zamir"
+				},
+				{
+					"dosya": "src-tauri/src/dil/cekim.rs",
+					"ad": "fiil_bolumleri_ve_satirlari"
+				},
+				{
+					"dosya": "src-tauri/src/dil/cekim.rs",
+					"ad": "fiil_kipleri"
+				},
+				{
+					"dosya": "src-tauri/src/dil/cekim.rs",
+					"ad": "duzensiz_fiiller"
+				},
+				{
+					"dosya": "src-tauri/src/dil/cekim.rs",
+					"ad": "tur_secimi"
+				},
+				{
+					"dosya": "src-tauri/src/dil/cekim.rs",
+					"ad": "cekimlenemeyenler_hata_verir"
+				},
+				{
+					"dosya": "src-tauri/src/dil/cekim.rs",
+					"ad": "tire_ve_duzeltme_isareti_cokmez"
+				},
+				{
+					"dosya": "src-tauri/src/dil/cekim.rs",
+					"ad": "json_sekli_sozlesmeyle_ayni"
+				}
+			],
+			"duzey": "arkauc",
+			"bosluk": "Arayüz testi yok: Ad çekimi/Fiil çekimi seçimi, biçime tıklayınca panoya kopyalama, 'tüm tabloları göster' sınanmıyor. Birleşik adların iyelikli çekimi ile kısa çizgili ve şapkalı kelimeler için yalnızca çökmeme denetlenir, üretilen biçimin doğruluğu değil."
+		},
+		{
+			"kimlik": "deyim-atasozu",
+			"ad": "Deyim ve atasözü araması",
+			"belge": "Dil araçları: 1. nesil, LLM'siz",
+			"komutlar": [
+				"sozluk_deyim_ara",
+				"sozluk_rastgele_atasozu"
+			],
+			"testler": [
+				{
+					"dosya": "crates/katip-sozluk/tests/api.rs",
+					"ad": "deyim_ara_tam_metin"
+				},
+				{
+					"dosya": "crates/katip-sozluk/tests/api.rs",
+					"ad": "rastgele_atasozu_anlamli_olanlardan"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "sozluk_argumanlari"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "sozluk_gercek_veritabani_ve_json_sekilleri"
+				}
+			],
+			"duzey": "arkauc",
+			"bosluk": "Arayüz testi yok: Deyimler sekmesi, Tümü/Deyim/Atasözü süzgeci, 100 sonuç sınırı, Metne ekle ve Kelime sekmesindeki Deyimler/Atasözleri bölümleri sınanmıyor. Deyim–atasözü ayrımının doğruluğu ölçülmez."
+		},
+		{
+			"kimlik": "yazim-denetimi",
+			"ad": "Yazım denetimi ve sağ tık önerileri",
+			"belge": "Dil araçları: 1. nesil, LLM'siz",
+			"komutlar": [
+				"dil_ozel_adlar",
+				"sozluk_yanlis_yazim"
+			],
+			"testler": [
+				{
+					"dosya": "testler/arayuz/06-sozluk.spec.ts",
+					"ad": "yanlış yazılan kelimeye sağ tıklayınca doğru öneri çıkar ve uygulanır"
+				},
+				{
+					"dosya": "testler/arayuz/08-yazim-tarz.spec.ts",
+					"ad": "bilinen özel adlar ve kesmeden sonraki ekler işaretlenmez; yanlış yazım işaretlenir"
+				},
+				{
+					"dosya": "testler/arayuz/08-yazim-tarz.spec.ts",
+					"ad": "özel ad sorgusu yanlış yazımı özel ad saymaz"
+				},
+				{
+					"dosya": "testler/arayuz/03-dipnot-yabanci.spec.ts",
+					"ad": "yazım denetimi yabancı söze bakmaz, yanlış Türkçe kelimeyi işaretler"
+				},
+				{
+					"dosya": "src-tauri/src/dil/mod.rs",
+					"ad": "ozel_ad_mi_bilinen_adlari_tanir"
+				},
+				{
+					"dosya": "crates/katip-sozluk/tests/api.rs",
+					"ad": "siklik_etkisiz_yanlis"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "sozluk_gercek_veritabani_ve_json_sekilleri"
+				},
+				{
+					"dosya": "testler/arayuz/09-olcum.spec.ts",
+					"ad": "yazım denetimi örnek cümlelerde ve özel adlarda ölçülür"
+				}
+			],
+			"duzey": "arayuz",
+			"bosluk": "Yanlışı kaçırma ve doğruyu yanlış işaretleme oranı etiketli kümeyle ölçülür (testler/olcum/veri/yazim.json: sözlükten 160 yanlış ve 220 doğru kelime; gerçek pencerede 40 cümle, özel adlar ve kısaltmalar). Ölçülmeyenler: 'sık yapılan yanlış' etiketi, öneri sıralaması, sözlüğe kelime ekleme ve kullanıcı sözlüğünün sonraki oturumda kalması."
+		},
+		{
+			"kimlik": "kaynaklar-sekmesi",
+			"ad": "Kaynaklar sekmesi",
+			"belge": "Dil araçları: 1. nesil, LLM'siz",
+			"komutlar": [
+				"sozluk_kaynaklar",
+				"sozluk_istatistik"
+			],
+			"testler": [
+				{
+					"dosya": "crates/katip-sozluk/tests/api.rs",
+					"ad": "kaynaklar_istatistik_ve_json"
+				},
+				{
+					"dosya": "crates/katip-sozluk/src/sema.rs",
+					"ad": "kaynak_kodlari_tekil_ve_sirali"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "sozluk_gercek_veritabani_ve_json_sekilleri"
+				}
+			],
+			"duzey": "arkauc",
+			"bosluk": "Arayüz testi yok: sekmenin kayıt sayılarını, kaynakları, lisansları ve biçimbilim notunu göstermesi sınanmıyor."
+		},
+		{
+			"kimlik": "bulmaca-sozlugu",
+			"ad": "Bulmaca sözlüğü araması (arayüzde kullanılmıyor)",
+			"belge": null,
+			"komutlar": [
+				"sozluk_bulmaca_ara"
+			],
+			"testler": [
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "sozluk_gercek_veritabani_ve_json_sekilleri"
+				},
+				{
+					"dosya": "crates/katip-sozluk/tests/api.rs",
+					"ad": "yerel_kaynak_turleri"
+				}
+			],
+			"duzey": "arkauc",
+			"bosluk": "Komut kayıtlı ve src/lib/api/sozluk.ts içinde sarmalayıcısı var, ama ön yüzde onu çağıran bir bileşen bulunamadı; kullanım kılavuzunda da geçmiyor. Testler sorgunun eşleşme kurallarını küçük bir deneme veritabanıyla, JSON şeklini gerçek veritabanıyla denetler; arayüz olmadığı için arayüz testi de yok."
+		},
+		{
+			"kimlik": "metin-istatistikleri",
+			"ad": "Metin sekmesi: istatistikler, okunabilirlik, deyimler, az bilinen kelimeler, köken dağılımı",
+			"belge": "Metin çözümlemesi",
+			"komutlar": [
+				"sozluk_metin_istatistigi"
+			],
+			"testler": [
+				{
+					"dosya": "src-tauri/src/dil/istatistik.rs",
+					"ad": "kelime_ve_harf"
+				},
+				{
+					"dosya": "src-tauri/src/dil/istatistik.rs",
+					"ad": "kavramlar_kokte_birlesir"
+				},
+				{
+					"dosya": "src-tauri/src/dil/istatistik.rs",
+					"ad": "cekimli_deyimler"
+				},
+				{
+					"dosya": "src-tauri/src/dil/istatistik.rs",
+					"ad": "atasozu_icindeki_deyim_ayri_sayilmaz"
+				},
+				{
+					"dosya": "src-tauri/src/dil/istatistik.rs",
+					"ad": "birlesik_fiil_deyimden_ayrilir"
+				},
+				{
+					"dosya": "src-tauri/src/dil/istatistik.rs",
+					"ad": "nadir_kelime_ve_koken"
+				},
+				{
+					"dosya": "src-tauri/src/dil/istatistik.rs",
+					"ad": "buyuk_metin_makul_surede"
+				},
+				{
+					"dosya": "src-tauri/src/dil/uslup.rs",
+					"ad": "bos_metin"
+				},
+				{
+					"dosya": "src-tauri/src/dil/uslup.rs",
+					"ad": "cumle_ve_okunabilirlik"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "sozluk_gercek_veritabani_ve_json_sekilleri"
+				},
+				{
+					"dosya": "src-tauri/src/dil/istatistik.rs",
+					"ad": "parantezli_secenekler"
+				}
+			],
+			"duzey": "arkauc",
+			"bosluk": "Arayüz testi yok: bölümlerin gösterimi, Seçimi incele / Tüm metne dön, tıklayınca metinde seçme, metin değişince kendiliğinden yenilenme sınanmıyor. Okuma süresi hesabı ve Ateşman puanının eşik etiketleri (kolay/orta/zor) arayüzde denetlenmez."
+		},
+		{
+			"kimlik": "uslup-yakin-tekrarlar",
+			"ad": "Üslup ve yakın tekrarlar",
+			"belge": "Metin çözümlemesi",
+			"komutlar": [],
+			"testler": [
+				{
+					"dosya": "src-tauri/src/dil/uslup.rs",
+					"ad": "yakin_tekrar_konumlari"
+				},
+				{
+					"dosya": "src-tauri/src/dil/uslup.rs",
+					"ad": "edilgen_ritim_ve_ayni_ek"
+				},
+				{
+					"dosya": "src-tauri/src/dil/uslup.rs",
+					"ad": "ayni_kelimeyle_baslayan_cumleler"
+				},
+				{
+					"dosya": "src-tauri/src/dil/uslup.rs",
+					"ad": "dolgu_kelimeleri"
+				},
+				{
+					"dosya": "src-tauri/src/dil/uslup.rs",
+					"ad": "cesitlilik_pencereli"
+				},
+				{
+					"dosya": "src-tauri/src/dil/uslup.rs",
+					"ad": "eklerle_uyarlar"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "sozluk_gercek_veritabani_ve_json_sekilleri"
+				}
+			],
+			"duzey": "arkauc",
+			"bosluk": "Arayüz testi yok: yakın tekrarda eş anlamlı önerisinin tek tıkla uygulanması, '*' işaretli çekimlenemeyen öneriler, cümle ritmi çubukları ve Edilgen cümleler listesi sınanmıyor. Edilgen cümle saptamasının doğruluğu etiketli bir kümeyle ölçülmez. (Komut: sozluk_metin_istatistigi ve dil_uyarla, başka özelliklerde sayıldı.)"
+		},
+		{
+			"kimlik": "yazim-tutarliligi",
+			"ad": "Yazım tutarlılığı",
+			"belge": "Metin çözümlemesi",
+			"komutlar": [],
+			"testler": [
+				{
+					"dosya": "src-tauri/src/dil/tutarlilik.rs",
+					"ad": "bos_ve_tutarli_metin"
+				},
+				{
+					"dosya": "src-tauri/src/dil/tutarlilik.rs",
+					"ad": "sapkali_ve_sapkasiz"
+				},
+				{
+					"dosya": "src-tauri/src/dil/tutarlilik.rs",
+					"ad": "bitisik_ayri_cizgili"
+				},
+				{
+					"dosya": "src-tauri/src/dil/tutarlilik.rs",
+					"ad": "kesmesiz_ozel_ad"
+				},
+				{
+					"dosya": "src-tauri/src/dil/tutarlilik.rs",
+					"ad": "buyuk_kucuk_harf"
+				},
+				{
+					"dosya": "src-tauri/src/dil/tutarlilik.rs",
+					"ad": "buyuk_metin_makul_surede"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "sozluk_gercek_veritabani_ve_json_sekilleri"
+				}
+			],
+			"duzey": "arkauc",
+			"bosluk": "Arayüz testi yok: grupların gösterimi, en sık biçimin kalın yazılması, biçime tıklayınca geçişler arasında gezinme, 'anlam farkı olabilir' notu ve 60 grup sınırı arayüzde sınanmıyor. (Komut: sozluk_metin_istatistigi, başka özellikte sayıldı.)"
+		},
+		{
+			"kimlik": "bolum-olcumleri",
+			"ad": "Metin sekmesi: Bölümler karşılaştırması",
+			"belge": "Metin çözümlemesi",
+			"komutlar": [
+				"dil_bolum_olcumleri"
+			],
+			"testler": [],
+			"duzey": "yok",
+			"bosluk": "dil::bolum_olcumleri işlevini doğrudan çağıran bir test bulunamadı; bölüm başına kelime sayısı, okunabilirlik, kelime çeşitliliği ve edilgen oranının doğruluğu ile bölüm adına tıklayınca bölüme gitme sınanmıyor."
+		},
+		{
+			"kimlik": "tekrarlanan-kokler",
+			"ad": "Tekrarlanan kökler",
+			"belge": "Metin çözümlemesi",
+			"komutlar": [
+				"dil_kok_sayimi",
+				"sozluk_etkisiz_kelimeler"
+			],
+			"testler": [
+				{
+					"dosya": "src-tauri/src/dil/sayim.rs",
+					"ad": "kelimelere_ayirir"
+				},
+				{
+					"dosya": "src-tauri/src/dil/sayim.rs",
+					"ad": "kisa_paragrafta_kok_sayimi"
+				},
+				{
+					"dosya": "src-tauri/src/dil/sayim.rs",
+					"ad": "siralama_ve_limit"
+				},
+				{
+					"dosya": "src-tauri/src/dil/sayim.rs",
+					"ad": "buyuk_harf_turkce_kurallariyla_kuculur"
+				},
+				{
+					"dosya": "src-tauri/src/dil/sayim.rs",
+					"ad": "bicimler_sinirlidir"
+				},
+				{
+					"dosya": "src-tauri/src/dil/sayim.rs",
+					"ad": "yuz_bin_kelimelik_metin"
+				},
+				{
+					"dosya": "src-tauri/src/dil/sayim.rs",
+					"ad": "cok_uzun_parca_kisaltilir"
+				},
+				{
+					"dosya": "src-tauri/src/dil/sayim.rs",
+					"ad": "json_sekli_sozlesmeyle_ayni"
+				},
+				{
+					"dosya": "crates/katip-sozluk/tests/api.rs",
+					"ad": "siklik_etkisiz_yanlis"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "sozluk_gercek_veritabani_ve_json_sekilleri"
+				}
+			],
+			"duzey": "arkauc",
+			"bosluk": "Arayüz testi yok: 'etkisiz kelimeleri gizle' anahtarı, 'en az … kez' eşiği, Yenile ve köke tıklayınca sıradaki geçişi seçme sınanmıyor."
+		},
+		{
+			"kimlik": "ascii-turkce",
+			"ad": "ASCII → Türkçe",
+			"belge": "Metin çözümlemesi",
+			"komutlar": [
+				"dil_deasciify"
+			],
+			"testler": [
+				{
+					"dosya": "src-tauri/src/dil/mod.rs",
+					"ad": "deasciify_cevirir"
+				}
+			],
+			"duzey": "arkauc",
+			"bosluk": "Arayüz testi yok: Seçimi çevir, Önce/Sonra önizlemesi, değişecek kelime sayısı, Uygula ve Vazgeç sınanmıyor. Çevirinin doğruluğu birkaç örnek cümleyle sınırlıdır; belirsiz kelimelerde (ör. 'kis' → kış/kıs) isabet oranı ölçülmez."
+		},
+		{
+			"kimlik": "cumleye-gore-es-anlamli",
+			"ad": "Cümleye göre eş anlamlı (BERTurk)",
+			"belge": "Cümleye göre eş anlamlı",
+			"komutlar": [
+				"baglam_durumu",
+				"baglam_indir",
+				"baglam_indirme_durumu",
+				"baglam_sil",
+				"baglam_sirala"
+			],
+			"testler": [
+				{
+					"dosya": "crates/katip-dilbilgisi/src/baglam.rs",
+					"ad": "cumleye_indirir"
+				},
+				{
+					"dosya": "crates/katip-dilbilgisi/src/baglam.rs",
+					"ad": "gercek_model"
+				},
+				{
+					"dosya": "src-tauri/src/dilbilgisi.rs",
+					"ad": "baglam_kurulu_degilken"
+				},
+				{
+					"dosya": "src-tauri/src/dilbilgisi.rs",
+					"ad": "gercek_baglam_modeli"
+				},
+				{
+					"dosya": "src-tauri/tests/model_olcumu.rs",
+					"ad": "baglam"
+				}
+			],
+			"duzey": "modelli",
+			"bosluk": "Sıralamanın kendisi yalnızca model verilince (KATIP_BERTURK, KATIP_BERTURK_DIZIN) çalışan testlerle denenir; varsayılan çalıştırmada yalnızca cümleye indirme ve 'kurulu değil' durumu sınanır. Model indirme ve silme, Dil panelinde sıralı listenin gösterimi, çekimli önerinin değiştir simgesiyle konması ve yazım önerilerinin cümleye göre sıralanması için test yok. Modelin doğruluğu etiketli kümeyle ölçülür (src-tauri/tests/model_olcumu.rs); bu ölçüm modeller kurulu bir bilgisayarda çalışır, sonucu testler/olcum/model-karnesi.json içinde durur ve sürüm kapısı kaydın geçerliliğini denetler."
+		},
+		{
+			"kimlik": "anlamsal-arama",
+			"ad": "Anlamsal arama (Bilge-embedding-1B)",
+			"belge": "Anlamsal arama",
+			"komutlar": [
+				"anlam_durumu",
+				"anlam_indir",
+				"anlam_indirme_durumu",
+				"anlam_sil",
+				"anlam_dizinle",
+				"anlam_ara"
+			],
+			"testler": [
+				{
+					"dosya": "src-tauri/src/anlam.rs",
+					"ad": "onbellek_diske_yazilir_ve_okunur"
+				},
+				{
+					"dosya": "src-tauri/src/anlam.rs",
+					"ad": "kirpma_ve_normalleme"
+				},
+				{
+					"dosya": "src-tauri/src/anlam.rs",
+					"ad": "nokta_carpimi_her_uzunlukta_dogru"
+				},
+				{
+					"dosya": "src-tauri/src/anlam.rs",
+					"ad": "matris_eksik_ve_bos_vektorler"
+				},
+				{
+					"dosya": "src-tauri/src/anlam.rs",
+					"ad": "kelime_sayimi"
+				},
+				{
+					"dosya": "src-tauri/src/anlam.rs",
+					"ad": "kurulu_degilken"
+				},
+				{
+					"dosya": "src-tauri/src/anlam.rs",
+					"ad": "gercek_model"
+				},
+				{
+					"dosya": "src-tauri/tests/model_olcumu.rs",
+					"ad": "anlam"
+				}
+			],
+			"duzey": "arkauc",
+			"bosluk": "Aramanın anlamca doğru paragrafı bulması yalnızca model ve llama-server verilince (KATIP_ANLAM_MODEL, KATIP_LLAMA_SERVER) çalışan gercek_model testinde denenir. Varsayılan çalıştırmada önbellek, vektör işlemleri ve 'kurulu değil' hatası sınanır. Arayüz (Ara, Durdur, sonuca tıklayınca seçme), model indirme, gömme sürecinin on dakika sonra kapanması sınanmıyor. Modelin doğruluğu etiketli kümeyle ölçülür (src-tauri/tests/model_olcumu.rs); bu ölçüm modeller kurulu bir bilgisayarda çalışır, sonucu testler/olcum/model-karnesi.json içinde durur ve sürüm kapısı kaydın geçerliliğini denetler."
+		},
+		{
+			"kimlik": "anlam-benzerligi",
+			"ad": "Anlam benzerliği (benzeyenler, tekrarlanan sahneler, bölüm benzerliği)",
+			"belge": "Anlam benzerliği",
+			"komutlar": [
+				"anlam_benzerler",
+				"anlam_tekrarlar",
+				"anlam_bolum_benzerligi"
+			],
+			"testler": [
+				{
+					"dosya": "src-tauri/src/anlam.rs",
+					"ad": "benzerler_komsulari_ve_kendini_haric_tutar"
+				},
+				{
+					"dosya": "src-tauri/src/anlam.rs",
+					"ad": "benzerler_puana_gore_siralanir_ve_alt_siniri_uygular"
+				},
+				{
+					"dosya": "src-tauri/src/anlam.rs",
+					"ad": "tekrarlar_esik_aralik_ve_uygunluk"
+				},
+				{
+					"dosya": "src-tauri/src/anlam.rs",
+					"ad": "tekrarlar_bos_ve_kisa_girdi"
+				},
+				{
+					"dosya": "src-tauri/src/anlam.rs",
+					"ad": "tekrarlar_dilim_sinirlari_ve_buyuk_en_cok"
+				},
+				{
+					"dosya": "src-tauri/src/anlam.rs",
+					"ad": "tekrarlar_kaba_hesapla_ayni"
+				},
+				{
+					"dosya": "src-tauri/src/anlam.rs",
+					"ad": "bolum_benzerligi_agirlikli_ortalama"
+				},
+				{
+					"dosya": "src-tauri/src/anlam.rs",
+					"ad": "bolum_benzerligi_tek_bolum_ve_bos"
+				}
+			],
+			"duzey": "arkauc",
+			"bosluk": "Testler elle kurulmuş vektörlerle eşik, sıralama ve dışlama kurallarını denetler; gerçek modelin ürettiği benzerliklerin anlamca yerinde olması (0,75 eşiğinin isabeti) yalnızca elle çalıştırılan, #[ignore] işaretli esik_olcumu ile ölçülür. Arayüzdeki üç düğme ve sonuca tıklayınca seçme sınanmıyor."
+		},
+		{
+			"kimlik": "dil-bilgisi-denetimi",
+			"ad": "Dil bilgisi denetimi (GECTurk)",
+			"belge": "Dil bilgisi denetimi",
+			"komutlar": [
+				"dilbilgisi_durumu",
+				"dilbilgisi_indir",
+				"dilbilgisi_indirme_durumu",
+				"dilbilgisi_sil",
+				"dilbilgisi_denetle"
+			],
+			"testler": [
+				{
+					"dosya": "crates/katip-dilbilgisi/src/kurallar.rs",
+					"ad": "tek_kelimelik_duzeltmeler"
+				},
+				{
+					"dosya": "crates/katip-dilbilgisi/src/kurallar.rs",
+					"ad": "gecerli_kelimeye_dokunmaz"
+				},
+				{
+					"dosya": "crates/katip-dilbilgisi/src/kurallar.rs",
+					"ad": "birlestirmeler"
+				},
+				{
+					"dosya": "crates/katip-dilbilgisi/src/kurallar.rs",
+					"ad": "cumle_basi_buyutme"
+				},
+				{
+					"dosya": "crates/katip-dilbilgisi/src/lib.rs",
+					"ad": "kelimelere_ayirir"
+				},
+				{
+					"dosya": "crates/katip-dilbilgisi/src/lib.rs",
+					"ad": "cumlelere_ayirir"
+				},
+				{
+					"dosya": "crates/katip-dilbilgisi/src/lib.rs",
+					"ad": "oneriler_suzulur"
+				},
+				{
+					"dosya": "crates/katip-dilbilgisi/src/lib.rs",
+					"ad": "gecerli_daralmis_yazimi_kabul_etmez"
+				},
+				{
+					"dosya": "crates/katip-dilbilgisi/src/lib.rs",
+					"ad": "utf16_konumu"
+				},
+				{
+					"dosya": "crates/katip-dilbilgisi/src/lib.rs",
+					"ad": "gercek_model"
+				},
+				{
+					"dosya": "src-tauri/src/dilbilgisi.rs",
+					"ad": "kurulu_degilken"
+				},
+				{
+					"dosya": "src-tauri/src/dilbilgisi.rs",
+					"ad": "bozuk_dosya_silinir"
+				},
+				{
+					"dosya": "src-tauri/src/dilbilgisi.rs",
+					"ad": "buyuk_harf"
+				},
+				{
+					"dosya": "src-tauri/src/dilbilgisi.rs",
+					"ad": "gercek_model"
+				},
+				{
+					"dosya": "testler/arayuz/07-modeller.spec.ts",
+					"ad": "dil bilgisi modeli -de/-da ve yazım hatalarını bulur"
+				},
+				{
+					"dosya": "src-tauri/tests/model_olcumu.rs",
+					"ad": "dilbilgisi"
+				}
+			],
+			"duzey": "arkauc",
+			"bosluk": "Modelin hata bulması yalnızca model verilince çalışır (KATIP_GEC_MODEL, KATIP_GEC_DIZIN; arayüzde KATIP_E2E_VERI) ve varsayılan sürüm denetiminde atlanır. Modelli arayüz testi üç cümleyle komutu çağırır; Dil bilgisini denetle düğmesi, ilerleme yüzdesi, Durdur, '-de/-da' anahtarının kapalıyken davranışı, onayda kalın/italik yazının korunması ve model indirme sınanmıyor. Yakalama ve yanlış alarm oranı sürüm denetiminde ölçülmez. Modelin doğruluğu etiketli kümeyle ölçülür (src-tauri/tests/model_olcumu.rs); bu ölçüm modeller kurulu bir bilgisayarda çalışır, sonucu testler/olcum/model-karnesi.json içinde durur ve sürüm kapısı kaydın geçerliliğini denetler."
+		},
+		{
+			"kimlik": "noktalama-onerisi",
+			"ad": "Noktalama önerisi (model)",
+			"belge": "Noktalama önerisi",
+			"komutlar": [
+				"noktalama_denetle"
+			],
+			"testler": [
+				{
+					"dosya": "crates/katip-dilbilgisi/src/noktalama.rs",
+					"ad": "ardindaki_isaret"
+				},
+				{
+					"dosya": "crates/katip-dilbilgisi/src/noktalama.rs",
+					"ad": "gercek_model"
+				},
+				{
+					"dosya": "src-tauri/src/dil/noktalama.rs",
+					"ad": "modelin_virgulu_elenir"
+				},
+				{
+					"dosya": "src-tauri/tests/model_olcumu.rs",
+					"ad": "noktalama"
+				}
+			],
+			"duzey": "modelli",
+			"bosluk": "Modelin eksik virgül, nokta ve soru işareti önerileri yalnızca KATIP_NOKTALAMA_MODEL verilince çalışan gercek_model testinde denenir. Varsayılan çalıştırmada yalnızca etiket çözme ve kuralların bulduğu yerde model önerisinin elenmesi sınanır. Eşiklerin (0,85 / 0,95) isabeti, paragrafın son kelimesinde öneri yapılmaması ve arayüzde model önerilerinin kart olarak görünmesi sınanmıyor. Modelin doğruluğu etiketli kümeyle ölçülür (src-tauri/tests/model_olcumu.rs); bu ölçüm modeller kurulu bir bilgisayarda çalışır, sonucu testler/olcum/model-karnesi.json içinde durur ve sürüm kapısı kaydın geçerliliğini denetler."
+		},
+		{
+			"kimlik": "noktalama-kurallari",
+			"ad": "Noktalama kuralları (modelsiz)",
+			"belge": "Noktalama kuralları",
+			"komutlar": [
+				"noktalama_kurallari"
+			],
+			"testler": [
+				{
+					"dosya": "testler/arayuz/04-denetim-editor.spec.ts",
+					"ad": "kurallar modelsiz çalışır; öneriler onaylanınca dipnot ve biçim korunur"
+				},
+				{
+					"dosya": "testler/arayuz/04-denetim-editor.spec.ts",
+					"ad": "reddedilen öneri aynı oturumda yeniden çıkmaz"
+				},
+				{
+					"dosya": "testler/arayuz/04-denetim-editor.spec.ts",
+					"ad": "örnek dosyadaki yanlışlar arayüzden de yakalanır"
+				},
+				{
+					"dosya": "src-tauri/tests/ornek_metinler.rs",
+					"ad": "noktalama_ornekleri"
+				},
+				{
+					"dosya": "src-tauri/tests/ornek_metinler.rs",
+					"ad": "ornek_kitap"
+				},
+				{
+					"dosya": "src-tauri/src/dil/noktalama.rs",
+					"ad": "isaret_bicimi"
+				},
+				{
+					"dosya": "src-tauri/src/dil/noktalama.rs",
+					"ad": "yanlis_noktali_virgul"
+				},
+				{
+					"dosya": "src-tauri/src/dil/noktalama.rs",
+					"ad": "dogru_kullanima_dokunulmaz"
+				},
+				{
+					"dosya": "src-tauri/src/dil/noktalama.rs",
+					"ad": "virgul_konmayan_yerler"
+				},
+				{
+					"dosya": "src-tauri/src/dil/noktalama.rs",
+					"ad": "komsu_paragraflar"
+				}
+			],
+			"duzey": "arayuz",
+			"bosluk": "'TDK'ye göre gereksiz virgülleri de ara' anahtarı arayüzde denenmez (yalnızca arka uçta 'v ' işaretli satırlarla). Örnek dosyalardaki '? ' işaretli satırlar bilinen kaçak ve yanlış alarmlardır; test bunları başarısızlık saymaz. Kod bloklarının denetlenmemesi ve denetim sürerken metni düzenleme sınanmıyor."
+		},
+		{
+			"kimlik": "editor-okumasi",
+			"ad": "Editör okuması (devrik cümle, kip geçişi, yarım kalanlar, tutarlılık, seviye, üslup birliği)",
+			"belge": "Editör okuması",
+			"komutlar": [
+				"dil_editor_degerlendir"
+			],
+			"testler": [
+				{
+					"dosya": "testler/arayuz/04-denetim-editor.spec.ts",
+					"ad": "devrik cümle, kip geçişi ve yarım kalanlar listelenir; tıklanınca metinde seçilir"
+				},
+				{
+					"dosya": "testler/arayuz/04-denetim-editor.spec.ts",
+					"ad": "hedef okur değişince yabancı kelimeler ve uzun cümleler yeniden hesaplanır"
+				},
+				{
+					"dosya": "testler/arayuz/04-denetim-editor.spec.ts",
+					"ad": "arayüzün aldığı rapor arka uç testinin anlık görüntüsüyle aynıdır"
+				},
+				{
+					"dosya": "testler/arayuz/07-modeller.spec.ts",
+					"ad": "kişi/yer modeli kuruluysa Editör sekmesi kişi özelliklerindeki çelişkiyi gösterir"
+				},
+				{
+					"dosya": "src-tauri/tests/ornek_metinler.rs",
+					"ad": "editoryal_degerlendirme"
+				},
+				{
+					"dosya": "src-tauri/tests/ornek_metinler.rs",
+					"ad": "hikaye_tutarliligi"
+				},
+				{
+					"dosya": "src-tauri/tests/ornek_metinler.rs",
+					"ad": "seviye_uygunlugu"
+				},
+				{
+					"dosya": "src-tauri/tests/ornek_metinler.rs",
+					"ad": "ornek_kitap"
+				},
+				{
+					"dosya": "src-tauri/src/dil/editoryal.rs",
+					"ad": "devrik_cumleler"
+				},
+				{
+					"dosya": "src-tauri/src/dil/editoryal.rs",
+					"ad": "kip_tutarsizligi"
+				},
+				{
+					"dosya": "src-tauri/src/dil/editoryal.rs",
+					"ad": "yarim_kalanlar"
+				},
+				{
+					"dosya": "src-tauri/src/dil/editoryal.rs",
+					"ad": "kisi_ozelligi_celiskisi"
+				}
+			],
+			"duzey": "arayuz",
+			"bosluk": "Kişi özelliklerinin arayüzde gösterimi yalnızca kişi/yer modeli verilince (KATIP_E2E_VERI) sınanır; arka uç testleri kişi adlarını elle verir. Üslup birliği (bölümler arası karşılaştırma ve tablo), zaman ifadelerinin arayüzde listelenmesi, Yenile düğmesi, hedef okurun hatırlanması ve 6–8 / 12–14 yaş seçenekleri arayüzde sınanmıyor. Beklenti dosyalarındaki bilinenKacak listeleri bugün yakalanamayan devrik cümlelerdir."
+		},
+		{
+			"kimlik": "kisiler-ve-yerler",
+			"ad": "Kişiler ve yerler, konuşma atfı",
+			"belge": "Kişiler ve yerler",
+			"komutlar": [
+				"adlar_tara",
+				"adlar_dizini"
+			],
+			"testler": [
+				{
+					"dosya": "crates/katip-dilbilgisi/src/varlik.rs",
+					"ad": "ek_atilir_ve_katlanir"
+				},
+				{
+					"dosya": "crates/katip-dilbilgisi/src/varlik.rs",
+					"ad": "dizin_birlestirir_oylar_ve_ekler"
+				},
+				{
+					"dosya": "crates/katip-dilbilgisi/src/varlik.rs",
+					"ad": "dusuk_guvenli_tek_gecis_dizine_girmez"
+				},
+				{
+					"dosya": "crates/katip-dilbilgisi/src/varlik.rs",
+					"ad": "gercek_model"
+				},
+				{
+					"dosya": "src-tauri/src/cozumleme.rs",
+					"ad": "konusmaci_kurallari"
+				},
+				{
+					"dosya": "src-tauri/src/cozumleme.rs",
+					"ad": "suren_konusmadaki_ad_atanmaz"
+				},
+				{
+					"dosya": "src-tauri/src/cozumleme.rs",
+					"ad": "konusma_ve_fiil"
+				},
+				{
+					"dosya": "src-tauri/src/cozumleme.rs",
+					"ad": "gercek_dizin"
+				},
+				{
+					"dosya": "src-tauri/tests/model_olcumu.rs",
+					"ad": "varlik"
+				}
+			],
+			"duzey": "arkauc",
+			"bosluk": "Adların metinden çıkarılması yalnızca model verilince (KATIP_VARLIK_MODEL; KATIP_VARLIK_DIZINI ile KATIP_DIZIN_METNI) denenir; gercek_dizin bir doğrulama değil, dizini yazdıran bir dökümdür. Varsayılan çalıştırmada dizin derleme (oylama, birleştirme) ve konuşmacı kuralları elle kurulmuş girdilerle sınanır. Arayüz (Adları çıkar, Durdur, gruplar, '≈ aynı ad olabilir' notu, replikler arasında gezinme) ve edebî metinde kişi/yer tanıma isabeti sınanmıyor. Modelin doğruluğu etiketli kümeyle ölçülür (src-tauri/tests/model_olcumu.rs); bu ölçüm modeller kurulu bir bilgisayarda çalışır, sonucu testler/olcum/model-karnesi.json içinde durur ve sürüm kapısı kaydın geçerliliğini denetler."
+		},
+		{
+			"kimlik": "duygu-akisi",
+			"ad": "Duygu akışı",
+			"belge": "Duygu akışı",
+			"komutlar": [
+				"duygu_tara"
+			],
+			"testler": [
+				{
+					"dosya": "crates/katip-dilbilgisi/src/duygu.rs",
+					"ad": "gercek_model"
+				},
+				{
+					"dosya": "src-tauri/tests/model_olcumu.rs",
+					"ad": "duygu"
+				}
+			],
+			"duzey": "modelli",
+			"bosluk": "Tek test KATIP_DUYGU_MODEL verilince çalışır; varsayılan sürüm denetiminde hiçbir şey sınanmaz. Kayan ortalama, pencere genişliği, dört kelimeden kısa paragrafların atlanması, grafik, grafiğe tıklayınca paragraf seçme, en olumlu/olumsuz üç paragraf ve sonuçların önbelleklenmesi için test yok. Modelin doğruluğu etiketli kümeyle ölçülür (src-tauri/tests/model_olcumu.rs); bu ölçüm modeller kurulu bir bilgisayarda çalışır, sonucu testler/olcum/model-karnesi.json içinde durur ve sürüm kapısı kaydın geçerliliğini denetler."
+		},
+		{
+			"kimlik": "kucuk-modeller",
+			"ad": "Küçük modeller: indirme, silme, durum (kişi/yer, noktalama, duygu, OCR)",
+			"belge": "Ayarlar",
+			"komutlar": [
+				"kucuk_model_durumu",
+				"kucuk_model_indir",
+				"kucuk_model_indirme_durumu",
+				"kucuk_model_sil"
+			],
+			"testler": [],
+			"duzey": "yok",
+			"bosluk": "Komutların hiçbiri doğrudan sınanmıyor. Tek ilgili test (src-tauri/src/ocr/tests.rs, model_kurulu_degilken) yalnızca metin tanıma modelinin 'kurulu değil' durumunu, yarım dosyanın kurulu sayılmamasını ve silmeyi dener; yalnızca metin tanıma modelinin 'kurulu değil' durumu, yarım dosyanın kurulu sayılmaması ve silme sınanır. Kişi/yer, noktalama ve duygu modellerinin durumu, indirme (ağ), ilerleme bildirimi, kullanılan modelin silinememesi, geçersiz 'tur' değeri ve Ayarlar › Model Merkezi › Küçük modeller kartları için test yok."
+		},
+		{
+			"kimlik": "tarz-denetimi",
+			"ad": "Tarz denetimi",
+			"belge": "Tarz denetimi",
+			"komutlar": [
+				"get_tarz_profiles",
+				"check_tarz_style"
+			],
+			"testler": [
+				{
+					"dosya": "testler/arayuz/08-yazim-tarz.spec.ts",
+					"ad": "tarz kuralı onaylanınca yalnızca kuralın bulduğu söz değişir"
+				},
+				{
+					"dosya": "src-tauri/src/tarz.rs",
+					"ad": "check_text_finds_case_insensitive_matches"
+				},
+				{
+					"dosya": "src-tauri/src/tarz.rs",
+					"ad": "check_text_kelime_sinirina_bakar"
+				},
+				{
+					"dosya": "src-tauri/src/tarz.rs",
+					"ad": "check_text_no_match_and_empty_pattern"
+				},
+				{
+					"dosya": "src-tauri/src/tarz.rs",
+					"ad": "violation_json_shape"
+				},
+				{
+					"dosya": "src-tauri/src/tarz.rs",
+					"ad": "default_profile_is_created_once_and_listed"
+				},
+				{
+					"dosya": "src-tauri/src/tarz.rs",
+					"ad": "go_written_profile_is_readable"
+				},
+				{
+					"dosya": "src-tauri/src/tarz.rs",
+					"ad": "load_errors_are_turkish_and_names_are_validated"
+				}
+			],
+			"duzey": "arayuz",
+			"bosluk": "Arayüzde yalnızca 'varsayilan' profil denenir; profil listesinden başka profil seçme, kullanıcının eklediği .tarz dosyasının listede görünmesi, 10 karakterden kısa paragrafların atlanması ve sondaki uyarı sayısı bildirimi sınanmıyor."
+		},
+		{
+			"kimlik": "ai-duzeltme",
+			"ad": "Yapay zekâ düzeltme (AI İyileştir, Seçimi İyileştir, Tümünü Tara)",
+			"belge": "Yapay zekâ düzeltme: 2. nesil, yerel LLM",
+			"komutlar": [
+				"improve_paragraph",
+				"improve_selection",
+				"cancel_improvement",
+				"get_improve_stream_progress"
+			],
+			"testler": [
+				{
+					"dosya": "src-tauri/src/llm/client.rs",
+					"ad": "clean_trims_and_passes_plain_text"
+				},
+				{
+					"dosya": "src-tauri/src/llm/client.rs",
+					"ad": "clean_strips_tags"
+				},
+				{
+					"dosya": "src-tauri/src/llm/client.rs",
+					"ad": "clean_strips_known_prefixes_case_insensitively"
+				},
+				{
+					"dosya": "src-tauri/src/llm/client.rs",
+					"ad": "clean_strips_wrapping_quotes_only"
+				},
+				{
+					"dosya": "src-tauri/src/llm/client.rs",
+					"ad": "clean_combined"
+				},
+				{
+					"dosya": "src-tauri/src/llm/client.rs",
+					"ad": "system_prompt_modes_and_context"
+				},
+				{
+					"dosya": "src-tauri/src/llm/client.rs",
+					"ad": "chat_request_json_matches_go"
+				},
+				{
+					"dosya": "src-tauri/src/llm/client.rs",
+					"ad": "line_buffer_handles_split_utf8_and_crlf"
+				},
+				{
+					"dosya": "src-tauri/src/llm/client.rs",
+					"ad": "sse_line_parsing"
+				},
+				{
+					"dosya": "src-tauri/src/llm/client.rs",
+					"ad": "improve_streams_and_cleans_output"
+				},
+				{
+					"dosya": "src-tauri/src/llm/client.rs",
+					"ad": "improve_can_be_cancelled_mid_stream"
+				},
+				{
+					"dosya": "src-tauri/src/llm/client.rs",
+					"ad": "improve_reports_http_errors_and_empty_output"
+				},
+				{
+					"dosya": "src-tauri/src/llm/client.rs",
+					"ad": "connection_failure_is_reported_in_turkish"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "diff_result_keys_and_summaries"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "change_summary_helper_matches_go"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "preview_truncates_on_char_boundaries"
+				}
+			],
+			"duzey": "arkauc",
+			"bosluk": "Testler sahte bir HTTP sunucusuna karşı istek biçimini, akışı, iptali ve yanıt temizliğini denetler; gerçek modelin ürettiği düzeltmenin kalitesi otomatik sınanmaz (testler/model-olcumu elle çalıştırılır, yalnız Düzelt kipi). Arayüz testi yok: kip menüsü, üç düğme, Ctrl+Shift+I, Tümünü Tara'da Durdur/Devam/İptal, 'AI yazıyor...' kartı ve önerinin Düzeltmeler paneline düşmesi sınanmıyor. get_improve_stream_progress komutunu ön yüzde çağıran yer bulunamadı."
+		},
+		{
+			"kimlik": "hikaye-ozeti",
+			"ad": "Hikâye özeti, Otomatik Bağlam Çıkar, Tutarlılık Tara",
+			"belge": "Hikâye özeti",
+			"komutlar": [
+				"generate_plot_summary",
+				"check_consistency"
+			],
+			"testler": [
+				{
+					"dosya": "src-tauri/src/llm/client.rs",
+					"ad": "summary_consistency_and_health"
+				},
+				{
+					"dosya": "src-tauri/src/llm/client.rs",
+					"ad": "chat_errors"
+				},
+				{
+					"dosya": "src-tauri/src/llm/client.rs",
+					"ad": "system_prompt_modes_and_context"
+				}
+			],
+			"duzey": "arkauc",
+			"bosluk": "Sahte sunucuya karşı yalnızca istek/yanıt akışı sınanır; gerçek modelle özet çıkarma ve tutarlılık taraması hiç ölçülmedi. Arayüz testi yok: özet kutusu, özetin .kitap dosyasına yazılması, 50 ve 20 karakter alt sınırları, taramayı durdurma ve Tutarlılık uyarısı kartı sınanmıyor."
+		},
+		{
+			"kimlik": "degisiklik-gecmisi",
+			"ad": "Değişiklik Geçmişi",
+			"belge": "Hikâye özeti",
+			"komutlar": [],
+			"testler": [],
+			"duzey": "yok",
+			"bosluk": "Onaylanan önerilerin geçmişe yazılması, Geçmiş/Özet düğmeleri ve geçmişin .kitap dosyasında saklanıp geri gelmesi için arayüz testi yok (paketin history.json taşıdığı yalnız kitap.rs'te denetlenir)."
+		},
+		{
+			"kimlik": "model-yonetimi",
+			"ad": "Model yönetimi (GGUF kataloğu, indirme, Kullan, Sil, HuggingFace'den İçe Aktar)",
+			"belge": "Hangi model",
+			"komutlar": [
+				"get_model_catalog",
+				"get_installed_models",
+				"download_model",
+				"get_model_download_progress",
+				"select_model",
+				"delete_model",
+				"get_disk_usage",
+				"list_hugging_face_gguf",
+				"download_hugging_face_model"
+			],
+			"testler": [
+				{
+					"dosya": "src-tauri/src/llm/models.rs",
+					"ad": "catalog_is_verbatim"
+				},
+				{
+					"dosya": "src-tauri/src/llm/models.rs",
+					"ad": "lookup_helpers"
+				},
+				{
+					"dosya": "src-tauri/src/llm/models.rs",
+					"ad": "installed_and_partial_detection"
+				},
+				{
+					"dosya": "src-tauri/src/llm/models.rs",
+					"ad": "unknown_model_download_fails_fast"
+				},
+				{
+					"dosya": "src-tauri/src/llm/models.rs",
+					"ad": "model_info_json_keys_match_contract"
+				},
+				{
+					"dosya": "src-tauri/src/llm/model_manage.rs",
+					"ad": "disk_usage_counts_only_gguf_files"
+				},
+				{
+					"dosya": "src-tauri/src/llm/model_manage.rs",
+					"ad": "delete_model_removes_file_and_part"
+				},
+				{
+					"dosya": "src-tauri/src/llm/model_manage.rs",
+					"ad": "repo_id_normalization"
+				},
+				{
+					"dosya": "src-tauri/src/llm/model_manage.rs",
+					"ad": "gguf_filtering_and_urls"
+				},
+				{
+					"dosya": "src-tauri/src/llm/model_manage.rs",
+					"ad": "empty_repo_id_is_rejected"
+				},
+				{
+					"dosya": "src-tauri/src/llm/model_manage.rs",
+					"ad": "listing_and_download_against_local_server"
+				},
+				{
+					"dosya": "src-tauri/src/llm/fit.rs",
+					"ad": "fit_status_per_model_on_cpu_only_machines"
+				},
+				{
+					"dosya": "src-tauri/src/llm/fit.rs",
+					"ad": "only_default_model_gets_recommended_quant"
+				},
+				{
+					"dosya": "src-tauri/src/llm/downloader.rs",
+					"ad": "resumable_download_fresh_and_resumed"
+				},
+				{
+					"dosya": "src-tauri/src/llm/downloader.rs",
+					"ad": "resumable_download_ignores_range_when_server_sends_200"
+				},
+				{
+					"dosya": "src-tauri/src/llm/downloader.rs",
+					"ad": "resumable_download_reports_http_errors"
+				},
+				{
+					"dosya": "src-tauri/src/llm/downloader.rs",
+					"ad": "percent_is_capped_while_streaming"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "secili_model_dosyasi_kurulu_sayilir"
+				},
+				{
+					"dosya": "testler/arayuz/01-acilis.spec.ts",
+					"ad": "arka uç yanıt verir ve veri dizini testin dizinidir"
+				},
+				{
+					"dosya": "src-tauri/src/hardware.rs",
+					"ad": "compute_fit_status_go_cases"
+				},
+				{
+					"dosya": "src-tauri/src/hardware.rs",
+					"ad": "fit_status_boundaries"
+				},
+				{
+					"dosya": "src-tauri/src/hardware.rs",
+					"ad": "fit_status_uses_largest_gpu"
+				},
+				{
+					"dosya": "src-tauri/src/hardware.rs",
+					"ad": "recommended_model_id_go_cases"
+				},
+				{
+					"dosya": "src-tauri/src/hardware.rs",
+					"ad": "recommended_model_mid_tier"
+				}
+			],
+			"duzey": "arkauc",
+			"bosluk": "Arayüz testi yok: Model Merkezi ekranı (rozetler, İndir, Kullan, Sil onayı, HuggingFace araması) hiç sınanmıyor. Pencere testlerinden yalnızca biri, boş veri dizininde get_installed_models komutunun boş liste döndürdüğünü pencere içinden çağırarak denetler; ekrana dokunmadığı için düzeyi yükseltmez. Gerçek HuggingFace'ten indirme sınanmıyor; indirme yerel sahte sunucuya karşı denenir. select_model komutunun ayarı değiştirmesi doğrudan sınanmıyor."
+		},
+		{
+			"kimlik": "llm-sunucusu",
+			"ad": "LLM sunucusu (Başlat, Durdur, durum, Sunucu Logu)",
+			"belge": "Ayarlar",
+			"komutlar": [
+				"get_llm_status",
+				"get_server_log",
+				"start_llm_server",
+				"stop_llm_server",
+				"check_setup_status"
+			],
+			"testler": [
+				{
+					"dosya": "src-tauri/src/llm/manager.rs",
+					"ad": "args_match_go"
+				},
+				{
+					"dosya": "src-tauri/src/llm/manager.rs",
+					"ad": "ring_buffer_keeps_tail"
+				},
+				{
+					"dosya": "src-tauri/src/llm/manager.rs",
+					"ad": "ring_buffer_tolerates_cut_utf8"
+				},
+				{
+					"dosya": "src-tauri/src/llm/manager.rs",
+					"ad": "log_analysis_classifies_errors"
+				},
+				{
+					"dosya": "src-tauri/src/llm/manager.rs",
+					"ad": "start_validates_paths"
+				},
+				{
+					"dosya": "src-tauri/src/llm/manager.rs",
+					"ad": "crash_is_detected_and_classified"
+				},
+				{
+					"dosya": "src-tauri/src/llm/manager.rs",
+					"ad": "unclassified_crash_reports_exit_status"
+				},
+				{
+					"dosya": "src-tauri/src/llm/manager.rs",
+					"ad": "stop_terminates_running_process_without_error"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "llm_status_keys"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "setup_status_keys"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "setup_state_priority"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "server_config_requires_paths"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "server_config_gpu_layer_rules"
+				}
+			],
+			"duzey": "arkauc",
+			"bosluk": "Gerçek llama-server ve gerçek bir model yüklenerek başlatma sınanmıyor; süreç yönetimi yerine geçen bir süreçle denenir. Açılışta otomatik başlatma, üç dakikalık açılış beklemesi, hata kutusunun (Bellek yetersiz, Port kullanımda…) arayüzde gösterimi ve Motor & Sunucu sekmesi için arayüz testi yok."
+		},
+		{
+			"kimlik": "llama-server-kurulumu",
+			"ad": "llama-server kurulumu (indirme, Arşivi Aç, Backend seçimi)",
+			"belge": "Ayarlar",
+			"komutlar": [
+				"check_llama_server",
+				"download_llama_server",
+				"download_llama_server_for_backend",
+				"reextract_llama_server",
+				"get_download_progress"
+			],
+			"testler": [
+				{
+					"dosya": "src-tauri/src/llm/downloader.rs",
+					"ad": "asset_name_patterns"
+				},
+				{
+					"dosya": "src-tauri/src/llm/downloader.rs",
+					"ad": "selects_assets_per_platform_and_backend"
+				},
+				{
+					"dosya": "src-tauri/src/llm/downloader.rs",
+					"ad": "cpu_selection_excludes_gpu_variants_and_non_archives"
+				},
+				{
+					"dosya": "src-tauri/src/llm/downloader.rs",
+					"ad": "cuda_runtime_companion"
+				},
+				{
+					"dosya": "src-tauri/src/llm/downloader.rs",
+					"ad": "falls_back_to_cpu_and_to_nightly_release"
+				},
+				{
+					"dosya": "src-tauri/src/llm/downloader.rs",
+					"ad": "github_release_json_parses"
+				},
+				{
+					"dosya": "src-tauri/src/llm/downloader.rs",
+					"ad": "download_progress_json_shape"
+				},
+				{
+					"dosya": "src-tauri/src/llm/downloader.rs",
+					"ad": "zip_extraction_flattens_and_filters"
+				},
+				{
+					"dosya": "src-tauri/src/llm/downloader.rs",
+					"ad": "zip_slip_entries_never_escape_destination"
+				},
+				{
+					"dosya": "src-tauri/src/llm/downloader.rs",
+					"ad": "extraction_requires_server_binary"
+				},
+				{
+					"dosya": "src-tauri/src/llm/downloader.rs",
+					"ad": "tar_gz_extraction"
+				},
+				{
+					"dosya": "src-tauri/src/llm/downloader.rs",
+					"ad": "existing_archive_lookup_skips_cuda_runtime"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "llama_server_info_and_stream_progress_keys"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "download_progress_event_shape"
+				},
+				{
+					"dosya": "src-tauri/src/state.rs",
+					"ad": "download_slot_is_exclusive"
+				},
+				{
+					"dosya": "src-tauri/src/state.rs",
+					"ad": "download_slot_throttles_events_but_always_stores"
+				}
+			],
+			"duzey": "arkauc",
+			"bosluk": "Gerçek GitHub sürümüne karşı test (live_release_has_assets_for_supported_platforms) #[ignore] işaretlidir, sürüm denetiminde çalışmaz. İndirilen sunucunun gerçekten çalıştığı, arayüzdeki Kurulu/Bulunamadı durumu, llama-server İndir ve Arşivi Aç düğmeleri sınanmıyor."
+		},
+		{
+			"kimlik": "ayarlar",
+			"ad": "Ayarlar (kaydetme, Gelişmiş: token, yollar, sunucu parametreleri, sistem prompt'u)",
+			"belge": "Ayarlar",
+			"komutlar": [
+				"get_config",
+				"update_config"
+			],
+			"testler": [
+				{
+					"dosya": "src-tauri/src/config.rs",
+					"ad": "defaults_match_go"
+				},
+				{
+					"dosya": "src-tauri/src/config.rs",
+					"ad": "system_prompt_is_verbatim"
+				},
+				{
+					"dosya": "src-tauri/src/config.rs",
+					"ad": "partial_config_keeps_defaults"
+				},
+				{
+					"dosya": "src-tauri/src/config.rs",
+					"ad": "serde_default_handles_partial_objects"
+				},
+				{
+					"dosya": "src-tauri/src/config.rs",
+					"ad": "null_unknown_and_garbage_are_tolerated"
+				},
+				{
+					"dosya": "src-tauri/src/config.rs",
+					"ad": "json_keys_match_contract"
+				},
+				{
+					"dosya": "src-tauri/src/config.rs",
+					"ad": "save_and_load_roundtrip"
+				},
+				{
+					"dosya": "src-tauri/src/state.rs",
+					"ad": "state_loads_and_persists_config"
+				},
+				{
+					"dosya": "src-tauri/src/state.rs",
+					"ad": "missing_config_uses_defaults"
+				}
+			],
+			"duzey": "arkauc",
+			"bosluk": "Arayüz testi yok: Ayarlar penceresinin beş sekmesi, Kaydet düğmesi, hangi ayarın hemen hangisinin Kaydet'le yazıldığı, HuggingFace Token alanı ve Görünüm sekmesi sınanmıyor."
+		},
+		{
+			"kimlik": "donanim-ve-sistem",
+			"ad": "Donanım ve sistem (Donanım Profili, bellek göstergesi)",
+			"belge": "Ayarlar",
+			"komutlar": [
+				"get_hardware_profile",
+				"refresh_hardware_profile",
+				"get_system_monitor"
+			],
+			"testler": [
+				{
+					"dosya": "src-tauri/src/hardware.rs",
+					"ad": "compute_fit_status_go_cases"
+				},
+				{
+					"dosya": "src-tauri/src/hardware.rs",
+					"ad": "recommended_model_id_go_cases"
+				},
+				{
+					"dosya": "src-tauri/src/hardware.rs",
+					"ad": "get_profile_reports_real_hardware"
+				},
+				{
+					"dosya": "src-tauri/src/hardware.rs",
+					"ad": "fit_status_boundaries"
+				},
+				{
+					"dosya": "src-tauri/src/hardware.rs",
+					"ad": "fit_status_uses_largest_gpu"
+				},
+				{
+					"dosya": "src-tauri/src/hardware.rs",
+					"ad": "recommended_model_mid_tier"
+				},
+				{
+					"dosya": "src-tauri/src/hardware.rs",
+					"ad": "optimal_threads_clamps"
+				},
+				{
+					"dosya": "src-tauri/src/hardware.rs",
+					"ad": "parses_nvidia_smi_csv"
+				},
+				{
+					"dosya": "src-tauri/src/hardware.rs",
+					"ad": "build_profile_backends"
+				},
+				{
+					"dosya": "src-tauri/src/hardware.rs",
+					"ad": "hardware_summary_texts"
+				},
+				{
+					"dosya": "src-tauri/src/hardware.rs",
+					"ad": "profile_json_keys_match_contract"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "system_monitor_keys"
+				}
+			],
+			"duzey": "arkauc",
+			"bosluk": "Arayüz testi yok: Donanım sekmesi, Yenile, Disk Kullanımı ve alt çubuktaki bellek yüzdesi sınanmıyor. Ekran kartı algılama yalnızca örnek nvidia-smi çıktısıyla denenir; gerçek ekran kartlı makinede doğrulanmaz."
+		},
+		{
+			"kimlik": "guncelleme-denetimi",
+			"ad": "Güncelleme denetimi",
+			"belge": "Ayarlar",
+			"komutlar": [],
+			"testler": [],
+			"duzey": "yok",
+			"bosluk": "Açılışta denetle anahtarı, Şimdi denetle düğmesi, yeni sürüm bulununca düğmenin dönüşmesi, imza doğrulama ve güncelleme öncesi kaydetme onayı için test yok (tauri-plugin-updater; guncellemeStore)."
+		},
+		{
+			"kimlik": "kitap-ac-kaydet",
+			"ad": "Belgeyi açma ve kaydetme (.kitap)",
+			"belge": "Belgeyi açma ve kaydetme",
+			"komutlar": [
+				"save_kitap",
+				"load_kitap"
+			],
+			"testler": [
+				{
+					"dosya": "testler/arayuz/05-dosyalar.spec.ts",
+					"ad": ".kitap: farklı kaydet, değiştir, Ctrl+S, yeniden aç; içerik aynen döner"
+				},
+				{
+					"dosya": "src-tauri/tests/ornek_metinler.rs",
+					"ad": "kitap_dosyasi_gidis_donus"
+				},
+				{
+					"dosya": "src-tauri/src/kitap.rs",
+					"ad": "write_read_roundtrip"
+				},
+				{
+					"dosya": "src-tauri/src/kitap.rs",
+					"ad": "archive_layout_and_keys_match_go_format"
+				},
+				{
+					"dosya": "src-tauri/src/kitap.rs",
+					"ad": "document_json_keys_match_contract"
+				},
+				{
+					"dosya": "src-tauri/src/kitap.rs",
+					"ad": "reads_go_written_package"
+				},
+				{
+					"dosya": "src-tauri/src/kitap.rs",
+					"ad": "frontend_payload_is_parsed_leniently"
+				},
+				{
+					"dosya": "src-tauri/src/kitap.rs",
+					"ad": "errors_are_turkish"
+				}
+			],
+			"duzey": "arayuz",
+			"bosluk": "Kaydedilmemiş değişiklik onayı testte kancayla hep 'evet' yanıtlanır; Vazgeç denince belgenin olduğu gibi kalması, pencereyi kapatırken 'Kaydetmeden çıkılsın mı?' sorusu, turuncu nokta ve Ctrl+O / Ctrl+Shift+S kısayolları sınanmıyor. İşletim sisteminin dosya penceresi yerine testin verdiği yol döner. Yorum, özet, geçmiş, yazı tipi ve boyutunun arayüzden kaydedilip geri gelmesi denenmez."
+		},
+		{
+			"kimlik": "ice-aktarma",
+			"ad": "İçe aktarma (Word, InDesign, PDF, düz metin)",
+			"belge": "İçe aktarma",
+			"komutlar": [
+				"belge_ice_aktar"
+			],
+			"testler": [
+				{
+					"dosya": "testler/arayuz/05-dosyalar.spec.ts",
+					"ad": "Word’e aktarılan belge içe aktarılınca metin geri gelir"
+				},
+				{
+					"dosya": "testler/arayuz/05-dosyalar.spec.ts",
+					"ad": "${uzanti}: dışa aktarılan belge içe alınınca biçim de geri gelir"
+				},
+				{
+					"dosya": "testler/arayuz/05-dosyalar.spec.ts",
+					"ad": "düz metin: dışa aktarılan belge içe alınınca metin geri gelir"
+				},
+				{
+					"dosya": "src-tauri/src/ice_aktar.rs",
+					"ad": "word_baslik_bicim_ve_ozel_karakterler"
+				},
+				{
+					"dosya": "src-tauri/src/ice_aktar.rs",
+					"ad": "bozuk_word_hata_verir"
+				},
+				{
+					"dosya": "src-tauri/src/ice_aktar.rs",
+					"ad": "duz_metin"
+				},
+				{
+					"dosya": "src-tauri/src/ice_aktar.rs",
+					"ad": "pdf_satirlari_paragraflara_toplanir"
+				},
+				{
+					"dosya": "src-tauri/src/ice_aktar.rs",
+					"ad": "metinsiz_pdf_bos_doner"
+				},
+				{
+					"dosya": "src-tauri/src/ice_aktar.rs",
+					"ad": "goruntu_dosyasi_metin_tanimaya_yonlendirilir"
+				},
+				{
+					"dosya": "src-tauri/src/ice_aktar.rs",
+					"ad": "kisa_metinli_sayfalar_alinir"
+				},
+				{
+					"dosya": "src-tauri/src/ice_aktar.rs",
+					"ad": "sayfasiz_pdf_hata_verir"
+				},
+				{
+					"dosya": "src-tauri/src/ice_aktar.rs",
+					"ad": "metni_cikarilamayan_pdf_taranmis_sayilir"
+				},
+				{
+					"dosya": "src-tauri/src/ice_aktar.rs",
+					"ad": "kisa_tireli_konusma_ve_sayfa_numarasi"
+				},
+				{
+					"dosya": "src-tauri/src/ice_aktar.rs",
+					"ad": "tamlama_tiresi_korunur"
+				},
+				{
+					"dosya": "src-tauri/src/ice_aktar.rs",
+					"ad": "metinsiz_sayfa_siniri"
+				},
+				{
+					"dosya": "src-tauri/src/ice_aktar.rs",
+					"ad": "tireleme_akana_ile"
+				},
+				{
+					"dosya": "src-tauri/src/ice_aktar.rs",
+					"ad": "sayfa_sonunda_bolunen_paragraf"
+				},
+				{
+					"dosya": "src-tauri/src/ice_aktar.rs",
+					"ad": "desteklenmeyen_tur"
+				},
+				{
+					"dosya": "src-tauri/src/icml_oku.rs",
+					"ad": "katipin_yazdigi_icml_geri_okunur"
+				},
+				{
+					"dosya": "src-tauri/src/icml_oku.rs",
+					"ad": "indesign_bicimi_ve_bozuk_dosya"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "ice_aktarilan_keys"
+				}
+			],
+			"duzey": "arayuz",
+			"bosluk": "Arayüzde yalnızca Katip'in kendi yazdığı dosyalar geri alınır; Microsoft Word'ün ya da InDesign'ın ürettiği gerçek dosyalar ve PDF arayüzden denenmez (PDF yalnızca arka uçta, üretilmiş dosyalarla). Dosyayı pencereye sürükleyip bırakma, kaç paragraf alındığı bildirimi, izlenen değişikliklerde silinenlerin alınmaması ve .doc reddi arayüzde sınanmıyor. gercek_dosyalar testi yalnız KATIP_ICE_AKTAR verilince çalışan bir dökümdür, sayılmadı."
+		},
+		{
+			"kimlik": "disa-aktarma",
+			"ad": "Dışa aktarma (Word, InDesign, düz metin) ve heceleme",
+			"belge": "Dışa aktarma",
+			"komutlar": [
+				"belge_disa_aktar"
+			],
+			"testler": [
+				{
+					"dosya": "testler/arayuz/05-dosyalar.spec.ts",
+					"ad": "dışa aktarma: arayüzün ürettiği bloklar sözleşmeyle aynıdır; Word, InDesign ve metin yazılır"
+				},
+				{
+					"dosya": "testler/arayuz/05-dosyalar.spec.ts",
+					"ad": "dosya penceresinde vazgeçilirse hiçbir şey yazılmaz"
+				},
+				{
+					"dosya": "src-tauri/tests/ornek_metinler.rs",
+					"ad": "disa_aktarma_dosyalari"
+				},
+				{
+					"dosya": "src-tauri/src/disa_aktar.rs",
+					"ad": "heceleme_sinirlari"
+				},
+				{
+					"dosya": "src-tauri/src/disa_aktar.rs",
+					"ad": "xml_ozel_karakterleri"
+				},
+				{
+					"dosya": "src-tauri/src/disa_aktar.rs",
+					"ad": "word_gidis_donus"
+				},
+				{
+					"dosya": "src-tauri/src/disa_aktar.rs",
+					"ad": "duz_metin_ve_uzanti"
+				},
+				{
+					"dosya": "src-tauri/src/disa_aktar.rs",
+					"ad": "dipnot_yabanci_ve_icml"
+				},
+				{
+					"dosya": "src-tauri/src/disa_aktar.rs",
+					"ad": "json_bicimi"
+				},
+				{
+					"dosya": "src-tauri/src/icml.rs",
+					"ad": "kalin_baslikta_italik"
+				},
+				{
+					"dosya": "src-tauri/src/icml.rs",
+					"ad": "stiller_dipnot_ve_kacirma"
+				}
+			],
+			"duzey": "arayuz",
+			"bosluk": "Dosyaların Microsoft Word ve InDesign'da nasıl açıldığı denetlenmez; yalnızca içerikleri karşılaştırılır. 'Dışa aktarırken hecele' seçeneğinin menüden kapatılması ve hatırlanması arayüzde sınanmıyor; heceleme sınırları yalnızca arka uçta denenir. Uzantı yazılmayınca .docx olması, liste/tablo/kod bloğu dönüşümleri arayüzden denenmez. ornek_dosyalar testi yalnız KATIP_DISA_AKTAR verilince dosya yazan bir dökümdür, sayılmadı."
+		},
+		{
+			"kimlik": "ornek-metin",
+			"ad": "Örnek metin",
+			"belge": "Örnek metin",
+			"komutlar": [],
+			"testler": [
+				{
+					"dosya": "testler/arayuz/05-dosyalar.spec.ts",
+					"ad": "Örnek metin menüden yeniden açılır"
+				},
+				{
+					"dosya": "testler/arayuz/01-acilis.spec.ts",
+					"ad": "ilk açılışta örnek metin ve indirme sorusu gelir"
+				}
+			],
+			"duzey": "arayuz",
+			"bosluk": "Sonraki açılışların boş sayfayla başlaması ve örnek metnin 'kaydedilmemiş yeni belge' olarak açılması sınanmıyor."
+		},
+		{
+			"kimlik": "metin-tanima-ocr",
+			"ad": "Metin tanıma (OCR)",
+			"belge": "Metin tanıma (OCR)",
+			"komutlar": [
+				"ocr_ice_aktar",
+				"ocr_iptal"
+			],
+			"testler": [
+				{
+					"dosya": "src-tauri/src/ocr/tests.rs",
+					"ad": "model_kurulu_degilken"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/tests.rs",
+					"ad": "isci_sayisi_sinirli"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/tests.rs",
+					"ad": "kucuk_goruntu_buyutulur"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/tests.rs",
+					"ad": "bozuk_pdf_hata_verir"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/tests.rs",
+					"ad": "okunamayan_sayfa_notu"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/tests.rs",
+					"ad": "paragraf_parcasinin_kaynagi"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/tests.rs",
+					"ad": "sayfa_sinirinda_bolunen_sozcuk"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/tests.rs",
+					"ad": "saydam_zemin_beyazdir"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/tests.rs",
+					"ad": "exif_yonu_uygulanir"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/tests.rs",
+					"ad": "cok_sayfali_tiff_sayfalari"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/tests.rs",
+					"ad": "olcum_puanlama_dogru"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/tests.rs",
+					"ad": "turkce_yolla_goruntu_tanima"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/tests.rs",
+					"ad": "iptal_edilir"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/tests.rs",
+					"ad": "acik_kitap_iki_sayfa"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/tests.rs",
+					"ad": "zor_dosyalar_uctan_uca"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/tests.rs",
+					"ad": "kisa_metin_tanimada_korunur"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/tests.rs",
+					"ad": "olcum"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/tests.rs",
+					"ad": "taranmis_pdf_uctan_uca"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/duzelt.rs",
+					"ad": "noktasiz_i_ve_buyuk_i"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/duzelt.rs",
+					"ad": "gecerli_sozcuge_dokunulmaz"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/duzelt.rs",
+					"ad": "duzeltme_isareti"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/duzelt.rs",
+					"ad": "gunumuz_yazimina_sapka_eklenmez"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/duzelt.rs",
+					"ad": "dogru_govde_bozulmaz"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/duzelt.rs",
+					"ad": "taninmayan_dogru_sozcukler"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/duzelt.rs",
+					"ad": "yabanci_adin_i_si"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/duzelt.rs",
+					"ad": "hece_parcalari_duzeltilmez"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/duzelt.rs",
+					"ad": "yalniz_istenen_araliklar_duzeltilir"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/duzelt.rs",
+					"ad": "isaret_eklenmez"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/duzelt.rs",
+					"ad": "bas_harf_i"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/duzelt.rs",
+					"ad": "noktalama_ve_bosluk_korunur"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/duzelt.rs",
+					"ad": "sayi_ve_karisik_sozcuge_dokunulmaz"
+				},
+				{
+					"dosya": "src-tauri/src/ocr/duzelt.rs",
+					"ad": "tireli_parcalar_ayri_duzeltilir"
+				},
+				{
+					"dosya": "src-tauri/src/ice_aktar.rs",
+					"ad": "metin_tanimada_cumle_ortasindaki_bos_satir"
+				},
+				{
+					"dosya": "src-tauri/src/ice_aktar.rs",
+					"ad": "goruntu_dosyasi_metin_tanimaya_yonlendirilir"
+				}
+			],
+			"duzey": "arkauc",
+			"bosluk": "Gerçekten görüntü okuyan testler (turkce_yolla_goruntu_tanima, iptal_edilir, acik_kitap_iki_sayfa, zor_dosyalar_uctan_uca, kisa_metin_tanimada_korunur, olcum, taranmis_pdf_uctan_uca) yalnızca KATIP_OCR_MODEL / KATIP_OCR_DIZINI verilince çalışır; varsayılan çalıştırmada görüntü hazırlama, sayfa birleştirme ve Türkçe düzeltme katmanı sınanır. Ölçüm sayfaları bilgisayarda üretilmiştir, gerçek tarama değildir. Arayüz testi yok: taranmış sayfa sorusu (Oku / Metin tanımayla oku / Yalnız metni al), model indirme onayı, Metin tanıma penceresi, Durdur ve sonuç bildirimi sınanmıyor."
+		},
+		{
+			"kimlik": "klavye-kisayollari",
+			"ad": "Klavye kısayolları",
+			"belge": "Klavye kısayolları",
+			"komutlar": [],
+			"testler": [
+				{
+					"dosya": "testler/arayuz/02-bul-degistir.spec.ts",
+					"ad": "Ctrl+F çubuğu açar, eşleşmeler sayılır ve vurgulanır, Esc kapatır"
+				},
+				{
+					"dosya": "testler/arayuz/02-bul-degistir.spec.ts",
+					"ad": "çekimleriyle: ev → konut ekleri korur, dipnot kalır, tek adımda geri alınır"
+				},
+				{
+					"dosya": "testler/arayuz/03-dipnot-yabanci.spec.ts",
+					"ad": "Ctrl+Alt+F dipnot ekler, metni listede yazılır, numaralar sıralıdır"
+				},
+				{
+					"dosya": "testler/arayuz/05-dosyalar.spec.ts",
+					"ad": ".kitap: farklı kaydet, değiştir, Ctrl+S, yeniden aç; içerik aynen döner"
+				},
+				{
+					"dosya": "testler/arayuz/06-sozluk.spec.ts",
+					"ad": "F7 imleçteki kelimeyi Dil panelinde açar; sözlük anlamı gelir"
+				}
+			],
+			"duzey": "arayuz",
+			"bosluk": "Sınanan kısayollar: Ctrl+F, Ctrl+H, Esc (arama çubuğu), Ctrl+Alt+F, Ctrl+S, F7. Sınanmayanlar: Ctrl+O, Ctrl+Shift+S, biçim kısayollarının tümü, Ctrl+Alt+C, Ctrl+Shift+I, öneride Ctrl+Enter / Esc, Ctrl+Shift+] / [, arama çubuğunda Enter / Shift+Enter / Ctrl+Enter, yorum yanıtında Ctrl+Enter; ayrıca kısayolların Ayarlar ya da menü açıkken çalışmaması ve macOS'te Cmd karşılıkları."
+		},
+		{
+			"kimlik": "komut-sozlesmesi",
+			"ad": "Ön yüz – arka uç komut sözleşmesi (altyapı)",
+			"belge": null,
+			"komutlar": [],
+			"testler": [
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "every_command_in_contract_files_is_registered_with_matching_args"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "dil_ts_declares_exactly_the_dil_commands"
+				},
+				{
+					"dosya": "src-tauri/src/commands.rs",
+					"ad": "sozluk_ts_declares_exactly_the_sozluk_commands"
+				},
+				{
+					"dosya": "testler/arayuz/01-acilis.spec.ts",
+					"ad": "arka uç yanıt verir ve veri dizini testin dizinidir"
+				}
+			],
+			"duzey": "arkauc",
+			"bosluk": "Kullanıcının gördüğü bir özellik değildir; komut adlarının ve argümanlarının iki tarafta aynı olduğunu denetler, komutların doğru sonuç verdiğini değil. Pencere testi yalnızca iki komutun (dil_kok_bicimleri, get_installed_models) gerçek pencereden çağrılınca yanıt verdiğini ve veri dizininin testin dizini olduğunu gösterir; konusu çağrının kendisi olduğu için düzey 'arayuz' sayıldı, öteki 88 komut pencereden çağrılarak denenmez."
+		}
+	]
+}

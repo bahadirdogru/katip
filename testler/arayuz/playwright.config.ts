@@ -13,7 +13,9 @@ export default defineConfig({
 	expect: { timeout: 10_000 },
 	reporter: [
 		['list'],
-		['html', { outputFolder: '../../src-tauri/target/e2e/rapor', open: 'never' }]
+		['html', { outputFolder: '../../src-tauri/target/e2e/rapor', open: 'never' }],
+		// Geçen, atlanan ve başarısız test sayıları karneye buradan girer (tools/olcum.mjs).
+		['json', { outputFile: '../../src-tauri/target/e2e/olcum/arayuz-testleri.json' }]
 	],
 	outputDir: '../../src-tauri/target/e2e/sonuc',
 	use: { actionTimeout: 10_000 }

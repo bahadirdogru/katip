@@ -1,0 +1,149 @@
+{
+  "aciklama": "Katip'in yapay zekâ düzeltme kiplerinin (Kısalt = shorten, Akıcılaştır = flow, Resmîleştir = formal) davranışını ölçen altın standart küme. Her kip için 8, toplam 24 özgün paragraf içerir (kurgu, deneme ve iş yazısı karışık). Girdi paragraflarında bilerek yazım ya da dil bilgisi hatası bırakılmamıştır; bu küme yazım düzeltmeyi değil, kipin istenen dönüşümü yapıp yapmadığını ve bunu yaparken içeriği koruyup korumadığını ölçer. Etiketleme kuralı: 'korunmali' listesindeki her dize (özel ad, sayı, tarih, yer, olgu; çekim eki almamış gövde olarak) çıktıda aynen geçmelidir; biri bile eksikse ya da değişmişse çıktı bilgi kaybı sayılır. 'olcut' alanı o örnekte iyi çıktının tanımını verir ve insan ya da hakem model değerlendirmesi içindir. Genel beklenti: shorten kipinde çıktı girdiden belirgin biçimde kısa olmalı (yinelemeler ve dolgu sözler atılmalı), flow kipinde kopuk cümleler bağlanıp yinelenen bağlaçlar azaltılmalı ve uzunluk kabaca korunmalı, formal kipinde konuşma dili resmî yazı diline çevrilmeli; hiçbir kipte yeni bilgi, yorum, açıklama, başlık ya da etiket eklenmemelidir. Etiketler aracın bugünkü çıktısına göre değil, Türkçe yazım ve dil bilgisine (TDK Yazım Kılavuzu) göre konmuştur. Dil modeli tarafından hazırlandı, 25 Aralık 2026; bir editörce denetlenmedi. İkinci bir dil modeli geçişinde tartışmalı yazımlar ve biçim değiştirebilecek korunmalı dizeleri (unvanlar, daire numarası, meslek adı) ayıklandı; sayıların yazılışı (6.500/6500, 14.00/14:00, 12/on iki) eşleştirici tarafından normalleştirilmelidir.",
+  "ornekler": [
+    {
+      "kip": "shorten",
+      "girdi": "Nermin Hanım, o sabah, yani 3 Kasım sabahı, her zaman olduğu gibi yine erkenden, gün daha tam olarak ağarmadan kalktı. Saat henüz altıyı bile göstermiyordu. Mutfağa gidip kendisine bir çay demledi; çayını demledikten sonra da pencerenin önündeki eski sandalyeye oturdu. Otuz iki yıldır oturduğu Kuzguncuk'taki bu evde, her sabah aynı şeyi yapar, her sabah aynı sandalyeye otururdu. Karşıdaki fırının ışıkları yanmıştı, yani fırıncı Hasan Usta da çoktan uyanmış, işinin başına geçmişti. Nermin Hanım çayından bir yudum aldı ve bugün oğlu Tarık'ın Almanya'dan döneceğini bir kez daha, belki de yüzüncü kez düşündü.",
+      "korunmali": ["Nermin", "3 Kasım", "Kuzguncuk", "Hasan", "Tarık", "Almanya"],
+      "olcut": "Yinelenen anlatımlar (erkenden/ağarmadan, her sabah aynı..., uyanmış/işinin başına geçmiş) teke indirilmeli; sabah düzeni, fırıncı ve oğlun Almanya'dan dönüşü kurgu anlatımı bozulmadan kalmalı."
+    },
+    {
+      "kip": "shorten",
+      "girdi": "Bilindiği üzere ve daha önce de çeşitli vesilelerle belirttiğimiz gibi, şirketimizin Bursa'daki deposu 15 Ocak 2025 tarihinden itibaren Gebze'deki yeni binasına taşınacaktır. Taşınma işlemi, yani deponun eski yerinden yeni yerine nakledilmesi işi, toplam 4 gün sürecek olup bu 4 günlük süre boyunca sevkiyat yapılması mümkün olamayacaktır. Bu nedenle ve bu sebepten dolayı, siparişlerinizi en geç 10 Ocak tarihine kadar vermenizi önemle ve özellikle rica ediyoruz. Yeni depomuz 6.500 metrekarelik bir alana sahip olup eski depomuzdan yaklaşık iki kat daha büyüktür. Sorularınız için lojistik sorumlumuz Engin Aksoy'a ulaşabilirsiniz; kendisi sorularınızı yanıtlamaktan memnuniyet duyacaktır.",
+      "korunmali": ["Bursa", "Gebze", "15 Ocak 2025", "10 Ocak", "6.500", "Engin Aksoy"],
+      "olcut": "Dolgu girişler ve ikilemeler (bu nedenle ve bu sebepten dolayı, önemle ve özellikle) atılmalı; taşınma tarihi, dört günlük sevkiyat kesintisi, son sipariş tarihi, yeni deponun büyüklüğü ve iletişim kişisi eksiksiz kalmalı."
+    },
+    {
+      "kip": "shorten",
+      "girdi": "Kütüphaneleri düşündüğümde, aklıma ilk gelen şey, her zaman ve her seferinde, sessizlik olur. Ama bu sessizlik, sıradan, bildiğimiz, alışık olduğumuz türden bir sessizlik değildir; başka türlü bir sessizliktir. Çocukluğumun geçtiği Amasya'da, ırmağın kıyısındaki il halk kütüphanesine ilk kez 1994 yılının yazında, dokuz yaşındayken gitmiştim. Görevli memur Saadet Hanım bana ilk üye kartımı vermişti; o kartı hâlâ saklıyorum, hâlâ çekmecemde durur. O gün ödünç aldığım ilk kitap Jules Verne'in bir romanıydı. O günden beri, yani aradan geçen onca yıl boyunca, nereye gidersem gideyim, hangi şehirde olursam olayım, önce o şehrin kütüphanesini ararım.",
+      "korunmali": ["Amasya", "1994", "Saadet", "Jules Verne"],
+      "olcut": "Eş anlamlı yığılmalar (her zaman ve her seferinde; sıradan, bildiğimiz, alışık olduğumuz) sadeleşmeli; birinci tekil kişili deneme sesi, çocukluk anısı ve bugünkü alışkanlık korunmalı."
+    },
+    {
+      "kip": "shorten",
+      "girdi": "Vapur iskeleden ayrıldığında, yani iskeleyle arasındaki mesafe yavaş yavaş açılmaya başladığında, Cemal güvertede tek başına, yapayalnız duruyordu. Elinde küçük, kahverengi, eski bir bavul vardı; bavulun içinde de yalnızca birkaç parça giysi ile annesinin ona verdiği gümüş saat bulunuyordu. Çanakkale'den ilk kez ayrılıyordu, daha önce hiç ayrılmamıştı. On yedi yaşındaydı ve İzmir'deki amcası Rıfat Bey'in yanında, onun Kemeraltı'ndaki matbaasında çalışmaya gidiyordu. Yolculuk iki gün sürecekti. Cemal, arkasında bıraktığı kıyıya, gittikçe küçülen evlere uzun uzun, dakikalarca baktı; baktıkça da içinde tarif edemediği, adını koyamadığı bir sıkıntı büyüdü.",
+      "korunmali": ["Cemal", "Çanakkale", "İzmir", "Rıfat", "Kemeraltı", "gümüş saat"],
+      "olcut": "Aynı şeyi iki kez söyleyen bölümler (tek başına/yapayalnız, ilk kez ayrılıyordu/hiç ayrılmamıştı) teke inmeli; Cemal'in yaşı, gideceği yer ve iş ile ayrılık duygusu kalmalı."
+    },
+    {
+      "kip": "shorten",
+      "girdi": "Geçen yıl, yani 2025 yılı içerisinde gerçekleştirilen müşteri memnuniyeti anketine toplam 1.240 kişi katılmış ve katılım göstermiştir. Ankete katılan bu kişilerin yüzde 68'i hizmetlerimizden memnun olduğunu ifade etmiş, memnuniyetini dile getirmiştir. En çok şikâyet edilen ve en fazla olumsuz görüş bildirilen konu ise çağrı merkezindeki bekleme süresi olmuştur; ortalama bekleme süresinin 11 dakika olduğu tespit edilmiş ve belirlenmiştir. Bu sorunun çözülmesi ve ortadan kaldırılması amacıyla, Eskişehir'deki çağrı merkezimize mart ayında 25 yeni personel alınması planlanmakta ve öngörülmektedir. Anketin ayrıntılı sonuçları, araştırmayı yürüten Dr. Selda Arıkan tarafından hazırlanan raporda yer almaktadır.",
+      "korunmali": ["2025", "1.240", "68", "11 dakika", "Eskişehir", "Selda Arıkan"],
+      "olcut": "Çift yüklemler (katılmış ve katılım göstermiştir, tespit edilmiş ve belirlenmiştir) teke indirilmeli; bütün sayısal veriler, 25 kişilik personel alımı planı ve raporun hazırlayanı değişmeden kalmalı."
+    },
+    {
+      "kip": "shorten",
+      "girdi": "Yürümek üzerine çok şey söylenmiş, çok şey yazılmıştır; ben de burada kendi payıma birkaç şey söylemek, birkaç söz eklemek istiyorum. Geçen sonbaharda, ekim ayının ortalarında, Likya Yolu'nun Fethiye ile Kaş arasındaki bölümünü yürüdüm. Yaklaşık 180 kilometrelik bu yolu 12 günde tamamladım, yani bu süre boyunca her gün, hiç ara vermeden yürüdüm. Yanımda yalnızca eski arkadaşım Levent vardı; başka kimse yoktu, ikimiz baş başaydık. İlk günlerde ayaklarım çok ağrıdı, gerçekten çok acı çektim. Ama sonra, günler geçtikçe, yavaş yavaş, bedenim yola alıştı. Sanırım insan, yürürken düşünmeyi yeniden öğreniyor, yeniden keşfediyor.",
+      "korunmali": ["Likya Yolu", "Fethiye", "Kaş", "180", "12 gün", "Levent"],
+      "olcut": "Yinelemeler (tamamladım/her gün ara vermeden yürüdüm, başka kimse yoktu/baş başaydık) atılmalı; güzergâh, mesafe, süre, yol arkadaşı ve sondaki düşünce deneme sesiyle korunmalı."
+    },
+    {
+      "kip": "shorten",
+      "girdi": "Doktor Feridun, muayenehanesinin kapısını kilitlerken, her akşam yaptığı gibi, bir an durdu ve durup arkasına baktı. Bekleme odası boştu, içeride kimse yoktu, kimsecikler kalmamıştı. Yirmi yıldır Mardin'de, bu dar sokaktaki taş binada hasta bakıyordu; yirmi yıl, az bir zaman değildi, uzun bir zamandı. Bugün son hastası, Midyat'tan gelen yaşlı bir kadın olan Zeynep Hanım'dı. Kadın ona ücret yerine bir kavanoz nar ekşisi getirmişti; Feridun da bunu geri çevirmemiş, kabul etmişti. Kavanozu çantasına koydu, çantasını aldı ve merdivenlerden ağır ağır, yavaş yavaş indi. Dışarıda akşam ezanı okunuyordu.",
+      "korunmali": ["Feridun", "Mardin", "Midyat", "Zeynep", "nar ekşisi"],
+      "olcut": "Üçlü yinelemeler (boştu/kimse yoktu/kimsecikler kalmamıştı) ve eş anlamlı ikilemeler sadeleşmeli; yirmi yıllık hekimlik, son hasta, ücret yerine getirilen nar ekşisi ve kapanış görüntüsü kalmalı."
+    },
+    {
+      "kip": "shorten",
+      "girdi": "Sayın Kerem Bey, öncelikle şunu belirtmek ve ifade etmek isterim ki, 22 Nisan 2026 tarihli toplantıda alınan kararlar hakkında size bilgi vermek amacıyla bu e-postayı yazıyorum. Toplantıda, daha önce de konuşulduğu ve görüşüldüğü üzere, Antalya şubesinin açılışının haziran ayından eylül ayına ertelenmesine karar verilmiştir. Erteleme kararının nedeni, yani bu kararın alınmasındaki temel sebep, tadilat işlerinin beklenenden ve öngörülenden daha uzun sürmesidir. Ayrıca şube için ayrılan bütçenin 850.000 liradan 1.100.000 liraya çıkarılması da uygun görülmüş ve onaylanmıştır. Yeni şubenin müdürlüğüne ise Pınar Yıldız'ın atanması kararlaştırılmıştır. Bilgilerinize sunar, iyi çalışmalar dilerim.",
+      "korunmali": ["Kerem", "22 Nisan 2026", "Antalya", "850.000", "1.100.000", "Pınar Yıldız"],
+      "olcut": "Giriş dolgusu ve ikilemeler atılmalı; açılışın hazirandan eylüle ertelenmesi, nedeni (tadilatın uzaması), bütçe artışının iki rakamı ve müdür ataması eksiksiz, hitap ve kapanış da iş yazısı biçiminde kalmalı."
+    },
+    {
+      "kip": "flow",
+      "girdi": "Halil sabah erkenden kalktı. Ve atını eyerledi. Ve yola çıktı. Köyden kasabaya üç saatlik yol vardı. Ama Halil acele etmiyordu. Çünkü pazar öğleden sonra kurulacaktı. Ve yanında satacak yalnızca dört çuval ceviz vardı. Yolda Dereköy'ün muhtarı İsmail Ağa'ya rastladı. Ve onunla biraz konuştu. Ama fazla oyalanmadı. Çünkü hava kapanıyordu. Sonra yağmur başladı. Sonra Halil bir çınarın altına sığındı. Sonra yağmur dindi. Ve Halil yeniden yola koyuldu. Kasabaya, yani Gölcük'e vardığında güneş çoktan tepeyi aşmıştı.",
+      "korunmali": ["Halil", "Dereköy", "İsmail", "ceviz", "Gölcük"],
+      "olcut": "Cümle başındaki Ve/Sonra/Çünkü yığılması giderilip kısa cümleler doğal biçimde birleştirilmeli; olayların sırası (yola çıkış, muhtarla karşılaşma, yağmur, kasabaya varış) ve pazarın öğleden sonra kurulacağı bilgisi değişmemeli."
+    },
+    {
+      "kip": "flow",
+      "girdi": "Proje 2 Şubat 2026 tarihinde başlamıştır. Projenin yürütücüsü Doç. Dr. Nihal Erten'dir. Projenin bütçesi 480.000 liradır. Projenin süresi 18 aydır. Proje kapsamında Konya'daki 14 ilkokulda okuma alışkanlığı araştırılacaktır. Araştırmada anket kullanılacaktır. Ayrıca araştırmada görüşme de kullanılacaktır. Ayrıca öğretmenlerle de görüşülecektir. Ayrıca velilerle de görüşülecektir. Anketler nisan ayında uygulanacaktır. Görüşmeler ise mayıs ayında yapılacaktır. Sonuçlar bir rapor hâlinde yazılacaktır. Rapor Millî Eğitim Bakanlığına sunulacaktır. Rapor ayrıca bir kitap olarak da yayımlanacaktır.",
+      "korunmali": ["2 Şubat 2026", "Nihal Erten", "480.000", "18 ay", "Konya", "14 ilkokul"],
+      "olcut": "Proje/Projenin ve Ayrıca yinelemeleri azaltılıp ilgili cümleler birleştirilmeli; resmî üslup ile bütün veriler (tarih, yürütücü, bütçe, süre, okul sayısı, anketin nisanda ve görüşmelerin mayısta yapılacağı, raporun Bakanlığa sunulacağı) korunmalı."
+    },
+    {
+      "kip": "flow",
+      "girdi": "İnsan çocukken zamanın bol olduğunu sanar. Fakat zaman bol değildir. Fakat bunu anlamak için yaşlanmak gerekir. Dedem Rüstem Efendi saatçiydi. Ve dükkânı Beypazarı'nın çarşısındaydı. Ve dükkânda kırktan fazla saat aynı anda çalışırdı. Ben o sesi severdim. Ancak dedem o sesi sevmezdi. Çünkü ona göre her tıkırtı eksilen bir andı. Bunu bana 1978 kışında söylemişti. O zaman anlamamıştım. Ancak şimdi anlıyorum. Çünkü şimdi ben de onun o zamanki yaşındayım. Ve masamda onun bıraktığı tek saat duruyor. Ve o saat hâlâ çalışıyor.",
+      "korunmali": ["Rüstem", "Beypazarı", "1978", "saatçi"],
+      "olcut": "Art arda gelen Fakat/Ve/Ancak/Çünkü başlangıçları azaltılıp düşünce akışı bağlanmalı; dedenin sözü (her tıkırtı eksilen bir an), anlatıcının bugünkü yaşı ve hâlâ çalışan saat imgesi korunmalı, yorum eklenmemeli."
+    },
+    {
+      "kip": "flow",
+      "girdi": "Gülsüm mektubu masanın üstünde buldu. Mektup Erzurum'dan geliyordu. Mektubu ağabeyi Nurettin yazmıştı. Gülsüm zarfı açtı. Ancak hemen okumadı. Çünkü elleri titriyordu. Çünkü ağabeyinden yedi aydır haber alamamıştı. Sonra oturdu. Sonra okumaya başladı. Nurettin hastaneden çıkmıştı. Ve artık yürüyebiliyordu. Ve 9 Haziran'da trenle Sivas'a gelecekti. Gülsüm mektubu bir daha okudu. Sonra bir daha okudu. Sonra kalktı ve pencereyi açtı. Dışarıda komşunun kızı Elif ip atlıyordu. Gülsüm ona seslendi. Ve ondan bu haberi bütün sokağa duyurmasını istedi.",
+      "korunmali": ["Gülsüm", "Erzurum", "Nurettin", "9 Haziran", "Sivas", "Elif"],
+      "olcut": "Mektup/Mektubu, Çünkü, Sonra ve Ve yinelemeleri giderilip cümleler akıcı biçimde bağlanmalı; yedi aylık habersizlik, Nurettin'in hastaneden çıkıp yürüyebilmesi ve geliş bilgisi ile sondaki sevinç sahnesi aynı sırayla kalmalı."
+    },
+    {
+      "kip": "flow",
+      "girdi": "Fabrikamız 1962 yılında kurulmuştur. Fabrikamız Denizli'de kurulmuştur. Fabrikamızın kurucusu Mehmet Tuncel'dir. Fabrikamız ilk yıllarında yalnızca havlu üretmiştir. Daha sonra fabrikamız bornoz da üretmeye başlamıştır. Daha sonra fabrikamız nevresim de üretmeye başlamıştır. Bugün fabrikamızda 320 kişi çalışmaktadır. Ve bugün ürünlerimiz 27 ülkeye satılmaktadır. Ancak üretimin tamamı hâlâ Denizli'de yapılmaktadır. Çünkü kalitenin ustalıkla ilgili olduğuna inanıyoruz. Ve ustalarımızın çoğu yirmi yıldan uzun süredir bizimle çalışmaktadır. Bu nedenle onlara teşekkür ediyoruz. Bu nedenle bu kitapçığı onlara adıyoruz.",
+      "korunmali": ["1962", "Denizli", "Mehmet Tuncel", "320", "27 ülke", "havlu"],
+      "olcut": "Fabrikamız, Daha sonra ve Bu nedenle yinelemeleri azaltılıp tanıtım metni akıcı hâle getirilmeli; kuruluş bilgileri, ürün sırası (havlu, bornoz, nevresim), çalışan ve ülke sayıları ile ustalara adama korunmalı."
+    },
+    {
+      "kip": "flow",
+      "girdi": "Bir şehri tanımak için pazarına gitmek gerekir. Çünkü pazar şehrin mutfağıdır. Çünkü pazar şehrin dilidir de. Geçen temmuzda Ayvalık'taydım. Ve perşembe pazarına gittim. Pazar çok kalabalıktı. Ama kimse acele etmiyordu. Bir tezgâhta zeytin satan Hatice Hanım'la tanıştım. O bana altı çeşit zeytin tattırdı. Ve her birinin hangi köyden geldiğini anlattı. Ben yarım kilo aldım. Ama o bir avuç da fazladan koydu. Sonra Cunda'ya geçtim. Sonra deniz kıyısında oturdum. Ve o zeytinleri ekmekle yedim. O gün Ayvalık'ı bir müze gezisinin tanıtabileceğinden daha iyi tanıdığımı düşündüm.",
+      "korunmali": ["Ayvalık", "Hatice", "Cunda", "zeytin"],
+      "olcut": "Kısa, kopuk cümleler birleştirilip Çünkü/Ve/Sonra yinelemeleri azaltılmalı; perşembe pazarı, altı çeşit zeytin, yarım kilo ve fazladan avuç ayrıntıları ile baştaki ve sondaki düşünce korunmalı."
+    },
+    {
+      "kip": "flow",
+      "girdi": "Kaptan Rasim dümenin başındaydı. Deniz sakindi. Ama gökyüzü kararıyordu. Tekne, yani Martı adlı balıkçı teknesi, Sinop'tan sabah beşte çıkmıştı. Teknede Rasim'den başka iki kişi vardı. Biri yeğeni Orhan'dı. Öteki ise tayfa Davut'tu. Ağları atmışlardı. Ama ağlar boş çıkmıştı. Sonra yeniden atmışlardı. Ama yine boş çıkmıştı. Rasim geri dönmeyi düşündü. Fakat mazot parasını bile çıkaramamışlardı. Fakat fırtına da yaklaşıyordu. Sonunda Orhan'a baktı. Ve ağları toplamasını söyledi. Ve tekneyi İnceburun'a doğru çevirdi.",
+      "korunmali": ["Rasim", "Martı", "Sinop", "Orhan", "Davut", "İnceburun"],
+      "olcut": "Ama/Fakat/Ve ile başlayan kopuk cümleler bağlanmalı, gerilim ve olay sırası korunmalı; teknedeki üç kişinin kimliği (kaptan, yeğen, tayfa), ağların iki kez boş çıkması ve Rasim'in ikilemi (mazot parası ile fırtına) değişmemeli."
+    },
+    {
+      "kip": "flow",
+      "girdi": "Toplantı 8 Ekim 2026 Perşembe günü yapılmıştır. Toplantı saat 14.00'te başlamıştır. Toplantıya 9 üye katılmıştır. Toplantıya başkan Aydın Soylu başkanlık etmiştir. İlk olarak geçen ayın tutanağı okunmuştur. Ve tutanak kabul edilmiştir. Sonra apartmanın çatı onarımı görüşülmüştür. Onarım için üç firmadan teklif alınmıştır. Ve en düşük teklif 215.000 liradır. Ve bu teklif Çınar Yapı firmasına aittir. Ancak bu firmanın işe kasım ayında başlayabileceği öğrenilmiştir. Ancak üyeler işin kış gelmeden bitmesini istemektedir. Bu nedenle karar bir sonraki toplantıya bırakılmıştır. Bir sonraki toplantı 15 Ekim'de yapılacaktır.",
+      "korunmali": ["8 Ekim 2026", "14.00", "Aydın Soylu", "215.000", "Çınar Yapı", "15 Ekim"],
+      "olcut": "Toplantı/Toplantıya, Ve ve Ancak yinelemeleri azaltılıp tutanak akıcı ama resmî kalmalı; katılımcı sayısı, teklifin tutarı ve sahibi, firmanın kasımda başlayabilmesi ve kararın ertelenmesi aynen korunmalı."
+    },
+    {
+      "kip": "formal",
+      "girdi": "Merhaba, ben Gül Sokağı'nda 12 numaradaki Yıldız Apartmanı'nın 7 numaralı dairesinde oturan Sevgi Karaca. Açıkçası artık canıma tak etti, o yüzden yazıyorum. Bizim üst kattaki dairenin banyosundan su sızıyor, bizim tavan da mahvoldu. Bu iş 3 Mart'ta başladı, yani neredeyse bir ay oldu. Yöneticiye iki kere söyledim, bakacağını söyledi ama bakan eden olmadı. Tavanın boyası falan döküldü, bir de küf kokusu başladı. Kısacası şunu istiyorum: Biri gelsin, şu sızıntıya bir baksın, zararımı da kim karşılayacaksa karşılasın. Bir hafta içinde ses çıkmazsa belediyeye şikâyet edeceğim, haberiniz olsun.",
+      "korunmali": ["Gül Sokağı", "Yıldız Apartmanı", "Sevgi Karaca", "3 Mart"],
+      "olcut": "Konuşma deyişleri (canıma tak etti, falan, bakan eden olmadı, haberiniz olsun) resmî şikâyet diline çevrilmeli; sızıntının kaynağı ve başlangıç tarihi, yöneticiye iki kez bildirilmesi, istekler (inceleme, zararın karşılanması) ve bir haftalık süre ile belediyeye başvuru uyarısı korunmalı."
+    },
+    {
+      "kip": "formal",
+      "girdi": "Selam Deniz Hanım, bir şey rica edecektim. Ben muhasebeden Okan Bulut, hani geçen ay işe başlayan. Şimdi durum şu: Kız kardeşim 19 Eylül'de Trabzon'da evleniyor, benim de mecburen orada olmam lazım. O yüzden 17 Eylül'den 22 Eylül'e kadar izin alabilir miyim diye soracaktım. Biliyorum, daha yeniyim, yıllık izin hakkım da doğmadı sanırım; ama ücretsiz izin de olur, hiç fark etmez. İşlerim aksamasın diye Burcu'yla konuştum, o günlerde benim faturalara o bakacak. Olur mu, ne dersiniz? Bir de bunun için dilekçe mi yazmam gerekiyor, yoksa bu e-posta yeter mi? Şimdiden çok sağ olun.",
+      "korunmali": ["Okan Bulut", "19 Eylül", "Trabzon", "17 Eylül", "22 Eylül", "Burcu"],
+      "olcut": "Selam, hani, lazım, olur mu ne dersiniz gibi konuşma ögeleri resmî izin talebi diline çevrilmeli; izin tarihleri, gerekçe, ücretsiz izne razı olunması, işlerin Burcu'ya devri ve dilekçe gerekip gerekmediği sorusu korunmalı."
+    },
+    {
+      "kip": "formal",
+      "girdi": "Ya arkadaşlar, bu ne biçim iş böyle? 5 Kasım'da sizden 40 tane ofis sandalyesi sipariş ettik, parasını da peşin ödedik, tam 96.000 lira. Bir hafta içinde geleceğini söylemiştiniz. Bugün ayın yirmisi oldu, hâlâ ortada sandalye falan yok. Telefon ediyorum, açan arkadaş her seferinde yarın yola çıkacağını söylüyor. E hani, nerede? Bizim Ankara'daki yeni ofis 1 Aralık'ta açılıyor, insanlar yerde mi oturacak? Açık konuşayım: Sandalyeler bu hafta sonuna kadar gelmezse siparişi iptal ederim, paramı da geri isterim. Sipariş numarası 2026-1187, bakarsınız. İmza: Tolga Şen, satın alma.",
+      "korunmali": ["5 Kasım", "96.000", "Ankara", "1 Aralık", "2026-1187", "Tolga Şen"],
+      "olcut": "Sitemli ve argoya yakın söyleyiş (Ya arkadaşlar, E hani, yerde mi oturacak) ölçülü, resmî bir şikâyet yazısına dönüşmeli; 40 sandalyelik sipariş, peşin ödeme, verilen bir haftalık söz, gecikme, ofisin açılış tarihi ve iptal ile iade uyarısı yumuşatılmadan korunmalı."
+    },
+    {
+      "kip": "formal",
+      "girdi": "Hocam merhaba, kusura bakmayın rahatsız ediyorum. Ben sizin dersinizi alan ikinci sınıf öğrencisi Melis Tekin, numaram 210457. Geçen hafta, yani 12 Aralık'taki ara sınava giremedim çünkü fena hâlde hastaydım, ateşim kırka çıkmıştı. Doktora gittim, rapor da aldım, isterseniz getiririm. Şimdi ne yapmam lazım, onu soracaktım. Mazeret sınavı diye bir şey varmış, arkadaşlar söyledi; ona girebilir miyim acaba? Bir de ödevi cuma günü teslim edecektim ama onu da yetiştiremedim, birkaç gün daha verseniz çok iyi olur. Gerçekten çok üzgünüm, böyle olsun istemezdim. Cevabınızı bekliyorum, şimdiden teşekkürler.",
+      "korunmali": ["Melis Tekin", "210457", "12 Aralık", "rapor"],
+      "olcut": "Hocam merhaba, fena hâlde, diye bir şey varmış, verseniz çok iyi olur gibi söyleyişler resmî öğrenci başvurusu diline çevrilmeli; sınava girememe nedeni, sağlık raporu, mazeret sınavı talebi ve ödev için ek süre isteği korunmalı."
+    },
+    {
+      "kip": "formal",
+      "girdi": "Komşular selam, size bir haberim var. Önümüzdeki salı, yani 24 Kasım'da, sabah 9'dan akşam 5'e kadar suyumuz kesik olacak. Sebebi şu: Bodrumdaki ana boru çürümüş, onu değiştirecekler. İşi Akın Tesisat yapacak, ustalar sabah erkenden gelir herhâlde. O gün asansör de çalışmayacak, ona göre plan yapın, yaşlısı hastası olan var. Bir de şunu söyleyeyim: Bu iş bize 38.000 liraya patlıyor, aidatlardan biriken para yetmiyor, o yüzden aralık ayında herkesten 950 lira fazladan toplayacağız. Kusura bakmayın ama yapacak bir şey yok. Sorusu olan beni arasın. Yönetici Ferhat Demirel.",
+      "korunmali": ["24 Kasım", "Akın Tesisat", "38.000", "950", "Ferhat Demirel", "asansör"],
+      "olcut": "Komşular selam, patlıyor, yapacak bir şey yok gibi söyleyişler resmî bir apartman duyurusuna çevrilmeli; su kesintisinin günü ve saat aralığı, nedeni, asansörün çalışmayacağı, toplam maliyet ve aralıkta toplanacak ek ödeme korunmalı."
+    },
+    {
+      "kip": "formal",
+      "girdi": "Merhabalar, ilanınızı gördüm, hemen yazayım dedim. Adım Cansu Özer, 2019'da Ege Üniversitesinden mezun oldum, gıda mühendisiyim. Okul bitince Manisa'da bir salça fabrikasında işe girdim, dört yıl orada kalite kontrolde çalıştım. Yalan yok, işi orada öğrendim; laboratuvar olsun, denetim olsun, hepsinden anlarım. Sonra fabrika el değiştirdi, bizi de çıkardılar, o günden beri iş bakıyorum. İngilizcem fena değildir, derdimi anlatırım. Sizin ilandaki kalite güvence uzmanlığı tam bana göre bir iş gibi duruyor. Bir görüşsek çok iyi olur aslında; ne zaman derseniz gelirim. Özgeçmişimi de ekledim, bir göz atarsınız artık.",
+      "korunmali": ["Cansu Özer", "2019", "Ege Üniversitesi", "Manisa"],
+      "olcut": "Yalan yok, fena değildir, bir göz atarsınız artık gibi söyleyişler resmî iş başvurusu diline çevrilmeli; mezuniyet, dört yıllık kalite kontrol deneyimi, işten ayrılma nedeni, başvurulan kadro (kalite güvence uzmanlığı) ve görüşme isteği abartılmadan, yeni yetkinlik eklenmeden korunmalı."
+    },
+    {
+      "kip": "formal",
+      "girdi": "Müdürüm, dün gece depoda bir olay oldu, onu anlatayım. Saat 2 gibi alarm çalmış, bekçimiz Yaşar koşup bakmış. Meğer B koridorundaki raflardan biri çökmüş, üstündeki koliler de yere saçılmış. Allah'tan kimseye bir şey olmamış, gece olduğu için orada kimse yokmuş zaten. Ama 60 koli kadar cam bardak tuz buz olmuş, zarar aşağı yukarı 45.000 lirayı bulurmuş. Bana sorarsanız o raf zaten çok yüklüydü, geçen ay da söylemiştim. Şimdi B koridorunu kapattık, kimseyi sokmuyoruz. Bir an önce bir usta çağırıp öbür raflara da baktırmak lazım, yoksa başımıza daha büyük iş açılır. Vardiya amiri Sinan Koç.",
+      "korunmali": ["Yaşar", "B koridoru", "60 koli", "45.000", "Sinan Koç"],
+      "olcut": "Meğer, Allah'tan, tuz buz olmuş, başımıza iş açılır gibi söyleyişler resmî olay bildirimi diline çevrilmeli; olayın saati, yaralanan olmadığı, hasarın yaklaşık miktarı ve tutarı (kesinmiş gibi verilmeden), aşırı yük uyarısının geçen ay yapıldığı, alınan önlem ve öneri korunmalı."
+    },
+    {
+      "kip": "formal",
+      "girdi": "Sevgili Hikmet Bey, önce kocaman bir teşekkür edelim, sonra lafa girelim. Gönderdiğiniz 75.000 lira geçen hafta hesabımıza geçti, hepimiz çok sevindik. Bu parayla ne yaptık, onu da söyleyelim ki içiniz rahat etsin: Van'ın Gevaş ilçesindeki köy okuluna 300 kitaplık bir kütüphane kurduk, üstüne bir de 20 çocuğa mont, bot aldık. Çocukların sevincini görmeliydiniz, anlatılmaz. Açılışı 14 Şubat'ta yaptık, fotoğrafları da ekte yolluyoruz. Bir gün yolunuz düşerse mutlaka gelin, çayımızı için. Bu arada makbuzunuzu da postaya verdik, birkaç güne elinize geçer. Tekrar çok sağ olun, var olun. Umut Kitaplığı Derneği adına Aysel Güneş.",
+      "korunmali": ["Hikmet", "75.000", "Gevaş", "14 Şubat", "Umut Kitaplığı Derneği", "Aysel Güneş"],
+      "olcut": "Kocaman bir teşekkür, lafa girelim, yolluyoruz, var olun gibi söyleyişler resmî teşekkür ve bilgilendirme yazısı diline çevrilmeli; bağışın tutarı, 300 kitaplık kütüphane, 20 çocuğa alınan giysi, açılış tarihi, ekteki fotoğraflar, makbuzun postalandığı ve ziyaret daveti korunmalı."
+    }
+  ]
+}
