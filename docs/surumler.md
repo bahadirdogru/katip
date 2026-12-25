@@ -17,6 +17,16 @@ Eski sürümlerin dosya adları aynı kalıptadır; yalnızca sürüm numarası 
 
 0.4.0 ve sonrasını kullananlara Katip yeni sürümü açılışta önerir. 0.3.0 ve öncesinde güncelleyici yoktur; yeni sürüm elle kurulur.
 
+## 0.7.2
+
+26 Aralık 2026
+
+Yazım denetimini yenileyen sürüm.
+
+- **Yazım denetimi:** karar artık Katip'in Türkçe çözümleyicisinden gelir. Düzeltme işaretli yazımlar (*hikâye*, *hâlâ*), kısaltmalar (*TDK*, *vb.*) ve birleşik kelimeler (*büyükanne*, *çevrimiçi*) işaretlenmez; *buyuk*, *konuşdu*, *hakında* gibi önceden kaçan yanlışlar ile bitişik yazılan *birgün*, *farkettim*, *şuan* işaretlenir.
+- **Öneriler:** Türkçe harfsiz yazılan kelimede Türkçe harfli biçim (*cicek* → *çiçek*), bilinen yanlışta doğrusu (*farkettim* → *fark ettim*) önerilir; geçersiz öneriler listeden çıkarıldı.
+- **Ölçüm:** her sürüm artık ölçülerek yayımlanır; ölçüler ve sınırlar depoda [karne]({{ site.repo }}/blob/main/testler/olcum/KARNE.md) olarak durur.
+
 ## 0.7.1
 
 25 Aralık 2026

@@ -2829,7 +2829,7 @@ dependencies = [
 
 [[package]]
 name = "katip"
-version = "0.7.1"
+version = "0.7.2"
 dependencies = [
  "akana-core",
  "candle-core",

@@ -17,7 +17,7 @@ extra_css:
   - /assets/css/site.css
 
 # Sürüm bilgisi: GitHub'da yeni sürüm yayımlanınca version güncellenir.
-version: "0.7.1"
+version: "0.7.2"
 released: true
 
 # GitHub sürüm notu olarak kullanılır, sitede sayfa değildir.
@@ -32,6 +32,7 @@ exclude:
   - SURUM_0.6.1.md
   - SURUM_0.7.0.md
   - SURUM_0.7.1.md
+  - SURUM_0.7.2.md
 
 nav:
   - { title: Başlarken, url: /baslarken.html }
